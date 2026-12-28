@@ -1,0 +1,41 @@
+{
+  "flow": {
+    "countryCode": "chn",
+    "missionCode": "che",
+    "languageCode": "zh-CN",
+    "vacCode": "SZX",
+    "visaCategoryCode": "C",
+    "visaSubCategoryCode": "C11",
+    "roleName": "Individual",
+    "payCode": ""
+  },
+  "applicant": {
+    "firstName": "CHEN",
+    "lastName": "CHEN",
+    "genderDisplay": "female",
+    "dateOfBirth": "11/11/2010",
+    "nationalityDisplay": "China",
+    "passportNumber": "ED1234212",
+    "passportExpiryDate": "10/12/2036",
+    "dialCode": "86",
+    "contactNumber": "13418886114",
+    "email": "CHEN13418886114@163.com"
+  },
+  "capture": {
+    "page": "/chn/zh/che/your-details",
+    "submitButton": "save",
+    "networkBaselineReqId": 211,
+    "capturedBeforeSubmit": true,
+    "targetRequestReqId": 217,
+    "method": "POST",
+    "endpoint": "https://lift-apicn.vfsglobal.com/appointment/applicants",
+    "contentType": "application/json;charset=UTF-8",
+    "route": "chn/zh/che",
+    "response": {
+      "urn": "KMSW79462273771",
+      "arn": "KMSW79462273771/1",
+      "status": null,
+      "error": null
+    }
+  }
+}

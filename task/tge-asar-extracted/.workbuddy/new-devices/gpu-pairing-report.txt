@@ -1,0 +1,133 @@
+GPU × 机型 配对实测报告
+============================================================
+采集时间: 2026-09-14 22:30
+通道:    POST /api/browser/create（真实 browserRouter，仅 mock IO 边界）
+探针:    .workbuddy/scripts/gpu-pairing-probe.test.ts
+原始输出: .workbuddy/new-devices/gpu-pairing-out3.txt
+
+结论一句话
+------------------------------------------------------------
+**GPU 与机型完全解耦：锁定同一台 2025-2026 旗舰跑 30 次，会抽出 24-29 种不同 GPU，
+2024+ 世代只占 16.7%，其余 83.3% 配的是 2023 及更早的 GPU。**
+
+============================================================
+A. 池子：两条路径不一样（新发现）
+============================================================
+create 落库路径  src/main/server/constant.ts:306   glVendor **精确等于** 5 个值 → **143 条**
+gen_random_config  src/main/fingerprint/gen_random_config.ts:188  子串匹配 → **140 条**
+
+差集 = `glVendor === 'Google Inc.'` 的 3 条，**只有 create 路径会抽到**：
+   Google SwiftShader 4.1.0.7     ← 软件渲染器（CPU 光栅化），真机只在驱动崩溃时出现
+   Mali-G710 MP7                  ← Tensor G3 该用的
+   Mali-G715 MC7                  ← Tensor G4 该用的
+
+⇒ 一个路径把 SwiftShader 当正常候选发了出去；另一个路径把 Tensor 系正确的 GPU 挡在池外。
+
+池内世代分布（143 条）：
+   legacy(<=2019)  45  (31.5%)
+   2020-2021       31  (21.7%)
+   2022-2023       39  (27.3%)
+   2024+           27  (18.9%)
+   software         1  ( 0.7%)
+
+**池内 14/143 = 9.8% 的条目 `gpuVendor` 与 `gpuArch` 同时为空字符串**
+（PowerVR Rogue ×5、Xclipse ×7、B-Series ×1、SwiftShader ×1）
+→ 实测落库 500 次里 50 次（10.0%）`gpu_vendor`/`gpu_arch` 是空值，完全吻合。
+
+============================================================
+B. 批次 B：锁定 14 台 2024+ 机型，各 30 次共 420 次
+============================================================
+2024+ GPU 命中: **70 / 420 = 16.7%**
+错配分解:
+   legacy(<=2019)  120  (28.6%)
+   2020-2021        90  (21.4%)
+   2022-2023       139  (33.1%)
+   software(非真机)   1  ( 0.2%)
+
+逐机型（"非 2024+" = 该机型 30 次里配到 2023 及更早/软件渲染器的次数）:
+
+机型                     非2024+   空 vendor/arch   该机型抽到的最老 GPU
+----------------------------------------------------------------------------
+Samsung Galaxy S26       29/30     1/30            Adreno (TM) 302  ← 2013 年
+Samsung Galaxy S26+      27/30     1/30            Adreno (TM) 330 / 405
+Samsung Galaxy S26 Ultra 25/30     3/30            Adreno(TM)540 / Mali-G31
+nubia Z70 Ultra          29/30     8/30            Adreno (TM) 420 / Mali-G72
+Google Pixel 8a          27/30     3/30            Adreno (TM) 320
+Google Pixel 8 Pro       27/30     3/30            Adreno (TM) 304 / Mali-G31
+Google Pixel 8           24/30     2/30            Adreno (TM) 505 / 506
+Google Pixel 9a          25/30     1/30            Adreno (TM) 308 / 320
+RedMagic 9 Pro           25/30     2/30            Mali-T830  ← 2015 年
+RedMagic 10 Pro          23/30     2/30            Adreno (TM) 504 / Mali-G71
+nubia Z60 Ultra          20/30     0/30            Adreno (TM) 308 / Mali-G76
+Honor Magic8             22/30     3/30            Adreno (TM) 304 / Mali-G52
+Honor Magic8 Pro         23/30     1/30            Adreno (TM) 302  ← 2013 年
+Meizu 21                 24/30     2/30            Mali-T880  ← 2015 年
+
+注：nubia Z70 Ultra 有 8/30（26.7%）次 `gpu_vendor`/`gpu_arch` 为空——远超池内平均，
+30 次小样本的波动，但方向一致。
+
+============================================================
+C. 铁证：抽样分布 == 池内占比
+============================================================
+                池内占比    批次A(500次随机)   批次B(420次锁定机型)
+legacy(<=2019)   31.5%        32.2%               28.6%
+2020-2021        21.7%        25.6%               21.4%
+2022-2023        27.3%        25.0%               33.1%
+2024+            18.9%        16.4%               16.7%
+software          0.7%         0.8%                0.2%
+
+两组实测都与池内占比吻合（±4%，抽样噪声内）。
+⇒ GPU 是 `filtered[Math.floor(Math.random()*len)]` 的**均匀 1/143 抽样**
+  （`constant.ts:324`），**与机型、平台版本、Android 版本零关联**。
+
+同一机型 30 次抽到的不同 GPU 数：24 / 25 / 26 / 27 / 28 / 29 种
+（理论期望 30×(1−1/143) ≈ 29.8）→ 几乎没有重复。
+
+============================================================
+D. 最荒谬的落库组合（可直接复现）
+============================================================
+   Samsung Galaxy S26 (2026, 骁龙8 Elite Gen 5)
+     + Adreno (TM) 302         ← 骁龙 200 时代（2013），差 13 年
+     + Mali-G72 MP3            ← 2018 中端
+     + Mali-G52 MC2            ← 2019 入门
+
+   Honor Magic8 Pro (2025, 骁龙8 Elite)
+     + Adreno (TM) 302
+     + Mali-G72
+     + Google SwiftShader 4.1.0.7   ← 软件渲染器
+
+   RedMagic 9 Pro (2024, 骁龙8 Gen 3)
+     + Mali-T830               ← 2015
+     + Adreno (TM) 330
+
+   Meizu 21 (2024, 骁龙8 Gen 3)
+     + Mali-T880               ← 2015
+     + Adreno (TM) 304
+
+   nubia Z70 Ultra (2024, 骁龙8 Elite)
+     + Adreno (TM) 420         ← 2018
+     + Mali-G72
+
+   Google Pixel 8 Pro (2023, Tensor G3)
+     + Mali-G31                ← 2018 入门（而它真正的 Mali-G710 MP7 在池外）
+
+============================================================
+E. 根因与可选修法（均未改动代码）
+============================================================
+根因 1（设计级）: `browser.ts:1065 getDefaultGpuDeviceByOS(os)` 只传 os。
+        `gen_random_config.ts` 同一件事也只传 os。GPU 从来没有"机型条件"这个概念，
+        而 cpu/ram 有（`hardware-profile.ts:350 getHardwareProfilesForOS(os, deviceName)`）。
+
+根因 2（脏数据）: `gpu-data.json` 里 14 条移动 GPU 的 `gpuVendor`/`gpuArch` 是空串；
+        `Google SwiftShader 4.1.0.7`（软件渲染器）被 create 路径当正常候选。
+
+根因 3（池子偏老）: 143 条里 2024+ 只有 27 条（18.9%）。
+        即使"按机型收窄"，不补新 GPU 也凑不出足够的新世代候选
+        （这轮已补 16 条，其中 2024+ 相关 13 条，仍是杯水车薪）。
+
+修法优先级（都要改行为，需确认）:
+ 1. 清脏数据（零逻辑风险）：剔 SwiftShader；补 14 条的 gpuVendor/gpuArch。
+ 2. 建机型→GPU 子集映射（改行为）：按 SoC 档位收窄，参照 hardware-profile.ts 的
+    "收窄后不足 2 项则退回全池"策略，避免"锁机型→GPU 恒定"变成新特征。
+ 3. 两处过滤条件统一（改行为）：现为 143 vs 140，且一处含软件渲染器。
+ 4. 继续补 2024-2026 GPU，把 2024+ 占比从 18.9% 提上来。

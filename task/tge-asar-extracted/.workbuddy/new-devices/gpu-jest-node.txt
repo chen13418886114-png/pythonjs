@@ -1,0 +1,1113 @@
+FAIL src/main/server/__tests__/release-preflight-guard.test.ts
+  ● 发布前置守卫 / Windows 签名链路 › sign_utils.js 引用的签名工具必须真实存在（路径写错会静默出一版未签名产物）
+
+    签名工具缺失：build/scripts/evsign-client-cli-win_v1.0.1.exe 不存在。
+    sign_utils.js 仍引用它，但该文件已不在仓库中。
+    后果：签名会「静默失败」——sign_win.js 未 await signFile()、signFile() 吞掉全部异常，electron-builder 会认为签名成功，最终产出**完全未签名**的 exe/dll/.node 安装包。
+    修复：把该文件放回 build/scripts/，或把 sign_utils.js 的 toolPath 指向现有工具（当前目录下为 SignClient_v2.3.2_CLI.exe / 自助签名工具_v2.3.3.exe，注意核对命令行参数）。
+
+    [0m [90m 33 |[39m     [36mconst[39m toolName [33m=[39m match[33m![39m[[35m1[39m]
+     [90m 34 |[39m     [36mconst[39m relPath [33m=[39m [32m`build/scripts/${toolName}`[39m
+    [31m[1m>[22m[39m[90m 35 |[39m
+     [90m    |[39m [31m[1m^[22m[39m
+     [90m 36 |[39m     [36mif[39m ([33m![39mexists(relPath)) {
+     [90m 37 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m(
+     [90m 38 |[39m         [32m`签名工具缺失：${relPath} 不存在。\n`[39m [33m+[39m[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/release-preflight-guard.test.ts:35:19)
+
+PASS src/main/server/__tests__/font-os.test.ts
+PASS src/main/server/__tests__/ua.test.ts
+PASS src/main/private/utils/__tests__/batch-utils.test.ts
+PASS src/main/server/utils/__tests__/security.test.ts
+PASS src/main/extension/__tests__/filter.test.ts
+PASS src/main/server/__tests__/hardware-profile.test.ts
+PASS src/main/private/utils/__tests__/response.util.test.ts
+PASS src/main/utils/__tests__/ip-normalizer.test.ts
+PASS src/main/utils/__tests__/teamRoute.test.ts
+PASS src/main/utils/__tests__/bigint.test.ts
+PASS src/main/server/__tests__/hardware-callpath-guard.test.ts
+PASS src/main/bookmark/__tests__/filter.test.ts
+
+=== UA → 创建环境 闭环回归：目标 2000 例（并发 48）===
+PASS src/main/private/services/__tests__/env-addDownloadUrl.test.ts
+PASS src/main/server/utils/__tests__/kernelUtils.test.ts
+PASS src/main/server/__tests__/browser-update-device.test.ts
+PASS src/main/utils/__tests__/middleware-utils.test.ts
+PASS src/main/private/common/__tests__/custom.exceptions.test.ts
+PASS src/main/server/utils/__tests__/helpers.test.ts
+PASS src/main/fingerprint/__tests__/gen_random_config.test.ts
+PASS src/main/server/__tests__/constant.test.ts
+  ● Console
+
+    console.warn
+      未知的 Chrome 版本: 120，回退到 145
+
+    [0m [90m 451 |[39m   [32m'iPhone 7'[39m[33m:[39m [32m'15E148'[39m[33m,[39m
+     [90m 452 |[39m   [32m'iPhone 6 Plus'[39m[33m:[39m [32m'15E148'[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 453 |[39m   [32m'iPhone 6'[39m[33m:[39m [32m'15E148'[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 454 |[39m }
+     [90m 455 |[39m
+     [90m 456 |[39m [90m// 获取 iOS 设备的 buildVersion[39m[0m
+
+      at getChromeMinorVersion (src/main/server/constant.ts:453:13)
+      at generateRandomUA (src/main/server/constant.ts:499:19)
+      at Object.<anonymous> (src/main/server/__tests__/constant.test.ts:58:52)
+
+    console.warn
+      未知的 Chrome 版本: 120，回退到 145
+
+    [0m [90m 451 |[39m   [32m'iPhone 7'[39m[33m:[39m [32m'15E148'[39m[33m,[39m
+     [90m 452 |[39m   [32m'iPhone 6 Plus'[39m[33m:[39m [32m'15E148'[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 453 |[39m   [32m'iPhone 6'[39m[33m:[39m [32m'15E148'[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 454 |[39m }
+     [90m 455 |[39m
+     [90m 456 |[39m [90m// 获取 iOS 设备的 buildVersion[39m[0m
+
+      at getChromeMinorVersion (src/main/server/constant.ts:453:13)
+      at generateRandomUA (src/main/server/constant.ts:499:19)
+      at Object.<anonymous> (src/main/server/__tests__/constant.test.ts:64:52)
+
+    console.warn
+      未知的 Chrome 版本: 120，回退到 145
+
+    [0m [90m 451 |[39m   [32m'iPhone 7'[39m[33m:[39m [32m'15E148'[39m[33m,[39m
+     [90m 452 |[39m   [32m'iPhone 6 Plus'[39m[33m:[39m [32m'15E148'[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 453 |[39m   [32m'iPhone 6'[39m[33m:[39m [32m'15E148'[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 454 |[39m }
+     [90m 455 |[39m
+     [90m 456 |[39m [90m// 获取 iOS 设备的 buildVersion[39m[0m
+
+      at getChromeMinorVersion (src/main/server/constant.ts:453:13)
+      at generateAndroidUA (src/main/server/constant.ts:465:19)
+      at generateRandomUA (src/main/server/constant.ts:502:16)
+      at Object.<anonymous> (src/main/server/__tests__/constant.test.ts:64:52)
+
+PASS src/main/server/__tests__/ua-mobile-device.test.ts
+  ● Console
+
+    console.error
+      23:02:38.395 > TypeError: Cannot read properties of undefined (reading 'getPath')
+          at getLogsPath (D:\ant\tgebrowser-client\src\main\utils\logger.ts:16:51)
+          at createLogger (D:\ant\tgebrowser-client\src\main\utils\logger.ts:55:26)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\proxy\proxy.ts:12:42)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\utils\utils.ts:25:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\utils\response.ts:5:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\routes\ua.ts:9:20)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\__tests__\ua-mobile-device.test.ts:12:30)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at jestAdapter (D:\ant\tgebrowser-client\node_modules\jest-circus\build\runner.js:95:13)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at runTestInternal (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 17 |[39m
+     [90m 18 |[39m [90m/**[39m
+    [31m[1m>[22m[39m[90m 19 |[39m [90m * 清理旧日志文件，只保留当天的日志[39m
+     [90m    |[39m                              [31m[1m^[22m[39m
+     [90m 20 |[39m [90m * @param logsPath - 日志目录路径[39m
+     [90m 21 |[39m [90m */[39m
+     [90m 22 |[39m [36mconst[39m cleanOldLogs [33m=[39m (logsPath[33m:[39m string)[33m:[39m [36mvoid[39m [33m=>[39m {[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at getLogsPath (src/main/utils/logger.ts:19:32)
+      at createLogger (src/main/utils/logger.ts:55:26)
+      at Object.<anonymous> (src/main/proxy/proxy.ts:12:42)
+      at Object.<anonymous> (src/main/utils/utils.ts:25:17)
+      at Object.<anonymous> (src/main/server/utils/response.ts:5:17)
+      at Object.<anonymous> (src/main/server/routes/ua.ts:9:20)
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:12:30)
+
+    console.error
+      23:02:38.459 > TypeError: Cannot read properties of undefined (reading 'isPackaged')
+          at createLogger (D:\ant\tgebrowser-client\src\main\utils\logger.ts:67:45)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\proxy\proxy.ts:12:42)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\utils\utils.ts:25:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\utils\response.ts:5:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\routes\ua.ts:9:20)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\__tests__\ua-mobile-device.test.ts:12:30)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at jestAdapter (D:\ant\tgebrowser-client\node_modules\jest-circus\build\runner.js:95:13)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at runTestInternal (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 68 |[39m } [33m=>[39m {
+     [90m 69 |[39m   [36mif[39m ([33m![39mconfigured) {
+    [31m[1m>[22m[39m[90m 70 |[39m     [36mconst[39m logsPath [33m=[39m getLogsPath()
+     [90m    |[39m                                    [31m[1m^[22m[39m
+     [90m 71 |[39m     [36mif[39m ([33m![39mfs[33m.[39mexistsSync(logsPath)) {
+     [90m 72 |[39m       fs[33m.[39mmkdirSync(logsPath[33m,[39m { recursive[33m:[39m [36mtrue[39m })
+     [90m 73 |[39m     }[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at createLogger (src/main/utils/logger.ts:70:36)
+      at Object.<anonymous> (src/main/proxy/proxy.ts:12:42)
+      at Object.<anonymous> (src/main/utils/utils.ts:25:17)
+      at Object.<anonymous> (src/main/server/utils/response.ts:5:17)
+      at Object.<anonymous> (src/main/server/routes/ua.ts:9:20)
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:12:30)
+
+    console.error
+      2026-09-14 23:02:39.090 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.128 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.134 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.139 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.145 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.152 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.156 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.159 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.179 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.183 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.186 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.189 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.193 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.197 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.199 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.202 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:599:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.206 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:599:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 23:02:39.213 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.log
+      [INFO] empty mobileDeviceId -> 400 {"success":false,"message":"mobileDeviceId 必须是不小于 0 的整数（设备 ID）"}
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:166:17)
+
+
+================== 12000 条批量对比 ==================
+总条数                      : 12000
+平台分布                    : Android=6867 iOS=5133
+涉及设备去重数              : 1987 / 2119
+① 自洽性通过                : 12000/12000  (100.00%)
+② 回传 create 闭环一致      : 12000/12000  (100.00%)
+③ Android 版本不合法        : 0  (0.00%)
+   iOS 版本不合法           : 0  (0.00%)
+   UA 串缺 model(Android)   : 0  (0.00%)
+---- 修复前逻辑在同一批数据上的表现 ----
+   id<=0 被拒 / 查不到      : 158
+   平台串号(返回另一平台)   : 11
+
+================== pin 一致性 ==================
+pin 抽样设备数              : 82（Android 50 + iOS 32）
+pin 生成条数                : 1640
+同设备多次生成完全一致      : 1640/1640
+不 pin 100 条涉及设备数     : 99
+
+================== 池外老机型版本真实性 ==================
+池外设备总数                : 757 / 2087
+原始版(randomPick 空池)     : 757/757 (100.0%) -> "Android undefined"
+中间版(回退 [10,16])        : 期望假版本 64.6%（完全无法命中的设备 60 台）
+修复后版本真实              : 757/757  (100.0%)
+样例                        : 8849 TANK2 -> 修复后 Android 13 | ASUS I005DA -> 修复后 Android 13 | ASUS X00PD -> 修复后 Android 13 | ASUS X00TD -> 修复后 Android 13
+
+================== 空值 / 边界对比 ==================
+  空串 ""       修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  空格 " "      修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  false       修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  空数组 []      修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  对象 {}       修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  "abc"       修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  -1          修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  null        修复前=拒绝/未绑定             修复后=拒绝/未绑定
+  /ua 空串 mobileDeviceId    : HTTP 400
+  id=0 (iPhone 17 Pro Max)   : HTTP 200 -> iPhone 17 Pro Max
+PASS src/main/server/__tests__/ua-bulk-compare.test.ts (5.29 s)
+
+================== 兜底 UA 机型串一致性 ==================
+池内 Android 设备数          : 1330
+全量 name/ua_model 完全一致  : 195 (14.7%) —— name 多带品牌前缀
+全量 忽略大小写后一致        : 303 (22.8%)
+采样 300 条（ua.ts 机型串 vs 兜底机型串）：
+   完全一致                  : 300
+   仅大小写差异              : 0
+   结构性不同(不同机型串)    : 0
+样例                        : （无差异）
+PASS src/main/server/__tests__/ua-exclude-models.test.ts (6.368 s)
+[batch] B1 pin-android         cases=   740 fail=    0  3.7s
+PASS src/main/server/__tests__/desktop-font-os.test.ts (7.006 s)
+[batch] B2 unpin-android       cases=   440 fail=    0  1.6s
+[batch] B3 pin-ios             cases=   360 fail=    0  1.1s
+[batch] B4 unpin-ios           cases=   100 fail=    0  0.3s
+[batch] B5 mixed-native        cases=   160 fail=    0  0.5s
+[batch] B6 create-v9           cases=    20 fail=    0  0.1s
+[batch] B7 exclude-android     cases=   120 fail=    0  0.6s
+[batch] B8 exclude-ios         cases=    40 fail=    0  0.2s
+[batch] B9 pin-conflict        cases=    20 fail=    0  0.0s
+
+=== 汇总 ===
+批次                    用例      失败     失败率
+B1 pin-android            740        0     0.000%
+B2 unpin-android          440        0     0.000%
+B3 pin-ios                360        0     0.000%
+B4 unpin-ios              100        0     0.000%
+B5 mixed-native           160        0     0.000%
+B6 create-v9               20        0     0.000%
+B7 exclude-android        120        0     0.000%
+B8 exclude-ios             40        0     0.000%
+B9 pin-conflict            20        0     0.000%
+TOTAL                    2000        0 0.000%
+耗时 8.0s，落库 payload 捕获 1980 条
+
+=== 机型匹配率 ===
+pin 闭环全链一致（请求 id/机型 == UA 接口 == UA 串 == 落库设备名 == 回显机型）：1100/1100（100.000%）
+回显机型 == 设备库记录推导的 `ua_model || name`（含非 pin）：1980/1980（100.000%）
+
+=== 机型排除（excludeModels）===
+UA 侧排除抽样 160 例，泄漏 0 例（0.000%）
+pin 命中排除规则应 400：核对 20 例
+UA 出 id → create 复用同一机型：160/160（100.000%）
+
+=== 已知契约缺口（不计入失败）===
+缺口用例 17 条（0.85%），命中断言 45 条（同一用例可命中 V1/V1b/V2c 多条）
+       7  平台=iOS 10
+       7  平台=iOS 9
+       3  平台=iOS 8
+  e.g. [B3 pin-ios] V1 版本不一致 UA=10 env=16.0.0
+  e.g. [B3 pin-ios] V1b 落库 UA 版本 != 环境版本 uaMajor=10 envMajor=16
+  e.g. [B3 pin-ios] V2c 落库设备不支持环境版本 device=iPhone 7 Plus envMajor=16
+  e.g. [B3 pin-ios] V1 版本不一致 UA=8 env=16.0.0
+  e.g. [B3 pin-ios] V1b 落库 UA 版本 != 环境版本 uaMajor=8 envMajor=16
+
+PASS src/main/server/__tests__/ua-create-loop.test.ts (12.377 s)
+PASS src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts (28.587 s)
+  ● Console
+
+    console.log
+      
+      ========================================================================
+      10,000 次创建扫描报告
+      ========================================================================
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:469:13)
+
+    console.log
+      每 OS 迭代：2000   总计：10000
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:470:13)
+
+    console.log
+      
+      === 硬不变量：OS 匹配失败项 ===
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:471:13)
+
+    console.log
+        全部通过（0 条失败）
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:473:17)
+
+    console.log
+      
+      === 各字段 OS 匹配率 ===
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:487:13)
+
+    console.log
+        Windows  匹配率 100.000%   失败 0
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:512:17)
+
+    console.log
+        macOS    匹配率 100.000%   失败 0
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:512:17)
+
+    console.log
+        Linux    匹配率 100.000%   失败 0
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:512:17)
+
+    console.log
+        Android  匹配率 100.000%   失败 0
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:512:17)
+
+    console.log
+        iOS      匹配率 100.000%   失败 0
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:512:17)
+
+    console.log
+      
+      === 观测分布 ===
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:514:13)
+
+    console.log
+        Windows  DPR[1×2000]  fonts[27..27]  去重后字体 127/127
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:517:17)
+
+    console.log
+        macOS    DPR[2×2000]  fonts[27..27]  去重后字体 116/116
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:517:17)
+
+    console.log
+        Linux    DPR[1×2000]  fonts[27..27]  去重后字体 102/102
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:517:17)
+
+    console.log
+        Android  DPR[2.6×2000]  fonts[27..27]  去重后字体 65/65
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:517:17)
+
+    console.log
+        iOS      DPR[3×2000]  fonts[27..27]  去重后字体 65/65
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:517:17)
+
+    console.log
+      
+      === 字体池规模 ===
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:520:13)
+
+    console.log
+        全池 215
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:521:13)
+
+    console.log
+        Windows  过滤池 127   实测出现 127
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:523:17)
+
+    console.log
+        macOS    过滤池 116   实测出现 116
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:523:17)
+
+    console.log
+        Linux    过滤池 102   实测出现 102
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:523:17)
+
+    console.log
+        Android  过滤池 65   实测出现 65
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:523:17)
+
+    console.log
+        iOS      过滤池 65   实测出现 65
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:523:17)
+
+    console.log
+      
+      === 指纹保真度缺口（不计入失败）===
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:525:13)
+
+    console.log
+        Windows   1896 次  K2:duplicate-font   e.g. Noto Sans Tai Tham ; Meiryo UI, Tw Cen MT ; Noto Sans NKo
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        Windows   1305 次  K1:placeholder-font   e.g. no-real-font-123 ; Proxy 3, Proxy 1 ; Proxy 3
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        macOS     1932 次  K2:duplicate-font   e.g. Papyrus ; Bodoni Ornaments, Noto Sans Glagolitic, Bodoni 72 Smallcaps ; Noto Sans Osage, Arial Unicode MS, Mshtakan
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        macOS     1369 次  K1:placeholder-font   e.g. Proxy 1 ; no-real-font-123, system-ui ; Proxy 3
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        Linux     1967 次  K2:duplicate-font   e.g. Gubbi, Kinnari ; AR PL UKai CN, AR PL UMing TW MBE, Noto Sans Tirhuta ; STIXSizeThreeSym-Bold, Ubuntu Thin
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        Linux     1496 次  K1:placeholder-font   e.g. cursive, system-ui ; Proxy 3 ; Proxy 3, no-real-font-123, cursive, system-ui
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        Android   2000 次  K2:duplicate-font   e.g. Arial Unicode MS, PT Serif, EUROSTILE ; Noto Sans Tai Viet, PT Serif ; Noto Sans Pahawh Hmong, system-ui, Noto Sans Bamum
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        Android   1779 次  K1:placeholder-font   e.g. system-ui, Proxy 3 ; Proxy 3, system-ui ; Proxy 1
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        iOS       2000 次  K4:ios-gpuarch   e.g. gpuVendor=Apple gpuArch=turing
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        iOS       1999 次  K2:duplicate-font   e.g. STIXSizeOneSym, Noto Sans Mono, Noto Sans Tai Viet ; Noto Sans Cypriot, no-real-font-123, STIXSizeOneSym ; Noto Sans Mono, Noto Sans Mono CJK KR, STIXGeneral-Bold
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+        iOS       1777 次  K1:placeholder-font   e.g. Proxy 3 ; no-real-font-123 ; Proxy 1
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:531:21)
+
+    console.log
+      
+      === 各平台 cpu/ram 实际取值（随机性） ===
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:534:13)
+
+    console.log
+        Windows  cpu 种类 10 [4×127, 6×202, 8×219, 10×163, 12×222, 14×248, 16×268, 20×228, 24×200, 32×123]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:544:17)
+
+    console.log
+                 ram 种类 10 [4×41, 8×128, 16×320, 24×281, 32×350, 48×320, 64×256, 96×135, 128×129, 256×40]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:545:17)
+
+    console.log
+        macOS    cpu 种类  8 [8×568, 10×651, 12×222, 14×192, 16×165, 20×79, 24×58, 32×65]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:544:17)
+
+    console.log
+                 ram 种类 13 [8×176, 16×423, 18×28, 24×432, 32×312, 36×78, 48×80, 64×278, 96×24, 128×78, 192×26, 256×29, 512×36]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:545:17)
+
+    console.log
+        Linux    cpu 种类 10 [4×129, 6×175, 8×197, 10×161, 12×220, 14×246, 16×255, 20×233, 24×200, 32×184]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:544:17)
+
+    console.log
+                 ram 种类 11 [4×41, 8×121, 16×313, 24×258, 32×360, 48×261, 64×282, 96×137, 128×142, 192×45, 256×40]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:545:17)
+
+    console.log
+        Android  cpu 种类  4 [4×530, 6×143, 8×1276, 10×51]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:544:17)
+
+    console.log
+                 ram 种类  7 [2×351, 3×333, 4×646, 6×150, 8×201, 12×245, 16×74]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:545:17)
+
+    console.log
+        iOS      cpu 种类  3 [2×223, 4×460, 6×1317]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:544:17)
+
+    console.log
+                 ram 种类  7 [1×223, 2×450, 3×451, 4×228, 6×218, 8×216, 12×214]
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:545:17)
+
+    console.log
+      
+      === iOS gpuArch 实际取值 ===
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:547:13)
+
+    console.log
+        turing×2000
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:548:13)
+
+    console.log
+      
+      ========================================================================
+
+      at report (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:552:13)
+
+    console.log
+      总耗时 24.1s
+
+      at Object.<anonymous> (src/main/server/__tests__/os-fingerprint-sweep-10000.test.ts:574:17)
+
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+
+Summary of all failing tests
+FAIL src/main/server/__tests__/release-preflight-guard.test.ts
+  ● 发布前置守卫 / Windows 签名链路 › sign_utils.js 引用的签名工具必须真实存在（路径写错会静默出一版未签名产物）
+
+    签名工具缺失：build/scripts/evsign-client-cli-win_v1.0.1.exe 不存在。
+    sign_utils.js 仍引用它，但该文件已不在仓库中。
+    后果：签名会「静默失败」——sign_win.js 未 await signFile()、signFile() 吞掉全部异常，electron-builder 会认为签名成功，最终产出**完全未签名**的 exe/dll/.node 安装包。
+    修复：把该文件放回 build/scripts/，或把 sign_utils.js 的 toolPath 指向现有工具（当前目录下为 SignClient_v2.3.2_CLI.exe / 自助签名工具_v2.3.3.exe，注意核对命令行参数）。
+
+    [0m [90m 33 |[39m     [36mconst[39m toolName [33m=[39m match[33m![39m[[35m1[39m]
+     [90m 34 |[39m     [36mconst[39m relPath [33m=[39m [32m`build/scripts/${toolName}`[39m
+    [31m[1m>[22m[39m[90m 35 |[39m
+     [90m    |[39m [31m[1m^[22m[39m
+     [90m 36 |[39m     [36mif[39m ([33m![39mexists(relPath)) {
+     [90m 37 |[39m       [36mthrow[39m [36mnew[39m [33mError[39m(
+     [90m 38 |[39m         [32m`签名工具缺失：${relPath} 不存在。\n`[39m [33m+[39m[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/release-preflight-guard.test.ts:35:19)
+
+
+Test Suites: 1 failed, 26 passed, 27 total
+Tests:       1 failed, 389 passed, 390 total
+Snapshots:   0 total
+Time:        30.454 s
+Ran all test suites.

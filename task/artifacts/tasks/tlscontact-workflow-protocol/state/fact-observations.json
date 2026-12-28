@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "taskId": "tlscontact-workflow-protocol",
+  "generatedAt": "",
+  "facts": {
+    "effectiveProbes": [],
+    "ineffectiveProbes": [],
+    "pivotReasons": [],
+    "acceptanceSymptoms": [],
+    "evidenceKeywords": [],
+    "keyEvidenceChain": [],
+    "boundaryConclusions": []
+  },
+  "observations": []
+}

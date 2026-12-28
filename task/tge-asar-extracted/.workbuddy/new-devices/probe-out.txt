@@ -1,0 +1,181 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.node.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+  console.log
+    新机型数: 135
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:74:13)
+
+  console.log
+    Xiaomi       n= 19  区间∪[9,15]  下界<14 的条数=17
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        Xiaomi 11[11-13]  Xiaomi 11 Pro[11-13]  Xiaomi 11 Ultra[11-13]  Xiaomi 12[12-14]  Xiaomi 12 Pro[12-14]  Xiaomi 12X[12-14]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    Redmi        n= 18  区间∪[9,15]  下界<14 的条数=18
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        Redmi K40[11-13]  Redmi K40 Pro[11-13]  Redmi K40S[11-13]  Redmi K50[9-10]  Redmi K50 Pro[9-10]  Redmi K50 至尊版[9-10]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    OPPO         n= 15  区间∪[9,15]  下界<14 的条数=15
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        OPPO Find X3[9-15]  OPPO Find X3 Pro[9-15]  OPPO Find X5[9-15]  OPPO Find X5 Pro[9-15]  OPPO Find X6[9-15]  OPPO Find X6 Pro[9-15]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    vivo         n= 14  区间∪[9,15]  下界<14 的条数=9
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        vivo X80[12-14]  vivo X80 Pro[12-14]  vivo X90[13-14]  vivo X90 Pro[13-14]  vivo X90 Pro+[13-14]  vivo S18[9-15]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    Honor        n= 10  区间∪[10,13]  下界<14 的条数=10
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        Honor Magic4 Pro[10-13]  Honor Magic5 Pro[10-13]  Honor Magic6 Pro[10-13]  Honor Magic7 Pro[10-13]  Honor Magic8[10-13]  Honor Magic8 Pro[10-13]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    Samsung      n= 10  区间∪[9,15]  下界<14 的条数=8
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        Samsung Galaxy S23[13-15]  Samsung Galaxy S23+[13-15]  Samsung Galaxy S23 Ultra[13-15]  Samsung Galaxy S26[9-15]  Samsung Galaxy S26+[9-15]  Samsung Galaxy S26 Ultra[9-15]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    POCO         n=  8  区间∪[10,15]  下界<14 的条数=6
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        POCO F5[13-14]  POCO F5 Pro[13-14]  POCO F8 Pro[10-15]  POCO F8 Ultra[10-15]  POCO X6 5G[13-14]  POCO X6 Pro 5G[13-14]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    OnePlus      n=  8  区间∪[9,15]  下界<14 的条数=8
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        OnePlus 10 Pro[12-15]  OnePlus 11[12-15]  OnePlus 15[9-15]  OnePlus Ace 2[9-15]  OnePlus Ace 3[9-15]  OnePlus Ace 3 Pro[9-15]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    HUAWEI       n=  8  区间∪[10,13]  下界<14 的条数=8
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        HUAWEI Mate 50 Pro[10-13]  HUAWEI Mate 60 Pro[10-13]  HUAWEI Mate 70 Pro[10-13]  HUAWEI P60 Pro[10-13]  HUAWEI Pura 70 Ultra[10-13]  HUAWEI Pura 80 Pro[10-13]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    iQOO         n=  6  区间∪[10,15]  下界<14 的条数=6
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        iQOO 10[10-15]  iQOO 11[10-15]  iQOO Neo8[10-15]  iQOO Neo9[10-15]  iQOO Neo10[10-15]  iQOO Neo11[10-15]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    Google       n=  4  区间∪[14,16]  下界<14 的条数=0
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+    Asus         n=  4  区间∪[11,13]  下界<14 的条数=4
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        Asus ROG Phone 7[11-13]  Asus ROG Phone 8 Pro[11-13]  Asus ROG Phone 9[11-13]  Asus Zenfone 10[11-13]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    REDMI        n=  3  区间∪[10,13]  下界<14 的条数=3
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        REDMI Note 15[10-13]  REDMI Turbo 4[10-13]  REDMI Turbo 4 Pro[10-13]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    realme       n=  2  区间∪[12,14]  下界<14 的条数=2
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        realme GT 2 Pro[12-14]  realme GT 3[12-14]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    nubia        n=  2  区间∪[10,13]  下界<14 的条数=2
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        nubia Z60 Ultra[10-13]  nubia Z70 Ultra[10-13]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    RedMagic     n=  2  区间∪[10,13]  下界<14 的条数=2
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        RedMagic 9 Pro[10-13]  RedMagic 10 Pro[10-13]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+  console.log
+    Meizu        n=  2  区间∪[10,13]  下界<14 的条数=2
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:76:17)
+
+  console.log
+        Meizu 20[10-13]  Meizu 21[10-13]
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:78:21)
+
+PASS .workbuddy/scripts/new-device-version.probe.test.ts
+  √ probe: new-device android version ranges (59 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.131 s
+Ran all test suites.

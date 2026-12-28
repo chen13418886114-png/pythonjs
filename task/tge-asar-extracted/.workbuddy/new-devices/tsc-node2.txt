@@ -1,0 +1,12 @@
+src/main/fingerprint/gen_random_config.ts(11,34): error TS6307: File 'D:/ant/tgebrowser-client/src/shared/font-os.ts' is not listed within the file list of project 'D:/ant/tgebrowser-client/tsconfig.node.json'. Projects must list all files or use an 'include' pattern.
+  The file is in the program because:
+    Imported via '../../shared/font-os' from file 'D:/ant/tgebrowser-client/src/main/fingerprint/gen_random_config.ts'
+    Imported via '../../shared/font-os' from file 'D:/ant/tgebrowser-client/src/main/server/constant.ts'
+src/main/fingerprint/gen_random_config.ts(12,39): error TS6307: File 'D:/ant/tgebrowser-client/src/shared/gpu-profile.ts' is not listed within the file list of project 'D:/ant/tgebrowser-client/tsconfig.node.json'. Projects must list all files or use an 'include' pattern.
+  The file is in the program because:
+    Imported via '../../shared/gpu-profile' from file 'D:/ant/tgebrowser-client/src/main/fingerprint/gen_random_config.ts'
+    Imported via '../../shared/gpu-profile' from file 'D:/ant/tgebrowser-client/src/main/server/constant.ts'
+src/main/fingerprint/gen_random_config.ts(13,45): error TS6307: File 'D:/ant/tgebrowser-client/src/shared/hardware-profile.ts' is not listed within the file list of project 'D:/ant/tgebrowser-client/tsconfig.node.json'. Projects must list all files or use an 'include' pattern.
+  The file is in the program because:
+    Imported via '../../shared/hardware-profile' from file 'D:/ant/tgebrowser-client/src/main/fingerprint/gen_random_config.ts'
+    Imported via '../../../shared/hardware-profile' from file 'D:/ant/tgebrowser-client/src/main/server/routes/browser.ts'

@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-25T21:18:51.278963+08:00",
+  "country": "荷兰",
+  "mode": "query-and-book",
+  "booking_disabled": false,
+  "dry_run": false,
+  "login_ttl_seconds": 1200.0,
+  "logins_per_cycle": 1,
+  "login_timeout_seconds": 60.0,
+  "match_key": "center + type",
+  "fetch": {
+    "source": "POST /auto/auto/get1 bookStatue=6,2 country=荷兰",
+    "fetch_calls": 2,
+    "record_count": 3,
+    "stop_reason": "batch_endpoint_complete"
+  },
+  "task_group_count": 2,
+  "task_groups": [
+    {
+      "group": "深圳_shenzhen",
+      "group_key": "area:深圳_shenzhen",
+      "task_area": "深圳_shenzhen",
+      "execution_group": "荷兰",
+      "active": true,
+      "task_count": 2,
+      "results": [
+        {
+          "task_id": "nl_query_1951",
+          "record_id": "1951",
+          "email": "fengwangxia1@163.com",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-22",
+            "2026-12-22",
+            "17:14",
+            "17:14"
+          ],
+          "query_status": "quota",
+          "error": "查询间隔未到，还需 234s",
+          "available_dates": []
+        },
+        {
+          "task_id": "nl_query_1952",
+          "record_id": "1952",
+          "email": "fhhlqinwai@rambler.ru",
+          "issuer": "cnSZX2nl",
+          "group": "荷兰",
+          "task_area": "深圳_shenzhen",
+          "booking_window": [
+            "2027-01-25",
+            "2027-01-29",
+            "03:00",
+            "19:00"
+          ],
+          "requested_dates": [
+            "2027-01-25",
+            "2027-01-26",
+            "2027-01-27",
+            "2027-01-28",
+            "2027-01-29"
+          ],
+          "requested_times": [
+            "03:00",
+            "03:15",
+            "03:30",
+            "03:45",
+            "04:00",
+            "04:15",
+            "04:30",
+            "04:45"
+          ],
+          "query_status": "no_appointment_weeks",
+          "available_dates": [],
+          "login_reused": true,
+          "error": "页面正常但不下发 appointmentWeeks（业务状态，非会话失效）"
+        }
+      ],
+      "triggered_results": []
+    },
+    {
+      "group": "广州_guangzhou",
+      "group_key": "area:广州_guangzhou",
+      "task_area": "广州_guangzhou",
+      "execution_group": "荷兰",
+      "active": true,
+      "task_count": 1,
+      "results": [
+        {
+          "task_id": "nl_query_1953",
+          "record_id": "1953",
+          "email": "fanxia7641@163.com",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-25",
+            "2026-12-25",
+            "19:56",
+            "19:56"
+          ],
+          "query_status": "quota",
+          "error": "查询间隔未到，还需 105s",
+          "available_dates": []
+        }
+      ],
+      "triggered_results": []
+    }
+  ],
+  "logins_used": 0
+}

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-04T00:00:42.393Z",
+  "taskId": "vfs-che-multi-applicant",
+  "phase": "Observe",
+  "syncStatus": "initialized",
+  "activeTracks": [
+    "A"
+  ],
+  "activeEntrypoints": [
+    "EP-001"
+  ],
+  "vmTriage": {
+    "triageResult": "not-applicable",
+    "blackboxApi": "",
+    "rationale": "",
+    "notes": [],
+    "updatedAt": ""
+  },
+  "execution": {
+    "status": "ready-to-continue",
+    "autoAdvanceEligible": true,
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "nextEntrypointId": "EP-001",
+    "nextPhase": "Observe",
+    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+    "summary": "当前应直接执行 EP-001 的下一动作，不要停在状态汇报。",
+    "updatedAt": "2026-12-03T23:46:15.724Z",
+    "discipline": {
+      "workspaceRoot": "D:\\pythonPj\\task",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse",
+      "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\vfs-che-multi-applicant",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\vfs-che-multi-applicant",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": true,
+      "statusOnlyReplyForbidden": true,
+      "promiseOnlyReplyForbidden": true,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前禁止只做状态汇报；必须先执行 nextExecutableAction，再汇报新的证据或结果。"
+    }
+  },
+  "tracks": [
+    {
+      "id": "a",
+      "title": "A",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "A1",
+      "updatedAt": ""
+    },
+    {
+      "id": "b",
+      "title": "B",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "B1",
+      "updatedAt": ""
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "EP-001",
+      "title": "先做最小成本分诊",
+      "hypothesis": "先用一个最便宜的观察性探针判断当前主阻塞更像 signer、session、env、vm 还是协议编排问题。",
+      "boundTopics": [],
+      "targetTrack": "A",
+      "rationale": "复合场景先做中性分诊，避免一开始就把某个 topic 误当成唯一主线。",
+      "cost": "low",
+      "expectedGain": "high",
+      "probe": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+      "successCriteria": "能明确缩窄主阻塞点，或激活下一条更高价值的切入点。",
+      "failureCriteria": "没有带来新的可执行分歧，且不能支持下一步判断。",
+      "status": "CANDIDATE",
+      "resultSummary": "",
+      "evidenceRefs": [],
+      "nextOnSuccess": "扩展该切入点并绑定更具体的 topic。",
+      "nextOnFailure": "切到下一个候选切入点。",
+      "updatedAt": "",
+      "attemptCount": 0,
+      "lastProductiveRound": "",
+      "productiveEvidenceCount": 0
+    }
+  ],
+  "retrospectives": [],
+  "clues": [
+    {
+      "id": "CLUE-001",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "Chrome DevTools MCP 固定连接 http://127.0.0.1:9222；当前端口未监听，list_pages 返回 Failed to fetch browser webSocket URL，需用户启动带 --remote-debugging-port=9222 的 Chrome 后继续捕获瑞士多人申请请求。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-002",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "MCP Chrome 已成功连接 9222 并打开瑞士登录页，但当前新浏览器会话直接返回 JSON {code:403201, description:''}，尚未进入多人申请页面；需要用户在该 MCP 窗口完成登录/导航后再捕获添加另一个申请人的 XHR/fetch。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-003",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "点击‘添加另一个申请人’没有立即调用新增申请人业务接口，只切换前端到申请人2表单；新增网络仅 GET /master/gender/zh-CN 与分析事件。sessionStorage 已确认预约组标识 urn_no=KMSW79468429496；pending_applicant=true。真正的申请人唯一标识预计在填写后点击‘保存’时 POST /appointment/applicants 的响应中生成，需要捕获保存请求。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-004",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "保存申请人2命中 POST /appointment/applicants（reqid=100）。请求使用预约组 urn=KMSW79468429496，arn 为空；响应返回同一 urn，并返回申请人列表：主申请人 arn=KMSW79468429496/1，新增申请人 arn=KMSW79468429496/2。结论：urn 是预约组唯一标识，arn 是每个申请人唯一标识；fra1 若只存单值适合保存 urn，多个申请人的表格恢复还需按 arn 分别关联表格实例标识。保存后弹窗提供‘稍后处理/继续在线填表’，下一步需捕获继续在线填表请求以确认表格实例字段。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-005",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "点击继续在线填表后跳转 eforms /che/en/auth?handshakePayload=...，随后 POST eu-api-app/v1/api/auth/external-login。handshakePayload 是短期登录交换值，由 lift-apicn /appointment/gethandshake 按 aurn=申请人 ARN 生成，不适合作为 fra1 持久恢复键。稳定关联键为 ARN(webRefNo)；eForm 首阶段响应生成 applicationAlphId 与 applicantGroupAlphId，dashboard/get-applications?requestType=INPROGRESS 可按 webRefNo=ARN 找回这两个 ID 和 statusName。多人场景应为每个 ARN 分别保存/恢复 applicationAlphId，单一 fra1 字符串不足，建议 fra1 存 JSON 映射。当前浏览器 external-login 因 CORS/上游响应异常失败，需刷新重试后继续捕获。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+﻿  console.log
+    
+    ===== D. 鍥哄畾璁惧(29) 杩炲垱 20000 娆★細闅忔満婧愭敮鎾戦泦楗卞拰娴嬮噺 =====
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:354:17)
+
+  console.log
+      seed                                     distinct=8643
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      userAgent                                distinct=151
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      glRender                                 distinct=125
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      glVendor                                 distinct=5
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      gpuVendor                                distinct=3
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      gpuArch                                  distinct=12
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      (glVendor,glRender,gpuVendor,gpuArch)    distinct=127
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      macAddress                               distinct=20000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      fonts                                    distinct=8643
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      cpu                                      distinct=2
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      ram                                      distinct=3
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      resolution                               distinct=1
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      kernel                                   distinct=1
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      devicePixelRatio                         distinct=1
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:374:21)
+
+  console.log
+      seed 鏀拺闆嗗弽鎺?= 9994  鈫?浠ｇ爜甯搁噺 secureRandom(1,10000)
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:389:17)
+
+  console.log
+      userAgent 鍙嶆帹 = 151  鈫?浠ｇ爜 build number randomInt(0,150)=151
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:390:17)
+
+  console.log
+      glRender 鍙嶆帹 = 125  鈫?Android GPU 姹?
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:391:17)
+
+  console.log
+    
+      per-device 韬唤锛坰eed 甯搁噺 10,000 脳 UA 脳 GPU鍥涘厓缁勶級= 10000 脳 151 脳 127 = 1.9177e+8
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:393:17)
+
+  console.log
+      MAC 瀹炴祴 distinct=20000锛堥殢鏈?48 浣嶏紝涓嶅彲鎺э紝涓嶈鍏ュ彲鎺ц韩浠斤級
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:395:17)
+
+node.exe : PASS .workbuddy/scripts/real-create-data-probe.test.ts (45.329 s)
+所在位置 行:445 字符: 40
++ ... ser-client; & "C:\Users\Administrator\.workbuddy\binaries\node\versio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS .workbuddy...t.ts (45.329 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  鐪熷疄鍒涘缓鏁版嵁
+    鈭?鎵规 D锛氬浐瀹氭満鍨嬪ぇ鏍锋湰锛?0000 娆★級锛屾妸姣忎釜闅忔満婧愮殑鏀拺闆嗚窇鍒伴ケ鍜?(44499 ms)
+    鈼?skipped 鎵规 A锛氬浐瀹氭満鍨?29锛圓ndroid 14锛夛紝闅旂鎸囩汗杞?    鈼?skipped 鎵规 B锛氫笉鎸囧畾鏈哄瀷锛堥殢鏈鸿澶囷級锛岃娴?璁惧杞?脳 鎸囩汗杞?    鈼?skipped 
+鎵规 C锛氬悓涓€鏈哄瀷杩炵画鍒涘缓锛岀洿鎺ユ祴鎾炶溅锛堝悓 IP 澶嶇敤鍦烘櫙锛?
+Test Suites: 1 passed, 1 total
+Tests:       3 skipped, 1 passed, 4 total
+Snapshots:   0 total
+Time:        45.726 s
+Ran all test suites with tests matching "鎵规 D".
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest wi
+th `--detectOpenHandles` to troubleshoot this issue.

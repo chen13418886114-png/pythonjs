@@ -1,0 +1,62 @@
+{
+  "objective": "修复 usvisa_b2c_client 登录后的业务传输链，使日期查询、时间段查询和预约/改约提交都复用同一 TgeBrowser 浏览器上下文，并保留 Cloudflare 挑战恢复与网络环境轮换。",
+  "targetActionDescription": "通过任务自己的 TgeBrowser 页面执行预约业务 custom-actions 请求",
+  "targetUrlPatterns": [
+    "https://www.usvisascheduling.com/zh-CN/custom-actions/",
+    "https://www.usvisascheduling.com/zh-CN/schedule/"
+  ],
+  "targetFunctionNames": [
+    "BrowserApiClient._schedule_action",
+    "BrowserApiClient.schedule_days",
+    "BrowserApiClient.schedule_entries",
+    "BrowserApiClient.submit_appointment"
+  ],
+  "successCriteria": [
+    "query_task 连接任务自身 TgeBrowser 并使用 BrowserApiClient",
+    "协议登录业务 Cookie 注入浏览器时不覆盖浏览器 Cloudflare Cookie",
+    "日期、时间段、预约和改约提交均由页面同源 fetch 发起",
+    "CloudflareChallenge 先在原浏览器完成挑战并复用登录，连续失败或网络异常由外层删除浏览器并轮换 IP",
+    "全部单元测试通过"
+  ],
+  "contract": {
+    "objective": "将登录后的预约查询和提交统一到同一 TgeBrowser 浏览器传输上下文",
+    "nonNegotiables": [
+      "浏览器 User-Agent、sec-ch-ua、TLS 指纹、代理和 Cloudflare Cookie 必须来自同一环境",
+      "验证阶段只查询日期，不自动提交预约"
+    ],
+    "deliverableTier": "accepted-request",
+    "completionCriteria": [
+      "浏览器同源业务请求链完成实现",
+      "首次预约和改约路由均有代码覆盖",
+      "Cookie 桥接和 TgeBrowser CDP 地址转换有测试覆盖",
+      "单元测试通过"
+    ],
+    "status": "ready"
+  },
+  "acceptance": {
+    "claimLevel": "provisional",
+    "acceptanceGap": "尚未用当前真实账号执行一次只读日期查询；为避免验证阶段意外触发预约，本轮不运行 scheduler。",
+    "nextEvidenceGate": "运行只调用 process_task 的只读账号查询，观察 schedule_dates_result 且不出现 CloudflareChallenge。",
+    "acceptancePath": "历史浏览器全流程成功记录 + 当前 input-boundary diff + 56 项单元测试",
+    "validators": [
+      "generic-contract",
+      "request-accepted",
+      "api-call-example"
+    ]
+  },
+  "executionModel": {
+    "currentState": "Verify",
+    "taskMode": "browser-controlled-reuse",
+    "primaryTopic": "protocol",
+    "secondaryTopics": [
+      "challenge-orchestration"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "protocol-login -> business-cookie-bridge -> tgebrowser-fetch -> challenge-refresh",
+    "experimentClass": "input-boundary-diff",
+    "highValueEvidenceGoal": "同一任务浏览器发送 schedule days、entries 和 submit 请求",
+    "nextUpgradeGate": "真实账号只读日期查询",
+    "roundBudget": 2,
+    "roundsConsumed": 1
+  }
+}

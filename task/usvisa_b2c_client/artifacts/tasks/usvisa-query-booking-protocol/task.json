@@ -1,0 +1,402 @@
+{
+  "taskId": "usvisa-query-booking-protocol",
+  "phase": "Close",
+  "protectionTier": "T3",
+  "runtime": {
+    "browser": "unknown",
+    "bundleSystem": "unknown",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": false,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "",
+    "pinnedMcpSource": "",
+    "pinnedMcpLockedAt": ""
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "closeout-completed",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [],
+    "activeEntrypoints": [],
+    "executionStatus": "completed",
+    "nextEntrypointId": "",
+    "nextExecutableAction": "",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-10T08:26:35.843Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task\\usvisa_b2c_client",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+      "taskLocalRoot": "D:\\pythonPj\\task\\usvisa_b2c_client\\artifacts\\tasks\\usvisa-query-booking-protocol",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\usvisa_b2c_client\\artifacts\\tasks\\usvisa-query-booking-protocol",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": false,
+      "statusOnlyReplyForbidden": false,
+      "promiseOnlyReplyForbidden": false,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "",
+      "summary": "当前可以根据 execution.status 与 pauseCategory 判断是否继续、修路由或等待用户。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    },
+    "stateFreshnessStatus": "fresh",
+    "lastFreshnessCheckAt": "2026-12-10T08:26:35.843Z"
+  },
+  "externalRefs": {
+    "searchStatus": "completed",
+    "searchProvider": "web.run",
+    "searchMode": "official-docs-only",
+    "searchRounds": 2,
+    "triggerSignals": [
+      "signature",
+      "protocol",
+      "provider:Cloudflare"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [
+      "official-docs"
+    ],
+    "lastQueries": [
+      "site:developers.cloudflare.com cf_clearance cookie browser visitor challenge passage",
+      "site:developers.cloudflare.com challenge passage cf_clearance same visitor browser"
+    ],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [
+      {
+        "title": "Clearance",
+        "url": "https://developers.cloudflare.com/cloudflare-challenges/concepts/clearance/",
+        "finding": "cf_clearance 绑定具体访问者与设备，后续同 zone API 请求复用 clearance"
+      },
+      {
+        "title": "Precursor",
+        "url": "https://developers.cloudflare.com/cloudflare-challenges/precursor/",
+        "finding": "浏览器持续验证会更新 cf_clearance，会话请求应包含 Cookie"
+      }
+    ],
+    "decisions": [],
+    "resultDigest": [
+      "Cloudflare 官方说明 cf_clearance 由浏览器挑战签发并与具体访问者/设备绑定",
+      "浏览器 fetch/XHR 应携带 clearance Cookie 维持挑战通过状态"
+    ],
+    "openQuestions": [],
+    "adoptedFindings": [
+      "保留 TgeBrowser 自己的 Cloudflare Cookie，仅注入协议登录业务 Cookie",
+      "业务 custom-actions 全部由同一 TgeBrowser 页面 fetch 发起"
+    ],
+    "rejectedFindings": [],
+    "confidence": 95,
+    "lastDecisionSummary": "官方资料支持浏览器同源传输与 clearance 状态保持方案",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "2026-12-10T08:26:35.843Z",
+      "mode": "official-docs-only",
+      "decision": "searched",
+      "reasons": [
+        "命中 Cloudflare 商业保护信号"
+      ],
+      "searchabilityScore": 100,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "2026-12-10T08:26:35.842Z",
+    "notes": [],
+    "lastSearchRound": 22
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "anti-debug",
+      "challenge-orchestration",
+      "signature",
+      "protocol"
+    ],
+    "selectedExtensions": [
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "protocol.json"
+    ],
+    "activatedTopics": [
+      "anti-debug",
+      "challenge-orchestration",
+      "signature",
+      "protocol"
+    ],
+    "activatedExtensions": [
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "protocol.json",
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "protocol.json"
+    ],
+    "explicitTopics": [],
+    "explicitExtensions": []
+  },
+  "targetContext": {
+    "objective": "修复登录后的预约业务传输链，使日期、时间段和预约/改约提交复用同一 TgeBrowser 上下文",
+    "targetActionDescription": "replace-with-real-trigger-action",
+    "targetUrlPatterns": [],
+    "targetKeywords": [],
+    "targetFunctionNames": [],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "failed",
+    "lastVerifiedAt": "2026-12-10T08:27:12.693Z",
+    "notes": [
+      "challenge/captcha task claimLevel=delivered 但 acceptancePath 未体现端到端服务端成功（error==0 / 求解器通过 / 通过率 等）；format-accepted 只能标 provisional，端到端成功才能 delivered",
+      "request-accepted validator requires report.md to expose 请求验收状态 before delivered claims",
+      "run/local-repro-example.js is still the template placeholder",
+      "run/web-replay.js is still the template placeholder",
+      "strong execution states require executionModel.controlSources.taskMode=explicit, got derived",
+      "strong execution states require executionModel.controlSources.primaryTopic=explicit, got derived",
+      "strong execution states require executionModel.controlSources.secondaryTopics=explicit, got unset",
+      "executionModel.taskMode is semantically inconsistent: expected 本地复现 / Port from deliverableTier/topics/route, got 浏览器内可控复用",
+      "warning: report.md narrative 建议用中文；line 93: validators: generic-contract, request-accepted, api-call-example"
+    ]
+  },
+  "taskContract": {
+    "objective": "将登录后的预约查询和提交统一到同一 TgeBrowser 浏览器传输上下文",
+    "nonNegotiables": [
+      "浏览器指纹、代理、Cloudflare Cookie 与业务请求保持同一环境",
+      "验收阶段只读查询，不提交预约"
+    ],
+    "deliverableTier": "accepted-request",
+    "completionCriteria": [
+      "真实只读日期查询通过",
+      "日期、时间段、预约与改约提交使用浏览器同源 fetch",
+      "Cloudflare 与网络异常进入既定恢复分支",
+      "56 项单元测试通过"
+    ],
+    "disallowedFallbacks": [],
+    "intermediateStatesNotDelivery": [
+      "仅完成协议登录但未查询日期",
+      "仅通过单元测试但未执行真实只读查询",
+      "仅取得 Cloudflare clearance 但未进入业务接口",
+      "仅验证请求结构但未获得服务端有效日期响应"
+    ],
+    "status": "ready",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Verify",
+    "taskMode": "浏览器内可控复用",
+    "fallbackMode": "",
+    "primaryTopic": "protocol",
+    "secondaryTopics": [
+      "challenge-orchestration"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "protocol-login -> business-cookie-bridge -> tgebrowser-fetch -> challenge-refresh",
+    "experimentClass": "input-boundary-diff",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "",
+    "lastHighValueEvidence": "真实 tgebrowser_fetch 日期查询成功返回 2027-12-20、2027-12-27",
+    "nextUpgradeGate": "",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "legacy-untrusted",
+      "primaryEntrypoint": "unset",
+      "taskMode": "derived",
+      "fallbackMode": "unset",
+      "primaryTopic": "derived",
+      "secondaryTopics": "unset",
+      "microRoute": "unset",
+      "experimentClass": "unset",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 21,
+    "progressionRounds": 22,
+    "progressClueBaseline": 21,
+    "searchProgressBaseline": 2,
+    "solverSignatureBaseline": "b8c1075946cc59695da575af050f557742cdce3a"
+  },
+  "acceptanceModel": {
+    "claimLevel": "delivered",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "历史浏览器预约成功证据 + 当前 56 项测试 + 真实只读日期查询成功",
+    "validators": [
+      "generic-contract",
+      "request-accepted",
+      "api-call-example"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": true,
+    "acceptanceGapDefined": true,
+    "claimLevelHistory": [
+      {
+        "from": "provisional",
+        "to": "route-ready",
+        "reason": "恢复历史成功请求链并确认浏览器同源 fetch 边界",
+        "at": "2026-12-10T07:30:00.000Z"
+      },
+      {
+        "from": "route-ready",
+        "to": "acceptance-ready",
+        "reason": "实现 BrowserApiClient 传输切换并通过 56 项单元测试",
+        "at": "2026-12-10T08:10:00.000Z"
+      },
+      {
+        "from": "acceptance-ready",
+        "to": "delivered",
+        "reason": "真实只读查询通过并返回 2027-12-20、2027-12-27",
+        "at": "2026-12-10T08:20:46.000Z"
+      }
+    ]
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [
+    "query_task 使用任务自身 TgeBrowser",
+    "业务 Cookie 注入不覆盖浏览器 Cloudflare Cookie",
+    "日期/时间段/提交均使用页面同源 fetch",
+    "异常时删除浏览器并轮换 IP",
+    "真实只读日期查询通过"
+  ],
+  "deliveryRequirements": {
+    "localReproductionRequested": true,
+    "apiCallExampleRequired": true,
+    "reportDepth": "standard"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+    "workspaceRoot": "D:\\pythonPj\\task\\usvisa_b2c_client",
+    "taskLocalRoot": "D:\\pythonPj\\task\\usvisa_b2c_client\\artifacts\\tasks\\usvisa-query-booking-protocol"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-12-08T02:00:43.358Z",
+  "target": {},
+  "antiDebug": {
+    "version": 1,
+    "present": true,
+    "triggerStage": "unknown",
+    "injectionStrategy": "unknown",
+    "patterns": [],
+    "bypassStatus": "not-started",
+    "unresolved": [],
+    "artifacts": [
+      "run/anti-debug-preload.js",
+      "run/anti-debug-runtime.js",
+      "run/anti-debug-snippets.js"
+    ]
+  },
+  "challengeOrchestration": {
+    "version": 1,
+    "present": true,
+    "routeStatus": "not-started",
+    "challengeType": "unknown",
+    "tokenCarrierStatus": "not-started",
+    "decisionPoints": [],
+    "artifacts": [
+      "run/challenge-route-notes.md",
+      "run/challenge-state-machine.json"
+    ]
+  },
+  "signatureAnalysis": {
+    "version": 1,
+    "present": true,
+    "algorithmFamily": "unknown",
+    "inputBoundaryStatus": "not-started",
+    "canonicalizationStatus": "not-started",
+    "determinismMode": "unknown",
+    "randomnessSource": "unknown",
+    "clockSource": "unknown",
+    "stateDependencyStatus": "unknown",
+    "carrierCoverageStatus": "not-started",
+    "runtimeSyncStatus": "not-started",
+    "requestAcceptanceStatus": "not-started",
+    "signFields": [],
+    "artifacts": [
+      "run/signature-input-map.md",
+      "run/signature-fixtures.json"
+    ]
+  },
+  "protocol": {
+    "version": 1,
+    "present": true,
+    "transport": "unknown",
+    "schemaStatus": "not-started",
+    "channelKinds": [],
+    "streamModelStatus": "not-started",
+    "sampleKinds": [],
+    "artifacts": [
+      "run/protocol-notes.md",
+      "run/websocket-frame-notes.md"
+    ]
+  }
+}

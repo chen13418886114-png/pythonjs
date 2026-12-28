@@ -1,0 +1,38 @@
+{
+  "source": "Current MCP browser form; captured without submitting",
+  "status": "form_snapshot_only",
+  "traveller": {
+    "fullName": "DD D",
+    "passportNumber": "DDSA123213",
+    "dateOfPassportExpiry": "11/11/2036",
+    "sex": "M",
+    "dateOfBirth": "11/11/2011",
+    "nationalityLabel": "CHINESE",
+    "placeOfBirthLabel": "CHINA",
+    "placeOfResidenceLabel": "CHINA, BEIJING, BEIJING",
+    "emailAddress": "CHEN13418886224@163.COM",
+    "countryCode": "86",
+    "mobileNumber": "13418886114",
+    "dateOfArrival": "21/11/2026",
+    "dateOfDeparture": "11/12/2026",
+    "lastCityLabel": "AFGHANISTAN, KABUL, KABUL",
+    "nextCityLabel": "AFGHANISTAN, KABUL, KABUL",
+    "purposeOfTravelLabel": "BUSINESS / MEETINGS / CONVENTIONS / EXHIBITIONS",
+    "haveUsedDiffPassportName": "N",
+    "healthSymptomsAnswer": "No",
+    "yellowFeverTravelAnswer": "No"
+  },
+  "trip": {
+    "modeOfTravel": "A",
+    "airTransport": "CA",
+    "flightCodeLabel": "AIR CHINA (CA)",
+    "flightNumber": "222",
+    "typeOfAccommodation": "H",
+    "nameOfHotelLabel": "7 WONDERS HOSTEL"
+  },
+  "notes": [
+    "Dates reflect visible form controls (DD/MM/YYYY).",
+    "Labels are preserved as displayed; this file is not an API-ready submission.",
+    "No CAPTCHA token or cookies are included."
+  ]
+}

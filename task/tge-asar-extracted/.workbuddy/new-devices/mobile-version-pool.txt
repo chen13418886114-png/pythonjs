@@ -1,0 +1,36 @@
+=== 池规模 ===
+Android 全池（renderer 用的池）: 2087
+iOS 全池（renderer 用的池）: 32
+Android modern 池（main 侧 androidRandomPool，canEmit>=10）: 2027
+
+=== Android：renderer 池 vs main 兼容池 ===
+major | main兼容池 | renderer全池中"不支持该版本"的台数/占比
+    9 |       880 | 1147/2087 = 55.0%
+   10 |      1330 | 757/2087 = 36.3%
+   11 |      1511 | 576/2087 = 27.6%
+   12 |      1539 | 548/2087 = 26.3%
+   13 |      1446 | 641/2087 = 30.7%
+   14 |      1057 | 1030/2087 = 49.4%
+   15 |       609 | 1478/2087 = 70.8%
+   16 |        35 | 2052/2087 = 98.3%
+
+=== Android：典型老机型的支持区间（用点查询逐版探测）===
+[在池中] Xiaomi MI 5 → 支持 Android 9-15
+[在池中] Xiaomi MI 6 → 支持 Android 9-15
+[在池中] Redmi Note 4 → 支持 Android 9-15
+[在池中] Redmi Note 7 → 支持 Android 9-11
+[在池中] Samsung Galaxy S9+ → 支持 Android 9-15
+
+=== iOS：renderer 池 vs main 兼容池 ===
+major | main兼容池 | renderer全池中"不支持该版本"的台数/占比
+   15 |        15 | 17/32 = 53.1%
+   16 |        16 | 16/32 = 50.0%
+   17 |        14 | 18/32 = 56.3%
+   18 |        19 | 13/32 = 40.6%
+   26 |        12 | 20/32 = 62.5%
+
+=== iOS 26：真实支持 iOS 26 的机型名单（main 兼容池）===
+iPhone 17 Pro Max, iPhone 17 Pro, iPhone 17 Plus, iPhone 17, iPhone 16 Pro Max, iPhone 16 Pro, iPhone 16 Plus, iPhone 16, iPhone 16e, iPhone 15 Pro Max, iPhone 15 Pro, iPhone 15
+
+=== iOS：不支持 iOS 26 但仍在 renderer 池中的机型（会配出 iOS 26 + 老机）===
+iPhone 14 Pro Max, iPhone 14 Pro, iPhone 14, iPhone SE 2, iPhone 13 Pro, iPhone 13, iPhone 13 mini, iPhone 12 Pro Max, iPhone 12 Pro, iPhone 12, iPhone 12 mini, iPhone 11 Pro, iPhone XS, iPhone X, iPhone 8 Plus, iPhone 8, iPhone 7 Plus, iPhone 7, iPhone 6 Plus, iPhone 6

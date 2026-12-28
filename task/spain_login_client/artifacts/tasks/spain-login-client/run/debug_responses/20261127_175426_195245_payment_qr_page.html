@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>China BLS Spain Visa: Welcome to the Official Website Spain Visa Application Centre in China</title>
+
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="China BLS Spain Visa">
+    <meta name="robots" content="noindex, noarchive, nofollow">
+    <script>
+        function ShowNotification(msg, type) {
+            $("#toastBody").html(msg);
+            $("#notificationToast").toast("show");
+        }
+        const storedTheme = localStorage.getItem('theme')
+
+        const getPreferredTheme = () => {
+            if (storedTheme) {
+                return storedTheme
+            }
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+
+        const setTheme = function (theme) {
+            if (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-bs-theme', 'dark')
+            } else {
+                document.documentElement.setAttribute('data-bs-theme', theme)
+            }
+        }
+
+        setTheme(getPreferredTheme())
+
+        window.addEventListener('DOMContentLoaded', () => {
+            var el = document.querySelector('.theme-icon-active');
+            if (el != 'undefined' && el != null) {
+                const showActiveTheme = theme => {
+                    const activeThemeIcon = document.querySelector('.theme-icon-active use')
+                    const btnToActive = document.querySelector(`[data-bs-theme-value="${theme}"]`)
+                    const svgOfActiveBtn = btnToActive.querySelector('.mode-switch use').getAttribute('href')
+
+                    document.querySelectorAll('[data-bs-theme-value]').forEach(element => {
+                        element.classList.remove('active')
+                    })
+
+                    btnToActive.classList.add('active')
+                    activeThemeIcon.setAttribute('href', svgOfActiveBtn)
+                }
+
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                    if (storedTheme !== 'light' || storedTheme !== 'dark') {
+                        setTheme(getPreferredTheme())
+                    }
+                })
+
+                showActiveTheme(getPreferredTheme())
+
+                document.querySelectorAll('[data-bs-theme-value]')
+                    .forEach(toggle => {
+                        toggle.addEventListener('click', () => {
+                            const theme = toggle.getAttribute('data-bs-theme-value')
+                            localStorage.setItem('theme', theme)
+                            setTheme(theme)
+                            showActiveTheme(theme)
+                        })
+                    })
+
+            }
+        })
+
+    </script>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/assets/images/favicon.png">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap">
+
+    <!-- Plugins CSS -->
+    <link rel="stylesheet" type="text/css" href="/assets/vendor/font-awesome/css/all.min.css?v=AbA177XfpSnFEvgpYu1jMygiLabzPCJCRIBtR5jGc0k">
+    <link rel="stylesheet" type="text/css" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css?v=4RctOgogjPAdwGbwq-rxfwAmSpZhWaafcZR9btzUk18">
+    <link rel="stylesheet" type="text/css" href="/assets/vendor/tiny-slider/tiny-slider.css?v=1CXVlacnwYLmg9X2AhCKvYcSgR53GWiU3z4qZJDrb68">
+    <link rel="stylesheet" type="text/css" href="/assets/vendor/glightbox/css/glightbox.css?v=yMoCTayb6wccTz561YN_R0qkP756JifYXnA40MUtR-k">
+    <link rel="stylesheet" type="text/css" href="/assets/vendor/flatpickr/css/flatpickr.min.css?v=RXPAyxHVyMLxb0TYCM2OW5R4GWkcDe02jdYgyZp41OU">
+    <link rel="stylesheet" type="text/css" href="/assets/vendor/choices/css/choices.min.css?v=IhTRSpOAAOl37YqrDOlNjxD6S4lzZ_n2WqKtc03i0mE">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/style.css?v=Ik8JVmBJGRO7iaMtEdfywFLA-CvEVABMeEGVMzLf0M0">
+
+    <link rel="stylesheet" type="text/css" href="/assets/css/color.css?v=biNDUrJj74VlRbGB7tvoVV8aOPeiVsRt7L_VDdhggXQ" />
+
+    <link rel="stylesheet" type="text/css" href="/css/site.css?v=ekmtryaKttePPamW3CxEz99-N5ruMwA9JAkOw57RgzI" />
+
+    
+
+    <script src="/assets/vendor/jquery/dist/jquery.min.js"></script>
+    <script src="/assets/vendor/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="/assets/vendor/jquery-ajax-unobtrusive/jquery-ajax-unobtrusive.js"></script>
+    <script src="/assets/vendor/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        $.ajaxSetup({
+            cache: false,
+            beforeSend: function (xhr, options) {
+                if (options.type.toUpperCase() == "POST") {
+                    xhr.setRequestHeader("RequestVerificationToken", $('input:hidden[name="__RequestVerificationToken"]').val());
+                }
+
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <div class="preloader">
+        <div class="preloader-item">
+            <div class="spinner-grow text-primary"></div>
+        </div>
+    </div>
+    <div id="global-overlay" class="global-overlay">
+        <div class="global-overlay-loader">
+        </div>
+    </div>
+
+    <style>
+    .pay-img {
+        width: 260px;
+        height: 80px;
+        border-radius: 8px;
+        border: 1px solid silver;
+    }
+</style>
+<div id="global-overlay" class="global-overlay">
+    <div class="global-overlay-loader">
+    </div>
+</div>
+<main id="div-main">
+    <div class="container h-100 d-flex p-md-5 p-sm-2">
+        <div class="row col-12">
+            <div class="col-md-4">
+            </div>
+            <div class="bg-mode shadow rounded-3 overflow-hidden p-3 col-md-4">
+                <div class="text-center">
+                    <img class="h-50px mb-2" src="/assets/images/logo.png" alt="logo">
+                </div>
+                <div class="pt-3 row text-center">
+                    <div class="col-12 pb-3">
+                            <img class="pay-img" src="/assets/images/logo/wechatpay.png" />
+                    </div>
+                    <div class="col-12 pb-2"><b>CNY&nbsp;111</b></div>
+                    <div class="col-12 pb-2">Order No:&nbsp;SZX-LC7LPGBCV4</div>
+                    <div class="col-12 pb-2">Please scan below QR code in your mobile app and complete the payment</div>
+                    <div class="col-12 pb-2"><img style="border:0px solid;border-radius:6px;" height="150" width="150" src='data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAAOEAQAAAADRNcKWAAADmElEQVR4nO3YQW7cMAwFUN3A97/l3MBFG9mkKM0UXTQykMdFMLbE/5gd4XZ+c70akUgkEolEIpFIJBKJRCKRSCQSiUQikUgkEolEIpH4E8VW6/j97vi61vKf63K8i3u9bY4iEolEIpFI3CjG+3PEhsdVZj8og66SiUQikUgkEjeJpWtir/SSVDpWUUQikUgkEonPE+Pd3XWtUtc8ce9tFJFIJBKJROKjxLJFraZoYxGJRCKRSCQ+VJwGGDJjqepXLqKvVyviJBKJRCKRSNwvliqr1D/9maOIRCKRSCQSt4mr+nP97bsSl4PfFpFIJBKJROIOMT4PDd+DCjYtUMe6t/86xlGIRCKRSCQSN4mR1PtjlHPancpQ+VcbByASiUQikUjcKw7Vu4b+PE+5MrB5nyISiUQikUjcLravGjJjO8pxw2kEZ/vV04hEIpFIJBIfIOZr5x08ZObTI88YYsHyAZFIJBKJROImcVqbSg2Zq7gecORp44BIJBKJRCJxm7jaonLrawxp0+XVePkekUgkEolE4iYxE9H1Wj/mUYbg2Kyyk0chEolEIpFI3CJGeql+ZR0ysNFxbWofNysikUgkEonE/y6W/tJQsMicNrBz6iASiUQikUjcK047UexTbbTb34k2zU0kEolEIpG4USxb1LAxlbhpvNIWWCMSiUQikUh8hDj1xyhtHGDFtrs3nGEDIxKJRCKRSNwjDq2rd6spJuJcTPtusyISiUQikUj8HvEY784D5LiyMQ2VRyESiUQikUh8gBiVb1zsaqm6hsoDxEemedEiEolEIpFI3CNeG1NehwrW7tN2j1J+nfdpSSYSiUQikUjcJH7AhvXqc/AU0O4UIpFIJBKJxE1ivntO7DRFiK+RbR86iEQikUgkEneIq92piJmItandj/O0ZR4ikUgkEonEHWJ2Std1GleKU7atXMMpkUgkEolE4g5xVetlqbdecZf9dr0iEolEIpFI3Cu2WiXuDRsHuW3+QyQSiUQikbhRjPerkKvyUjXFtXicTolEIpFIJBJ3ipk4ekhPatOOVa70g6Gm/4VIJBKJRCLxGWK8m9jBWZ2WFCKRSCQSicRHibm19fTyONVrvEckEolEIpH4DHE9wID1X1ExwCu/ezcPkUgkEolE4veLpa7NqnwUmr4blb0rphhWMyKRSCQSicRt4vcUkUgkEolEIpFIJBKJRCKRSCQSiUQikUgkEolEIpH4g8Rfm/WHLGGa0pgAAAAASUVORK5CYII=' /></div>
+                    <div class="col-12 pb-2">Time remaining:&nbsp;<b class="countdown" style="color:green;"></b></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+            </div>
+        </div>
+    </div>
+
+</main>
+
+
+<script>
+    var timer2 = "10:58";
+    var interval;
+    $(document).ready(function () {
+
+        interval = setInterval(function () {
+
+            var timer = timer2.split(':');
+            var minutes = parseInt(timer[0], 10);
+            var seconds = parseInt(timer[1], 10);
+            --seconds;
+            minutes = (seconds < 0) ? --minutes : minutes;
+            if (minutes < 0) clearInterval(interval);
+            seconds = (seconds < 0) ? 59 : seconds;
+            seconds = (seconds < 10) ? '0' + seconds : seconds;
+            if (seconds <= 0 && minutes <= 0) {
+                seconds = '00';
+                minutes = '0';
+                clearInterval(interval);
+                checkstatus(true);
+            }
+            else if (eval(seconds) % 15 === 0) {
+                //clearInterval(interval);
+                checkstatus(false);
+            }
+            else if (eval(minutes) < 2) {
+                $('.countdown').css('color', 'red');
+            }
+            $('.countdown').html(minutes + ':' + seconds);
+            timer2 = minutes + ':' + seconds;
+        }, 1000);
+    });
+    function checkstatus(expired) {
+        $.ajax({
+            url: "/CHN/payment/CheckPaymentStatus?idData=06%2bFsyFu%2fc0lIZwDNWlTx%2fqUEpiC4m57%2bw1Vwf4c28dY98xPuVtSy6aDxtp1Y3%2bYqNOhL%2fGOA0YhaKrZeYg6RgMjPJJ4X764M7O%2fiQo%2fuzQ%3d",
+            dataType: "json",
+            success: function (data) {
+                console.log(data);
+                if (data.success === true || expired === true) {
+                    clearInterval(interval);
+                    ShowLoader();
+                    window.location.href = "/CHN/payment/paymentresponse?idData=06%2bFsyFu%2fc0lIZwDNWlTx%2fqUEpiC4m57%2bw1Vwf4c28dY98xPuVtSy6aDxtp1Y3%2bYqNOhL%2fGOA0YhaKrZeYg6RgMjPJJ4X764M7O%2fiQo%2fuzQ%3d";
+                }
+            }
+        });
+    }
+</script>
+
+
+
+    <script src="/assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vendors -->
+    <script src="/assets/vendor/tiny-slider/tiny-slider.js"></script>
+    <script src="/assets/vendor/purecounterjs/dist/purecounter_vanilla.js"></script>
+    <script src="/assets/vendor/glightbox/js/glightbox.js"></script>
+    <script src="/assets/vendor/flatpickr/js/flatpickr.min.js"></script>
+    <script src="/assets/vendor/choices/js/choices.min.js"></script>
+    <script src="/assets/vendor/jarallax/jarallax.min.js"></script>
+    <script src="/assets/vendor/jarallax/jarallax-video.min.js"></script>
+
+    <!-- ThemeFunctions -->
+    <script src="/assets/js/functions.js"></script>
+    <script src="/js/site.js"></script>
+
+
+    <script>
+        var iframeOpenUrl = "";
+        var globalPopups = GetStack();
+        var globalCallBack = null;
+        var globalWindowSender = null;
+        function OnLanguageChange(lng) {
+            if (lng === 'en-US') {
+                return false;
+            }
+            ShowLoader();
+            $.ajax({
+                type: "POST",
+                url: "/CHN/account/ChangeLanguage?hdnLang=" + lng,
+                success: function (response) {
+                    HideLoader();
+                    if (response != "" && response != null && response.success === true) {
+                        window.location.href = window.location.href;
+                    }
+                },
+                error: function (response) {
+                    HideLoader();
+                    alert("error");
+                },
+            });
+            return false;
+        }
+        function OnLogout() {
+            $('#logoutModal').modal('show');
+        }
+        function OnLogoutSubmit() {
+            ShowLoader();
+            $.ajax({
+                type: "POST",
+                url: "/CHN/account/logout",
+                success: function (response) {
+                    HideLoader();
+                    if (response != "" && response != null && response.success === true) {
+                        window.location.href = response.ru;
+                    }
+                },
+                error: function (response) {
+                    HideLoader();
+                    alert(response.error);
+                },
+            });
+            return false;
+        }
+    </script>
+    
+
+</body>
+</html>

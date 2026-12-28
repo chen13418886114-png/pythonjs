@@ -1,0 +1,28 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.web.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+FAIL .workbuddy/scripts/import-row-logic.probe.test.ts (23.271 s)
+  import per-row logic (A1/A2/B1/B3)
+    √ mobile device pool respects platformVersion (22432 ms)
+    × platform version map is the single source and matches the dropdown (3 ms)
+    √ B1: UA 反推机型能命中库里的同一台 (97 ms)
+
+  ● import per-row logic (A1/A2/B1/B3) › platform version map is the single source and matches the dropdown
+
+    ReferenceError: getDefaultPlatformVersion is not defined
+
+    [0m [90m 84 |[39m       [[32m'macOS'[39m[33m,[39m [32m'26'[39m[33m,[39m [32m'26.1'[39m][33m,[39m
+     [90m 85 |[39m       [[32m'macOS'[39m[33m,[39m [32m'macOS 15'[39m[33m,[39m [32m'15.7.6'[39m][33m,[39m
+    [31m[1m>[22m[39m[90m 86 |[39m       [[32m'macOS'[39m[33m,[39m [32m'14'[39m[33m,[39m [32m'14.7.2'[39m][33m,[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 87 |[39m       [[32m'macOS'[39m[33m,[39m [32m'26.1'[39m[33m,[39m [32m'26.1'[39m][33m,[39m
+     [90m 88 |[39m       [[32m'Android'[39m[33m,[39m [32m'15'[39m[33m,[39m [32m'15.0.0'[39m][33m,[39m
+     [90m 89 |[39m       [[32m'Android'[39m[33m,[39m [32m'9'[39m[33m,[39m [32m'9.0.0'[39m][33m,[39m[0m
+
+      at Object.<anonymous> (.workbuddy/scripts/import-row-logic.probe.test.ts:86:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        23.657 s
+Ran all test suites.

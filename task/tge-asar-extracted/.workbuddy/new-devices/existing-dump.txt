@@ -1,0 +1,99 @@
+﻿--- Redmi K80 (2)
+    id=1948  Redmi K80 Pro              ua_model=24127RK2DC       res=440x960    ua_res=1440*3120
+    id=1949  Redmi K80                  ua_model=24129RK7DC       res=420x912    ua_res=1320*2856
+--- Redmi K90 (2)
+    id=1944  Redmi K90 Pro              ua_model=2501DPN6DC       res=440x960    ua_res=1440*3120
+    id=1945  Redmi K90                  ua_model=2501DPN8DC       res=420x912    ua_res=1320*2856
+--- Redmi Note 14 Pro (2)
+    id=1950  Redmi Note 14 Pro+         ua_model=24129PN74C       res=420x912    ua_res=1260*2748
+    id=1951  Redmi Note 14 Pro          ua_model=24090RA29C       res=410x874    ua_res=1236*2652
+--- Redmi Note 15 Pro (2)
+    id=1946  Redmi Note 15 Pro+         ua_model=2412DPN8DC       res=420x912    ua_res=1260*2748
+    id=1947  Redmi Note 15 Pro          ua_model=2501DPN8DC       res=410x874    ua_res=1236*2652
+--- Redmi Note 13: (鏃?
+--- OPPO Find X8 (2)
+    id=1957  OPPO Find X8 Pro           ua_model=PHZ110           res=460x1008   ua_res=1440*3120
+    id=1958  OPPO Find X8               ua_model=PKB110           res=440x960    ua_res=1320*2856
+--- OPPO Find X9 (2)
+    id=1952  OPPO Find X9 Pro           ua_model=PHZ210           res=460x1008   ua_res=1440*3120
+    id=1953  OPPO Find X9               ua_model=PKB210           res=440x960    ua_res=1320*2856
+--- OPPO Reno (2)
+    id=1954  OPPO Reno 13 Pro           ua_model=PJZ210           res=420x912    ua_res=1260*2748
+    id=1955  OPPO Reno 13               ua_model=PJW210           res=410x874    ua_res=1236*2652
+--- iQOO 12 (1)
+    id=1983  iQOO 12                    ua_model=V2324A           res=460x1008   ua_res=1440*3120
+--- iQOO 13 (1)
+    id=1982  iQOO 13                    ua_model=V2407A           res=460x1008   ua_res=1440*3120
+--- OnePlus 13T (1)
+    id=1965  OnePlus 13T                ua_model=CPH2651          res=440x960    ua_res=1440*3120
+--- Samsung SM-S91 (7)
+    id=1509  Samsung SM-S911B           ua_model=SM-S911B         res=360x705    ua_res=1080*2115
+    id=1510  Samsung SM-S911W           ua_model=SM-S911W         res=360x705    ua_res=1080*2115
+    id=1511  Samsung SM-S916B           ua_model=SM-S916B         res=360x707    ua_res=1080*2122
+    id=1512  Samsung SM-S9180           ua_model=SM-S9180         res=384x748    ua_res=1080*2106
+    id=1513  Samsung SM-S918B           ua_model=SM-S918B         res=338x655    ua_res=720*1392
+    id=1514  Samsung SM-S918U1          ua_model=SM-S918U1        res=384x748    ua_res=1080*2106
+    id=1515  Samsung SM-S918W           ua_model=SM-S918W         res=360x699    ua_res=1440*2796
+--- Samsung SM-S92 (3)
+    id=1516  Samsung SM-S921B           ua_model=SM-S921B         res=360x703    ua_res=1080*2109
+    id=1517  Samsung SM-S926B           ua_model=SM-S926B         res=384x756    ua_res=1080*2127
+    id=1518  Samsung SM-S928B           ua_model=SM-S928B         res=338x662    ua_res=1080*2111
+--- Samsung SM-F9 (11)
+    id=1233  Samsung SM-F907N           ua_model=SM-F907N         res=360x592    ua_res=1080*1776
+    id=1234  Samsung SM-F916B           ua_model=SM-F916B         res=320x807    ua_res=960*2422
+    id=1235  Samsung SM-F916U           ua_model=SM-F916U         res=360x592    ua_res=1080*1776
+    id=1236  Samsung SM-F916U1          ua_model=SM-F916U1        res=589x658    ua_res=1768*1976
+    id=1237  Samsung SM-F926B           ua_model=SM-F926B         res=320x792    ua_res=840*2081
+    id=1238  Samsung SM-F926U           ua_model=SM-F926U         res=360x592    ua_res=1080*1776
+    id=1239  Samsung SM-F926U1          ua_model=SM-F926U1        res=360x592    ua_res=1080*1776
+    id=1240  Samsung SM-F936B           ua_model=SM-F936B         res=360x592    ua_res=1080*1776
+    id=1241  Samsung SM-F936U           ua_model=SM-F936U         res=360x592    ua_res=1080*1776
+    id=1242  Samsung SM-F936U1          ua_model=SM-F936U1        res=690x780    ua_res=1812*2050
+    id=1243  Samsung SM-F946B           ua_model=SM-F946B         res=690x780    ua_res=1812*2050
+--- Xiaomi 16 (3)
+    id=1934  Xiaomi 16 Ultra            ua_model=2501FPN8DC       res=460x1008   ua_res=1440*3200
+    id=1935  Xiaomi 16 Pro              ua_model=2501FPN6DC       res=440x960    ua_res=1440*3120
+    id=1936  Xiaomi 16                  ua_model=2501DPN8DC       res=420x912    ua_res=1320*2856
+--- Xiaomi MIX Fold (1)
+    id=1937  Xiaomi MIX Fold 5          ua_model=2501FPN8DC       res=460x1008   ua_res=1380*3024
+--- Xiaomi MIX Flip (1)
+    id=1938  Xiaomi MIX Flip 2          ua_model=2501FPN8DC       res=420x912    ua_res=1260*2748
+--- vivo X300 (2)
+    id=1959  vivo X300 Pro              ua_model=V2406A           res=460x1008   ua_res=1440*3120
+    id=1960  vivo X300                  ua_model=V2408A           res=440x960    ua_res=1320*2856
+--- vivo X200 (2)
+    id=1963  vivo X200 Pro              ua_model=V2405A           res=460x1008   ua_res=1440*3120
+    id=1964  vivo X200                  ua_model=V2405A           res=440x960    ua_res=1320*2856
+--- POCO F7 (2)
+    id=1975  POCO F7 Pro                ua_model=2412DPN8DC       res=440x960    ua_res=1440*3120
+    id=1976  POCO F7                    ua_model=2412DPN8DC       res=420x912    ua_res=1320*2856
+--- POCO X7 (2)
+    id=1977  POCO X7 Pro                ua_model=2412DPN6DC       res=420x912    ua_res=1260*2748
+    id=1978  POCO X7                    ua_model=2412DPN8DC       res=410x874    ua_res=1236*2652
+--- realme GT (3)
+    id=1970  realme GT 7 Pro            ua_model=RMX3900          res=440x960    ua_res=1440*3120
+    id=1973  realme GT 5 Pro            ua_model=RMX3888          res=440x960    ua_res=1440*3120
+    id=1974  realme GT 5                ua_model=RMX3820          res=420x912    ua_res=1260*2748
+--- Samsung SM-S93: (鏃?
+--- Samsung Galaxy S2 (16)
+    id=970   Samsung Galaxy S20         ua_model=SM-G980F         res=360x800    ua_res=1080*2400
+    id=971   Samsung Galaxy S20 +       ua_model=SM-G985F         res=384x854    ua_res=1080*2400
+    id=972   Samsung Galaxy S20 Ultra   ua_model=SM-G988U         res=412x915    ua_res=1080*2400
+    id=973   Samsung Galaxy S21         ua_model=SM-G991B         res=360x800    ua_res=1080*2400
+    id=974   Samsung Galaxy S21 +       ua_model=SM-G996U         res=384x854    ua_res=1080*2400
+    id=975   Samsung Galaxy S21 Ultra   ua_model=SM-G998B         res=412x915    ua_res=1080*2400
+    id=976   Samsung Galaxy S22         ua_model=SM-S901B         res=360x780    ua_res=1080*2340
+    id=977   Samsung Galaxy S22 +       ua_model=SM-S906B         res=384x832    ua_res=1080*2340
+    id=978   Samsung Galaxy S22 Ultra   ua_model=SM-S908B         res=384x824    ua_res=1440*3088
+    id=1917  Samsung Galaxy S25 Edge    ua_model=SM-S937B         res=460x1008   ua_res=1440*3120
+    id=1918  Samsung Galaxy S25 Ultra   ua_model=SM-S938B         res=480x1040   ua_res=1440*3120
+    id=1919  Samsung Galaxy S25+        ua_model=SM-S936B         res=460x1000   ua_res=1440*3088
+    id=1920  Samsung Galaxy S25         ua_model=SM-S931B         res=420x912    ua_res=1260*2748
+    id=1926  Samsung Galaxy S24 Ultra   ua_model=SM-S928B         res=480x1040   ua_res=1440*3120
+    id=1927  Samsung Galaxy S24+        ua_model=SM-S926B         res=460x1000   ua_res=1440*3088
+    id=1928  Samsung Galaxy S24         ua_model=SM-S921B         res=420x912    ua_res=1260*2748
+--- Samsung Galaxy Z (4)
+    id=1921  Samsung Galaxy Z Fold7     ua_model=SM-F966B         res=460x1008   ua_res=1380*3024
+    id=1922  Samsung Galaxy Z Flip7     ua_model=SM-F766B         res=420x912    ua_res=1260*2748
+    id=1929  Samsung Galaxy Z Fold6     ua_model=SM-F956B         res=460x1008   ua_res=1380*3024
+    id=1930  Samsung Galaxy Z Flip6     ua_model=SM-F746B         res=420x912    ua_res=1260*2748

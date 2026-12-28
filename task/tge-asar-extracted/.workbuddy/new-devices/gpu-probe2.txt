@@ -1,0 +1,247 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.node.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+FAIL .workbuddy/scripts/import-fp-macos.probe.test.ts
+  ● Test suite failed to run
+
+    Cannot find module '@renderer/utils/proxyAddress' from 'src/renderer/src/pages/envs/utils.ts'
+
+    Require stack:
+      src/renderer/src/pages/envs/utils.ts
+      .workbuddy/scripts/import-fp-macos.probe.test.ts
+
+    [0m [90m 4 |[39m [36mimport[39m { getHardwareProfileForDevice[33m,[39m getHardwareProfilesForOS } [36mfrom[39m [32m'@shared/hardware-profile'[39m
+     [90m 5 |[39m [36mimport[39m type { [33mHardwareProfile[39m } [36mfrom[39m [32m'@shared/hardware-profile'[39m
+    [31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m { getGpuForDevice } [36mfrom[39m [32m'@shared/gpu-profile'[39m
+     [90m   |[39m                        [31m[1m^[22m[39m
+     [90m 7 |[39m [36mimport[39m {
+     [90m 8 |[39m   fonts[33m,[39m
+     [90m 9 |[39m   generateRandomUA[33m,[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/index.js:863:11)
+      at Object.<anonymous> (src/renderer/src/pages/envs/utils.ts:6:24)
+      at Object.<anonymous> (.workbuddy/scripts/import-fp-macos.probe.test.ts:16:17)
+
+PASS .workbuddy/scripts/gpu-profile.probe.test.ts
+  ● Console
+
+    console.log
+      [pool sizes] {
+        windows: 2696,
+        macos: 108,
+        linux: 25,
+        android: 143,
+        android_lower: 143,
+        android_mac_alias: 108,
+        ios: 1
+      }
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:57:17)
+
+    console.log
+      [android google inc] [ 'Google SwiftShader 4.1.0.7', 'Mali-G710 MP7', 'Mali-G715 MC7' ]
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:69:17)
+
+    console.log
+      [Samsung SM-S942B] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Samsung Galaxy S26 Ultra] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Samsung SM-S928B] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Samsung SM-S901B] size=27 narrowed absurd=0 Mali-G715-Immortalis MC11 | Adreno(TM)730 | ANGLE (Samsung Xclipse 920) on Vulkan 1.3.231 | ANGLE (Samsung Xclipse 530) on Vulkan 1.3.231 | Adreno (TM) 710 | Adreno (TM) 720
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Samsung SM-A155F] size=55 narrowed absurd=0 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Google Pixel 10] size=3 narrowed absurd=0 PowerVR D-Series DXT-48-1536 | PowerVR D-Series DXT-48-1536 MC16 | PowerVR C-Series CXTP-48-1536 MC1
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Google Pixel 9] size=14 narrowed absurd=0 Mali-G715-Immortalis MC11 | Mali-G710 | Mali-G710 MC10 | Mali-G715 | Mali-G715-Immortalis MC10 | Mali-G710 MP7
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Xiaomi 17 Pro Max] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Redmi K80] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Redmi Note 13] size=55 narrowed absurd=0 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [vivo X300] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [OPPO Find X9] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [iQOO 13] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [Honor Magic8 Pro] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [BLU G91 Pro] size=72 narrowed absurd=4 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+    console.log
+      [coverage] 2087 台机型中命中规则 2087 台 (100.0%)
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:120:17)
+
+    console.log
+      [子集大小分布] 3条:3台  14条:22台  27条:149台  31条:139台  55条:1273台  72条:501台
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:121:17)
+
+    console.log
+      [entry fallback] 72 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630 | Mali-400 MP | Adreno(TM)660 | Adreno(TM)540 | Adreno(TM)620 | Adreno(TM)506 | Adreno(TM)505 | Adreno 618 | Google SwiftShader 4.1.0.7 | Adreno (TM) 506 | Adreno (TM) 610 | Adreno (TM) 613 | Adreno (TM) 619 | Adreno (TM) 620 | Adreno (TM) 642L | Adreno (TM) 644 | Adreno (TM) 650 | Adreno (TM) 660 | Adreno (TM) 615 | Mali-G52 MC2 | Mali-G57 MC2 | Mali-G57 MC4 | Mali-G68 | Mali-G68 MC4 | Mali-G77 MC7 | Mali-G77 MC9 | Mali-G78 | Mali-G610 | Mali-G610 MC3 | Mali-G610 MC4 | Mali-G610 MC6 | Mali-G615 MC6 | Adreno (TM) 504 | Adreno (TM) 505 | Adreno (TM) 508 | Adreno (TM) 509 | Adreno (TM) 510 | Adreno (TM) 512 | Adreno (TM) 530 | Adreno (TM) 540 | Adreno (TM) 612 | Adreno (TM) 616 | Adreno (TM) 618 | Adreno (TM) 630 | Adreno (TM) 640 | Adreno (TM) 642 | Mali-T720 | Mali-T760 | Mali-T820 | Mali-T830 | Mali-T860 | Mali-T880 | Mali-G31 | Mali-G51 | Mali-G52 | Mali-G57 | Mali-G71 | Mali-G71 MC2 | Mali-G72 | Mali-G72 MP3 | Mali-G76 | Mali-G76 MC4 | Mali-G76 MC2 | Mali-G77 | Mali-G78 MP14 | Mali-G78 MP20 | Mali-G610 MC8
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:125:17)
+
+    console.log
+      [默认档机型] 501 台 / 2087，品牌分布: Motorola:109  Infinix:100  Tecno:92  itel:26  BLU:18  LAVA:13  Alcatel:12  UMIDIGI:9  Symphony:8  T-Mobile:8  Hisense:7  LT:7  ASUS:6  Blackview:6  WIKO:6  Benco:5  Lenovo:5  Cricket:4  OUKITEL:4  Walton:4  DIALN:3  KDDI:3  CAT:2  Coolpad:2  Cubot:2  Hyundai:2  Kyocera:2  Micromax:2  ONN:2  RAVOZ:2  SkyDevices:2  Ulefone:2  Vsmart:2  Whoop:2  ZUUM:2  8849:1  Digicel:1  DOOGEE:1  Evertek:1  GIONEE:1  HTC:1  Jio:1  Maxwest:1  Mi:1  Nokia:1  Nothing:1  Orbic:1  Safaricom:1  SG:1  SKY:1  SSmooth:1  Sylvania:1  VGOTEL:1  Vortex:1  Asus:1
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:150:17)
+
+    console.log
+      [默认档中的可疑旗舰] 113 [
+        'ASUS X00PD',    'ASUS X00TD',
+        'ASUS X01AD',    'ASUS X01BDA',
+        'DIALN X62',     'DIALN X65',
+        'DOOGEE X96Pro', 'Infinix X612B',
+        'Infinix X625C', 'Infinix X626B',
+        'Infinix X650',  'Infinix X650C',
+        'Infinix X650D', 'Infinix X6511B',
+        'Infinix X6512', 'Infinix X6515',
+        'Infinix X6516', 'Infinix X6517',
+        'Infinix X6525', 'Infinix X6526',
+        'Infinix X6528', 'Infinix X6528B',
+        'Infinix X652A', 'Infinix X653C',
+        'Infinix X655C', 'Infinix X655D',
+        'Infinix X656',  'Infinix X657',
+        'Infinix X657B', 'Infinix X657C'
+      ]
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:158:17)
+
+PASS .workbuddy/scripts/new-device-version.probe.test.ts
+  ● Console
+
+    console.log
+      === 抽样点检 ===
+        id=2011  Redmi K50              Android [12, 14]
+        id=2012  Redmi K50 Pro          Android [12, 14]
+        id=2013  Redmi K50 至尊版          Android [12, 14]
+        id=2014  Redmi K60              Android [13, 14]
+        id=2016  Redmi K60E             Android [13, 14]
+        id=2018  Redmi K70              Android [14, 15]
+        id=2020  Redmi K70E             Android [14, 15]
+        id=1949  Redmi K80              Android [14, 15]
+        id=1945  Redmi K90              Android [15, 16]
+        id=1944  Redmi K90 Pro Max      Android [15, 16]
+        id=2024  Redmi Note 14 5G       Android [14, 15]
+        id=2025  Redmi Note 15          Android [15, 15]
+        id=2027  Redmi Turbo 4          Android [15, 15]
+        id=2004  Xiaomi MIX Fold 2      Android [12, 14]
+        id=2005  Xiaomi MIX Fold 3      Android [13, 14]
+        id=2006  Xiaomi MIX Fold 4      Android [14, 15]
+        id=1995  Xiaomi 12S             Android [12, 14]
+        id=2000  Xiaomi 13 Ultra        Android [13, 14]
+        id=1934  Xiaomi 17              Android [15, 16]
+        id=1936  Xiaomi 17 Pro Max      Android [15, 16]
+        id=2082  Honor Magic4 Pro       Android [12, 13]
+        id=2084  Honor Magic6 Pro       Android [14, 15]
+        id=2086  Honor Magic8           Android [15, 16]
+        id=2087  Honor Magic8 Pro       Android [15, 16]
+        id=1983  iQOO 12                Android [13, 15]
+        id=1979  iQOO 15                Android [15, 16]
+        id=1980  iQOO 15 Ultra          Android [15, 16]
+        id=1981  iQOO Neo10 Pro         Android [14, 15]
+        id=2118  nubia Z60 Ultra        Android [14, 15]
+        id=2119  nubia Z70 Ultra        Android [15, 15]
+        id=2121  RedMagic 10 Pro        Android [15, 15]
+        id=2123  Meizu 21               Android [14, 15]
+        id=2057  OPPO Find X3           Android [11, 13]
+        id=1952  OPPO Find X9 Pro       Android [15, 16]
+        id=2071  OPPO Reno14            Android [15, 15]
+        id=1960  vivo X300              Android [15, 16]
+        id=1959  vivo X300 Pro          Android [15, 16]
+        id=2074  OnePlus 15             Android [15, 16]
+        id=1966  OnePlus Ace 5 Pro      Android [15, 15]
+        id=2103  Samsung Galaxy S26     Android [15, 16]
+        id=2105  Samsung Galaxy S26 Ultra Android [15, 16]
+        id=1985  Google Pixel 10        Android [16, 16]
+      
+      === 各品牌 range 上限直方图 ===
+        Samsung      n= 604  max分布 9:51 10:40 11:61 12:93 13:85 14:85 15:176 16:13
+        vivo         n= 191  max分布 11:5 12:40 13:38 14:36 15:70 16:2
+        OPPO         n= 162  max分布 10:28 11:4 13:2 14:106 15:20 16:2
+        Redmi        n= 153  max分布 9:1 10:7 11:19 12:1 13:26 14:34 15:63 16:2
+        Motorola     n= 122  max分布 9:6 10:5 12:13 13:10 14:13 15:75
+        realme       n= 118  max分布 11:15 12:26 13:67 14:10
+        Infinix      n= 100  max分布 11:23 12:14 13:14 14:49
+        Tecno        n=  92  max分布 14:92
+        Xiaomi       n=  79  max分布 12:9 13:9 14:19 15:39 16:3
+        ONEPLUS      n=  72  max分布 10:3 11:2 12:2 13:2 14:1 15:62
+        POCO         n=  47  max分布 13:5 14:14 15:26 16:2
+        LGE          n=  39  max分布 13:39
+        itel         n=  26  max分布 13:26
+        Google       n=  25  max分布 9:2 11:2 12:4 13:2 14:3 15:6 16:6
+        iQOO         n=  24  max分布 14:3 15:19 16:2
+        BLU          n=  18  max分布 13:18
+        LAVA         n=  13  max分布 13:13
+        Lenovo       n=  13  max分布 13:13
+        OnePlus      n=  13  max分布 14:3 15:9 16:1
+        Alcatel      n=  12  max分布 11:12
+        Honor        n=  10  max分布 13:1 14:2 15:5 16:2
+        Nokia        n=   9  max分布 14:9
+      
+      === 全局 ===
+        Android 总数 2087
+        可达 Android >=14 : 1097
+        可达 Android >=15 : 612
+        可达 Android >=16 : 35  (Samsung SM-S921B, Samsung SM-S926B, Samsung SM-S928B, Samsung Galaxy S25 Edge, Samsung Galaxy S25 Ultra, Samsung Galaxy S25+, Samsung Galaxy S25, Samsung Galaxy S24 Ultra, Samsung Galaxy S24+, Samsung Galaxy S24, Xiaomi 17, Xiaomi 17 Pro, Xiaomi 17 Pro Max, Redmi K90 Pro Max, Redmi K90, OPPO Find X9 Pro, OPPO Find X9, vivo X300 Pro, vivo X300, iQOO 15, iQOO 15 Ultra, Google Pixel 10 Pro, Google Pixel 10, Google Pixel 10a, Google Pixel 9 Pro, Google Pixel 9, POCO F8 Pro, POCO F8 Ultra, OnePlus 15, Honor Magic8, Honor Magic8 Pro, Samsung Galaxy S26, Samsung Galaxy S26+, Samsung Galaxy S26 Ultra, Google Pixel 9a)
+
+      at Object.<anonymous> (.workbuddy/scripts/new-device-version.probe.test.ts:142:13)
+
+
+Test Suites: 1 failed, 2 passed, 3 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        1.844 s
+Ran all test suites.

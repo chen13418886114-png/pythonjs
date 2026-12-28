@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[2147],{22147:(e,n,t)=>{t.r(n),t.d(n,{default:()=>c});var u=t(12115),r=t(57088),s=t.n(r);function c(e){return(0,u.useEffect)(()=>{if(e.sdkKey)try{let n=s().configure({pk:e.sdkKey});e.onInitialize(n)}catch(e){return}},[e.sdkKey]),null}}}]);

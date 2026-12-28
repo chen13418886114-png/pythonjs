@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-23T03:48:00+08:00",
+  "status": "completed",
+  "provider": "websearch",
+  "mode": "auto",
+  "searchRounds": 1,
+  "triggerSignals": [
+    "protocol",
+    "signature"
+  ],
+  "sourceTypesPreferred": [
+    "official-docs",
+    "github",
+    "issue",
+    "public-analysis"
+  ],
+  "sourceTypesUsed": [
+    "official-docs",
+    "official-site"
+  ],
+  "confidence": 1,
+  "lastDecisionSummary": "Official references corroborate the framework and service identity.",
+  "lastAppliedAt": "2026-12-23T03:48:00+08:00",
+  "policy": {
+    "policyPath": "",
+    "policyVersion": "",
+    "lastEvaluatedAt": "",
+    "mode": "auto",
+    "decision": "searched",
+    "reasons": [
+      "One structured external confirmation round was completed."
+    ],
+    "searchabilityScore": 1,
+    "metrics": {}
+  },
+  "queries": [
+    "Next.js App Router Server Actions forms",
+    "TLScontact official service"
+  ],
+  "queryStats": [],
+  "featureBundle": {
+    "hosts": [],
+    "urlPathHints": [],
+    "keywords": [],
+    "functionNames": [],
+    "routeTracks": [],
+    "topicHints": []
+  },
+  "results": [],
+  "resultDigest": [
+    "Official Next.js documentation confirms forms can invoke Server Actions.",
+    "Official TLScontact pages confirm service provenance."
+  ],
+  "adoptedFindings": [],
+  "rejectedFindings": [],
+  "openQuestions": [],
+  "candidateEntrypoints": [],
+  "probeDrafts": [],
+  "reconciliation": {
+    "generatedAt": "",
+    "summary": {
+      "merge": 0,
+      "review": 0,
+      "reject": 0
+    },
+    "suggestions": []
+  },
+  "notes": [
+    "No external snippet was copied into the implementation."
+  ]
+}

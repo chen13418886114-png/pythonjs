@@ -1,0 +1,12 @@
+{
+  "task_id": "fr_1892",
+  "record_id": "1892",
+  "email": "ymkyyfgzbz@rambler.ru",
+  "group_id": "29761556",
+  "date": "2026-12-28",
+  "time": "08:30",
+  "order_url": "https://visas-fr.tlscontact.com/en-us/29761556/workflow/order-summary",
+  "checkout_url": "https://payment.visas-fr.tlscontact.com/checkout/9164218?lang=en-us&country=cn",
+  "qr_url": "https://dm.feizhu.com/vfs/pay.html?id=116609",
+  "qr_output": "D:\\pythonPj\\task\\tlscontact_fr_client\\artifacts\\tasks\\tlscontact-fr-interfaces\\run\\results\\fr_1892\\payment-qr-29761556.png"
+}

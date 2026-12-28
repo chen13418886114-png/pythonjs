@@ -1,0 +1,17 @@
+------WebKitFormBoundarylza2LfD9UDy7Q2qL
+Content-Disposition: form-data; name="_1_email"
+
+demo002@easy-good.com
+------WebKitFormBoundarylza2LfD9UDy7Q2qL
+Content-Disposition: form-data; name="_1_legalConsent"
+
+on
+------WebKitFormBoundarylza2LfD9UDy7Q2qL
+Content-Disposition: form-data; name="_1_captchaToken"
+
+
+------WebKitFormBoundarylza2LfD9UDy7Q2qL
+Content-Disposition: form-data; name="0"
+
+["cnSZX2nl",{"status":"IDLE","body":{"errors":{"formErrors":[],"fieldErrors":{}}}},"$K1"]
+------WebKitFormBoundarylza2LfD9UDy7Q2qL--

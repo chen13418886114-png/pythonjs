@@ -1,0 +1,22 @@
+[
+  {
+    "label": "游轮",
+    "value": "CR",
+    "labelKey": "CRUISE"
+  },
+  {
+    "label": "商业船只",
+    "value": "V",
+    "labelKey": "COMMERCIAL_VESSEL"
+  },
+  {
+    "label": "渡轮",
+    "value": "F",
+    "labelKey": "FERRY"
+  },
+  {
+    "label": "私人游艇",
+    "value": "PC",
+    "labelKey": "PRIVATE_CRAFT"
+  }
+]

@@ -1,0 +1,292 @@
+{
+  "taskId": "fr-result-protocol",
+  "phase": "Close",
+  "protectionTier": "T0",
+  "runtime": {
+    "browser": "unknown",
+    "bundleSystem": "unknown",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": false,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "",
+    "pinnedMcpSource": "",
+    "pinnedMcpLockedAt": ""
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "closeout-completed",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [
+      "B"
+    ],
+    "activeEntrypoints": [],
+    "executionStatus": "completed",
+    "nextEntrypointId": "",
+    "nextExecutableAction": "",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-05T00:20:29.331Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task\\fr_result_protocol",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+      "taskLocalRoot": "D:\\pythonPj\\task\\fr_result_protocol\\artifacts\\tasks\\fr-result-protocol",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\fr_result_protocol\\artifacts\\tasks\\fr-result-protocol",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": false,
+      "statusOnlyReplyForbidden": false,
+      "promiseOnlyReplyForbidden": false,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "",
+      "summary": "当前可以根据 execution.status 与 pauseCategory 判断是否继续、修路由或等待用户。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    },
+    "stateFreshnessStatus": "fresh",
+    "lastFreshnessCheckAt": "2026-12-05T00:20:29.331Z"
+  },
+  "externalRefs": {
+    "searchStatus": "not-started",
+    "searchProvider": "",
+    "searchMode": "auto",
+    "searchRounds": 0,
+    "triggerSignals": [
+      "protocol"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [],
+    "lastQueries": [],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [],
+    "decisions": [],
+    "resultDigest": [],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 0,
+    "lastDecisionSummary": "",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "not-evaluated",
+      "reasons": [],
+      "searchabilityScore": 0,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "",
+    "notes": [],
+    "lastSearchRound": 0
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "protocol"
+    ],
+    "selectedExtensions": [
+      "protocol.json"
+    ],
+    "activatedTopics": [
+      "protocol"
+    ],
+    "activatedExtensions": [
+      "protocol.json",
+      "protocol.json"
+    ],
+    "explicitTopics": [],
+    "explicitExtensions": []
+  },
+  "targetContext": {
+    "objective": "",
+    "targetActionDescription": "replace-with-real-trigger-action",
+    "targetUrlPatterns": [],
+    "targetKeywords": [],
+    "targetFunctionNames": [],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "passed",
+    "lastVerifiedAt": "2026-12-05T00:20:24.130Z",
+    "notes": [
+      "formal one-shot validation passed",
+      "warning: report.md narrative 建议用中文；line 33: Create an independent France TLScontact protocol worker migrated from without modifying the legacy directory. | line 34: Keep the legacy frResult directory unchanged | Provide a directly runnable Python entry point | line 36: Protocol worker compiles | Task date mapping fixture passes | Startup and dependency files are present"
+    ]
+  },
+  "taskContract": {
+    "objective": "Create an independent France TLScontact protocol worker migrated from D:\\pythonPj\\detail\\frResult without modifying the legacy directory.",
+    "nonNegotiables": [
+      "Keep the legacy frResult directory unchanged",
+      "Provide a directly runnable Python entry point"
+    ],
+    "deliverableTier": "generic-acceptance",
+    "completionCriteria": [
+      "Protocol worker compiles",
+      "Task date/time mapping fixture passes",
+      "Startup and dependency files are present"
+    ],
+    "disallowedFallbacks": [],
+    "intermediateStatesNotDelivery": [],
+    "status": "ready",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Observe",
+    "taskMode": "本地复现 / Port",
+    "fallbackMode": "",
+    "primaryTopic": "protocol",
+    "secondaryTopics": [
+      "session"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "",
+    "experimentClass": "",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "",
+    "lastHighValueEvidence": "",
+    "nextUpgradeGate": "",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "legacy-untrusted",
+      "primaryEntrypoint": "unset",
+      "taskMode": "explicit",
+      "fallbackMode": "unset",
+      "primaryTopic": "explicit",
+      "secondaryTopics": "explicit",
+      "microRoute": "unset",
+      "experimentClass": "unset",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 1,
+    "progressionRounds": 1,
+    "progressClueBaseline": 1,
+    "searchProgressBaseline": 0,
+    "solverSignatureBaseline": "3e01907630c94d1bbacae88c64031654f733de01"
+  },
+  "acceptanceModel": {
+    "claimLevel": "delivered",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "先完成离线编译与字段样例验证，再执行受控的真实记录测试。",
+    "validators": [
+      "generic-contract"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": true,
+    "acceptanceGapDefined": false,
+    "claimLevelHistory": []
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [
+    {
+      "label": "verify-once.mjs exits with status 0",
+      "status": "hit"
+    }
+  ],
+  "deliveryRequirements": {
+    "localReproductionRequested": true,
+    "apiCallExampleRequired": true,
+    "reportDepth": "standard"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+    "workspaceRoot": "D:\\pythonPj\\task\\fr_result_protocol",
+    "taskLocalRoot": "D:\\pythonPj\\task\\fr_result_protocol\\artifacts\\tasks\\fr-result-protocol"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-12-05T00:08:45.479Z",
+  "target": {},
+  "protocol": {
+    "version": 1,
+    "present": true,
+    "transport": "HTTPS over curl_cffi with browser-bootstrapped session state",
+    "schemaStatus": "mapped",
+    "channelKinds": [
+      "HTTP GET",
+      "HTTP form POST",
+      "React Server Action multipart POST"
+    ],
+    "streamModelStatus": "request-response",
+    "sampleKinds": [
+      "login HTML",
+      "appointment HTML",
+      "server action redirect",
+      "payment JSON"
+    ],
+    "artifacts": [
+      "run/protocol-notes.md",
+      "run/websocket-frame-notes.md"
+    ]
+  }
+}

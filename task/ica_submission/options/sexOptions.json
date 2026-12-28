@@ -1,0 +1,17 @@
+[
+  {
+    "label": "女性",
+    "value": "F",
+    "labelKey": "FEMALE"
+  },
+  {
+    "label": "男性",
+    "value": "M",
+    "labelKey": "MALE"
+  },
+  {
+    "label": "其他",
+    "value": "O",
+    "labelKey": "OTHERS"
+  }
+]

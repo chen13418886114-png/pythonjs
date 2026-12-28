@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-03T00:34:58.559Z",
+  "taskId": "vfs-create-appointment-code",
+  "phase": "Observe",
+  "syncStatus": "initialized",
+  "activeTracks": [
+    "A"
+  ],
+  "activeEntrypoints": [
+    "EP-001"
+  ],
+  "vmTriage": {
+    "triageResult": "not-applicable",
+    "blackboxApi": "",
+    "rationale": "",
+    "notes": [],
+    "updatedAt": ""
+  },
+  "execution": {
+    "status": "ready-to-continue",
+    "autoAdvanceEligible": true,
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "nextEntrypointId": "EP-001",
+    "nextPhase": "Observe",
+    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+    "summary": "当前应直接执行 EP-001 的下一动作，不要停在状态汇报。",
+    "updatedAt": "2026-12-03T00:16:12.515Z",
+    "discipline": {
+      "workspaceRoot": "D:\\pythonPj\\task\\vfs\\search",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse",
+      "taskLocalRoot": "D:\\pythonPj\\task\\vfs\\search\\artifacts\\tasks\\vfs-create-appointment-code",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\vfs\\search\\artifacts\\tasks\\vfs-create-appointment-code",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": true,
+      "statusOnlyReplyForbidden": true,
+      "promiseOnlyReplyForbidden": true,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前禁止只做状态汇报；必须先执行 nextExecutableAction，再汇报新的证据或结果。"
+    }
+  },
+  "tracks": [
+    {
+      "id": "a",
+      "title": "A",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "A1",
+      "updatedAt": ""
+    },
+    {
+      "id": "b",
+      "title": "B",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "B1",
+      "updatedAt": ""
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "EP-001",
+      "title": "先做最小成本分诊",
+      "hypothesis": "先用一个最便宜的观察性探针判断当前主阻塞更像 signer、session、env、vm 还是协议编排问题。",
+      "boundTopics": [],
+      "targetTrack": "A",
+      "rationale": "复合场景先做中性分诊，避免一开始就把某个 topic 误当成唯一主线。",
+      "cost": "low",
+      "expectedGain": "high",
+      "probe": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+      "successCriteria": "能明确缩窄主阻塞点，或激活下一条更高价值的切入点。",
+      "failureCriteria": "没有带来新的可执行分歧，且不能支持下一步判断。",
+      "status": "CANDIDATE",
+      "resultSummary": "",
+      "evidenceRefs": [],
+      "nextOnSuccess": "扩展该切入点并绑定更具体的 topic。",
+      "nextOnFailure": "切到下一个候选切入点。",
+      "updatedAt": "",
+      "attemptCount": 0,
+      "lastProductiveRound": "",
+      "productiveEvidenceCount": 0
+    }
+  ],
+  "retrospectives": [],
+  "clues": [
+    {
+      "id": "CLUE-001",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "已用固定 chrome-devtools 会话打开 VFS 登录页；页面版本 AR-8.0.39，Cloudflare Turnstile 初始质询成功。初始关键请求包括 GET /configuration/fields/che/chn 与 POST https://litf-api.vfsglobal.com/data/D14906B6BA614C8C97747C352AA409D1；登录前基线截图保存为 run/login-page.png。下一步由用户在同一 Chrome 会话中操作，按关键提交动作关联 XHR/fetch 请求、请求体、响应及会话依赖。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-002",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "最小 request-boundary 观测完成：登录页加载时先从 litf-api /data/{key-id} 获取 RSA 公钥，随后请求 lift-apicn /configuration/fields/che/chn；后者携带 route=chn/zh/che 与动态 clientsource。配置响应确认登录启用 Cloudflare CAPTCHA、预约业务启用 OTP、最大申请人 5、日期格式 dd-MM-yyyy、会话预订时限 30 分钟。具体临时 bearer/cookie 值不落盘。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-003",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "登录提交前基线已记录：当前页面仍为 /chn/zh/che/login，表单已填写且 Turnstile 成功，登录按钮可用；当前捕获请求最高 reqid=77，后续以 reqid>77 的新增 XHR/fetch 作为本次登录提交差分。用户邮箱、密码及临时安全字段不落盘。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-004",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "登录提交差分已记录：reqid=93 POST /user/login（application/x-www-form-urlencoded），业务字段为 username、RSA 加密 password、missioncode、countrycode、languageCode、captcha_version、captcha_api_key；成功响应包含 accessToken/isAuthenticated/角色与账户状态，服务端设置 lt_sn。进入 dashboard 后 reqid=105 POST /appointment/application，JSON 字段 countryCode、missionCode、loginUser、languageCode、visaToken，使用 authorize=accessToken；当前响应 code=1041 No Applicant exists。具体账号、令牌、验证码、cookie 和密文值未写入线索。后续请求差分基线最高 reqid=119。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-005",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "已进入目标创建流程 Step 1 /application-detail。当前选择中心 SZX、主类别 C、子类别 C11 后触发 reqid=148 POST /appointment/CheckIsSlotAvailable；请求字段 countryCode、missionCode、vacCode、visaCategoryCode、roleName、loginUser、payCode，响应 earliestDate 与按申请人数分组的 earliestSlotLists。当前页面可点击继续，提交前请求基线最高 reqid=150。账号与临时鉴权值不落盘。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-006",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "Step 1 继续后进入 /your-details。页面载入差分包含 GET /vas/vasbyvac/che/chn/SZX、GET /master/gender/zh-CN、GET /master/nationality/zh-CN。申请人表单必填字段：firstName、lastName、gender、dateOfBirth、nationality、passportNumber、passportExpiryDate、dialCode、contactNumber、email；按钮为保存，页面要求等待约25秒后保存。填表提交前差分基线最高 reqid=180。具体个人资料不落盘。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-007",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "提交前完整表单样本已保存到 run/applicant-form-fixture.json，包含流程代码与申请人字段实际值；Angular 下拉控件显示值为女性、中国。当前提交前网络基线最高 reqid=211，后续 reqid>211 用于定位保存申请人/生成预约编码请求。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-008",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "服务端 eligibility 422 明确要求 genderId、nationalityId、expiryDate，flowSequence 必须为数组；禁止 gender、nationality、passportExpiryDate。握手与 external-login 已成功，当前边界仅为 eligibility payload schema。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-009",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "CHE appSchema 确认 eligibility 必填 genderId/nationalityId/expiryDate/visaTypeId，flowSequence 为六阶段数组；已同步代码并使用创建申请人响应中的姓名。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    }
+  ]
+}

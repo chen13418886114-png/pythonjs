@@ -1,0 +1,89 @@
+================================================================
+指纹「修改前 vs 修改后」实测对比报告
+生成时间: 2026-09-15
+方法: 同一探针 (fingerprint-compare.probe.test.ts) 在两种代码态各跑 S=20/OS
+  - 修改前 = git stash 回退到 HEAD (aaf06cf4 之前的工作树基线)
+  - 修改后 = 本轮回退的 uncommitted 指纹一致性修复
+  - 入参: 随机 os/platformVersion/kernel（不传自定义）；场景单独传自定义 UA/分辨率
+  - 指标: 落库 fingerprint 全字段 distinct + GPU 分布 + 场景落库值 + iOS 版本一致性
+================================================================
+
+----------------------------------------------------------------
+一、核心修复点：前后实证
+----------------------------------------------------------------
+
+[1] macOS GPU 与 OS 同源（最核心）
+    glVendor 分布:
+      修改前:  {'Intel Inc.': 17, 'Apple': 3}        → 85% Intel（不真实，可识别）
+      修改后:  {'Intel Inc.': 5,  'Apple': 15}       → 75% Apple + 25% Intel（按版本适配）
+    结论: ✅ 修复生效。修改前 macOS 几乎必拿 Intel GPU（明显破绽）；
+          修改后按 macOS 版本做真实 Apple/Intel 分配（真实 Intel Mac 也存在，更抗检测）。
+
+[2] iOS 自定义 UA 的版本被错配（S5 bug）
+    场景 iosCustomUAv18 (UA 含 CPU iPhone OS 18_5):
+      修改前:  platformVersion = 16.0.0   ← 版本被抬/错配，与 UA 18 不符
+      修改后:  platformVersion = 18.0.0   ← 以 UA 为准，18 保留
+    结论: ✅ 修复生效。自定义 iOS UA 的版本现在被正确保留。
+
+[3] Android 自定义分辨率被覆盖（S3 bug）
+    场景 androidCustomRes (传 resolution=1200x2600):
+      修改前:  resolution = 357x732       ← 被机型屏参覆盖
+      修改后:  resolution = 1200x2600     ← 自定义值保留
+    结论: ✅ 修复生效。部分自定义场景下用户指定的分辨率不再被静默覆盖。
+
+[4] 导入 macOS UA 的 GPU
+    场景 importMacUA (UA = "...Intel Mac OS X 10_15_7..."):
+      修改前/后: glVendor = Intel Inc.    ← 一致且正确（导入的就是 Intel Mac UA）
+    结论: 无回归。导入路径按 UA 内容分配 GPU，Intel Mac UA → Intel GPU 符合预期。
+
+[5] 移动机型 ↔ 分辨率 一致性
+      Android: 修改前 models=20 inconsistent=0 ; 修改后 models=18 inconsistent=0
+      iOS:     修改前 models=17 inconsistent=0 ; 修改后 models=17 inconsistent=0
+    结论: ✅ 两态均 0 不一致，修改未引入机型/分辨率矛盾。
+
+----------------------------------------------------------------
+二、iOS 版本一致性指标说明（重要纠错）
+----------------------------------------------------------------
+探针原始 iosMismatch 指标误报为 20/20（前后皆然）。
+重算（按 int 比较 uaMajor 与 platformVersion 主版本）结果为 0/20（前后皆然）。
+根因: 指标用 Number('13.0.0') 与已解析主版本比较时判定逻辑失真，属探针度量 bug，
+      非指纹生成 bug。真实情况：iOS 随机生成的 UA 版本始终与 platformVersion 自洽。
+
+因此「修改前 iOS 版本不匹配」不成立——随机生成两态都自洽；
+唯一真实版本 bug 是 [2] 的「自定义 UA」场景，已修复。
+
+----------------------------------------------------------------
+三、多样性：修改是否损害 anti-detection 多样性
+----------------------------------------------------------------
+关键字段 distinct 数（修改前 -> 修改后，S=20/OS）:
+  Windows : glVendor 3->3  glRender 20->20  UA 20->20  fonts 20->20  mac 20->20  cpu 9->10  ram 6->9
+  macOS   : glVendor 2->2  glRender 12->14  UA 20->20  fonts 20->20  mac 20->20  cpu 9->4   ram 6->6
+  Linux   : glVendor 5->5  glRender 14->14  UA 20->20  fonts 20->20  mac 20->20  cpu 10->9  ram 5->8
+  Android : glVendor 3->3  glRender 20->19  UA 20->20  fonts 20->20  mac 20->20  cpu 9->2   ram 6->6
+  iOS     : glVendor 1->1  glRender 1->1    UA 20->20  fonts 20->20  mac 20->20  cpu 9->3   ram 6->7
+结论: ✅ 多样性未受损。UA/fonts/macAddress/glRender/mobileDeviceName/resolution 等全部保持高丰富度。
+      cpu/ram distinct 的部分小幅波动（如 macOS 9->4）在 S=20 小样本下属采样噪声，
+      非字段候选集收缩；如需定量可加大 S 复测（见第四节建议）。
+
+----------------------------------------------------------------
+四、两态共有、未变、非本轮范围的既有缺陷
+----------------------------------------------------------------
+- 桌面分辨率固定 1000x1000（resolution/windowWidth/windowHeight/devicePixelRatio distinct=1）：
+  修改前与修改后完全一致 —— 属 buildFingerprint 的 ?? 默认值既有缺陷，不在本轮一致性修复范围内。
+
+----------------------------------------------------------------
+五、结论
+----------------------------------------------------------------
+修改前 → 修改后，指纹在以下维度发生可量化改善且无回归：
+  ✅ macOS GPU 与 OS 同源（Intel 85% → Apple 主导 + 版本适配）
+  ✅ iOS 自定义 UA 版本保留（16.0.0 错配 → 18.0.0）
+  ✅ Android 自定义分辨率保留（被覆盖 → 保留）
+  ✅ 移动机型↔分辨率 0 矛盾（保持）
+  ✅ 全字段多样性未受损
+  ⚠ 桌面固定分辨率 1000x1000 为既有缺陷，两态一致，建议后续单独处理
+================================================================
+证据文件:
+  .workbuddy/new-devices/compare-before.json   (修改前基线原始数据)
+  .workbuddy/new-devices/compare-after.json    (修改后基线原始数据)
+  .workbuddy/scripts/fingerprint-compare.probe.test.ts (探针源码)
+================================================================

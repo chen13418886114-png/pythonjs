@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "taskId": "tlscontact-fr-interfaces",
+  "generatedAt": "",
+  "facts": {
+    "effectiveProbes": [],
+    "ineffectiveProbes": [],
+    "pivotReasons": [],
+    "acceptanceSymptoms": [],
+    "evidenceKeywords": [],
+    "keyEvidenceChain": [],
+    "boundaryConclusions": []
+  },
+  "observations": []
+}

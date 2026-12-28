@@ -1,0 +1,410 @@
+{
+  "taskId": "tlscontact-fr-interfaces",
+  "phase": "Deliver",
+  "protectionTier": "T3",
+  "runtime": {
+    "browser": "unknown",
+    "bundleSystem": "unknown",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": false,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "chrome-devtools",
+    "pinnedMcpSource": "cli",
+    "pinnedMcpLockedAt": "2026-11-22T00:31:45.539Z"
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "initialized",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [],
+    "activeEntrypoints": [],
+    "executionStatus": "completed",
+    "nextEntrypointId": "",
+    "nextExecutableAction": "",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-05T13:04:47.521Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task\\tlscontact_fr_client",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+      "taskLocalRoot": "D:\\pythonPj\\task\\tlscontact_fr_client\\artifacts\\tasks\\tlscontact-fr-interfaces",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\tlscontact_fr_client\\artifacts\\tasks\\tlscontact-fr-interfaces",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": false,
+      "statusOnlyReplyForbidden": false,
+      "promiseOnlyReplyForbidden": false,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前禁止只做状态汇报；必须先执行 nextExecutableAction，再汇报新的证据或结果。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    }
+  },
+  "externalRefs": {
+    "searchStatus": "not-started",
+    "searchProvider": "",
+    "searchMode": "auto",
+    "searchRounds": 0,
+    "triggerSignals": [
+      "signature",
+      "protocol"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [],
+    "lastQueries": [],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [],
+    "decisions": [],
+    "resultDigest": [],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 0,
+    "lastDecisionSummary": "",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "not-evaluated",
+      "reasons": [],
+      "searchabilityScore": 0,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "",
+    "notes": [],
+    "lastSearchRound": 0
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "protocol",
+      "session",
+      "framework-runtime",
+      "anti-debug",
+      "challenge-orchestration",
+      "signature",
+      "fingerprint",
+      "source-map"
+    ],
+    "selectedExtensions": [
+      "protocol.json",
+      "session.json",
+      "framework-runtime.json",
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "fingerprint.json",
+      "source-map.json"
+    ],
+    "activatedTopics": [
+      "anti-debug",
+      "challenge-orchestration",
+      "signature",
+      "framework-runtime",
+      "session",
+      "fingerprint",
+      "source-map"
+    ],
+    "activatedExtensions": [
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "framework-runtime.json",
+      "session.json",
+      "fingerprint.json",
+      "source-map.json",
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "framework-runtime.json",
+      "session.json",
+      "fingerprint.json",
+      "source-map.json"
+    ],
+    "explicitTopics": [],
+    "explicitExtensions": []
+  },
+  "targetContext": {
+    "objective": "",
+    "targetActionDescription": "replace-with-real-trigger-action",
+    "targetUrlPatterns": [],
+    "targetKeywords": [],
+    "targetFunctionNames": [],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "failed",
+    "lastVerifiedAt": "2026-12-05T13:00:10.222Z",
+    "notes": [
+      "taskContract.objective must be populated; every task requires an explicit contract objective",
+      "taskContract.completionCriteria must be populated, or successCriteria must record at least one verifiable completion condition",
+      "non-delivered claims require acceptanceModel.acceptanceGap",
+      "non-delivered claims require acceptanceModel.nextEvidenceGate",
+      "report.md still references a forbidden delivery route: 用户明确否定浏览器参与测试；后续验收必须为纯 HTTP 接口链，不使用浏览器导航、点击或 CDP 生成业务请求。",
+      "local reproduction tasks must record a non-empty output or response summary",
+      "run/local-repro-example.js is still the template placeholder",
+      "run/web-replay.js is still the template placeholder"
+    ]
+  },
+  "taskContract": {
+    "objective": "",
+    "nonNegotiables": [],
+    "deliverableTier": "local-api-reproduction",
+    "completionCriteria": [],
+    "disallowedFallbacks": [],
+    "intermediateStatesNotDelivery": [],
+    "status": "draft",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Observe",
+    "taskMode": "本地复现 / Port",
+    "fallbackMode": "",
+    "primaryTopic": "protocol",
+    "secondaryTopics": [
+      "session",
+      "framework-runtime"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "",
+    "experimentClass": "",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "",
+    "lastHighValueEvidence": "",
+    "nextUpgradeGate": "",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "legacy-untrusted",
+      "primaryEntrypoint": "unset",
+      "taskMode": "explicit",
+      "fallbackMode": "unset",
+      "primaryTopic": "explicit",
+      "secondaryTopics": "explicit",
+      "microRoute": "unset",
+      "experimentClass": "unset",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 23,
+    "progressionRounds": 25,
+    "progressClueBaseline": 27,
+    "searchProgressBaseline": 0,
+    "solverSignatureBaseline": "2f3b3305aca1ddb7319e81dd33a535d24c919d5f"
+  },
+  "acceptanceModel": {
+    "claimLevel": "provisional",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "",
+    "validators": [
+      "generic-contract"
+    ],
+    "userRejectedApproaches": [
+      "用户明确否定浏览器参与测试；后续验收必须为纯 HTTP 接口链，不使用浏览器导航、点击或 CDP 生成业务请求。"
+    ],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": false,
+    "acceptanceGapDefined": false,
+    "claimLevelHistory": []
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [],
+  "deliveryRequirements": {
+    "localReproductionRequested": true,
+    "apiCallExampleRequired": true,
+    "reportDepth": "standard"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+    "workspaceRoot": "D:\\pythonPj\\task\\tlscontact_fr_client",
+    "taskLocalRoot": "D:\\pythonPj\\task\\tlscontact_fr_client\\artifacts\\tasks\\tlscontact-fr-interfaces"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-11-22T00:31:45.541Z",
+  "target": {},
+  "antiDebug": {
+    "version": 1,
+    "present": true,
+    "triggerStage": "unknown",
+    "injectionStrategy": "unknown",
+    "patterns": [],
+    "bypassStatus": "not-started",
+    "unresolved": [],
+    "artifacts": [
+      "run/anti-debug-preload.js",
+      "run/anti-debug-runtime.js",
+      "run/anti-debug-snippets.js"
+    ]
+  },
+  "challengeOrchestration": {
+    "version": 1,
+    "present": true,
+    "routeStatus": "not-started",
+    "challengeType": "unknown",
+    "tokenCarrierStatus": "not-started",
+    "decisionPoints": [],
+    "artifacts": [
+      "run/challenge-route-notes.md",
+      "run/challenge-state-machine.json"
+    ]
+  },
+  "signatureAnalysis": {
+    "version": 1,
+    "present": true,
+    "algorithmFamily": "unknown",
+    "inputBoundaryStatus": "not-started",
+    "canonicalizationStatus": "not-started",
+    "determinismMode": "unknown",
+    "randomnessSource": "unknown",
+    "clockSource": "unknown",
+    "stateDependencyStatus": "unknown",
+    "carrierCoverageStatus": "not-started",
+    "runtimeSyncStatus": "not-started",
+    "requestAcceptanceStatus": "not-started",
+    "signFields": [],
+    "artifacts": [
+      "run/signature-input-map.md",
+      "run/signature-fixtures.json"
+    ]
+  },
+  "frameworkRuntime": {
+    "version": 1,
+    "present": true,
+    "runtimeKind": "unknown",
+    "loaderFamily": "unknown",
+    "payloadMode": "not-started",
+    "boundaryStatus": "not-started",
+    "hydrationStatus": "not-started",
+    "modulePreloadStatus": "not-started",
+    "islandBoundaryStatus": "not-started",
+    "payloadArtifacts": [],
+    "artifacts": [
+      "run/framework-runtime-notes.md",
+      "run/framework-payload-map.json"
+    ]
+  },
+  "protocol": {
+    "version": 1,
+    "present": true,
+    "transport": "unknown",
+    "schemaStatus": "not-started",
+    "channelKinds": [],
+    "streamModelStatus": "not-started",
+    "sampleKinds": [],
+    "artifacts": [
+      "run/protocol-notes.md",
+      "run/websocket-frame-notes.md"
+    ]
+  },
+  "sessionLifecycle": {
+    "version": 1,
+    "present": true,
+    "bootstrapStatus": "not-started",
+    "tokenCarrier": "unknown",
+    "refreshStatus": "not-started",
+    "artifacts": [
+      "run/session-notes.md"
+    ]
+  },
+  "fingerprint": {
+    "version": 2,
+    "present": true,
+    "profileStatus": "not-started",
+    "probeOrderStatus": "unknown",
+    "networkBindingStatus": "unknown",
+    "automationLeakStatus": "unknown",
+    "overrideStrategy": "not-decided",
+    "vectors": [],
+    "networkFields": [],
+    "detectorFamilies": [],
+    "automationMarkers": [],
+    "executionContexts": [],
+    "patchScope": [],
+    "artifacts": [
+      "run/fingerprint-profile.json",
+      "run/fingerprint-notes.md",
+      "run/fingerprint-inspector-template.js"
+    ]
+  },
+  "sourceMap": {
+    "version": 1,
+    "present": true,
+    "mapStatus": "not-started",
+    "artifact": "run/source-map-notes.md",
+    "artifacts": [
+      "run/source-map-notes.md",
+      "run/source-map-recover-template.js"
+    ]
+  }
+}

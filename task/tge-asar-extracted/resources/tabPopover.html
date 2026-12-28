@@ -1,0 +1,595 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        font-family: 'PingFang SC', sans-serif;
+      }
+
+      .card {
+        min-width: 180px;
+        padding: 10px;
+        color: #1f2937;
+        font-size: 13px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn {
+        margin-top: 8px;
+        margin-right: 6px;
+        padding: 4px 8px;
+        background: #e0f2fe;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: #bae6fd;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div
+      style="
+        box-shadow: 0px 6px 21px 8px rgba(87, 98, 114, 0.07);
+        overflow: hidden;
+        border-radius: 2px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        display: flex;
+        width: 100%;
+        height: 100%;
+      "
+    >
+      <div
+        style="
+          align-self: stretch;
+          padding-left: 16px;
+          padding-right: 16px;
+          overflow: hidden;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+          display: flex;
+        "
+      >
+        <div
+          style="
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 8px solid white;
+          "
+        ></div>
+      </div>
+      <div
+        style="
+          align-self: stretch;
+          padding: 8px;
+          background: white;
+          overflow: hidden;
+          border-radius: 8px;
+          outline: 1px #e4e9f2 solid;
+          outline-offset: -1px;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: flex-start;
+          gap: 8px;
+          display: flex;
+        "
+      >
+        <div
+          style="
+            align-self: stretch;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 4px;
+            display: flex;
+          "
+        >
+          <div
+            style="
+              width: 70px;
+              text-align: center;
+              color: #8f9bb3;
+              font-size: 12px;
+              font-family: PingFang SC;
+              font-weight: 400;
+              line-height: 24px;
+              word-wrap: break-word;
+            "
+          >
+            标签页管理
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#f0f4ff';  this.style.boxShadow='0 2px 8px rgba(79, 70, 229, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="syncTabsUnified()"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4.84674 0.799805H1.81174C1.45174 0.799805 1.16174 1.0898 1.16174 1.4498V4.4848C1.16174 4.8448 1.45174 5.1348 1.81174 5.1348H4.84674C5.20674 5.1348 5.49674 4.8448 5.49674 4.4848V1.4498C5.49674 1.0898 5.20174 0.799805 4.84674 0.799805ZM10.9117 0.799805H7.87674C7.51674 0.799805 7.22674 1.0898 7.22674 1.4498V4.4848C7.22674 4.8448 7.51674 5.1348 7.87674 5.1348H10.9117C11.2717 5.1348 11.5617 4.8448 11.5617 4.4848V1.4498C11.5617 1.0898 11.2717 0.799805 10.9117 0.799805ZM4.84674 6.8648H1.81174C1.45174 6.8648 1.16174 7.1548 1.16174 7.5148V10.5498C1.16174 10.9098 1.45174 11.1998 1.81174 11.1998H4.84674C5.20674 11.1998 5.49674 10.9098 5.49674 10.5498V7.5148C5.49674 7.1548 5.20174 6.8648 4.84674 6.8648ZM10.9117 6.8648H7.87674C7.51674 6.8648 7.22674 7.1548 7.22674 7.5148V10.5498C7.22674 10.9098 7.51674 11.1998 7.87674 11.1998H10.9117C11.2717 11.1998 11.5617 10.9098 11.5617 10.5498V7.5148C11.5617 7.1548 11.2717 6.8648 10.9117 6.8648Z"
+                  fill="#2E3A59"
+                />
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              统一标签页
+            </div>
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#fff2f0';  this.style.boxShadow='0 2px 8px rgba(245, 101, 101, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="sendAction('duplicateAll')"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g clip-path="url(#clip0_4609_28432)">
+                  <path
+                    d="M11.9126 6.6522L6.72148 9.03415C6.65675 9.06004 6.59202 9.08593 6.51435 9.08593C6.43668 9.08593 6.37195 9.07299 6.30723 9.03415L1.10318 6.6522C0.909001 6.56158 0.766602 6.35446 0.766602 6.10849C0.766602 5.78486 1.01256 5.51301 1.31031 5.51301C1.38798 5.51301 1.45271 5.52595 1.51743 5.56479L6.50141 7.84318L11.4854 5.56479C11.5501 5.5389 11.6148 5.51301 11.6925 5.51301C11.9902 5.51301 12.2362 5.78486 12.2362 6.10849C12.2492 6.35446 12.1068 6.56158 11.9126 6.6522ZM11.9126 4.07607L6.72148 6.45802C6.65675 6.48391 6.59202 6.5098 6.51435 6.5098C6.43668 6.5098 6.37195 6.49686 6.30723 6.45802L1.10318 4.07607C0.909001 3.98545 0.766602 3.77833 0.766602 3.53236C0.766602 3.2864 0.909001 3.06633 1.10318 2.98866L6.29428 0.619653C6.35901 0.593762 6.42373 0.567871 6.50141 0.567871C6.57908 0.567871 6.64381 0.580817 6.70853 0.619653L11.9126 2.97571C12.1068 3.06633 12.2492 3.27346 12.2492 3.51942C12.2492 3.77833 12.1068 3.98545 11.9126 4.07607ZM1.31031 8.08914C1.38798 8.08914 1.45271 8.10208 1.51743 8.14092L6.51435 10.4193L11.4983 8.14092C11.5631 8.11503 11.6278 8.08914 11.7055 8.08914C12.0032 8.08914 12.2492 8.36099 12.2492 8.68463C12.2492 8.93059 12.1068 9.15066 11.9126 9.22833L6.72148 11.5973C6.65675 11.6232 6.59202 11.6491 6.51435 11.6491C6.43668 11.6491 6.37195 11.6362 6.30723 11.5973L1.10318 9.22833C0.909001 9.13771 0.766602 8.93059 0.766602 8.68463C0.766602 8.34805 1.01256 8.08914 1.31031 8.08914Z"
+                    fill="#2E3A59"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_4609_28432">
+                    <rect width="12" height="12" fill="white" transform="translate(0.361694)" />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              关闭其他标签页
+            </div>
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#fff2f0';  this.style.boxShadow='0 2px 8px rgba(245, 101, 101, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="sendAction('refresh')"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1.02832 0.666667H5.62832V5.26667H1.02832V0.666667ZM1.02832 6.73333H5.62832V11.3333H1.02832V6.73333ZM6.32165 2.82867L9.14965 0L11.9783 2.82867L9.14965 5.65667L6.32165 2.82867ZM7.09499 6.73333H11.695V11.3333H7.09499V6.73333Z"
+                  fill="#2E3A59"
+                />
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              关闭当前标签页
+            </div>
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#fff7ed';  this.style.boxShadow='0 2px 8px rgba(234, 88, 12, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="sendAction('closeBlankTabs')"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1.02832 0.666667H5.62832V5.26667H1.02832V0.666667ZM1.02832 6.73333H5.62832V11.3333H1.02832V6.73333ZM6.32165 2.82867L9.14965 0L11.9783 2.82867L9.14965 5.65667L6.32165 2.82867ZM7.09499 6.73333H11.695V11.3333H7.09499V6.73333Z"
+                  fill="#2E3A59"
+                />
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              关闭空白页标签
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            align-self: stretch;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 4px;
+            display: flex;
+          "
+        >
+          <div
+            style="
+              width: 70px;
+              text-align: center;
+              color: #8f9bb3;
+              font-size: 12px;
+              font-family: PingFang SC;
+              font-weight: 400;
+              line-height: 24px;
+              word-wrap: break-word;
+            "
+          >
+            其他操作
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#f0fdf4';  this.style.boxShadow='0 2px 8px rgba(34, 197, 94, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="openOpensiteWindow()"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1.86169 1.875C1.86169 1.77554 1.82219 1.68016 1.75186 1.60984C1.68153 1.53951 1.58615 1.5 1.48669 1.5C1.38724 1.5 1.29186 1.53951 1.22153 1.60984C1.1512 1.68016 1.11169 1.77554 1.11169 1.875V3.375C1.11169 3.47446 1.1512 3.56984 1.22153 3.64016C1.29186 3.71049 1.38724 3.75 1.48669 3.75C1.58615 3.75 1.68153 3.71049 1.75186 3.64016C1.82219 3.56984 1.86169 3.47446 1.86169 3.375V3H7.11169V3.375C7.11169 3.47446 7.1512 3.56984 7.22153 3.64016C7.29186 3.71049 7.38724 3.75 7.48669 3.75C7.58615 3.75 7.68153 3.71049 7.75186 3.64016C7.82219 3.56984 7.86169 3.47446 7.86169 3.375V1.875C7.86169 1.77554 7.82219 1.68016 7.75186 1.60984C7.68153 1.53951 7.58615 1.5 7.48669 1.5C7.38724 1.5 7.29186 1.53951 7.22153 1.60984C7.1512 1.68016 7.11169 1.77554 7.11169 1.875V2.25H1.86169V1.875Z"
+                  fill="#2E3A59"
+                />
+                <path
+                  d="M7.86169 6C7.86169 5.60218 7.70366 5.22064 7.42235 4.93934C7.14105 4.65804 6.75952 4.5 6.36169 4.5H2.61169C2.21387 4.5 1.83234 4.65804 1.55103 4.93934C1.26973 5.22064 1.11169 5.60218 1.11169 6V9.75C1.11169 10.1478 1.26973 10.5294 1.55103 10.8107C1.83234 11.092 2.21387 11.25 2.61169 11.25H6.36169C6.75952 11.25 7.14105 11.092 7.42235 10.8107C7.70366 10.5294 7.86169 10.1478 7.86169 9.75V6ZM7.11169 9.75V6C7.11169 5.80109 7.03268 5.61032 6.89202 5.46967C6.75137 5.32902 6.56061 5.25 6.36169 5.25H2.61169C2.41278 5.25 2.22202 5.32902 2.08136 5.46967C1.94071 5.61032 1.86169 5.80109 1.86169 6V9.75C1.86169 9.94891 1.94071 10.1397 2.08136 10.2803C2.22202 10.421 2.41278 10.5 2.61169 10.5H6.36169C6.56061 10.5 6.75137 10.421 6.89202 10.2803C7.03268 10.1397 7.11169 9.94891 7.11169 9.75Z"
+                  fill="#2E3A59"
+                />
+                <path
+                  d="M10.4867 4.5H8.98669C8.88724 4.5 8.79186 4.53951 8.72153 4.60984C8.6512 4.68016 8.61169 4.77554 8.61169 4.875C8.61169 4.97446 8.6512 5.06984 8.72153 5.14016C8.79186 5.21049 8.88724 5.25 8.98669 5.25H9.36169V10.5H8.98669C8.88724 10.5 8.79186 10.5395 8.72153 10.6098C8.6512 10.6802 8.61169 10.7755 8.61169 10.875C8.61169 10.9745 8.6512 11.0698 8.72153 11.1402C8.79186 11.2105 8.88724 11.25 8.98669 11.25H10.4867C10.5862 11.25 10.6815 11.2105 10.7519 11.1402C10.8222 11.0698 10.8617 10.9745 10.8617 10.875C10.8617 10.7755 10.8222 10.6802 10.7519 10.6098C10.6815 10.5395 10.5862 10.5 10.4867 10.5H10.1117V5.25H10.4867C10.5862 5.25 10.6815 5.21049 10.7519 5.14016C10.8222 5.06984 10.8617 4.97446 10.8617 4.875C10.8617 4.77554 10.8222 4.68016 10.7519 4.60984C10.6815 4.53951 10.5862 4.5 10.4867 4.5Z"
+                  fill="#2E3A59"
+                />
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              批量打开网址
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 检查是否在 Electron 环境中并且有 api 可用
+      if (typeof window !== 'undefined' && window.api) {
+        console.log('✅ api 可用')
+      } else {
+        console.error('❌ api 不可用，请检查 preload 配置')
+      }
+
+      function sendAction(mode) {
+        if (!window.api) {
+          console.error('api 不可用')
+          return
+        }
+
+        console.log('发送标签页操作:', mode)
+
+        // 立即关闭popover以避免阻塞
+        if (window.api.hideTabpopover) {
+          window.api.hideTabpopover()
+        }
+
+        // 根据不同的 mode 调用对应的 API
+        let apiCall
+        switch (mode) {
+          case 'duplicateAll':
+            apiCall = window.api.closeOtherTabs()
+            break
+          case 'refresh':
+            apiCall = window.api.closeCurrentTab()
+            break
+          case 'closeBlankTabs':
+            apiCall = window.api.closeBlankTabs()
+            break
+          default:
+            console.error('未知的操作模式:', mode)
+            return
+        }
+
+        apiCall
+          .then((result) => {
+            console.log(`${mode} 操作结果:`, result)
+            if (result.success) {
+              console.log('✓ 操作成功:', result.message)
+            } else {
+              console.error('✗ 操作失败:', result.message)
+              setTimeout(() => {
+                alert('操作失败:\n' + result.message)
+              }, 100)
+            }
+          })
+          .catch((error) => {
+            console.error(`${mode} 操作异常:`, error)
+            setTimeout(() => {
+              alert('操作发生异常:\n' + error.message)
+            }, 100)
+          })
+      }
+
+      function syncTabsUnified() {
+        console.log('开始统一标签页同步...')
+
+        // 立即关闭popover以避免阻塞
+        if (window.api && window.api.hideTabpopover) {
+          window.api.hideTabpopover()
+        }
+
+        // 调用标签页统一同步功能
+        if (window.api && window.api.syncTabsUnified) {
+          window.api
+            .syncTabsUnified()
+            .then((result) => {
+              console.log('标签页同步结果:', result)
+
+              if (result.success) {
+                console.log('✓ 同步成功:', result.message)
+
+                if (result.details) {
+                  console.log('📊 详细统计:')
+                  console.log(`  - 主控窗口标签页总数: ${result.details.masterTabsCount}`)
+                  console.log(`  - 有效标签页数: ${result.details.validTabsCount}`)
+                  console.log(`  - 目标窗口数: ${result.details.targetWindowsCount}`)
+                  console.log(`  - 成功同步窗口数: ${result.details.successWindowsCount}`)
+                  console.log(`  - 新建标签页数: ${result.details.totalTabsCreated}`)
+                  console.log(`  - 跳过已存在: ${result.details.totalTabsSkipped}`)
+                  console.log(`  - 关闭多余标签页: ${result.details.totalTabsClosed}`)
+                  console.log(`  - 总计处理: ${result.details.totalTabsProcessed}`)
+                }
+
+                // 显示同步完成通知
+                if (result.details) {
+                  const {
+                    successWindowsCount,
+                    totalTabsCreated,
+                    totalTabsSkipped,
+                    totalTabsClosed
+                  } = result.details
+                  if (totalTabsCreated > 0 || totalTabsSkipped > 0 || totalTabsClosed > 0) {
+                    console.log(
+                      `🎉 标签页同步完成！在 ${successWindowsCount} 个窗口中: 新建 ${totalTabsCreated} 个标签页，跳过 ${totalTabsSkipped} 个已存在的标签页，关闭 ${totalTabsClosed} 个多余的标签页`
+                    )
+                  } else {
+                    console.log(`ℹ️ 所有目标窗口都已与主控窗口完全匹配，无需同步`)
+                  }
+                }
+              } else {
+                console.error('❌ 标签页同步失败:', result.message)
+                // 只在出错时显示弹窗
+                setTimeout(() => {
+                  alert('标签页同步失败:\n' + result.message)
+                }, 100)
+              }
+            })
+            .catch((error) => {
+              console.error('❌ 标签页同步异常:', error)
+              setTimeout(() => {
+                alert('标签页同步发生异常:\n' + error.message)
+              }, 100)
+            })
+        } else {
+          console.error('syncTabsUnified method not available')
+        }
+      }
+
+      function openOpensiteWindow() {
+        console.log('Opening opensite window')
+        // 发送消息到主进程打开opensite窗口
+        if (window.api && window.api.openOpensite) {
+          window.api
+            .openOpensite()
+            .then(() => {
+              console.log('Opensite window opened')
+              // 打开opensite窗口后关闭当前popover
+              if (window.api.hideTabpopover) {
+                window.api.hideTabpopover()
+              }
+            })
+            .catch((error) => {
+              console.error('Failed to open opensite window:', error)
+            })
+        } else {
+          console.error('openOpensite method not available')
+        }
+      }
+    </script>
+  </body>
+</html>

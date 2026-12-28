@@ -1,0 +1,177 @@
+VERIFIED TRANSACTION: helanFromInline protocol workflow with mailbox OTP
+
+ROLE PATHS
+ORIGINAL=C:\Users\27137\Desktop\helanFromInline.py
+BASELINE_COPY=D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.py.baseline
+MODIFIED_FILE=D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.modified.py
+DIFF_FILE=D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\DIFF_FILE.patch
+VERIFICATION=D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\VERIFICATION.txt
+ROLLBACK=D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\ROLLBACK.sh
+
+HASHES
+ORIGINAL SHA256=406AC7F508A07C060D0BE632C875AC1FB1DB5996845E4D46AEFF368EDE4A61C0
+BASELINE_COPY SHA256=406AC7F508A07C060D0BE632C875AC1FB1DB5996845E4D46AEFF368EDE4A61C0
+MODIFIED_FILE SHA256=43BD5F76DF9C11A2DE0E35E7B3B0B223ECF46A90DC8F69828100C96089A68C0D
+PATCH_RECONSTRUCTED SHA256=43BD5F76DF9C11A2DE0E35E7B3B0B223ECF46A90DC8F69828100C96089A68C0D
+ROLLBACK_RESTORED SHA256=406AC7F508A07C060D0BE632C875AC1FB1DB5996845E4D46AEFF368EDE4A61C0
+PURE_ARTIFACT SHA256=43BD5F76DF9C11A2DE0E35E7B3B0B223ECF46A90DC8F69828100C96089A68C0D
+DIFF_FILE SHA256=DFF6AFF2422C1570959FE0E1429AF61449C258FEF563A07C66665131E609DE96
+ROLLBACK_SH SHA256=5A055A0E2DE892EC5FCE07D8AD71F55CA69ABC9A0DB6D5C85DD12363EA044A50
+ORIGINAL_BYTES=32763
+MODIFIED_BYTES=226179
+DIFF_BYTES=258937
+
+CHANGED SYMBOLS / FIELDS
+ServerBridge.fetch_pending: POST /auto/auto/get with bookStatue=2 and country=荷兰.
+ServerBridge.fetch_mail_account: POST /account/account/getOne retaining backend field county, optional account, and returned password/IMAP options.
+MailboxConfig.from_account_record: account/password/loginUser/imapHost/imapPort/imapFolders/imapSsl remain explicit configurable parameters.
+ImapOtpReader: read-only IMAP polling of INBOX/Junk/Spam, recipient/sender/subject filtering, HTML/text decoding, six-digit OTP extraction, timeout and interval controls.
+WorkflowCoordinator.register_and_write_back: sendRegistrationOtp -> IMAP OTP -> otpRegistration -> _auth_session -> bookEmail write-back.
+WorkflowCoordinator.login_with_mail_otp: sendLoginOtp -> IMAP OTP -> otpLogin -> _auth_session.
+WorkflowCoordinator.next_step: bookEmail -> form counts -> submitted counts -> appointmentBooked branches.
+Applicant transaction: record_to_applicant_form plus save/submit/add protocol methods.
+Booking transaction: bookAppointment, proceedWithPayment gateway 2/pay_later, explicit router_state/CAPTCHA/slot parameters.
+Success fields: bookStatue=3, bookStatueOpear=3, officeTime, download, visaTextStatus=预约成功.
+PDF rule: all applicant names joined with underscore plus appointment date, then POST /common/upload.
+
+MAILBOX SAMPLE OBSERVATION
+The supplied Roundcube inbox contains messages from noreply@tlscontact.com with subject "TLScontact - One Time Password".
+The pasted inbox body contains message-list metadata only; the OTP body is loaded in a preview iframe, so verification uses a synthetic six-digit fixture and performs zero live mailbox or TLScontact calls.
+
+OBSERVED SOURCE BEHAVIOR
+BASELINE={'legacy_browser_symbols': True, 'protocol_action_transport': False, 'imap_otp_protocol': False, 'mail_account_pool': False, 'status3_transaction': False, 'pdf_name_rule': False}
+MODIFIED={'legacy_browser_symbols': False, 'protocol_action_transport': True, 'imap_otp_protocol': True, 'mail_account_pool': True, 'status3_transaction': True, 'pdf_name_rule': True}
+ROLLBACK={'legacy_browser_symbols': True, 'protocol_action_transport': False, 'imap_otp_protocol': False, 'mail_account_pool': False, 'status3_transaction': False, 'pdf_name_rule': False}
+
+COMMAND LEDGER (literal stdout/stderr)
+[BASELINE compile]
+COMMAND=python -m py_compile D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.py.baseline
+STDOUT_BEGIN
+<empty>
+STDOUT_END
+STDERR_BEGIN
+<empty>
+STDERR_END
+EXIT_STATUS=0
+
+[MODIFIED compile]
+COMMAND=python -m py_compile D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.modified.py
+STDOUT_BEGIN
+<empty>
+STDOUT_END
+STDERR_BEGIN
+<empty>
+STDERR_END
+EXIT_STATUS=0
+
+[MODIFIED deterministic self-test]
+COMMAND=python D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.modified.py self-test
+STDOUT_BEGIN
+{
+  "ok": true,
+  "mock_server_fetch": "POST /auto/auto/get bookStatue=2 country=荷兰",
+  "protocol_action_discovery": "passed with fixture action id",
+  "mailbox_account_protocol": "POST /account/account/getOne county=荷兰 account=<optional>",
+  "otp_mail_protocol": "IMAP TLScontact - One Time Password -> six-digit code",
+  "registration_and_login_otp": "send -> IMAP poll -> verify -> _auth_session",
+  "state_branch": "missing bookEmail -> REGISTER_ACCOUNT_AND_WRITE_BACK_EMAIL",
+  "mailbox_precheck": "verify OTP login before use; retry up to 5 mailboxes, then wait next cycle",
+  "pdf_name_and_upload": "Lin_An_2027-01-11.pdf -> fixture upload URL",
+  "transport": "curl_cffi",
+  "cf_merge_preserves_auth_session": true,
+  "execution_group_batch": "multi-record batch routed, booked tasks removed, refetch deduplicated",
+  "captcha_param_refresh": "CDP-assisted LOGIN/book token refresh only when expired",
+  "appointment_pdf_close_loop": "confirmed summary -> CDP print -> upload -> status 3",
+  "applicant_validation_scope": "currentApplicant only, ignore historical draft errors",
+  "booking_window": "date range + daily time range, strict no-fallback when empty",
+  "draft_reuse_and_rebuild": "reuse applicant_id; delete+create only on broken draft, never on unique-field conflict",
+  "live_tlscontact_calls": 0
+}
+STDOUT_END
+STDERR_BEGIN
+<empty>
+STDERR_END
+EXIT_STATUS=0
+
+[DIFF reconstruct]
+COMMAND="C:\Program Files\Git\bin\bash.exe" -lc "cd '/d/pythonPj/task/artifacts/tasks/helan-workflow-integration/run/verified-diff-mnqw9_44' && git apply --whitespace=nowarn '/d/pythonPj/task/artifacts/tasks/helan-workflow-integration/run/DIFF_FILE.patch'"
+STDOUT_BEGIN
+<empty>
+STDOUT_END
+STDERR_BEGIN
+<empty>
+STDERR_END
+EXIT_STATUS=0
+
+[ROLLBACK execute]
+COMMAND="C:\Program Files\Git\bin\bash.exe" D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\ROLLBACK.sh D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\verified-rollback-kl55uvs2\helanFromInline.py
+STDOUT_BEGIN
+restored=D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\verified-rollback-kl55uvs2\helanFromInline.py
+\406ac7f508a07c060d0be632c875ac1fb1db5996845e4d46aeff368ede4a61c0 *D:\\pythonPj\\task\\artifacts\\tasks\\helan-workflow-integration\\run\\verified-rollback-kl55uvs2\\helanFromInline.py
+STDOUT_END
+STDERR_BEGIN
+<empty>
+STDERR_END
+EXIT_STATUS=0
+
+[ROLLBACK compile]
+COMMAND=python -m py_compile D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\verified-rollback-kl55uvs2\helanFromInline.py
+STDOUT_BEGIN
+<empty>
+STDOUT_END
+STDERR_BEGIN
+<empty>
+STDERR_END
+EXIT_STATUS=0
+
+[MODIFIED recheck after rollback]
+COMMAND=python D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.modified.py self-test
+STDOUT_BEGIN
+{
+  "ok": true,
+  "mock_server_fetch": "POST /auto/auto/get bookStatue=2 country=荷兰",
+  "protocol_action_discovery": "passed with fixture action id",
+  "mailbox_account_protocol": "POST /account/account/getOne county=荷兰 account=<optional>",
+  "otp_mail_protocol": "IMAP TLScontact - One Time Password -> six-digit code",
+  "registration_and_login_otp": "send -> IMAP poll -> verify -> _auth_session",
+  "state_branch": "missing bookEmail -> REGISTER_ACCOUNT_AND_WRITE_BACK_EMAIL",
+  "mailbox_precheck": "verify OTP login before use; retry up to 5 mailboxes, then wait next cycle",
+  "pdf_name_and_upload": "Lin_An_2027-01-11.pdf -> fixture upload URL",
+  "transport": "curl_cffi",
+  "cf_merge_preserves_auth_session": true,
+  "execution_group_batch": "multi-record batch routed, booked tasks removed, refetch deduplicated",
+  "captcha_param_refresh": "CDP-assisted LOGIN/book token refresh only when expired",
+  "appointment_pdf_close_loop": "confirmed summary -> CDP print -> upload -> status 3",
+  "applicant_validation_scope": "currentApplicant only, ignore historical draft errors",
+  "booking_window": "date range + daily time range, strict no-fallback when empty",
+  "draft_reuse_and_rebuild": "reuse applicant_id; delete+create only on broken draft, never on unique-field conflict",
+  "live_tlscontact_calls": 0
+}
+STDOUT_END
+STDERR_BEGIN
+<empty>
+STDERR_END
+EXIT_STATUS=0
+
+
+CORRECTED TOOL ERRORS
+1. PowerShell piping the first apply_patch payload produced "requires a UTF-8 PATCH argument", EXIT_STATUS=1; corrected with UTF-8 heredoc apply_patch.
+2. A rebuild command containing rm -f was rejected before execution; corrected with native fixed-path operations and GUID scratch directories.
+3. A recursive scratch cleanup command was rejected before execution; corrected by creating a fresh GUID directory without cleanup.
+4. GNU patch reported "different line endings", EXIT_STATUS=1; modified artifact was normalized to CRLF and DIFF_FILE was regenerated as a Git patch, then git apply reconstructed the exact SHA256.
+5. A combined apply_patch/Python call selected the Windows WSL bash stub and exited 1; corrected by separating patch creation from PowerShell Python execution.
+
+STATE TRANSITIONS VERIFIED BY MODIFIED SELF-TEST
+1. Missing bookEmail -> REGISTER_ACCOUNT_AND_WRITE_BACK_EMAIL.
+2. Mail account lookup uses county=荷兰 and optional account through /account/account/getOne.
+3. Registration and login both run send -> mailbox reader -> verify -> _auth_session.
+4. OTP parser selects a six-digit code from TLScontact One Time Password subject/body context.
+5. Applicant record maps to TLS form field keys with retained enum/date inputs.
+6. Appointment PDF saved.pdf -> Lin_An_2027-01-11.pdf -> fixture upload URL.
+7. Only after booking_confirmed=True: update includes bookStatue=3 and bookStatueOpear=3.
+8. live_tlscontact_calls=0; no real OTP, mailbox, slot, booking, upload, or record was consumed.
+
+BASELINE / MODIFIED / ROLLBACK
+BASELINE: original SHA 406AC7F508A07C060D0BE632C875AC1FB1DB5996845E4D46AEFF368EDE4A61C0; syntax compile exit 0; legacy browser source has no IMAP OTP protocol or status-3 transaction.
+MODIFIED: SHA 43BD5F76DF9C11A2DE0E35E7B3B0B223ECF46A90DC8F69828100C96089A68C0D; syntax compile exit 0; deterministic self-test exit 0; mailbox OTP, protocol state, upload, and status assertions passed.
+ROLLBACK: script exit 0; restored SHA equals original; syntax compile exit 0; observed source behavior equals baseline.

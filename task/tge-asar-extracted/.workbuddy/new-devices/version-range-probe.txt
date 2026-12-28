@@ -1,0 +1,73 @@
+=== 抽样点检 ===
+  id=2011  Redmi K50              Android [12, 14]
+  id=2012  Redmi K50 Pro          Android [12, 14]
+  id=2013  Redmi K50 至尊版          Android [12, 14]
+  id=2014  Redmi K60              Android [13, 14]
+  id=2016  Redmi K60E             Android [13, 14]
+  id=2018  Redmi K70              Android [14, 15]
+  id=2020  Redmi K70E             Android [14, 15]
+  id=1949  Redmi K80              Android [14, 15]
+  id=1945  Redmi K90              Android [15, 16]
+  id=1944  Redmi K90 Pro Max      Android [15, 16]
+  id=2024  Redmi Note 14 5G       Android [14, 15]
+  id=2025  Redmi Note 15          Android [15, 15]
+  id=2027  Redmi Turbo 4          Android [15, 15]
+  id=2004  Xiaomi MIX Fold 2      Android [12, 14]
+  id=2005  Xiaomi MIX Fold 3      Android [13, 14]
+  id=2006  Xiaomi MIX Fold 4      Android [14, 15]
+  id=1995  Xiaomi 12S             Android [12, 14]
+  id=2000  Xiaomi 13 Ultra        Android [13, 14]
+  id=1934  Xiaomi 17              Android [15, 16]
+  id=1936  Xiaomi 17 Pro Max      Android [15, 16]
+  id=2082  Honor Magic4 Pro       Android [12, 13]
+  id=2084  Honor Magic6 Pro       Android [14, 15]
+  id=2086  Honor Magic8           Android [15, 16]
+  id=2087  Honor Magic8 Pro       Android [15, 16]
+  id=1983  iQOO 12                Android [13, 15]
+  id=1979  iQOO 15                Android [15, 16]
+  id=1980  iQOO 15 Ultra          Android [15, 16]
+  id=1981  iQOO Neo10 Pro         Android [14, 15]
+  id=2118  nubia Z60 Ultra        Android [14, 15]
+  id=2119  nubia Z70 Ultra        Android [15, 15]
+  id=2121  RedMagic 10 Pro        Android [15, 15]
+  id=2123  Meizu 21               Android [14, 15]
+  id=2057  OPPO Find X3           Android [11, 13]
+  id=1952  OPPO Find X9 Pro       Android [15, 16]
+  id=2071  OPPO Reno14            Android [15, 15]
+  id=1960  vivo X300              Android [15, 16]
+  id=1959  vivo X300 Pro          Android [15, 16]
+  id=2074  OnePlus 15             Android [15, 16]
+  id=1966  OnePlus Ace 5 Pro      Android [15, 15]
+  id=2103  Samsung Galaxy S26     Android [15, 16]
+  id=2105  Samsung Galaxy S26 Ultra Android [15, 16]
+  id=1985  Google Pixel 10        Android [16, 16]
+
+=== 各品牌 range 上限直方图 ===
+  Samsung      n= 604  max分布 9:51 10:40 11:61 12:93 13:85 14:85 15:176 16:13
+  vivo         n= 191  max分布 11:5 12:40 13:38 14:36 15:70 16:2
+  OPPO         n= 162  max分布 10:28 11:4 13:2 14:106 15:20 16:2
+  Redmi        n= 153  max分布 9:1 10:7 11:19 12:1 13:26 14:34 15:63 16:2
+  Motorola     n= 122  max分布 9:6 10:5 12:13 13:10 14:13 15:75
+  realme       n= 118  max分布 11:15 12:26 13:67 14:10
+  Infinix      n= 100  max分布 11:23 12:14 13:14 14:49
+  Tecno        n=  92  max分布 14:92
+  Xiaomi       n=  79  max分布 12:9 13:9 14:19 15:39 16:3
+  ONEPLUS      n=  72  max分布 10:3 11:2 12:2 13:2 14:1 15:62
+  POCO         n=  47  max分布 13:5 14:14 15:26 16:2
+  LGE          n=  39  max分布 13:39
+  itel         n=  26  max分布 13:26
+  Google       n=  25  max分布 9:2 11:2 12:4 13:2 14:3 15:6 16:6
+  iQOO         n=  24  max分布 14:3 15:19 16:2
+  BLU          n=  18  max分布 13:18
+  LAVA         n=  13  max分布 13:13
+  Lenovo       n=  13  max分布 13:13
+  OnePlus      n=  13  max分布 14:3 15:9 16:1
+  Alcatel      n=  12  max分布 11:12
+  Honor        n=  10  max分布 13:1 14:2 15:5 16:2
+  Nokia        n=   9  max分布 14:9
+
+=== 全局 ===
+  Android 总数 2087
+  可达 Android >=14 : 1097
+  可达 Android >=15 : 612
+  可达 Android >=16 : 35  (Samsung SM-S921B, Samsung SM-S926B, Samsung SM-S928B, Samsung Galaxy S25 Edge, Samsung Galaxy S25 Ultra, Samsung Galaxy S25+, Samsung Galaxy S25, Samsung Galaxy S24 Ultra, Samsung Galaxy S24+, Samsung Galaxy S24, Xiaomi 17, Xiaomi 17 Pro, Xiaomi 17 Pro Max, Redmi K90 Pro Max, Redmi K90, OPPO Find X9 Pro, OPPO Find X9, vivo X300 Pro, vivo X300, iQOO 15, iQOO 15 Ultra, Google Pixel 10 Pro, Google Pixel 10, Google Pixel 10a, Google Pixel 9 Pro, Google Pixel 9, POCO F8 Pro, POCO F8 Ultra, OnePlus 15, Honor Magic8, Honor Magic8 Pro, Samsung Galaxy S26, Samsung Galaxy S26+, Samsung Galaxy S26 Ultra, Google Pixel 9a)

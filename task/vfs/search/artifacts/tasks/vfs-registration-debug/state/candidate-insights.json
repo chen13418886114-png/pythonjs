@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "taskId": "vfs-registration-debug",
+  "generatedAt": "2026-12-03T04:23:00.424Z",
+  "insights": [
+    {
+      "id": "INSIGHT-001",
+      "discoveredAt": "2026-12-03T04:23:00.422Z",
+      "text": "根因已定位并修复：dealApi.creatAccountOpt 将 missionCode 硬编码为 ita，导致德国 OTP 在错误 mission 上签发；生成 OTP 外层请求还缺少浏览器成功样本中的 missionCode/countryCode/languageCode/otpChannel。另修复最终提交前直接覆盖 Cookie 导致原 lt_sn 注册会话丢失，并增加 isOTPSend 与 6 位 OTP 校验，避免读取旧短信后在 registration 阶段误报非法 OTP。py_compile 与静态一致性检查均通过；端到端验收需下一次新德国账号和短信 OTP。",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    }
+  ]
+}

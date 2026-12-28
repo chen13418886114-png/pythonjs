@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "runtime": "Next.js React Server Components",
+  "request": {
+    "method": "POST",
+    "headers": [
+      "Accept: text/x-component",
+      "Next-Action: <CURRENT_BUILD_ACTION_ID>"
+    ],
+    "body": "multipart/form-data",
+    "actionSerializationField": "0",
+    "formFieldPrefix": "_1_"
+  },
+  "response": {
+    "contentType": "text/x-component",
+    "redirectCarrier": "x-action-redirect"
+  },
+  "catalogue": "run/WORKFLOW_PROTOCOL.md"
+}

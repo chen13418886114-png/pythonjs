@@ -1,0 +1,104 @@
+{
+  "accounts": {
+    "fengwangxia1@163.com": {
+      "last_query_at": 1798353802.1645892,
+      "query_count": 6,
+      "day": "2026-12-27",
+      "daily_count": 9,
+      "lifecycle_started_at": 1798352791.169233,
+      "lifecycle_count": 6
+    },
+    "fanxia7641@163.com": {
+      "last_query_at": 1798358642.927777,
+      "query_count": 6,
+      "day": "2026-12-27",
+      "daily_count": 44,
+      "lifecycle_started_at": 1798357471.01354,
+      "lifecycle_count": 6
+    },
+    "fudihuai34361@163.com": {
+      "day": "2026-12-26",
+      "daily_count": 1,
+      "lifecycle_started_at": 1798229770.027406,
+      "lifecycle_count": 1,
+      "query_count": 1,
+      "last_query_at": 1798229772.0109608
+    },
+    "geyindun55381@163.com": {
+      "day": "2026-12-27",
+      "daily_count": 34,
+      "lifecycle_started_at": 1798358110.452928,
+      "lifecycle_count": 4,
+      "query_count": 4,
+      "last_query_at": 1798358722.2321403
+    },
+    "hcfkvxznmw@rambler.ru": {
+      "day": "2026-12-27",
+      "daily_count": 34,
+      "lifecycle_started_at": 1798352235.794781,
+      "lifecycle_count": 3,
+      "query_count": 3,
+      "last_query_at": 1798352921.9562647
+    },
+    "huoqiufan54701@163.com": {
+      "day": "2026-12-27",
+      "daily_count": 28,
+      "lifecycle_started_at": 1798357509.086746,
+      "lifecycle_count": 4,
+      "query_count": 4,
+      "last_query_at": 1798358242.410016
+    },
+    "imzlrnehxw@rambler.ru": {
+      "day": "2026-12-27",
+      "daily_count": 48,
+      "lifecycle_started_at": 1798356233.230094,
+      "lifecycle_count": 5,
+      "query_count": 5,
+      "last_query_at": 1798357282.058028
+    },
+    "ilkkvtphwr@rambler.ru": {
+      "day": "2026-12-27",
+      "daily_count": 25,
+      "lifecycle_started_at": 1798356680.352084,
+      "lifecycle_count": 6,
+      "query_count": 6,
+      "last_query_at": 1798357762.3400636
+    },
+    "ioazrojqep@rambler.ru": {
+      "day": "2026-12-27",
+      "daily_count": 15,
+      "lifecycle_started_at": 1798354312.572841,
+      "lifecycle_count": 5,
+      "query_count": 5,
+      "last_query_at": 1798355242.1973405
+    },
+    "demo002@easy-good.com": {
+      "day": "2026-12-27",
+      "daily_count": 12,
+      "lifecycle_started_at": 1798353522.620011,
+      "lifecycle_count": 6,
+      "query_count": 6,
+      "last_query_at": 1798354683.4380398
+    }
+  },
+  "date_baselines": {
+    "广州_guangzhou|旅游": {
+      "date": "2027-01-19",
+      "previous_date": "",
+      "direction": "first",
+      "updated_at": "2026-12-26T04:40:29.929538+08:00",
+      "record_id": "1953",
+      "email": "fanxia7641@163.com",
+      "task_area": "广州_guangzhou"
+    },
+    "深圳_shenzhen|旅游": {
+      "date": "2027-01-13",
+      "previous_date": "2027-01-14",
+      "direction": "earlier",
+      "updated_at": "2026-12-27T14:59:22.008071+08:00",
+      "record_id": "1961",
+      "email": "ioazrojqep@rambler.ru",
+      "task_area": "深圳_shenzhen"
+    }
+  }
+}

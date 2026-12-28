@@ -1,0 +1,90 @@
+{
+  "S": 20,
+  "perOS": {
+    "Windows": {
+      "resolutionDistinct": 6,
+      "resolutionSamples": [
+        "1920x1080",
+        "1600x900",
+        "2560x1440",
+        "1536x864",
+        "1440x900",
+        "1366x768"
+      ],
+      "windowLtResRatio": 1,
+      "windowEqResRatio": 0,
+      "hasFixed1000": false
+    },
+    "macOS": {
+      "resolutionDistinct": 7,
+      "resolutionSamples": [
+        "1280x800",
+        "3024x1964",
+        "1920x1080",
+        "2560x1440",
+        "2880x1800",
+        "1440x900"
+      ],
+      "windowLtResRatio": 1,
+      "windowEqResRatio": 0,
+      "hasFixed1000": false
+    },
+    "Linux": {
+      "resolutionDistinct": 7,
+      "resolutionSamples": [
+        "2560x1440",
+        "1366x768",
+        "1280x720",
+        "1440x900",
+        "1536x864",
+        "1920x1080"
+      ],
+      "windowLtResRatio": 1,
+      "windowEqResRatio": 0,
+      "hasFixed1000": false
+    },
+    "Android": {
+      "resolutionDistinct": 17,
+      "resolutionSamples": [
+        "360x759",
+        "360x592",
+        "600x958",
+        "444x966",
+        "338x683",
+        "320x646"
+      ],
+      "windowLtResRatio": 0,
+      "windowEqResRatio": 1,
+      "hasFixed1000": false
+    },
+    "iOS": {
+      "resolutionDistinct": 7,
+      "resolutionSamples": [
+        "375x667",
+        "375x812",
+        "390x844",
+        "393x852",
+        "414x736",
+        "428x926"
+      ],
+      "windowLtResRatio": 0,
+      "windowEqResRatio": 1,
+      "hasFixed1000": false
+    }
+  },
+  "custom": {
+    "resolutionPreserved": "9999x8888",
+    "windowDerivedFromCustomRes": [
+      6422,
+      5709
+    ],
+    "windowPreserved": [
+      1234,
+      567
+    ],
+    "mobileResolutionWindowEq": [
+      1080,
+      2400
+    ]
+  }
+}

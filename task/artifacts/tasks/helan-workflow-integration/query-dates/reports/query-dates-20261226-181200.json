@@ -1,0 +1,231 @@
+{
+  "dispatch": {
+    "enabled": true,
+    "accounts": [
+      "fanxia7641@163.com",
+      "fhhlqinwai@rambler.ru",
+      "huoqiufan54701@163.com",
+      "imzlrnehxw@rambler.ru"
+    ],
+    "owner": "fanxia7641@163.com",
+    "beat_seconds": 30.0,
+    "interval_seconds": 120.0,
+    "online_account_count": 4
+  },
+  "online_slots": {
+    "default": 2,
+    "overrides": {
+      "深圳_shenzhen|旅游": 2
+    },
+    "groups": {
+      "深圳_shenzhen|旅游": {
+        "center": "深圳_shenzhen",
+        "type": "旅游",
+        "limit": 2,
+        "accounts": [
+          "fengwangxia1@163.com",
+          "fhhlqinwai@rambler.ru",
+          "geyindun55381@163.com",
+          "hcfkvxznmw@rambler.ru",
+          "huoqiufan54701@163.com",
+          "ilkkvtphwr@rambler.ru"
+        ],
+        "active": [
+          "fhhlqinwai@rambler.ru",
+          "huoqiufan54701@163.com"
+        ],
+        "waiting": [
+          "fengwangxia1@163.com",
+          "geyindun55381@163.com",
+          "hcfkvxznmw@rambler.ru",
+          "ilkkvtphwr@rambler.ru"
+        ],
+        "next_up": null,
+        "full": true
+      },
+      "广州_guangzhou|旅游": {
+        "center": "广州_guangzhou",
+        "type": "旅游",
+        "limit": 2,
+        "accounts": [
+          "fanxia7641@163.com",
+          "imzlrnehxw@rambler.ru"
+        ],
+        "active": [
+          "imzlrnehxw@rambler.ru"
+        ],
+        "waiting": [
+          "fanxia7641@163.com"
+        ],
+        "next_up": "fanxia7641@163.com",
+        "full": false
+      }
+    }
+  },
+  "generated_at": "2026-12-26T18:12:00.110769+08:00",
+  "country": "荷兰",
+  "mode": "query-and-book",
+  "booking_disabled": false,
+  "dry_run": false,
+  "login_ttl_seconds": 1200.0,
+  "max_queries_per_login": 12,
+  "max_daily_queries_per_account": 120,
+  "query_interval_seconds": 120.0,
+  "logins_per_cycle": 1,
+  "login_timeout_seconds": 60.0,
+  "hit_notify": true,
+  "write_back_query": false,
+  "match_key": "center + type",
+  "fetch": {
+    "source": "POST /auto/auto/get1 bookStatue=6,2 country=荷兰",
+    "fetch_calls": 2,
+    "record_count": 8,
+    "stop_reason": "batch_endpoint_complete"
+  },
+  "task_group_count": 2,
+  "task_groups": [
+    {
+      "group": "深圳_shenzhen",
+      "group_key": "area:深圳_shenzhen",
+      "task_area": "深圳_shenzhen",
+      "execution_group": "荷兰",
+      "active": true,
+      "task_count": 6,
+      "results": [
+        {
+          "task_id": "nl_query_1951",
+          "record_id": "1951",
+          "email": "fengwangxia1@163.com",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-22",
+            "2026-12-22",
+            "17:14",
+            "17:14"
+          ],
+          "query_status": "deferred",
+          "error": "分散调度：本节拍轮到 fanxia7641@163.com",
+          "available_dates": []
+        },
+        {
+          "task_id": "nl_query_1952",
+          "record_id": "1952",
+          "email": "fhhlqinwai@rambler.ru",
+          "group": "荷兰",
+          "booking_window": [
+            "2027-01-25",
+            "2027-01-29",
+            "03:00",
+            "19:00"
+          ],
+          "query_status": "deferred",
+          "error": "分散调度：本节拍轮到 fanxia7641@163.com",
+          "available_dates": []
+        },
+        {
+          "task_id": "nl_query_1956",
+          "record_id": "1956",
+          "email": "geyindun55381@163.com",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-25",
+            "2026-12-25",
+            "22:30",
+            "22:30"
+          ],
+          "query_status": "deferred",
+          "error": "分散调度：本节拍轮到 fanxia7641@163.com",
+          "available_dates": []
+        },
+        {
+          "task_id": "nl_query_1957",
+          "record_id": "1957",
+          "email": "huoqiufan54701@163.com",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-25",
+            "2026-12-25",
+            "22:32",
+            "22:32"
+          ],
+          "query_status": "deferred",
+          "error": "分散调度：本节拍轮到 fanxia7641@163.com",
+          "available_dates": []
+        },
+        {
+          "task_id": "nl_query_1958",
+          "record_id": "1958",
+          "email": "hcfkvxznmw@rambler.ru",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-25",
+            "2026-12-25",
+            "22:34",
+            "22:34"
+          ],
+          "query_status": "deferred",
+          "error": "分散调度：本节拍轮到 fanxia7641@163.com",
+          "available_dates": []
+        },
+        {
+          "task_id": "nl_query_1960",
+          "record_id": "1960",
+          "email": "ilkkvtphwr@rambler.ru",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-26",
+            "2026-12-26",
+            "04:25",
+            "04:25"
+          ],
+          "query_status": "deferred",
+          "error": "分散调度：本节拍轮到 fanxia7641@163.com",
+          "available_dates": []
+        }
+      ],
+      "triggered_results": []
+    },
+    {
+      "group": "广州_guangzhou",
+      "group_key": "area:广州_guangzhou",
+      "task_area": "广州_guangzhou",
+      "execution_group": "荷兰",
+      "active": true,
+      "task_count": 2,
+      "results": [
+        {
+          "task_id": "nl_query_1953",
+          "record_id": "1953",
+          "email": "fanxia7641@163.com",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-25",
+            "2026-12-25",
+            "19:56",
+            "19:56"
+          ],
+          "query_status": "quota",
+          "error": "当日查询次数已达上限 120",
+          "available_dates": []
+        },
+        {
+          "task_id": "nl_query_1962",
+          "record_id": "1962",
+          "email": "imzlrnehxw@rambler.ru",
+          "group": "荷兰",
+          "booking_window": [
+            "2026-12-25",
+            "2026-12-25",
+            "19:56",
+            "19:56"
+          ],
+          "query_status": "deferred",
+          "error": "分散调度：本节拍轮到 fanxia7641@163.com",
+          "available_dates": []
+        }
+      ],
+      "triggered_results": []
+    }
+  ],
+  "logins_used": 0
+}

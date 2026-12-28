@@ -1,0 +1,62 @@
+[
+  {
+    "value": "BMCCE",
+    "label": "商务/会议/研讨会/展览",
+    "labelKey": "PURPOSE_BUSINESS"
+  },
+  {
+    "value": "EDU",
+    "label": "教育/培训",
+    "labelKey": "PURPOSE_EDUCATION"
+  },
+  {
+    "value": "EMP",
+    "label": "就业",
+    "labelKey": "PURPOSE_EMPLOYMENT"
+  },
+  {
+    "value": "GOV",
+    "label": "官方/政府部门",
+    "labelKey": "PURPOSE_GOVERNMENT"
+  },
+  {
+    "value": "HSL",
+    "label": "度假/观光/休闲",
+    "labelKey": "PURPOSE_HOLIDAY"
+  },
+  {
+    "value": "MC",
+    "label": "医疗",
+    "labelKey": "PURPOSE_MEDICAL"
+  },
+  {
+    "value": "SPRT",
+    "label": "体育赛事",
+    "labelKey": "PURPOSE_SPORT"
+  },
+  {
+    "value": "RELG",
+    "label": "宗教信仰",
+    "labelKey": "PURPOSE_RELIGION"
+  },
+  {
+    "value": "TTUR",
+    "label": "定居",
+    "labelKey": "PURPOSE_RESIDENCE"
+  },
+  {
+    "value": "VFR",
+    "label": "探访亲友",
+    "labelKey": "PURPOSE_VISITING"
+  },
+  {
+    "value": "VFTF",
+    "label": "单日过境/过境免签政策",
+    "labelKey": "PURPOSE_TRANSIT"
+  },
+  {
+    "value": "OTH",
+    "label": "其他",
+    "labelKey": "PURPOSE_OTHERS"
+  }
+]

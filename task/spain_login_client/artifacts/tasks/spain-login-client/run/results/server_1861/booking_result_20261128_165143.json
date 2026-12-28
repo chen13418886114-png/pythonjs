@@ -1,0 +1,14 @@
+{
+  "task_id": "server_1861",
+  "email": "yinasgcowj@rambler.ru",
+  "center": "SHENZHEN",
+  "visa_type": "Business/Professional Training",
+  "category": "PRIME_TIME",
+  "appointment_date": "2026-12-01",
+  "appointment_time": "09:10-09:20",
+  "proxy": "http://218.93.130.32:16724",
+  "order_no": "SZX-6DXGE3FWQF",
+  "amount": "111",
+  "qr_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1861\\payment_qr_20261128_165143.png",
+  "payment_state_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1861\\payment_state_20261128_165143.json"
+}

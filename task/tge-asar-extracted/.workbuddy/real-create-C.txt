@@ -1,0 +1,92 @@
+﻿  console.log
+    
+    ===== C. 鍚屼竴璁惧(29) 杩炲垱 3000 娆★細鎾炶溅瀹炴祴 =====
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:294:17)
+
+  console.log
+    distinct 韬唤 = 3000 / 3000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:301:17)
+
+  console.log
+    韬唤鎾炶溅瀵规暟锛堝疄娴嬶級= 0   鐞嗚鍧囧寑鐢熸棩鏈熸湜 = 449.9
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:302:17)
+
+  console.log
+    distinct seed = 2585 / 3000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:304:17)
+
+  console.log
+    閲嶅鍑虹幇鐨?seed 涓暟 = 383  鏍蜂緥 = 7407脳1, 9005脳1, 6642脳1, 9023脳1, 1832脳1, 7532脳1, 1435脳1, 6446脳1, 1732脳1, 6334脳1, 9681脳1, 2505脳1, 6092脳1, 1138脳1, 186脳1, 3309脳1, 7517脳1, 5489脳1, 6101脳1, 4400脳1, 7167脳1, 5077脳1, 298脳1, 4276脳1, 4808脳1, 23
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:309:17)
+
+  console.log
+    鐞嗚鐢熸棩鏈熸湜閲嶅瀵规暟 鈮?449.9  瀹炴祴 = 451
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:310:17)
+
+  console.log
+    閲嶅 seed 缁勬暟 = 383 / 娑夊強鏍锋湰 798
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:320:17)
+
+  console.log
+    鍚?seed 涓嬩粛鏈夊樊寮傜殑缁勬暟 = 383 / 383
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:337:17)
+
+  console.log
+    鍚?seed 涓嬩細鍙樺寲鐨勫瓧娈碉紙瀛楁鈫掑嚭鐜扮粍鏁帮級= macAddress脳383, userAgent脳382, glRender脳381, gpuArch脳322, glVendor脳232, gpuVendor脳226
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:338:17)
+
+  console.log
+    
+    [鍙嶄緥] seed=7407 杩炲垱 3 娆★紝钀藉簱 UA 鍒嗗埆涓猴細
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:344:21)
+
+  console.log
+       Mozilla/5.0 (Linux; Android 14; TANK2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.114 Mobile Safari/537.36
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:346:25)
+
+  console.log
+       Mozilla/5.0 (Linux; Android 14; TANK2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.80 Mobile Safari/537.36
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:346:25)
+
+  console.log
+       Mozilla/5.0 (Linux; Android 14; TANK2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.128 Mobile Safari/537.36
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:346:25)
+
+  console.log
+       glRender: PowerVR Rogue GE8300 | Adreno (TM) 840 | Mali-G715 MC4
+       fonts 鍓?3 椤? Noto Sans Tagbanwa+EUROSTILE+Lucida Bright | Noto Sans Tagbanwa+EUROSTILE+Lucida Bright | Noto Sans Tagbanwa+EUROSTILE+Lucida Bright
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:347:21)
+
+node.exe : PASS .workbuddy/scripts/real-create-data-probe.test.ts (8.483 s)
+所在位置 行:445 字符: 40
++ ... ser-client; & "C:\Users\Administrator\.workbuddy\binaries\node\versio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS .workbuddy...st.ts (8.483 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  鐪熷疄鍒涘缓鏁版嵁
+    鈭?鎵规 C锛氬悓涓€鏈哄瀷杩炵画鍒涘缓锛岀洿鎺ユ祴鎾炶溅锛堝悓 IP 澶嶇敤鍦烘櫙锛?(7571 ms)
+    鈼?skipped 鎵规 A锛氬浐瀹氭満鍨?29锛圓ndroid 14锛夛紝闅旂鎸囩汗杞?    鈼?skipped 鎵规 B锛氫笉鎸囧畾鏈哄瀷锛堥殢鏈鸿澶囷級锛岃娴?璁惧杞?脳 鎸囩汗杞?
+Test Suites: 1 passed, 1 total
+Tests:       2 skipped, 1 passed, 3 total
+Snapshots:   0 total
+Time:        8.921 s, estimated 11 s
+Ran all test suites with tests matching "鎵规 C".
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest wi
+th `--detectOpenHandles` to troubleshoot this issue.

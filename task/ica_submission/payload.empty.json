@@ -1,0 +1,72 @@
+{
+  "requestOn": null,
+  "submitDt": null,
+  "channel": "O",
+  "ipAddr": "",
+  "lang": "zh",
+  "submission": {
+    "passType": null,
+    "particulars": {
+      "name": "",
+      "tdno": "",
+      "tdExpDt": "",
+      "sex": "",
+      "dob": "",
+      "emailAddr": "",
+      "natcd": "",
+      "contactNoCtry": "",
+      "contactNo": "",
+      "countryBirth": "",
+      "residenceCtry": "",
+      "residenceState": "",
+      "residenceCity": "",
+      "mid": null,
+      "idno": null,
+      "isAbtc": null,
+      "abtcNo": null,
+      "abtcExpiryDate": null
+    },
+    "trip": {
+      "deno": null,
+      "airTransportTyp": null,
+      "carrierCd": null,
+      "flightNo": null,
+      "carrierName": null,
+      "vehicleTyp": null,
+      "vehicleNo": null,
+      "vesselTyp": null,
+      "vesselName": null,
+      "cruiseName": null,
+      "accoTyp": null,
+      "hotelCd": null,
+      "hotelNameOth": null,
+      "accoOth": null,
+      "addrHouseNo": null,
+      "addrFloorNo": null,
+      "addrUnitNo": null,
+      "addrBldg": null,
+      "addrStreet": null,
+      "addrPostalCd": null,
+      "localVaccinationStatus": null,
+      "overseasVaccinationStatus": null,
+      "pdtStatus": null,
+      "qrPayload": null,
+      "remarks": null,
+      "trvlPurposeOth": null,
+      "id": "0",
+      "edaOn": "",
+      "eddOn": "",
+      "lastCity": null,
+      "nextCity": null,
+      "transportTyp": "",
+      "questions": [
+        {
+          "qnId": "1",
+          "qnTyp": "S",
+          "ans": "N"
+        }
+      ],
+      "trvlPurposeCd": "HSL"
+    }
+  }
+}

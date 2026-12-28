@@ -1,0 +1,110 @@
+gpu-data.json 追加 2025-2026 代 GPU —— 明细与来源
+======================================================================
+
+条数: 2956 -> 2972  (新增 16)
+备份: .workbuddy/new-devices/gpu-data.json.bak
+
+原则: 只收录真机 / 驱动实测报告出现的渲染器字符串, 不做命名外推。
+
+ 1. glRender   = Adreno (TM) 810
+    glVendor  = Qualcomm
+    gpuVendor = qualcomm   gpuArch = adreno-8xx
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描）
+    实机      = Snapdragon 7s Gen 3 / 6 Gen 4 / 7s Gen 4 —— Redmi Note 14/15 Pro+、Nothing Phone (3a)、Poco M8 Pro
+
+ 2. glRender   = Adreno (TM) 825
+    glVendor  = Qualcomm
+    gpuVendor = qualcomm   gpuArch = adreno-8xx
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，2026-06-08 收录；另 Geekbench OpenCL 见 QUALCOMM Adreno(TM) 825）
+    实机      = Snapdragon 8s Gen 4 —— iQOO Z10 Turbo Pro(V2453A)、Redmi Turbo 4 Pro、POCO F7、Meizu 22
+
+ 3. glRender   = Adreno (TM) 829
+    glVendor  = Qualcomm
+    gpuVendor = qualcomm   gpuArch = adreno-8xx
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描）
+    实机      = Snapdragon 8 Gen 5(SM8845, 2025-11) —— OnePlus Ace 6T、Motorola Signature、vivo X300 FE
+
+ 4. glRender   = ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)
+    glVendor  = Qualcomm
+    gpuVendor = qualcomm   gpuArch = adreno-8xx
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，ANGLE 包装形态）
+    实机      = 同上
+
+ 5. glRender   = ANGLE (Qualcomm, Adreno (TM) 825, OpenGL ES 3.2)
+    glVendor  = Qualcomm
+    gpuVendor = qualcomm   gpuArch = adreno-8xx
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，ANGLE 包装形态）
+    实机      = 同上
+
+ 6. glRender   = ANGLE (Qualcomm, Adreno (TM) 829, OpenGL ES 3.2)
+    glVendor  = Qualcomm
+    gpuVendor = qualcomm   gpuArch = adreno-8xx
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，ANGLE 包装形态）
+    实机      = 同上
+
+ 7. glRender   = Mali-G1-Ultra MC12
+    glVendor  = ARM
+    gpuVendor = arm   gpuArch = gen-5
+    来源      = Geekbench Browser Vulkan 实测 Device Name（2 份独立报告：6156356 / 5595789）
+    实机      = Dimensity 9500(MT6993) —— vivo X300(V2515)
+
+ 8. glRender   = ANGLE (ARM, Mali-G1-Ultra MC12, OpenGL ES 3.2)
+    glVendor  = ARM
+    gpuVendor = arm   gpuArch = gen-5
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，ANGLE 包装形态）
+    实机      = 同上，及 OPPO Find X9 / Find X9 Pro / vivo X300 Pro / 小米 17T Pro
+
+ 9. glRender   = Mali-G925-Immortalis MC12
+    glVendor  = ARM
+    gpuVendor = arm   gpuArch = gen-5
+    来源      = Geekbench Browser Vulkan 实测 Device Name（vivo X200 报告 5953183）；OpenCL 侧同为 Mali-G925-Immortalis MC12 r0p1
+    实机      = Dimensity 9400 —— vivo X200(V2415A)、OPPO Find X8 Pro、Redmi K80 至尊版
+
+10. glRender   = ANGLE (ARM, Mali-G925-Immortalis MC12, OpenGL ES 3.2)
+    glVendor  = ARM
+    gpuVendor = arm   gpuArch = gen-5
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，ANGLE 包装形态）
+    实机      = 同上
+
+11. glRender   = ANGLE (ARM, Mali-G720-Immortalis MC12, OpenGL ES 3.2)
+    glVendor  = ARM
+    gpuVendor = arm   gpuArch = valhall
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，ANGLE 包装形态）
+    实机      = Dimensity 9400e —— realme GT 7
+
+12. glRender   = Mali-G2-Ultra-NX MC16
+    glVendor  = ARM
+    gpuVendor = arm   gpuArch = gen-6
+    来源      = vulkan.gpuinfo.org 真机提交（2026-09-10 / 2026-09-11 两条）
+    实机      = Xiaomi M367FC、Xiaomi 2608BPX34C（Arm CSS for Mobile 2 的 Mali G2-Ultra NX，2026-09-08 发布）
+
+13. glRender   = Samsung Xclipse 960
+    glVendor  = Samsung Electronics Co., Ltd.
+    gpuVendor = samsung   gpuArch = rdna-4
+    来源      = vulkan.gpuinfo.org 真机提交（report 51278 / 47308）
+    实机      = Exynos 2600 —— Samsung Galaxy S26 (SM-S942B)，驱动 25.3.17
+
+14. glRender   = PowerVR D-Series DXT-48-1536
+    glVendor  = Imagination Technologies
+    gpuVendor = imagination   gpuArch = d-series
+    来源      = checkproxy.org GPU 库（真实 WebGL 扫描，ANGLE 包装形态：ANGLE (Imagination Technologies, PowerVR D-Series DXT-48-1536, OpenGL ES 3.2)）
+    实机      = Google Tensor G5 —— Pixel 10 / 10 Pro / 10 Pro XL
+
+15. glRender   = PowerVR D-Series DXT-48-1536 MC16
+    glVendor  = Imagination Technologies
+    gpuVendor = imagination   gpuArch = d-series
+    来源      = vulkan.gpuinfo.org 真机提交（report 50840 / 46886 / 43823 / 41603）
+    实机      = Google Tensor G5 —— Google Pixel 10
+
+16. glRender   = PowerVR C-Series CXTP-48-1536 MC1
+    glVendor  = Imagination Technologies
+    gpuVendor = imagination   gpuArch = c-series
+    来源      = vulkan.gpuinfo.org 真机提交（2026-09-09）
+    实机      = Google Tensor G6 —— Google Pixel 11
+
+----------------------------------------------------------------------
+未收录（硬件为真, 但拿不到真机渲染器字符串, 按'不猜测'原则暂缺）:
+  * Adreno (TM) 812  — Snapdragon 6 Gen 5 (SM6850, 2026-05-07 发布)
+      首机 Honor X80 Pro Max (BSN-AN00), 目前只有 Geekbench CPU 成绩,
+      checkproxy / vulkan.gpuinfo 均无该 GPU 的提交记录。
+      补法: 该机跑一次 Geekbench OpenCL/Vulkan 或 chrome://gpu 即可确认。

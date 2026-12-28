@@ -1,0 +1,32 @@
+[
+  {
+    "label": "巴士",
+    "value": "B",
+    "labelKey": "BUS"
+  },
+  {
+    "label": "汽车",
+    "value": "C",
+    "labelKey": "CAR"
+  },
+  {
+    "label": "运货车",
+    "value": "L",
+    "labelKey": "LORRY"
+  },
+  {
+    "label": "摩托车",
+    "value": "M",
+    "labelKey": "MOTORCYCLE"
+  },
+  {
+    "label": "火车",
+    "value": "R",
+    "labelKey": "RAIL"
+  },
+  {
+    "label": "小客车",
+    "value": "V",
+    "labelKey": "VAN"
+  }
+]

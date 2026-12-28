@@ -1,0 +1,238 @@
+diff --git a/BASELINE_task_runner.py b/MODIFIED_FILE.py
+index efcc12d..cee506d 100644
+--- a/BASELINE_task_runner.py
++++ b/MODIFIED_FILE.py
+@@ -10,6 +10,7 @@ from __future__ import annotations
+ 
+ import argparse
+ import asyncio
++from concurrent.futures import Future, ThreadPoolExecutor
+ import hashlib
+ from http.cookies import SimpleCookie
+ import ipaddress
+@@ -25,7 +26,7 @@ import time
+ from dataclasses import dataclass, replace
+ from datetime import date, datetime, time as clock_time, timedelta, timezone
+ from pathlib import Path
+-from typing import Any
++from typing import Any, Callable
+ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
+ 
+ import requests as provider_requests
+@@ -1560,6 +1561,57 @@ def rate_limit_appointment_mode(exc: ScheduleRateLimited, task: UsVisaTask) -> s
+ # ---------------------------------------------------------------------------
+ # 微信通知
+ # ---------------------------------------------------------------------------
++_SIDE_EFFECT_EXECUTOR = ThreadPoolExecutor(
++    max_workers=1,
++    thread_name_prefix="usvisa-side-effects",
++)
++_SIDE_EFFECT_FUTURES: set[Future[Any]] = set()
++_SIDE_EFFECT_FUTURES_LOCK = threading.Lock()
++
++
++def submit_background_side_effect(
++    job_name: str,
++    task_id: str,
++    action: Callable[..., Any],
++    *args: Any,
++    **kwargs: Any,
++) -> Future[Any]:
++    """Queue slow notification/state work on one shared background thread."""
++
++    future = _SIDE_EFFECT_EXECUTOR.submit(action, *args, **kwargs)
++    with _SIDE_EFFECT_FUTURES_LOCK:
++        _SIDE_EFFECT_FUTURES.add(future)
++
++    def completed(done: Future[Any]) -> None:
++        with _SIDE_EFFECT_FUTURES_LOCK:
++            _SIDE_EFFECT_FUTURES.discard(done)
++        try:
++            done.result()
++        except Exception as exc:
++            print(json.dumps({
++                "status": "background_side_effect_failed",
++                "job": job_name,
++                "task_id": task_id,
++                "error": f"{type(exc).__name__}: {exc}",
++            }, ensure_ascii=False), flush=True)
++        else:
++            print(json.dumps({
++                "status": "background_side_effect_completed",
++                "job": job_name,
++                "task_id": task_id,
++            }, ensure_ascii=False), flush=True)
++
++    future.add_done_callback(completed)
++    print(json.dumps({
++        "status": "background_side_effect_scheduled",
++        "job": job_name,
++        "task_id": task_id,
++        "worker_count": 1,
++        "booking_path_blocked": False,
++    }, ensure_ascii=False), flush=True)
++    return future
++
++
+ def send_wechat_text(webhook_url: str, content: str, *, event: str, task_id: str) -> bool:
+     """Send one Enterprise WeChat robot message without interrupting task execution."""
+     if not webhook_url:
+@@ -1680,6 +1732,51 @@ def notify_booking_success(task: UsVisaTask, result: dict[str, Any]) -> bool:
+     )
+ 
+ 
++def complete_booking_success_side_effects(
++    task: UsVisaTask,
++    result: dict[str, Any],
++    *,
++    notifications_enabled: bool,
++) -> dict[str, Any]:
++    """Notify and update the server after the website confirms the booking."""
++
++    started = time.monotonic()
++    print(json.dumps({
++        "status": "booking_success_side_effects_started",
++        "task_id": task.task_id,
++        "worker": "usvisa-side-effects",
++        "notification_enabled": notifications_enabled,
++    }, ensure_ascii=False), flush=True)
++    notification_sent = (
++        notify_booking_success(task, result)
++        if notifications_enabled
++        else False
++    )
++    server_update: dict[str, Any] | None = None
++    server_update_error: str | None = None
++    try:
++        server_update = update_booking_success(task)
++    except Exception as exc:
++        server_update_error = f"{type(exc).__name__}: {exc}"
++        print(json.dumps({
++            "status": "server_booking_status_update_background_failed",
++            "task_id": task.task_id,
++            "error": server_update_error,
++        }, ensure_ascii=False), flush=True)
++    output = {
++        "notification_sent": notification_sent,
++        "server_update": server_update,
++        "server_update_error": server_update_error,
++        "elapsed_seconds": round(time.monotonic() - started, 3),
++    }
++    print(json.dumps({
++        "status": "booking_success_side_effects_completed",
++        "task_id": task.task_id,
++        **output,
++    }, ensure_ascii=False, default=str), flush=True)
++    return output
++
++
+ def notify_account_rate_limited(
+     task: UsVisaTask,
+     *,
+@@ -5228,7 +5325,6 @@ def book_task_now(
+             if not appointment_submission_succeeded(submit_result):
+                 raise RuntimeError(f"Appointment API rejected the request: {submit_result}")
+             # 服务器任务状态只在网站明确确认全部申请人预约成功后更新。
+-            server_result = update_booking_success(task)
+             return {
+                 "task_id": task.task_id,
+                 "status": "appointment_success",
+@@ -5241,7 +5337,7 @@ def book_task_now(
+                 "time": entry.get("Time") or entry.get("Name"),
+                 "num": entry.get("Num"),
+                 "session_reused": session_reused,
+-                "server_update": server_result,
++                "post_success_pending": True,
+             }
+         return {
+             "task_id": task.task_id,
+@@ -5370,6 +5466,7 @@ async def scheduler(
+     batch_executed_task_ids: set[str] = set()
+     batch_completed_keys: set[str] = set()
+     batch_error_keys: set[str] = set()
++    successful_booking_task_ids: set[str] = set()
+     batch_number = 0
+     booking_pauses: dict[str, float] = {}
+     group_next_refill_at: dict[str, float] = {
+@@ -5406,6 +5503,13 @@ async def scheduler(
+         }
+         seen_fetched_ids: set[str] = set()
+         for task in fetched_tasks:
++            if task.task_id in successful_booking_task_ids:
++                print(json.dumps({
++                    "status": "task_refill_skipped_locally_booked",
++                    "task_id": task.task_id,
++                    "next_action": "wait_for_background_server_status_update",
++                }, ensure_ascii=False))
++                continue
+             group = execution_group_for_task(task, execution_groups)
+             if group is None or group.key not in requested_keys:
+                 continue
+@@ -5693,11 +5797,22 @@ async def scheduler(
+                     int(LOGIN_FAILURE_PAUSE_SECONDS) if cooldown_item else 0
+                 ),
+             }
++        if (
++            result.get("status") == "appointment_success"
++            and result.get("post_success_pending")
++        ):
++            submit_background_side_effect(
++                "booking_success_notification_and_server_update",
++                task.task_id,
++                complete_booking_success_side_effects,
++                task,
++                dict(result),
++                notifications_enabled=notifications_enabled,
++            )
++            result["post_success_background_scheduled"] = True
+         print(json.dumps(result, ensure_ascii=False, default=str))
+         if notifications_enabled:
+-            if result.get("status") == "appointment_success":
+-                await asyncio.to_thread(notify_booking_success, task, result)
+-            elif result.get("status") == "appointment_rate_limited":
++            if result.get("status") == "appointment_rate_limited":
+                 await asyncio.to_thread(
+                     notify_account_rate_limited,
+                     task,
+@@ -6041,6 +6156,13 @@ async def scheduler(
+ 
+             routed_tasks: list[UsVisaTask] = []
+             for task in fetched_tasks:
++                if task.task_id in successful_booking_task_ids:
++                    print(json.dumps({
++                        "status": "task_fetch_skipped_locally_booked",
++                        "task_id": task.task_id,
++                        "next_action": "wait_for_background_server_status_update",
++                    }, ensure_ascii=False))
++                    continue
+                 group = execution_group_for_task(task, execution_groups)
+                 if group is None:
+                     print(json.dumps({
+@@ -6565,6 +6687,8 @@ async def scheduler(
+             query_task_item = task_for_slot(slot, task_by_key)
+             if query_task_item is None:
+                 continue
++            if query_task_item.task_id in successful_booking_task_ids:
++                continue
+             if query_task_item.task_id in booked_task_ids:
+                 continue
+ 
+@@ -7129,7 +7253,9 @@ async def scheduler(
+                         print(json.dumps(result, ensure_ascii=False))
+                         return candidate, result
+                     if notifications_enabled:
+-                        await asyncio.to_thread(
++                        submit_background_side_effect(
++                            "matching_notification",
++                            candidate.task_id,
+                             notify_matching_task,
+                             query_task_item,
+                             candidate,
+@@ -7175,6 +7301,7 @@ async def scheduler(
+                 for candidate, booking_result in booking_outcomes:
+                     if booking_result.get("status") != "appointment_success":
+                         continue
++                    successful_booking_task_ids.add(candidate.task_id)
+                     removed_count = remove_task_from_collection(
+                         batch_tasks, candidate.task_id
+                     )

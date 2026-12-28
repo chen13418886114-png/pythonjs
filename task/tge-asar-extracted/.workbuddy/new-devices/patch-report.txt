@@ -1,0 +1,229 @@
+修正 55 条既有条目:
+  id=1934  Xiaomi 16 Ultra        -> Xiaomi 17              | 25113PN0EC   1220*2656              444x966
+  id=1935  Xiaomi 16 Pro          -> Xiaomi 17 Pro          | 25098PN5AC   1220*2656              444x966
+  id=1936  Xiaomi 16              -> Xiaomi 17 Pro Max      | 2509FPN0BC   1200*2608              436x948
+  id=1937  Xiaomi MIX Fold 5      -> Xiaomi MIX Fold 1      | M2011J18C    1080*2520              393x916
+  id=1938  Xiaomi MIX Flip 2      -> Xiaomi MIX Flip 2      | 2505APX7BC   1224*2912              408x971
+  id=1939  Xiaomi 15 Pro          -> Xiaomi 15 Pro          | 2410DPN6CC   1440*3200              480x1067
+  id=1940  Xiaomi 15              -> Xiaomi 15              | 24129PN74C   1200*2670              436x971
+  id=1941  Xiaomi 14 Ultra        -> Xiaomi 14 Ultra        | 24031PN0DC   1440*3200              480x1067
+  id=1942  Xiaomi 14 Pro          -> Xiaomi 14 Pro          | 23116PN5BC   1440*3200              480x1067
+  id=1943  Xiaomi 14              -> Xiaomi 14              | 23127PN0CC   1200*2670              436x971
+  id=1944  Redmi K90 Pro          -> Redmi K90 Pro Max      | 25102RKBEC   1200*2608              436x948
+  id=1945  Redmi K90              -> Redmi K90              | 2510DRK44C   1156*2510              420x913
+  id=1946  Redmi Note 15 Pro+     -> Redmi Note 15 Pro+     | 2510ERA8BC   1220*2712              444x986
+  id=1947  Redmi Note 15 Pro      -> Redmi Note 15 Pro      | 25080RABDC   1220*2712              444x986
+  id=1948  Redmi K80 Pro          -> Redmi K80 Pro          | 24122RKC7C   1440*3200              480x1067
+  id=1949  Redmi K80              -> Redmi K80              | 24117RK2CC   1440*3200              480x1067
+  id=1950  Redmi Note 14 Pro+     -> Redmi Note 14 Pro+     | 24115RA8EC   1220*2712              444x986
+  id=1951  Redmi Note 14 Pro      -> Redmi Note 14 Pro      | 24090RA29C   1220*2712              444x986
+  id=1952  OPPO Find X9 Pro       -> OPPO Find X9 Pro       | PLG110       1264*2780              460x1011
+  id=1953  OPPO Find X9           -> OPPO Find X9           | PLJ110       1256*2760              457x1004
+  id=1954  OPPO Reno 13 Pro       -> OPPO Reno13 Pro        | PKK110       1256*2760              457x1004
+  id=1955  OPPO Reno 13           -> OPPO Reno13            | PKM110       1256*2760              457x1004
+  id=1956  OPPO A5 Pro            -> OPPO Find X8 Ultra     | PKJ110       1440*3168              480x1056
+  id=1957  OPPO Find X8 Pro       -> OPPO Find X8 Pro       | PKC110       1440*3168              480x1056
+  id=1958  OPPO Find X8           -> OPPO Find X8           | PKB110       1256*2760              457x1004
+  id=1959  vivo X300 Pro          -> vivo X300 Pro          | V2502A       1260*2800              420x933
+  id=1960  vivo X300              -> vivo X300              | V2509A       1216*2640              442x960
+  id=1961  vivo S21 Pro           -> vivo S20 Pro           | V2430A       1260*2800              420x933
+  id=1962  vivo S21               -> vivo S20               | V2429A       1260*2800              420x933
+  id=1963  vivo X200 Pro          -> vivo X200 Pro          | V2405A       1260*2800              420x933
+  id=1964  vivo X200              -> vivo X200              | V2415A       1260*2800              420x933
+  id=1965  OnePlus 13T            -> OnePlus 13T            | PKX110       1216*2640              442x960
+  id=1966  OnePlus Ace 5 Pro      -> OnePlus Ace 5 Pro      | PKR110       1264*2780              460x1011
+  id=1967  OnePlus Nord 5         -> OnePlus Nord 5         | CPH2707      1272*2772              463x1008
+  id=1968  OnePlus 13             -> OnePlus 13             | PJZ110       1440*3168              480x1056
+  id=1969  OnePlus 12             -> OnePlus 12             | PJD110       1440*3168              480x1056
+  id=1970  realme GT 7 Pro        -> realme GT 7 Pro        | RMX5011      1264*2780              460x1011
+  id=1971  realme 14 Pro+         -> realme GT 6            | RMX3851      1264*2780              460x1011
+  id=1972  realme 14 Pro          -> realme GT 6T           | RMX3853      1264*2780              460x1011
+  id=1973  realme GT 5 Pro        -> realme GT 5 Pro        | RMX3888      1264*2780              460x1011
+  id=1974  realme GT 5            -> realme GT 5            | RMX3820      1240*2772              451x1008
+  id=1975  POCO F7 Pro            -> POCO F7 Pro            | 24117RK2CG   1440*3200              480x1067
+  id=1976  POCO F7                -> POCO F7                | 25053PC47G   1280*2772              465x1008
+  id=1977  POCO X7 Pro            -> POCO X7 Pro            | 2412DPC0AG   1220*2712              444x986
+  id=1978  POCO X7                -> POCO X7                | 24095PCADG   1220*2712              444x986
+  id=1979  iQOO 14                -> iQOO 15                | V2505A       1440*3168              480x1056
+  id=1980  iQOO 14 Pro            -> iQOO 15 Ultra          | V2546A       1440*3168              480x1056
+  id=1981  iQOO Neo 10 Pro        -> iQOO Neo10 Pro         | V2426A       1260*2800              420x933
+  id=1982  iQOO 13                -> iQOO 13                | V2408A       1440*3168              480x1056
+  id=1983  iQOO 12                -> iQOO 12                | V2307A       1440*3200              480x1067
+  id=1984  Google Pixel 10 Pro    -> Google Pixel 10 Pro    | GC848        1280*2856              488x1088
+  id=1985  Google Pixel 10        -> Google Pixel 10        | GC548        1080*2424              411x923
+  id=1986  Google Pixel 10a       -> Google Pixel 10a       | GA448        1080*2424              411x923
+  id=1987  Google Pixel 9 Pro     -> Google Pixel 9 Pro     | GC6VR        1280*2856              488x1088
+  id=1988  Google Pixel 9         -> Google Pixel 9         | GC448        1080*2424              411x923
+
+新增 135 条机型 (id 1989..2123):
+  id=1989  Xiaomi 11              M2011K2C       1440*3200    480x1067
+  id=1990  Xiaomi 11 Pro          M2102K1AC      1440*3200    480x1067
+  id=1991  Xiaomi 11 Ultra        M2102K1C       1440*3200    480x1067
+  id=1992  Xiaomi 12              2201123C       1080*2400    393x873
+  id=1993  Xiaomi 12 Pro          2201122C       1440*3200    480x1067
+  id=1994  Xiaomi 12X             2112123AC      1080*2400    393x873
+  id=1995  Xiaomi 12S             2206123SC      1080*2400    393x873
+  id=1996  Xiaomi 12S Pro         2206122SC      1440*3200    480x1067
+  id=1997  Xiaomi 12S Ultra       2203121C       1440*3200    480x1067
+  id=1998  Xiaomi 13              2211133C       1080*2400    393x873
+  id=1999  Xiaomi 13 Pro          2210132C       1440*3200    480x1067
+  id=2000  Xiaomi 13 Ultra        2304FPN6DC     1440*3200    480x1067
+  id=2001  Xiaomi 14 Civi         24053PY09I     1236*2750    412x917
+  id=2002  Xiaomi 15 Ultra        25019PNF3C     1440*3200    480x1067
+  id=2003  Xiaomi MIX 4           2106118C       1080*2400    393x873
+  id=2004  Xiaomi MIX Fold 2      22061218C      1080*2520    393x916
+  id=2005  Xiaomi MIX Fold 3      2308CPXD0C     1080*2520    393x916
+  id=2006  Xiaomi MIX Fold 4      24072PX77C     1080*2520    393x916
+  id=2007  Xiaomi MIX Flip        2405CPX3DC     1224*2912    408x971
+  id=2008  Redmi K40              M2012K11AC     1080*2400    393x873
+  id=2009  Redmi K40 Pro          M2012K11C      1080*2400    393x873
+  id=2010  Redmi K40S             22021211RC     1080*2400    393x873
+  id=2011  Redmi K50              22041211AC     1440*3200    480x1067
+  id=2012  Redmi K50 Pro          22011211C      1440*3200    480x1067
+  id=2013  Redmi K50 至尊版          22081212C      1220*2712    444x986
+  id=2014  Redmi K60              23013RK75C     1440*3200    480x1067
+  id=2015  Redmi K60 Pro          22127RK46C     1440*3200    480x1067
+  id=2016  Redmi K60E             22122RK93C     1220*2712    444x986
+  id=2017  Redmi K60 至尊版          23078RKD5C     1220*2712    444x986
+  id=2018  Redmi K70              23113RKC6C     1220*2712    444x986
+  id=2019  Redmi K70 Pro          23117RK66C     1440*3200    480x1067
+  id=2020  Redmi K70E             2311DRK48C     1220*2712    444x986
+  id=2021  Redmi K70 至尊版          2407FRK8EC     1220*2712    444x986
+  id=2022  Redmi K80 至尊版          25060RK16C     1280*2772    465x1008
+  id=2023  Redmi Note 13 Pro      2312DRA50C     1220*2712    444x986
+  id=2024  Redmi Note 14 5G       24094RAD4C     1220*2712    444x986
+  id=2025  REDMI Note 15          25098RA98C     1220*2712    444x986
+  id=2026  Redmi Turbo 3          24069RA21C     1220*2712    444x986
+  id=2027  REDMI Turbo 4          24129RT7CC     1220*2712    444x986
+  id=2028  REDMI Turbo 4 Pro      25053RT47C     1280*2772    465x1008
+  id=2029  POCO F5                23049PCD8G     1080*2400    393x873
+  id=2030  POCO F5 Pro            23013PC75G     1440*3200    480x1067
+  id=2031  POCO F6                24069PC21G     1220*2712    444x986
+  id=2032  POCO F6 Pro            23113RKC6G     1440*3200    480x1067
+  id=2033  POCO F8 Pro            2510DPC44G     1156*2510    420x913
+  id=2034  POCO F8 Ultra          25102PCBEG     1200*2608    436x948
+  id=2035  POCO X6 5G             23122PCD1G     1220*2712    444x986
+  id=2036  POCO X6 Pro 5G         2311DRK48G     1220*2712    444x986
+  id=2037  vivo X80               V2183A         1080*2400    393x873
+  id=2038  vivo X80 Pro           V2185A         1440*3200    480x1067
+  id=2039  vivo X90               V2241A         1260*2800    420x933
+  id=2040  vivo X90 Pro           V2242A         1260*2800    420x933
+  id=2041  vivo X90 Pro+          V2227A         1440*3200    480x1067
+  id=2042  vivo X100              V2309A         1260*2800    420x933
+  id=2043  vivo X100 Pro          V2324A         1260*2800    420x933
+  id=2044  vivo X100 Ultra        V2366GA        1440*3200    480x1067
+  id=2045  vivo X200 Pro mini     V2419A         1216*2640    442x960
+  id=2046  vivo X200 Ultra        V2454A         1440*3168    480x1056
+  id=2047  vivo S18               V2323A         1260*2800    420x933
+  id=2048  vivo S19               V2364A         1260*2800    420x933
+  id=2049  vivo X Fold3           V2303A         1172*2748    391x916
+  id=2050  vivo X Fold5           V2436A         1172*2748    391x916
+  id=2051  iQOO 10                V2217A         1080*2400    393x873
+  id=2052  iQOO 11                V2243A         1440*3200    480x1067
+  id=2053  iQOO Neo8              V2301A         1260*2800    420x933
+  id=2054  iQOO Neo9              V2338A         1260*2800    420x933
+  id=2055  iQOO Neo10             V2425A         1260*2800    420x933
+  id=2056  iQOO Neo11             V2520A         1260*2800    420x933
+  id=2057  OPPO Find X3           PEDM00         1440*3216    480x1072
+  id=2058  OPPO Find X3 Pro       PEEM00         1440*3216    480x1072
+  id=2059  OPPO Find X5           PFFM10         1080*2400    393x873
+  id=2060  OPPO Find X5 Pro       PFEM10         1440*3216    480x1072
+  id=2061  OPPO Find X6           PGFM10         1240*2772    451x1008
+  id=2062  OPPO Find X6 Pro       PGEM10         1440*3168    480x1056
+  id=2063  OPPO Find X7           PHZ110         1264*2780    460x1011
+  id=2064  OPPO Find X7 Ultra     PHY110         1440*3168    480x1056
+  id=2065  OPPO Find X8s          PKT110         1216*2640    442x960
+  id=2066  OPPO Find N3           PHN110         1116*2480    319x709
+  id=2067  OPPO Find N5           PKH110         1140*2616    326x747
+  id=2068  OPPO Reno10            PHW110         1080*2412    393x877
+  id=2069  OPPO Reno11            PJH110         1080*2412    393x877
+  id=2070  OPPO Reno12            PJV110         1080*2412    393x877
+  id=2071  OPPO Reno14            PLA110         1256*2760    457x1004
+  id=2072  OnePlus 10 Pro         NE2210         1440*3216    480x1072
+  id=2073  OnePlus 11             PHB110         1440*3216    480x1072
+  id=2074  OnePlus 15             PLK110         1272*2772    463x1008
+  id=2075  OnePlus Ace 2          PHK110         1240*2772    451x1008
+  id=2076  OnePlus Ace 3          PJE110         1240*2772    451x1008
+  id=2077  OnePlus Ace 3 Pro      PJX110         1264*2780    460x1011
+  id=2078  OnePlus Ace 5          PKG110         1264*2780    460x1011
+  id=2079  OnePlus Nord 4         CPH2661        1240*2772    451x1008
+  id=2080  realme GT 2 Pro        RMX3301        1440*3216    480x1072
+  id=2081  realme GT 3            RMX3709        1240*2772    451x1008
+  id=2082  Honor Magic4 Pro       LGE-AN10       1312*2848    375x814
+  id=2083  Honor Magic5 Pro       PGT-AN10       1312*2848    375x814
+  id=2084  Honor Magic6 Pro       BVL-AN16       1280*2800    366x800
+  id=2085  Honor Magic7 Pro       PTP-AN10       1280*2800    366x800
+  id=2086  Honor Magic8           BKQ-AN00       1256*2760    359x789
+  id=2087  Honor Magic8 Pro       BKQ-AN10       1256*2808    359x802
+  id=2088  Honor Magic V3         FCP-AN10       1064*2376    304x679
+  id=2089  Honor 100              MAA-AN00       1224*2700    350x771
+  id=2090  Honor 200 Pro          ELP-AN00       1224*2700    350x771
+  id=2091  Honor 300 Ultra        AMP-AN10       1224*2700    350x771
+  id=2092  HUAWEI Mate 50 Pro     DCO-AL00       1212*2616    346x747
+  id=2093  HUAWEI Mate 60 Pro     ALN-AL00       1260*2720    360x777
+  id=2094  HUAWEI Mate 70 Pro     PLR-AL00       1316*2832    376x809
+  id=2095  HUAWEI P60 Pro         MNA-AL00       1220*2700    349x771
+  id=2096  HUAWEI Pura 70 Ultra   HBP-AL00       1260*2844    360x813
+  id=2097  HUAWEI Pura 80 Pro     LMR-AL00       1276*2848    365x814
+  id=2098  HUAWEI nova 12         BLK-AL00       1080*2412    360x804
+  id=2099  HUAWEI Mate X5         ALT-AL10       1080*2504    309x715
+  id=2100  Samsung Galaxy S23     SM-S911B       1080*2340    360x780
+  id=2101  Samsung Galaxy S23+    SM-S916B       1080*2340    360x780
+  id=2102  Samsung Galaxy S23 Ultra SM-S918B       1440*3088    384x824
+  id=2103  Samsung Galaxy S26     SM-S942B       1080*2340    360x780
+  id=2104  Samsung Galaxy S26+    SM-S947B       1440*3120    411x891
+  id=2105  Samsung Galaxy S26 Ultra SM-S948B       1440*3120    411x891
+  id=2106  Samsung Galaxy Z Fold5 SM-F946B       1812*2176    604x725
+  id=2107  Samsung Galaxy Z Flip5 SM-F731B       1080*2640    360x880
+  id=2108  Samsung Galaxy A54     SM-A546B       1080*2340    360x780
+  id=2109  Samsung Galaxy A55     SM-A556B       1080*2340    360x780
+  id=2110  Google Pixel 8         GKWS6          1080*2400    411x914
+  id=2111  Google Pixel 8 Pro     GC3VE          1344*2992    384x855
+  id=2112  Google Pixel 8a        G6GPR          1080*2400    411x914
+  id=2113  Google Pixel 9a        GTF7P          1080*2424    411x923
+  id=2114  Asus ROG Phone 7       ASUS_AI2205_C  1080*2448    360x816
+  id=2115  Asus ROG Phone 8 Pro   ASUS_AI2401_D  1080*2400    360x800
+  id=2116  Asus ROG Phone 9       ASUSAI2501A    1080*2400    360x800
+  id=2117  Asus Zenfone 10        ASUS_AI2302    1080*2400    360x800
+  id=2118  nubia Z60 Ultra        NX721J         1116*2480    319x709
+  id=2119  nubia Z70 Ultra        NX733J         1216*2688    347x768
+  id=2120  RedMagic 9 Pro         NX769J         1116*2480    319x709
+  id=2121  RedMagic 10 Pro        NX789J         1216*2688    347x768
+  id=2122  Meizu 20               M381Q          1080*2400    360x800
+  id=2123  Meizu 21               M461Q          1080*2340    360x780
+
+新增按品牌:
+  Xiaomi           19
+  Redmi            18
+  OPPO             15
+  vivo             14
+  Honor            10
+  Samsung          10
+  POCO             8
+  OnePlus          8
+  HUAWEI           8
+  iQOO             6
+  Google           4
+  Asus             4
+  REDMI            3
+  realme           2
+  nubia            2
+  RedMagic         2
+  Meizu            2
+
+文件条目总数: 1992 -> 2127
+
+补充（报告生成后追加）:
+  - 上二行的 1989 为脚本计数笔误，正确为 1992 -> 2127
+  - id 2025 / 2027 / 2028 的名称已由 REDMI* 归一为 Redmi*（库内既有 132 条均为 Redmi，
+    且 ua-data.ts 的 BRAND_CANONICAL 只认 Redmi）
+  - 文件换行符已修回 LF-only（原文件如此；json 重写曾误写成 CRLF）
+
+追加（用户「不要华为，然后其他可以处理一下」后）:
+  - 下方列出的 8 条 HUAWEI* 已按要求全部删除（Mate 50 Pro / Mate 60 Pro / Mate 70 Pro /
+    P60 Pro / Pura 70 Ultra / Pura 80 Pro / nova 12 / Mate X5）
+  - 删除后曾按 id=index 重排，**破坏了 id↔机型映射**（原文件 id 不等于下标，iOS 的
+    100/101/102 插在数组索引 1..3）。已按正确公式还原并通过指纹校验（1937 条 id 一致、0 漂移）
+  - 最终条数: 1992原始 - 8华为 + 135新增 = **2119**（Android 2087 + iOS 32）
+    新增 id 127 个: 1989..2091 + 2100..2123
+  - 下方「新增 135 条机型」清单中 id 2092..2099 的 8 条华为已不存在，其余 id 不变

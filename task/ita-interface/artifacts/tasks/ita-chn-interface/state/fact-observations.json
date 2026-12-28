@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "taskId": "ita-chn-interface",
+  "generatedAt": "",
+  "facts": {
+    "effectiveProbes": [],
+    "ineffectiveProbes": [],
+    "pivotReasons": [],
+    "acceptanceSymptoms": [],
+    "evidenceKeywords": [],
+    "keyEvidenceChain": [],
+    "boundaryConclusions": []
+  },
+  "observations": []
+}

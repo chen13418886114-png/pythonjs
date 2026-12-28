@@ -1,0 +1,14 @@
+{
+  "task_id": "server_1898",
+  "email": "lin13418886127@163.com",
+  "center": "BEIJING",
+  "visa_type": "Tourism",
+  "category": "CATEGORY_NORMAL",
+  "appointment_date": "2026-12-11",
+  "appointment_time": "07:40-07:50",
+  "proxy": "http://218.93.165.36:37565",
+  "order_no": "",
+  "amount": "111",
+  "qr_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1898\\payment_qr_20261206_192037.png",
+  "payment_state_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1898\\payment_state_20261206_192037.json"
+}

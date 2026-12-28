@@ -1,0 +1,14 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.web.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+PASS .workbuddy/scripts/import-row-logic.probe.test.ts (22.337 s)
+  import per-row logic (A1/A2/B1/B3)
+    √ mobile device pool respects platformVersion (21782 ms)
+    √ platform version map is the single source and matches the dropdown (6 ms)
+    √ B1: UA 反推机型能命中库里的同一台 (94 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        22.731 s, estimated 24 s
+Ran all test suites.

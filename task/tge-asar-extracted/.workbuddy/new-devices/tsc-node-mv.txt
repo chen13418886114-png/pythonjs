@@ -1,0 +1,8 @@
+src/main/server/ua-data.ts(11,3): error TS6133: 'matchModelRange' is declared but its value is never read.
+src/main/server/ua-data.ts(13,3): error TS2724: '"../../shared/mobile-version"' has no exported member named 'isAndroidVersionSupported'. Did you mean 'isMobileVersionSupported'?
+src/main/server/ua-data.ts(14,3): error TS2305: Module '"../../shared/mobile-version"' has no exported member 'canEmitAndroidVersionAtLeast'.
+src/main/server/ua-data.ts(23,3): error TS2323: Cannot redeclare exported variable 'isAndroidVersionSupported'.
+src/main/server/ua-data.ts(24,3): error TS2323: Cannot redeclare exported variable 'canEmitAndroidVersionAtLeast'.
+src/main/server/ua-data.ts(402,17): error TS2323: Cannot redeclare exported variable 'isAndroidVersionSupported'.
+src/main/server/ua-data.ts(413,17): error TS2323: Cannot redeclare exported variable 'canEmitAndroidVersionAtLeast'.
+src/shared/mobile-version.ts(1030,12): error TS2552: Cannot find name 'isAndroidVersionSupported'. Did you mean 'isMobileVersionSupported'?

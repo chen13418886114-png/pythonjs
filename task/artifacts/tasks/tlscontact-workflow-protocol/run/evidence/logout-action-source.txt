@@ -1,0 +1,6 @@
+Observed source mapping
+URL: https://app.visas-nl.tlscontact.com/pre-appointment-static/_next/static/chunks/2120zl5f00hp0.js
+Server action ID: 005980ecd24813799756fbd81db13874d0b0173073
+Exported action name: logout
+Caller component: AutoLogout
+Observed behavior: AutoLogout invokes logout() from a mount-time effect.

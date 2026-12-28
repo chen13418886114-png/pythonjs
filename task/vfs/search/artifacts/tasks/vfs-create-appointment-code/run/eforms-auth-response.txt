@@ -1,0 +1,23 @@
+HTTP/1.1 403 Forbidden
+Date: Thu, 03 Dec 2026 00:17:59 GMT
+Content-Type: application/json
+Content-Length: 43
+Connection: keep-alive
+Cache-Control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+Expires: Thu, 01 Jan 1970 00:00:01 GMT
+Referrer-Policy: strict-origin-when-cross-origin
+X-Frame-Options: SAMEORIGIN
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+set-cookie: __cf_bm=JYcxEcvAq2HGSoqX.f9qAWwjwy7ZdX6IMqoFU_fYxfE-1796257079.1532304-1.0.1.1-EYLB4sAVnZyb4sV71AWpoBdiguaGHXKpDn.4j72LogzCIzUDryKBz25HQ2HE4v3Hp96Wpyd3eDBGiSYxPNxD0Y0tHjMLm1H02QTNGHvXATN8h_7G5Oy080EPQnut8bb0; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=vfsglobal.com; Expires=Thu, 03 Dec 2026 00:47:59 GMT
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=2pdasaAg4jWiL8PnHrRxZNBL8C%2BQuEkjz57lB0VOz2atM7PVNP8szagdTiQKuOrMtSPuxJkgPex5jmOkSLZx5pyNRfZ3KnSFqgqRgR6t5YPuINiFlRBgHETLe5eE8%2BbrESTC3mdI"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}
+Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(),
+Server: cloudflare
+CF-RAY: a63e6438bd31e66c-LAX
+alt-svc: h3=":443"; ma=86400
+
+{
+  "code": "403201",
+  "description": ""
+}

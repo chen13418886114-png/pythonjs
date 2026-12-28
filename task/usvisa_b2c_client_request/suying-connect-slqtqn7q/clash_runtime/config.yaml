@@ -1,0 +1,773 @@
+mixed-port: 65281
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:65282
+secret: 8a663c752c6141ca9e850c9b46848ef4
+cfw-latency-url: http://cp.cloudflare.com/generate_204
+cfw-latency-timeout: 3000
+cfw-latency-type: 1
+cfw-conn-break-strategy: true
+url-rewrite:
+- ^https?:\/\/(www.)?(g|google)\.cn https://www.google.com 302
+- ^https?:\/\/(ditu|maps).google\.cn https://maps.google.com 302
+clash-for-android:
+  append-system-dns: false
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver-policy:
+    '*.tw': 1.1.1.1
+    testflight.apple.com: 8.8.8.8
+    '*.tmall.com': 223.5.5.5
+    '*.taobao.com': 223.5.5.5
+    '*.alicdn.com': 223.5.5.5
+    '*.aliyun.com': 223.5.5.5
+    '*.alipay.com': 223.5.5.5
+    '*.alibaba.com': 223.5.5.5
+    '*.alimama.com': 223.5.5.5
+    '*.qq.com': 114.114.114.114
+    '*.tencent.com': 114.114.114.114
+    '*.weixin.com': 114.114.114.114
+    '*.qpic.cn': 114.114.114.114
+    '*.jd.com': 114.114.114.114
+    '*.bilibili.com': 114.114.114.114
+    hdslb.com: 114.114.114.114
+    '*.163.com': 119.29.29.29
+    '*.126.com': 119.29.29.29
+    '*.126.net': 114.114.114.114
+    '*.127.net': 114.114.114.114
+    '*.netease.com': 114.114.114.114
+    '*.10010.com': 114.114.114.114
+    '*.unicompayment.com': 114.114.114.114
+    '*.ximalaya.com': 114.114.114.114
+    '*.baidu.com': 114.114.114.114
+    '*.bdstatic.com': 114.114.114.114
+  nameserver:
+  - 119.29.29.29
+  - 223.5.5.5
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  - 114.114.114.114
+  - 156.154.70.1
+  - 1.0.0.1
+  - 8.8.4.4
+  proxy-server-nameserver:
+  - https://query.nmsls.pub/dns-query
+  - tls://query.nmsls.pub:8453
+  fallback:
+  - 208.67.222.222:5353
+  - 208.67.220.220:5353
+  - 208.67.222.220:5353
+  - 208.67.220.222:5353
+  - https://1.1.1.1/dns-query
+  - https://1.1.1.2/dns-query
+  - https://1.1.1.3/dns-query
+  - https://1.0.0.1/dns-query
+  - https://1.0.0.2/dns-query
+  - https://1.0.0.3/dns-query
+  - https://45.11.45.11/dns-query
+  - https://146.112.41.2/dns-query
+  - https://162.159.36.1/dns-query
+  - https://162.159.46.1/dns-query
+  - https://9.9.9.11:5053/dns-query
+  - https://101.6.6.6:8443/dns-query
+  - https://208.67.222.222/dns-query
+  - https://208.67.220.220/dns-query
+  - https://185.222.222.222/dns-query
+  - https://101.101.101.101/dns-query
+  - https://149.112.112.11:5053/dns-query
+  fallback-filter:
+    geoip: false
+    geoip-code: CN
+    ipcidr:
+    - 240.0.0.0/4
+proxies:
+- name: 回家页：https://suying77.net
+  type: vmess
+  server: s686coo.cdn.node.a.novastd.net
+  port: 13096
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: jp
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3307|台湾|x1.0
+  type: vmess
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13307
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: tw
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3309|台湾|x2.0
+  type: vmess
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13309
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: tw
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3310|台湾|x1.0
+  type: vmess
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13310
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: tw
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3311|台湾|x2.0
+  type: vmess
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13311
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: tw
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3313|台湾|x1.0
+  type: vmess
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13313
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: tw
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3361|新加坡|x1.5
+  type: vmess
+  server: vvs1.cdn.node.a.novastd.net
+  port: 13361
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: sg
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3362|新加坡|x1.5
+  type: vmess
+  server: vvs1.cdn.node.a.novastd.net
+  port: 13362
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: sg
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3607|日本|x1.5
+  type: vmess
+  server: asjpc6.cdn.node.a.novastd.net
+  port: 13607
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: jp
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3666|香港|x1.5
+  type: vmess
+  server: tata12.cdn.node.a.novastd.net
+  port: 13666
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3667|香港|x2.0
+  type: vmess
+  server: syhkv2.cdn.node.a.novastd.net
+  port: 13667
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3669|香港|x2.0
+  type: vmess
+  server: syhkv2.cdn.node.a.novastd.net
+  port: 13669
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3670|香港|x1.5
+  type: vmess
+  server: qasz123.cdn.node.a.novastd.net
+  port: 13670
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /2294-44e2-a528-d9fb1adaa35f.v4..live01.m3u8
+  skip-cert-verify: false
+- name: V4-3684|香港|x1.5
+  type: vmess
+  server: was6931.cdn.node.a.novastd.net
+  port: 13684
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /4900-495a-aa20-da0626e0e87d.v2..live03.m3u8
+  skip-cert-verify: false
+- name: V4-3740|日本GPT|x1.5
+  type: vmess
+  server: syrbp.cdn.node.a.novastd.net
+  port: 13740
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: jp
+  network: ws
+  ws-opts:
+    path: /6d22-4232-9e87-9670c18b4a60.v1..live04.m3u8
+  skip-cert-verify: false
+- name: V4-3741|日本GPT|x1.5
+  type: vmess
+  server: syrbp.cdn.node.a.novastd.net
+  port: 13741
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: jp
+  network: ws
+  ws-opts:
+    path: /6d22-4232-9e87-9670c18b4a60.v1..live04.m3u8
+  skip-cert-verify: false
+- name: V4-3742|日本GPT|x1.5
+  type: vmess
+  server: sskangf.cdn.node.a.novastd.net
+  port: 13742
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: jp
+  network: ws
+  ws-opts:
+    path: /6d22-4232-9e87-9670c18b4a60.v1..live04.m3u8
+  skip-cert-verify: false
+- name: V4-3743|日本GPT|x1.0
+  type: vmess
+  server: sskangf.cdn.node.a.novastd.net
+  port: 13743
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: jp
+  network: ws
+  ws-opts:
+    path: /6d22-4232-9e87-9670c18b4a60.v1..live04.m3u8
+  skip-cert-verify: false
+- name: V4-3772|香港|x1.0
+  type: vmess
+  server: cd69.cdn.node.a.novastd.net
+  port: 13772
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /6d22-4232-9e87-9670c18b4a60.v1..live04.m3u8
+  skip-cert-verify: false
+- name: V4-3775|香港|x1.5
+  type: vmess
+  server: was6931.cdn.node.a.novastd.net
+  port: 13775
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /6d22-4232-9e87-9670c18b4a60.v1..live04.m3u8
+  skip-cert-verify: false
+- name: 查看公告-请使用官网软件
+  type: vmess
+  server: lld9k6.cseplea.xyz
+  port: 13882
+  uuid: 6790476f-1c31-3a32-b8f4-96dc7cf08d49
+  alterId: 0
+  cipher: auto
+  udp: true
+  tags: hk
+  network: ws
+  ws-opts:
+    path: /6d22-4232-9e87-9670c18b4a60.v1..live04.m3u8
+  skip-cert-verify: false
+- name: '回家页:https://suying77.net '
+  type: ssr
+  server: asjpc6.cdn.node.a.novastd.net
+  port: 13087
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: jp
+- name: 'V4-3299|台湾|x1.0 '
+  type: ssr
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13299
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: tw
+- name: 'V4-3301|台湾|x1.0 '
+  type: ssr
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13301
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: tw
+- name: 'V4-3302|台湾|x1.0 '
+  type: ssr
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13302
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: tw
+- name: 'V4-3303|台湾|x1.0 '
+  type: ssr
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13303
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: tw
+- name: 'V4-3305|台湾|x1.0 '
+  type: ssr
+  server: mjk6.cdn.node.a.novastd.net
+  port: 13305
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: tw
+- name: 'V4-3351|新加坡|x1.5 '
+  type: ssr
+  server: vvs1.cdn.node.a.novastd.net
+  port: 13351
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: sg
+- name: 'V4-3352|新加坡|x1.5 '
+  type: ssr
+  server: vvs1.cdn.node.a.novastd.net
+  port: 13352
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: sg
+- name: 'V4-3615|日本|x1.5 '
+  type: ssr
+  server: s686coo.cdn.node.a.novastd.net
+  port: 13615
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: jp
+- name: 'V4-3640|香港|x1.5 '
+  type: ssr
+  server: tata12.cdn.node.a.novastd.net
+  port: 13640
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+- name: 'V4-3641|香港|x2.0 '
+  type: ssr
+  server: suyhks.cdn.node.a.novastd.net
+  port: 13641
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+- name: 'V4-3643|香港|x2.0 '
+  type: ssr
+  server: suyhks.cdn.node.a.novastd.net
+  port: 13643
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+- name: 'V4-3644|香港|x1.5 '
+  type: ssr
+  server: was6931.cdn.node.a.novastd.net
+  port: 13644
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+- name: 'V4-3680|香港|x1.5 '
+  type: ssr
+  server: qasz123.cdn.node.a.novastd.net
+  port: 13680
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+- name: 'V4-3725|日本GPT|x1.5 '
+  type: ssr
+  server: sskangf.cdn.node.a.novastd.net
+  port: 13725
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: jp
+- name: 'V4-3726|日本GPT|x1.5 '
+  type: ssr
+  server: sskangf.cdn.node.a.novastd.net
+  port: 13726
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: jp
+- name: 'V4-3727|日本GPT|x1.5 '
+  type: ssr
+  server: syrbp.cdn.node.a.novastd.net
+  port: 13727
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: jp
+- name: 'V4-3728|日本GPT|x1.0 '
+  type: ssr
+  server: syrbp.cdn.node.a.novastd.net
+  port: 13728
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: jp
+- name: 'V4-3761|香港|x1.0 '
+  type: ssr
+  server: tata12.cdn.node.a.novastd.net
+  port: 13761
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+- name: 'V4-3764|香港|x1.5 '
+  type: ssr
+  server: qasz123.cdn.node.a.novastd.net
+  port: 13764
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+- name: '查看公告-请使用官网软件 '
+  type: ssr
+  server: whbfgf.cdn.n
+  port: 13881
+  cipher: rc4-md5
+  password: Cskw6d
+  protocol: auth_aes128_md5
+  protocol-param: 741328:Fq6M08V0m6M
+  obfs: tls1.2_ticket_auth
+  obfs-param: b7649741328.cloudfront.com,cloudflare.com,itunes.apple.com,www.icloud.com,ajax.microsoft.com,apps.bdimg.com,www.bing.com
+  udp: true
+  tags: hk
+proxy-groups:
+- name: 速鹰666
+  type: select
+  proxies:
+  - 🇭🇰 HK-自动选择
+  - 🇯🇵 JP-自动选择
+  - 🇸🇬 SG-自动选择
+  - 🇹🇼 TW-自动选择
+  - 故障转移
+  - 回家页：https://suying77.net
+  - V4-3307|台湾|x1.0
+  - V4-3309|台湾|x2.0
+  - V4-3310|台湾|x1.0
+  - V4-3311|台湾|x2.0
+  - V4-3313|台湾|x1.0
+  - V4-3361|新加坡|x1.5
+  - V4-3362|新加坡|x1.5
+  - V4-3607|日本|x1.5
+  - V4-3666|香港|x1.5
+  - V4-3667|香港|x2.0
+  - V4-3669|香港|x2.0
+  - V4-3670|香港|x1.5
+  - V4-3684|香港|x1.5
+  - V4-3740|日本GPT|x1.5
+  - V4-3741|日本GPT|x1.5
+  - V4-3742|日本GPT|x1.5
+  - V4-3743|日本GPT|x1.0
+  - V4-3772|香港|x1.0
+  - V4-3775|香港|x1.5
+  - 查看公告-请使用官网软件
+  - '回家页:https://suying77.net '
+  - 'V4-3299|台湾|x1.0 '
+  - 'V4-3301|台湾|x1.0 '
+  - 'V4-3302|台湾|x1.0 '
+  - 'V4-3303|台湾|x1.0 '
+  - 'V4-3305|台湾|x1.0 '
+  - 'V4-3351|新加坡|x1.5 '
+  - 'V4-3352|新加坡|x1.5 '
+  - 'V4-3615|日本|x1.5 '
+  - 'V4-3640|香港|x1.5 '
+  - 'V4-3641|香港|x2.0 '
+  - 'V4-3643|香港|x2.0 '
+  - 'V4-3644|香港|x1.5 '
+  - 'V4-3680|香港|x1.5 '
+  - 'V4-3725|日本GPT|x1.5 '
+  - 'V4-3726|日本GPT|x1.5 '
+  - 'V4-3727|日本GPT|x1.5 '
+  - 'V4-3728|日本GPT|x1.0 '
+  - 'V4-3761|香港|x1.0 '
+  - 'V4-3764|香港|x1.5 '
+  - '查看公告-请使用官网软件 '
+- name: 🇭🇰 HK-自动选择
+  type: url-test
+  proxies:
+  - V4-3666|香港|x1.5
+  - V4-3667|香港|x2.0
+  - V4-3669|香港|x2.0
+  - V4-3670|香港|x1.5
+  - V4-3684|香港|x1.5
+  - V4-3772|香港|x1.0
+  - V4-3775|香港|x1.5
+  - 查看公告-请使用官网软件
+  - 'V4-3640|香港|x1.5 '
+  - 'V4-3641|香港|x2.0 '
+  - 'V4-3643|香港|x2.0 '
+  - 'V4-3644|香港|x1.5 '
+  - 'V4-3680|香港|x1.5 '
+  - 'V4-3761|香港|x1.0 '
+  - 'V4-3764|香港|x1.5 '
+  - '查看公告-请使用官网软件 '
+  url: https://www.google.com/generate_204
+  interval: 86400
+- name: 🇯🇵 JP-自动选择
+  type: url-test
+  proxies:
+  - 回家页：https://suying77.net
+  - V4-3607|日本|x1.5
+  - V4-3740|日本GPT|x1.5
+  - V4-3741|日本GPT|x1.5
+  - V4-3742|日本GPT|x1.5
+  - V4-3743|日本GPT|x1.0
+  - '回家页:https://suying77.net '
+  - 'V4-3615|日本|x1.5 '
+  - 'V4-3725|日本GPT|x1.5 '
+  - 'V4-3726|日本GPT|x1.5 '
+  - 'V4-3727|日本GPT|x1.5 '
+  - 'V4-3728|日本GPT|x1.0 '
+  url: https://www.google.com/generate_204
+  interval: 86400
+- name: 🇸🇬 SG-自动选择
+  type: url-test
+  proxies:
+  - V4-3361|新加坡|x1.5
+  - V4-3362|新加坡|x1.5
+  - 'V4-3351|新加坡|x1.5 '
+  - 'V4-3352|新加坡|x1.5 '
+  url: https://www.google.com/generate_204
+  interval: 86400
+- name: 🇹🇼 TW-自动选择
+  type: url-test
+  proxies:
+  - V4-3307|台湾|x1.0
+  - V4-3309|台湾|x2.0
+  - V4-3310|台湾|x1.0
+  - V4-3311|台湾|x2.0
+  - V4-3313|台湾|x1.0
+  - 'V4-3299|台湾|x1.0 '
+  - 'V4-3301|台湾|x1.0 '
+  - 'V4-3302|台湾|x1.0 '
+  - 'V4-3303|台湾|x1.0 '
+  - 'V4-3305|台湾|x1.0 '
+  url: https://www.google.com/generate_204
+  interval: 86400
+- name: 故障转移
+  type: fallback
+  proxies:
+  - 回家页：https://suying77.net
+  - V4-3307|台湾|x1.0
+  - V4-3309|台湾|x2.0
+  - V4-3310|台湾|x1.0
+  - V4-3311|台湾|x2.0
+  - V4-3313|台湾|x1.0
+  - V4-3361|新加坡|x1.5
+  - V4-3362|新加坡|x1.5
+  - V4-3607|日本|x1.5
+  - V4-3666|香港|x1.5
+  - V4-3667|香港|x2.0
+  - V4-3669|香港|x2.0
+  - V4-3670|香港|x1.5
+  - V4-3684|香港|x1.5
+  - V4-3740|日本GPT|x1.5
+  - V4-3741|日本GPT|x1.5
+  - V4-3742|日本GPT|x1.5
+  - V4-3743|日本GPT|x1.0
+  - V4-3772|香港|x1.0
+  - V4-3775|香港|x1.5
+  - 查看公告-请使用官网软件
+  - '回家页:https://suying77.net '
+  - 'V4-3299|台湾|x1.0 '
+  - 'V4-3301|台湾|x1.0 '
+  - 'V4-3302|台湾|x1.0 '
+  - 'V4-3303|台湾|x1.0 '
+  - 'V4-3305|台湾|x1.0 '
+  - 'V4-3351|新加坡|x1.5 '
+  - 'V4-3352|新加坡|x1.5 '
+  - 'V4-3615|日本|x1.5 '
+  - 'V4-3640|香港|x1.5 '
+  - 'V4-3641|香港|x2.0 '
+  - 'V4-3643|香港|x2.0 '
+  - 'V4-3644|香港|x1.5 '
+  - 'V4-3680|香港|x1.5 '
+  - 'V4-3725|日本GPT|x1.5 '
+  - 'V4-3726|日本GPT|x1.5 '
+  - 'V4-3727|日本GPT|x1.5 '
+  - 'V4-3728|日本GPT|x1.0 '
+  - 'V4-3761|香港|x1.0 '
+  - 'V4-3764|香港|x1.5 '
+  - '查看公告-请使用官网软件 '
+  url: https://www.google.com/generate_204
+  interval: 7200
+rules:
+- MATCH,速鹰666

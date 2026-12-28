@@ -1,0 +1,12 @@
+[
+  {
+    "label": "商业航班",
+    "value": "CA",
+    "labelKey": "COMMERCIAL_FLIGHT"
+  },
+  {
+    "label": "私人航空/货运航空/其他航空",
+    "value": "PA",
+    "labelKey": "PRIVATE_CARGO_AIRLINE_OTHERS"
+  }
+]

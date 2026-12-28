@@ -1,0 +1,28 @@
+{
+  "status": "captured",
+  "source": "Chrome DevTools MCP",
+  "target": "https://visa.vfsglobal.com/chn/zh/deu/login",
+  "browser": "Chrome 143",
+  "navigator": {
+    "language": "zh-CN",
+    "languages": ["zh-CN", "zh"],
+    "platform": "Win32",
+    "hardwareConcurrency": 16,
+    "deviceMemory": 8,
+    "maxTouchPoints": 0,
+    "cookieEnabled": true,
+    "webdriver": false,
+    "vendor": "Google Inc."
+  },
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "availWidth": 1920,
+    "availHeight": 1032,
+    "colorDepth": 24,
+    "devicePixelRatio": 1
+  },
+  "timezone": "Asia/Shanghai",
+  "commonJsGlobalsPresent": false,
+  "patchScope": ["navigator", "screen", "location", "document", "storage", "crypto", "performance"]
+}

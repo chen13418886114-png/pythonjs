@@ -1,0 +1,101 @@
+{
+  "cooldowns": {
+    "record-nl_1966": {
+      "until": 1798433447.0748894,
+      "reason": "task_failed/business",
+      "at": 1798432847.2030551
+    },
+    "iqfjykxyfa@rambler.ru": {
+      "until": 1798433683.3692696,
+      "reason": "task_failed/unknown",
+      "at": 1798433083.3702662
+    },
+    "record-nl_1967": {
+      "until": 1798433958.9372547,
+      "reason": "task_failed/unknown",
+      "at": 1798433358.9372547
+    },
+    "record-nl_1968": {
+      "until": 1798434079.5748677,
+      "reason": "task_failed/unknown",
+      "at": 1798433479.5760128
+    },
+    "record-nl_1975": {
+      "until": 1798445753.6098156,
+      "reason": "task_failed/unknown",
+      "at": 1798445153.6113157
+    },
+    "record-nl_1970": {
+      "until": 1798445880.9402835,
+      "reason": "task_failed/business",
+      "at": 1798445280.9416928
+    },
+    "record-nl_1963": {
+      "until": 1798445991.7879922,
+      "reason": "task_failed/unknown",
+      "at": 1798445391.7879922
+    },
+    "record-nl_1964": {
+      "until": 1798446301.0457518,
+      "reason": "task_failed/unknown",
+      "at": 1798445701.0457518
+    },
+    "record-nl_1965": {
+      "until": 1798446440.4475944,
+      "reason": "task_failed/unknown",
+      "at": 1798445840.4475944
+    },
+    "record-nl_1971": {
+      "until": 1798446490.4648488,
+      "reason": "task_failed/business",
+      "at": 1798445890.4658787
+    },
+    "record-nl_1972": {
+      "until": 1798446541.2570627,
+      "reason": "task_failed/unknown",
+      "at": 1798445941.2580595
+    },
+    "record-nl_1973": {
+      "until": 1798446648.0888455,
+      "reason": "task_failed/unknown",
+      "at": 1798446048.0888455
+    },
+    "record-nl_1974": {
+      "until": 1798446971.3514507,
+      "reason": "task_failed/unknown",
+      "at": 1798446371.3514507
+    },
+    "kemian87511@163.com": {
+      "until": 1798465445.6142943,
+      "reason": "task_failed/unknown",
+      "at": 1798464845.615307
+    },
+    "kuangsen531@163.com": {
+      "until": 1798465532.6288784,
+      "reason": "task_failed/unknown",
+      "at": 1798464932.6300604
+    },
+    "kuangya6691@163.com": {
+      "until": 1798465611.9934688,
+      "reason": "task_failed/unknown",
+      "at": 1798465011.9944663
+    },
+    "frlnmzcmpb@rambler.ru": {
+      "until": 1798465681.1165,
+      "reason": "task_failed/unknown",
+      "at": 1798465081.1174943
+    },
+    "fudihuai34361@163.com": {
+      "until": 1798465735.7788277,
+      "reason": "task_failed/unknown",
+      "at": 1798465135.7802968
+    },
+    "ierslgcatd@rambler.ru": {
+      "until": 1798465857.2488382,
+      "reason": "task_failed/unknown",
+      "at": 1798465257.2488382
+    }
+  },
+  "booked": {},
+  "reservations": {}
+}

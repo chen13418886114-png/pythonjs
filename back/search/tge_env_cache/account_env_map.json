@@ -1,0 +1,17 @@
+{
+  "updated_at": 1797255107.836701,
+  "accounts": {
+    "798f8102ebef1639b84932a64ea3b433": {
+      "env_id": 20727923,
+      "browser_name": "vfs-798f8102ebef1639b84932a64ea3b433-840a5781",
+      "profile_id": null,
+      "created_at": 1797252811.7043252
+    },
+    "5cb788ee63f1ee58dfd72f710925c176": {
+      "env_id": 20728360,
+      "browser_name": "vfs-5cb788ee63f1ee58dfd72f710925c176-38914de3",
+      "profile_id": null,
+      "created_at": 1797255107.8357022
+    }
+  }
+}

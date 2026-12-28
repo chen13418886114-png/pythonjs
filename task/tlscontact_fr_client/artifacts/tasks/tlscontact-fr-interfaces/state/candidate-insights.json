@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "taskId": "tlscontact-fr-interfaces",
+  "generatedAt": "2026-12-05T12:58:04.835Z",
+  "insights": [
+    {
+      "id": "INSIGHT-001",
+      "discoveredAt": "2026-12-05T12:58:04.834Z",
+      "text": "输入边界观测完成：预约页 availableAppointments 作为整批 props 输入，MonthSelector 的 onMonthChange 仅更新本地 state 并对 day 做月份过滤，不产生按月请求；HTTP slots() 的单次页面响应可解析开放范围内全部标签时段。",
+      "claimLevel": "verified",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    }
+  ]
+}

@@ -1,0 +1,1507 @@
+[
+  {
+    "countryIso2": "AS",
+    "countryOfBirth": "AMERICAN SAMOA",
+    "dialingCode": "+1684",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "CK",
+    "countryOfBirth": "COOK ISLANDS",
+    "dialingCode": "+682",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "GU",
+    "countryOfBirth": "GUAM",
+    "dialingCode": "+1671",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "HS",
+    "countryOfBirth": "HONG KONG SAR",
+    "dialingCode": "+852",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "MF",
+    "countryOfBirth": "MACAO SAR",
+    "dialingCode": "+853",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "MP",
+    "countryOfBirth": "NORTHERN MARIANA ISLANDS",
+    "dialingCode": "+1670",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "NU",
+    "countryOfBirth": "NIUE",
+    "dialingCode": "+683",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "PR",
+    "countryOfBirth": "PUERTO RICO",
+    "dialingCode": "+1787",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "SS",
+    "countryOfBirth": "SOUTH SUDAN",
+    "dialingCode": "+211",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "VI",
+    "countryOfBirth": "UNITED STATES VIRGIN ISLANDS",
+    "dialingCode": "+1340",
+    "nationality": null,
+    "nationalityCode": null
+  },
+  {
+    "countryIso2": "AF",
+    "countryOfBirth": "AFGHANISTAN",
+    "dialingCode": "+93",
+    "nationality": "AFGHAN",
+    "nationalityCode": "AFG"
+  },
+  {
+    "countryIso2": "AL",
+    "countryOfBirth": "ALBANIA",
+    "dialingCode": "+355",
+    "nationality": "ALBANIAN",
+    "nationalityCode": "ALB"
+  },
+  {
+    "countryIso2": "DZ",
+    "countryOfBirth": "ALGERIA",
+    "dialingCode": "+213",
+    "nationality": "ALGERIAN",
+    "nationalityCode": "DZA"
+  },
+  {
+    "countryIso2": "AD",
+    "countryOfBirth": "ANDORRA",
+    "dialingCode": "+376",
+    "nationality": "ANDORRAN",
+    "nationalityCode": "AND"
+  },
+  {
+    "countryIso2": "AO",
+    "countryOfBirth": "ANGOLA",
+    "dialingCode": "+244",
+    "nationality": "ANGOLAN",
+    "nationalityCode": "AGO"
+  },
+  {
+    "countryIso2": "AG",
+    "countryOfBirth": "ANTIGUA AND BARBUDA",
+    "dialingCode": "+1268",
+    "nationality": "ANTIGUAN & BARBUDAN",
+    "nationalityCode": "ATG"
+  },
+  {
+    "countryIso2": "AR",
+    "countryOfBirth": "ARGENTINA",
+    "dialingCode": "+54",
+    "nationality": "ARGENTINIAN",
+    "nationalityCode": "ARG"
+  },
+  {
+    "countryIso2": "AM",
+    "countryOfBirth": "ARMENIA",
+    "dialingCode": "+374",
+    "nationality": "ARMENIAN",
+    "nationalityCode": "ARM"
+  },
+  {
+    "countryIso2": "AU",
+    "countryOfBirth": "AUSTRALIA",
+    "dialingCode": "+61",
+    "nationality": "AUSTRALIAN",
+    "nationalityCode": "AUS"
+  },
+  {
+    "countryIso2": "AT",
+    "countryOfBirth": "AUSTRIA",
+    "dialingCode": "+43",
+    "nationality": "AUSTRIAN",
+    "nationalityCode": "AUT"
+  },
+  {
+    "countryIso2": "AZ",
+    "countryOfBirth": "AZERBAIJAN",
+    "dialingCode": "+994",
+    "nationality": "AZERBAIJANI",
+    "nationalityCode": "AZE"
+  },
+  {
+    "countryIso2": "BS",
+    "countryOfBirth": "BAHAMAS",
+    "dialingCode": "+1242",
+    "nationality": "BAHAMIAN",
+    "nationalityCode": "BHS"
+  },
+  {
+    "countryIso2": "BH",
+    "countryOfBirth": "BAHRAIN",
+    "dialingCode": "+973",
+    "nationality": "BAHRAINI",
+    "nationalityCode": "BHR"
+  },
+  {
+    "countryIso2": "BD",
+    "countryOfBirth": "BANGLADESH",
+    "dialingCode": "+880",
+    "nationality": "BANGLADESHI",
+    "nationalityCode": "BGD"
+  },
+  {
+    "countryIso2": "BB",
+    "countryOfBirth": "BARBADOS",
+    "dialingCode": "+1246",
+    "nationality": "BARBADOS",
+    "nationalityCode": "BRB"
+  },
+  {
+    "countryIso2": "BL",
+    "countryOfBirth": "BELARUS",
+    "dialingCode": "+375",
+    "nationality": "BELARUSSIAN",
+    "nationalityCode": "BLR"
+  },
+  {
+    "countryIso2": "BE",
+    "countryOfBirth": "BELGIUM",
+    "dialingCode": "+32",
+    "nationality": "BELGIAN",
+    "nationalityCode": "BEL"
+  },
+  {
+    "countryIso2": "BZ",
+    "countryOfBirth": "BELIZE",
+    "dialingCode": "+501",
+    "nationality": "BELIZEAN",
+    "nationalityCode": "BLZ"
+  },
+  {
+    "countryIso2": "BJ",
+    "countryOfBirth": "BENIN",
+    "dialingCode": "+229",
+    "nationality": "BENINESE",
+    "nationalityCode": "BEN"
+  },
+  {
+    "countryIso2": "BT",
+    "countryOfBirth": "BHUTAN",
+    "dialingCode": "+975",
+    "nationality": "BHUTANESE",
+    "nationalityCode": "BTN"
+  },
+  {
+    "countryIso2": "BO",
+    "countryOfBirth": "BOLIVIA",
+    "dialingCode": "+591",
+    "nationality": "BOLIVIAN",
+    "nationalityCode": "BOL"
+  },
+  {
+    "countryIso2": "BA",
+    "countryOfBirth": "BOSNIA-HERZEGOVINA",
+    "dialingCode": "+387",
+    "nationality": "BOSNIAN & HERZEGOVINIAN",
+    "nationalityCode": "BIH"
+  },
+  {
+    "countryIso2": "BW",
+    "countryOfBirth": "BOTSWANA",
+    "dialingCode": "+267",
+    "nationality": "BOTSWANA",
+    "nationalityCode": "BWA"
+  },
+  {
+    "countryIso2": "BR",
+    "countryOfBirth": "BRAZIL",
+    "dialingCode": "+55",
+    "nationality": "BRAZILIAN",
+    "nationalityCode": "BRA"
+  },
+  {
+    "countryIso2": "GB",
+    "countryOfBirth": "UNITED KINGDOM",
+    "dialingCode": "+44",
+    "nationality": "BRITISH",
+    "nationalityCode": "GBR"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "BRITISH NATIONAL OVERSEAS",
+    "nationalityCode": "GBN"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "BRITISH OVERSEAS CITIZEN",
+    "nationalityCode": "GBO"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "BRITISH OVERSEAS TERRITORIES CITIZ",
+    "nationalityCode": "GBD"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "BRITISH PROTECTED PERSON",
+    "nationalityCode": "GBP"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "BRITISH SUBJECT",
+    "nationalityCode": "GBS"
+  },
+  {
+    "countryIso2": "BN",
+    "countryOfBirth": "BRUNEI DARUSSALAM",
+    "dialingCode": "+673",
+    "nationality": "BRUNEIAN",
+    "nationalityCode": "BRN"
+  },
+  {
+    "countryIso2": "BG",
+    "countryOfBirth": "BULGARIA",
+    "dialingCode": "+359",
+    "nationality": "BULGARIAN",
+    "nationalityCode": "BGR"
+  },
+  {
+    "countryIso2": "BF",
+    "countryOfBirth": "BURKINA FASO",
+    "dialingCode": "+226",
+    "nationality": "BURKINABE",
+    "nationalityCode": "BFA"
+  },
+  {
+    "countryIso2": "BI",
+    "countryOfBirth": "BURUNDI",
+    "dialingCode": "+257",
+    "nationality": "BURUNDIAN",
+    "nationalityCode": "BDI"
+  },
+  {
+    "countryIso2": "CV",
+    "countryOfBirth": "CABO VERDE",
+    "dialingCode": "+238",
+    "nationality": "CABO VERDEAN",
+    "nationalityCode": "CPV"
+  },
+  {
+    "countryIso2": "KA",
+    "countryOfBirth": "CAMBODIA",
+    "dialingCode": "+855",
+    "nationality": "CAMBODIAN",
+    "nationalityCode": "KHM"
+  },
+  {
+    "countryIso2": "CM",
+    "countryOfBirth": "CAMEROON",
+    "dialingCode": "+237",
+    "nationality": "CAMEROONIAN",
+    "nationalityCode": "CMR"
+  },
+  {
+    "countryIso2": "CA",
+    "countryOfBirth": "CANADA",
+    "dialingCode": "+1",
+    "nationality": "CANADIAN",
+    "nationalityCode": "CAN"
+  },
+  {
+    "countryIso2": "CF",
+    "countryOfBirth": "CENTRAL AFRICAN REPUBLIC",
+    "dialingCode": "+236",
+    "nationality": "CENTRAL AFRICAN REPUBLIC",
+    "nationalityCode": "CAF"
+  },
+  {
+    "countryIso2": "TD",
+    "countryOfBirth": "CHAD",
+    "dialingCode": "+235",
+    "nationality": "CHADIAN",
+    "nationalityCode": "TCD"
+  },
+  {
+    "countryIso2": "CL",
+    "countryOfBirth": "CHILE",
+    "dialingCode": "+56",
+    "nationality": "CHILEAN",
+    "nationalityCode": "CHL"
+  },
+  {
+    "countryIso2": "CN",
+    "countryOfBirth": "CHINA",
+    "dialingCode": "+86",
+    "nationality": "CHINESE",
+    "nationalityCode": "CHN"
+  },
+  {
+    "countryIso2": "CO",
+    "countryOfBirth": "COLOMBIA",
+    "dialingCode": "+57",
+    "nationality": "COLOMBIAN",
+    "nationalityCode": "COL"
+  },
+  {
+    "countryIso2": "KM",
+    "countryOfBirth": "COMOROS",
+    "dialingCode": "+269",
+    "nationality": "COMORAN",
+    "nationalityCode": "COM"
+  },
+  {
+    "countryIso2": "CG",
+    "countryOfBirth": "CONGO",
+    "dialingCode": "+242",
+    "nationality": "CONGOLESE",
+    "nationalityCode": "COG"
+  },
+  {
+    "countryIso2": "CR",
+    "countryOfBirth": "COSTA RICA",
+    "dialingCode": "+506",
+    "nationality": "COSTA RICAN",
+    "nationalityCode": "CRI"
+  },
+  {
+    "countryIso2": "CB",
+    "countryOfBirth": "CROATIA",
+    "dialingCode": "+385",
+    "nationality": "CROATIAN",
+    "nationalityCode": "HRV"
+  },
+  {
+    "countryIso2": "CU",
+    "countryOfBirth": "CUBA",
+    "dialingCode": "+53",
+    "nationality": "CUBAN",
+    "nationalityCode": "CUB"
+  },
+  {
+    "countryIso2": "CY",
+    "countryOfBirth": "CYPRUS",
+    "dialingCode": "+357",
+    "nationality": "CYPRIOT",
+    "nationalityCode": "CYP"
+  },
+  {
+    "countryIso2": "CZ",
+    "countryOfBirth": "CZECH REPUBLIC",
+    "dialingCode": "+420",
+    "nationality": "CZECH",
+    "nationalityCode": "CZE"
+  },
+  {
+    "countryIso2": "DK",
+    "countryOfBirth": "DENMARK",
+    "dialingCode": "+45",
+    "nationality": "DANISH",
+    "nationalityCode": "DNK"
+  },
+  {
+    "countryIso2": "KP",
+    "countryOfBirth": "DEMOCRATIC PEOPLE'S REPUBLIC OF KOREA",
+    "dialingCode": "+850",
+    "nationality": "DEMOCRATIC PEOPLE'S REPUBLIC KOREAN",
+    "nationalityCode": "PRK"
+  },
+  {
+    "countryIso2": "ZR",
+    "countryOfBirth": "DEMOCRATIC REPUBLIC OF CONGO",
+    "dialingCode": "+243",
+    "nationality": "DEMOCRATIC REPUBLIC OF THE CONGO",
+    "nationalityCode": "COD"
+  },
+  {
+    "countryIso2": "DJ",
+    "countryOfBirth": "DJIBOUTI",
+    "dialingCode": "+253",
+    "nationality": "DJIBOUTIAN",
+    "nationalityCode": "DJI"
+  },
+  {
+    "countryIso2": "DM",
+    "countryOfBirth": "DOMINICA",
+    "dialingCode": "+1767",
+    "nationality": "DOMINICAN",
+    "nationalityCode": "DMA"
+  },
+  {
+    "countryIso2": "DO",
+    "countryOfBirth": "DOMINICAN REPUBLIC",
+    "dialingCode": null,
+    "nationality": "DOMINICAN (REPUBLIC)",
+    "nationalityCode": "DOM"
+  },
+  {
+    "countryIso2": "EC",
+    "countryOfBirth": "ECUADOR",
+    "dialingCode": "+593",
+    "nationality": "ECUADORIAN",
+    "nationalityCode": "ECU"
+  },
+  {
+    "countryIso2": "EG",
+    "countryOfBirth": "EGYPT",
+    "dialingCode": "+20",
+    "nationality": "EGYPTIAN",
+    "nationalityCode": "EGY"
+  },
+  {
+    "countryIso2": "GQ",
+    "countryOfBirth": "EQUATORIAL GUINEA",
+    "dialingCode": "+240",
+    "nationality": "EQUATORIAL GUINEA",
+    "nationalityCode": "GNQ"
+  },
+  {
+    "countryIso2": "ER",
+    "countryOfBirth": "ERITREA",
+    "dialingCode": "+291",
+    "nationality": "ERITREAN",
+    "nationalityCode": "ERI"
+  },
+  {
+    "countryIso2": "EN",
+    "countryOfBirth": "ESTONIA",
+    "dialingCode": "+372",
+    "nationality": "ESTONIAN",
+    "nationalityCode": "EST"
+  },
+  {
+    "countryIso2": "ET",
+    "countryOfBirth": "ETHIOPIA",
+    "dialingCode": "+251",
+    "nationality": "ETHIOPIAN",
+    "nationalityCode": "ETH"
+  },
+  {
+    "countryIso2": "FJ",
+    "countryOfBirth": "FIJI",
+    "dialingCode": "+679",
+    "nationality": "FIJIAN",
+    "nationalityCode": "FJI"
+  },
+  {
+    "countryIso2": "PH",
+    "countryOfBirth": "PHILIPPINES",
+    "dialingCode": "+63",
+    "nationality": "FILIPINO",
+    "nationalityCode": "PHL"
+  },
+  {
+    "countryIso2": "FI",
+    "countryOfBirth": "FINLAND",
+    "dialingCode": "+358",
+    "nationality": "FINNISH",
+    "nationalityCode": "FIN"
+  },
+  {
+    "countryIso2": "FR",
+    "countryOfBirth": "FRANCE",
+    "dialingCode": "+33",
+    "nationality": "FRENCH",
+    "nationalityCode": "FRA"
+  },
+  {
+    "countryIso2": "GA",
+    "countryOfBirth": "GABON",
+    "dialingCode": "+241",
+    "nationality": "GABON",
+    "nationalityCode": "GAB"
+  },
+  {
+    "countryIso2": "GM",
+    "countryOfBirth": "GAMBIA",
+    "dialingCode": "+220",
+    "nationality": "GAMBIAN",
+    "nationalityCode": "GMB"
+  },
+  {
+    "countryIso2": "GO",
+    "countryOfBirth": "GEORGIA",
+    "dialingCode": "+995",
+    "nationality": "GEORGIAN",
+    "nationalityCode": "GEO"
+  },
+  {
+    "countryIso2": "DG",
+    "countryOfBirth": "GERMANY",
+    "dialingCode": "+49",
+    "nationality": "GERMAN",
+    "nationalityCode": "D"
+  },
+  {
+    "countryIso2": "GH",
+    "countryOfBirth": "GHANA",
+    "dialingCode": "+233",
+    "nationality": "GHANAIAN",
+    "nationalityCode": "GHA"
+  },
+  {
+    "countryIso2": "GR",
+    "countryOfBirth": "GREECE",
+    "dialingCode": "+30",
+    "nationality": "GREEK",
+    "nationalityCode": "GRC"
+  },
+  {
+    "countryIso2": "GD",
+    "countryOfBirth": "GRENADA",
+    "dialingCode": "+1473",
+    "nationality": "GRENADIAN",
+    "nationalityCode": "GRD"
+  },
+  {
+    "countryIso2": "GT",
+    "countryOfBirth": "GUATEMALA",
+    "dialingCode": "+502",
+    "nationality": "GUATEMALAN",
+    "nationalityCode": "GTM"
+  },
+  {
+    "countryIso2": "GN",
+    "countryOfBirth": "GUINEA",
+    "dialingCode": "+224",
+    "nationality": "GUINEAN",
+    "nationalityCode": "GIN"
+  },
+  {
+    "countryIso2": "GW",
+    "countryOfBirth": "GUINEA-BISSAU",
+    "dialingCode": "+245",
+    "nationality": "GUINEAN (BISSAU)",
+    "nationalityCode": "GNB"
+  },
+  {
+    "countryIso2": "GY",
+    "countryOfBirth": "GUYANA",
+    "dialingCode": "+592",
+    "nationality": "GUYANESE",
+    "nationalityCode": "GUY"
+  },
+  {
+    "countryIso2": "HT",
+    "countryOfBirth": "HAITI",
+    "dialingCode": "+509",
+    "nationality": "HAITIAN",
+    "nationalityCode": "HTI"
+  },
+  {
+    "countryIso2": "HN",
+    "countryOfBirth": "HONDURAS",
+    "dialingCode": "+504",
+    "nationality": "HONDURAN",
+    "nationalityCode": "HND"
+  },
+  {
+    "countryIso2": "HU",
+    "countryOfBirth": "HUNGARY",
+    "dialingCode": "+36",
+    "nationality": "HUNGARIAN",
+    "nationalityCode": "HUN"
+  },
+  {
+    "countryIso2": "IS",
+    "countryOfBirth": "ICELAND",
+    "dialingCode": "+354",
+    "nationality": "ICELANDER",
+    "nationalityCode": "ISL"
+  },
+  {
+    "countryIso2": "IN",
+    "countryOfBirth": "INDIA",
+    "dialingCode": "+91",
+    "nationality": "INDIAN",
+    "nationalityCode": "IND"
+  },
+  {
+    "countryIso2": "ID",
+    "countryOfBirth": "INDONESIA",
+    "dialingCode": "+62",
+    "nationality": "INDONESIAN",
+    "nationalityCode": "IDN"
+  },
+  {
+    "countryIso2": "IR",
+    "countryOfBirth": "IRAN",
+    "dialingCode": "+98",
+    "nationality": "IRANIAN",
+    "nationalityCode": "IRN"
+  },
+  {
+    "countryIso2": "IQ",
+    "countryOfBirth": "IRAQ",
+    "dialingCode": "+964",
+    "nationality": "IRAQI",
+    "nationalityCode": "IRQ"
+  },
+  {
+    "countryIso2": "IE",
+    "countryOfBirth": "IRELAND",
+    "dialingCode": "+353",
+    "nationality": "IRISH",
+    "nationalityCode": "IRL"
+  },
+  {
+    "countryIso2": "IL",
+    "countryOfBirth": "ISRAEL",
+    "dialingCode": "+972",
+    "nationality": "ISRAELI",
+    "nationalityCode": "ISR"
+  },
+  {
+    "countryIso2": "IT",
+    "countryOfBirth": "ITALY",
+    "dialingCode": "+39",
+    "nationality": "ITALIAN",
+    "nationalityCode": "ITA"
+  },
+  {
+    "countryIso2": "CI",
+    "countryOfBirth": "COTE D'IVOIRE",
+    "dialingCode": "+225",
+    "nationality": "IVOIRIAN",
+    "nationalityCode": "CIV"
+  },
+  {
+    "countryIso2": "JM",
+    "countryOfBirth": "JAMAICA",
+    "dialingCode": "+1876",
+    "nationality": "JAMAICAN",
+    "nationalityCode": "JAM"
+  },
+  {
+    "countryIso2": "JP",
+    "countryOfBirth": "JAPAN",
+    "dialingCode": "+81",
+    "nationality": "JAPANESE",
+    "nationalityCode": "JPN"
+  },
+  {
+    "countryIso2": "JO",
+    "countryOfBirth": "JORDAN",
+    "dialingCode": "+962",
+    "nationality": "JORDANIAN",
+    "nationalityCode": "JOR"
+  },
+  {
+    "countryIso2": "KZ",
+    "countryOfBirth": "KAZAKHSTAN",
+    "dialingCode": "+7",
+    "nationality": "KAZAKHSTANI",
+    "nationalityCode": "KAZ"
+  },
+  {
+    "countryIso2": "KE",
+    "countryOfBirth": "KENYA",
+    "dialingCode": "+254",
+    "nationality": "KENYAN",
+    "nationalityCode": "KEN"
+  },
+  {
+    "countryIso2": "KI",
+    "countryOfBirth": "KIRIBATI",
+    "dialingCode": "+686",
+    "nationality": "KIRIBATI",
+    "nationalityCode": "KIR"
+  },
+  {
+    "countryIso2": "KN",
+    "countryOfBirth": "SAINT KITTS AND NEVIS",
+    "dialingCode": "+1869",
+    "nationality": "KITTIAN & NEVISIAN",
+    "nationalityCode": "KNA"
+  },
+  {
+    "countryIso2": "KR",
+    "countryOfBirth": "REPUBLIC OF KOREA",
+    "dialingCode": "+82",
+    "nationality": "KOREAN, SOUTH",
+    "nationalityCode": "KOR"
+  },
+  {
+    "countryIso2": "KV",
+    "countryOfBirth": "KOSOVO",
+    "dialingCode": "+383",
+    "nationality": "KOSOVAR",
+    "nationalityCode": "RKS"
+  },
+  {
+    "countryIso2": "KW",
+    "countryOfBirth": "KUWAIT",
+    "dialingCode": "+965",
+    "nationality": "KUWAITI",
+    "nationalityCode": "KWT"
+  },
+  {
+    "countryIso2": "KS",
+    "countryOfBirth": "KYRGYZSTAN",
+    "dialingCode": "+996",
+    "nationality": "KYRGYZSTAN",
+    "nationalityCode": "KGZ"
+  },
+  {
+    "countryIso2": "LA",
+    "countryOfBirth": "LAOS",
+    "dialingCode": "+856",
+    "nationality": "LAOTIAN",
+    "nationalityCode": "LAO"
+  },
+  {
+    "countryIso2": "LV",
+    "countryOfBirth": "LATVIA",
+    "dialingCode": "+371",
+    "nationality": "LATVIAN",
+    "nationalityCode": "LVA"
+  },
+  {
+    "countryIso2": "LB",
+    "countryOfBirth": "LEBANON",
+    "dialingCode": "+961",
+    "nationality": "LEBANESE",
+    "nationalityCode": "LBN"
+  },
+  {
+    "countryIso2": "LS",
+    "countryOfBirth": "LESOTHO",
+    "dialingCode": "+266",
+    "nationality": "LESOTHO",
+    "nationalityCode": "LSO"
+  },
+  {
+    "countryIso2": "LR",
+    "countryOfBirth": "LIBERIA",
+    "dialingCode": "+231",
+    "nationality": "LIBERIAN",
+    "nationalityCode": "LBR"
+  },
+  {
+    "countryIso2": "LY",
+    "countryOfBirth": "LIBYA",
+    "dialingCode": "+218",
+    "nationality": "LIBYAN",
+    "nationalityCode": "LBY"
+  },
+  {
+    "countryIso2": "LI",
+    "countryOfBirth": "LIECHTENSTEIN",
+    "dialingCode": "+423",
+    "nationality": "LIECHTENSTEINER",
+    "nationalityCode": "LIE"
+  },
+  {
+    "countryIso2": "LH",
+    "countryOfBirth": "LITHUANIA",
+    "dialingCode": "+370",
+    "nationality": "LITHUANIAN",
+    "nationalityCode": "LTU"
+  },
+  {
+    "countryIso2": "LU",
+    "countryOfBirth": "LUXEMBOURG",
+    "dialingCode": "+352",
+    "nationality": "LUXEMBOURGER",
+    "nationalityCode": "LUX"
+  },
+  {
+    "countryIso2": "NM",
+    "countryOfBirth": "NORTH MACEDONIA",
+    "dialingCode": "+389",
+    "nationality": "MACEDONIAN",
+    "nationalityCode": "MKD"
+  },
+  {
+    "countryIso2": "MG",
+    "countryOfBirth": "MADAGASCAR",
+    "dialingCode": "+261",
+    "nationality": "MADAGASY",
+    "nationalityCode": "MDG"
+  },
+  {
+    "countryIso2": "MW",
+    "countryOfBirth": "MALAWI",
+    "dialingCode": "+265",
+    "nationality": "MALAWIAN",
+    "nationalityCode": "MWI"
+  },
+  {
+    "countryIso2": "MY",
+    "countryOfBirth": "MALAYSIA",
+    "dialingCode": "+60",
+    "nationality": "MALAYSIAN",
+    "nationalityCode": "MYS"
+  },
+  {
+    "countryIso2": "MV",
+    "countryOfBirth": "MALDIVES",
+    "dialingCode": "+960",
+    "nationality": "MALDIVIAN",
+    "nationalityCode": "MDV"
+  },
+  {
+    "countryIso2": "ML",
+    "countryOfBirth": "MALI",
+    "dialingCode": "+223",
+    "nationality": "MALIAN",
+    "nationalityCode": "MLI"
+  },
+  {
+    "countryIso2": "MT",
+    "countryOfBirth": "MALTA",
+    "dialingCode": "+356",
+    "nationality": "MALTESE",
+    "nationalityCode": "MLT"
+  },
+  {
+    "countryIso2": "MH",
+    "countryOfBirth": "MARSHALL ISLANDS",
+    "dialingCode": "+692",
+    "nationality": "MARSHALLESE",
+    "nationalityCode": "MHL"
+  },
+  {
+    "countryIso2": "MR",
+    "countryOfBirth": "MAURITANIA",
+    "dialingCode": "+222",
+    "nationality": "MAURITANEAN",
+    "nationalityCode": "MRT"
+  },
+  {
+    "countryIso2": "MU",
+    "countryOfBirth": "MAURITIUS",
+    "dialingCode": "+230",
+    "nationality": "MAURITIAN",
+    "nationalityCode": "MUS"
+  },
+  {
+    "countryIso2": "MX",
+    "countryOfBirth": "MEXICO",
+    "dialingCode": "+52",
+    "nationality": "MEXICAN",
+    "nationalityCode": "MEX"
+  },
+  {
+    "countryIso2": "FS",
+    "countryOfBirth": "FEDERATED STATES OF MICRONESIA",
+    "dialingCode": "+691",
+    "nationality": "MICRONESIAN",
+    "nationalityCode": "FSM"
+  },
+  {
+    "countryIso2": "MD",
+    "countryOfBirth": "MOLDOVA",
+    "dialingCode": "+373",
+    "nationality": "MOLDAVIAN",
+    "nationalityCode": "MDA"
+  },
+  {
+    "countryIso2": "MC",
+    "countryOfBirth": "MONACO",
+    "dialingCode": "+377",
+    "nationality": "MONACAN",
+    "nationalityCode": "MCO"
+  },
+  {
+    "countryIso2": "MN",
+    "countryOfBirth": "MONGOLIA",
+    "dialingCode": "+976",
+    "nationality": "MONGOLIAN",
+    "nationalityCode": "MNG"
+  },
+  {
+    "countryIso2": "MJ",
+    "countryOfBirth": "MONTENEGRO",
+    "dialingCode": "+382",
+    "nationality": "MONTENEGRIN",
+    "nationalityCode": "MNE"
+  },
+  {
+    "countryIso2": "MA",
+    "countryOfBirth": "MOROCCO",
+    "dialingCode": "+212",
+    "nationality": "MOROCCAN",
+    "nationalityCode": "MAR"
+  },
+  {
+    "countryIso2": "MZ",
+    "countryOfBirth": "MOZAMBIQUE",
+    "dialingCode": "+258",
+    "nationality": "MOZAMBICAN",
+    "nationalityCode": "MOZ"
+  },
+  {
+    "countryIso2": "BU",
+    "countryOfBirth": "MYANMAR",
+    "dialingCode": "+95",
+    "nationality": "MYANMAR",
+    "nationalityCode": "MMR"
+  },
+  {
+    "countryIso2": "NA",
+    "countryOfBirth": "NAMIBIA",
+    "dialingCode": "+264",
+    "nationality": "NAMIBIAN",
+    "nationalityCode": "NAM"
+  },
+  {
+    "countryIso2": "NR",
+    "countryOfBirth": "NAURU",
+    "dialingCode": "+674",
+    "nationality": "NAURUAN",
+    "nationalityCode": "NRU"
+  },
+  {
+    "countryIso2": "NP",
+    "countryOfBirth": "NEPAL",
+    "dialingCode": "+977",
+    "nationality": "NEPALESE",
+    "nationalityCode": "NPL"
+  },
+  {
+    "countryIso2": "NL",
+    "countryOfBirth": "NETHERLANDS",
+    "dialingCode": "+31",
+    "nationality": "NETHERLANDS",
+    "nationalityCode": "NLD"
+  },
+  {
+    "countryIso2": "NZ",
+    "countryOfBirth": "NEW ZEALAND",
+    "dialingCode": "+64",
+    "nationality": "NEW ZEALANDER",
+    "nationalityCode": "NZL"
+  },
+  {
+    "countryIso2": "VU",
+    "countryOfBirth": "VANUATU",
+    "dialingCode": "+678",
+    "nationality": "NI-VANUATU",
+    "nationalityCode": "VUT"
+  },
+  {
+    "countryIso2": "NI",
+    "countryOfBirth": "NICARAGUA",
+    "dialingCode": "+505",
+    "nationality": "NICARAGUAN",
+    "nationalityCode": "NIC"
+  },
+  {
+    "countryIso2": "NE",
+    "countryOfBirth": "NIGER",
+    "dialingCode": "+227",
+    "nationality": "NIGER",
+    "nationalityCode": "NER"
+  },
+  {
+    "countryIso2": "NG",
+    "countryOfBirth": "NIGERIA",
+    "dialingCode": "+234",
+    "nationality": "NIGERIAN",
+    "nationalityCode": "NGA"
+  },
+  {
+    "countryIso2": "NO",
+    "countryOfBirth": "NORWAY",
+    "dialingCode": "+47",
+    "nationality": "NORWEGIAN",
+    "nationalityCode": "NOR"
+  },
+  {
+    "countryIso2": "OM",
+    "countryOfBirth": "OMAN",
+    "dialingCode": "+968",
+    "nationality": "OMANI",
+    "nationalityCode": "OMN"
+  },
+  {
+    "countryIso2": "UN",
+    "countryOfBirth": "OTHERS",
+    "dialingCode": null,
+    "nationality": "OTHERS",
+    "nationalityCode": "XXX"
+  },
+  {
+    "countryIso2": "PK",
+    "countryOfBirth": "PAKISTAN",
+    "dialingCode": "+92",
+    "nationality": "PAKISTANI",
+    "nationalityCode": "PAK"
+  },
+  {
+    "countryIso2": "PW",
+    "countryOfBirth": "PALAU",
+    "dialingCode": "+680",
+    "nationality": "PALAUAN",
+    "nationalityCode": "PLW"
+  },
+  {
+    "countryIso2": "PB",
+    "countryOfBirth": "PALESTINIAN TERRITORIES",
+    "dialingCode": "+970",
+    "nationality": "PALESTINIAN",
+    "nationalityCode": "PSE"
+  },
+  {
+    "countryIso2": "PA",
+    "countryOfBirth": "PANAMA",
+    "dialingCode": "+507",
+    "nationality": "PANAMANIAN",
+    "nationalityCode": "PAN"
+  },
+  {
+    "countryIso2": "PG",
+    "countryOfBirth": "PAPUA NEW GUINEA",
+    "dialingCode": "+675",
+    "nationality": "PAPUA NEW GUINEAN",
+    "nationalityCode": "PNG"
+  },
+  {
+    "countryIso2": "PY",
+    "countryOfBirth": "PARAGUAY",
+    "dialingCode": "+595",
+    "nationality": "PARAGUAYAN",
+    "nationalityCode": "PRY"
+  },
+  {
+    "countryIso2": "PE",
+    "countryOfBirth": "PERU",
+    "dialingCode": "+51",
+    "nationality": "PERUVIAN",
+    "nationalityCode": "PER"
+  },
+  {
+    "countryIso2": "PL",
+    "countryOfBirth": "POLAND",
+    "dialingCode": "+48",
+    "nationality": "POLISH",
+    "nationalityCode": "POL"
+  },
+  {
+    "countryIso2": "PT",
+    "countryOfBirth": "PORTUGAL",
+    "dialingCode": "+351",
+    "nationality": "PORTUGUESE",
+    "nationalityCode": "PRT"
+  },
+  {
+    "countryIso2": "QA",
+    "countryOfBirth": "QATAR",
+    "dialingCode": "+974",
+    "nationality": "QATARI",
+    "nationalityCode": "QAT"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "REFUGEE (OTHER THAN XXB)",
+    "nationalityCode": "XXC"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "REFUGEE (XXB)",
+    "nationalityCode": "XXB"
+  },
+  {
+    "countryIso2": "RO",
+    "countryOfBirth": "ROMANIA",
+    "dialingCode": "+40",
+    "nationality": "ROMANIAN",
+    "nationalityCode": "ROU"
+  },
+  {
+    "countryIso2": "RF",
+    "countryOfBirth": "RUSSIA",
+    "dialingCode": "+7",
+    "nationality": "RUSSIAN",
+    "nationalityCode": "RUS"
+  },
+  {
+    "countryIso2": "RW",
+    "countryOfBirth": "RWANDA",
+    "dialingCode": "+250",
+    "nationality": "RWANDAN",
+    "nationalityCode": "RWA"
+  },
+  {
+    "countryIso2": "SV",
+    "countryOfBirth": "EL SALVADOR",
+    "dialingCode": "+503",
+    "nationality": "SALVADORAN",
+    "nationalityCode": "SLV"
+  },
+  {
+    "countryIso2": "SM",
+    "countryOfBirth": "SAN MARINO",
+    "dialingCode": "+378",
+    "nationality": "SAMMARINESE",
+    "nationalityCode": "SMR"
+  },
+  {
+    "countryIso2": "WM",
+    "countryOfBirth": "SAMOA",
+    "dialingCode": "+685",
+    "nationality": "SAMOAN",
+    "nationalityCode": "WSM"
+  },
+  {
+    "countryIso2": "ST",
+    "countryOfBirth": "SAO TOME & PRINCIPE",
+    "dialingCode": "+239",
+    "nationality": "SAO TOMEAN",
+    "nationalityCode": "STP"
+  },
+  {
+    "countryIso2": "SA",
+    "countryOfBirth": "SAUDI ARABIA",
+    "dialingCode": "+966",
+    "nationality": "SAUDI ARABIAN",
+    "nationalityCode": "SAU"
+  },
+  {
+    "countryIso2": "SN",
+    "countryOfBirth": "SENEGAL",
+    "dialingCode": "+221",
+    "nationality": "SENEGALESE",
+    "nationalityCode": "SEN"
+  },
+  {
+    "countryIso2": "RS",
+    "countryOfBirth": "SERBIA",
+    "dialingCode": "+381",
+    "nationality": "SERBIAN",
+    "nationalityCode": "SRB"
+  },
+  {
+    "countryIso2": "SC",
+    "countryOfBirth": "SEYCHELLES",
+    "dialingCode": "+248",
+    "nationality": "SEYCHELLOIS",
+    "nationalityCode": "SYC"
+  },
+  {
+    "countryIso2": "SL",
+    "countryOfBirth": "SIERRA LEONE",
+    "dialingCode": "+232",
+    "nationality": "SIERRA LEONE",
+    "nationalityCode": "SLE"
+  },
+  {
+    "countryIso2": "SG",
+    "countryOfBirth": "SINGAPORE",
+    "dialingCode": "+65",
+    "nationality": "SINGAPOREAN",
+    "nationalityCode": "SGP"
+  },
+  {
+    "countryIso2": "SK",
+    "countryOfBirth": "SLOVAKIA",
+    "dialingCode": "+421",
+    "nationality": "SLOVAK",
+    "nationalityCode": "SVK"
+  },
+  {
+    "countryIso2": "SI",
+    "countryOfBirth": "SLOVENIA",
+    "dialingCode": "+386",
+    "nationality": "SLOVENIAN",
+    "nationalityCode": "SVN"
+  },
+  {
+    "countryIso2": "SB",
+    "countryOfBirth": "SOLOMON ISLANDS",
+    "dialingCode": "+677",
+    "nationality": "SOLOMON ISLANDER",
+    "nationalityCode": "SLB"
+  },
+  {
+    "countryIso2": "SO",
+    "countryOfBirth": "SOMALIA",
+    "dialingCode": "+252",
+    "nationality": "SOMALI",
+    "nationalityCode": "SOM"
+  },
+  {
+    "countryIso2": "ZA",
+    "countryOfBirth": "SOUTH AFRICA",
+    "dialingCode": "+27",
+    "nationality": "SOUTH AFRICAN",
+    "nationalityCode": "ZAF"
+  },
+  {
+    "countryIso2": "ES",
+    "countryOfBirth": "SPAIN",
+    "dialingCode": "+34",
+    "nationality": "SPANISH",
+    "nationalityCode": "ESP"
+  },
+  {
+    "countryIso2": "LK",
+    "countryOfBirth": "SRI LANKA",
+    "dialingCode": "+94",
+    "nationality": "SRI LANKAN",
+    "nationalityCode": "LKA"
+  },
+  {
+    "countryIso2": "LC",
+    "countryOfBirth": "SAINT LUCIA",
+    "dialingCode": "+1758",
+    "nationality": "ST. LUCIA",
+    "nationalityCode": "LCA"
+  },
+  {
+    "countryIso2": "VC",
+    "countryOfBirth": "SAINT VINCENT AND THE GRENADINES",
+    "dialingCode": "+1784",
+    "nationality": "ST. VINCENTIAN",
+    "nationalityCode": "VCT"
+  },
+  {
+    "countryIso2": null,
+    "countryOfBirth": null,
+    "dialingCode": null,
+    "nationality": "STATELESS",
+    "nationalityCode": "XXA"
+  },
+  {
+    "countryIso2": "SD",
+    "countryOfBirth": "SUDAN",
+    "dialingCode": "+249",
+    "nationality": "SUDANESE",
+    "nationalityCode": "SDN"
+  },
+  {
+    "countryIso2": "SR",
+    "countryOfBirth": "SURINAME",
+    "dialingCode": "+597",
+    "nationality": "SURINAMER",
+    "nationalityCode": "SUR"
+  },
+  {
+    "countryIso2": "EW",
+    "countryOfBirth": "ESWATINI",
+    "dialingCode": "+268",
+    "nationality": "SWAZI",
+    "nationalityCode": "SWZ"
+  },
+  {
+    "countryIso2": "SE",
+    "countryOfBirth": "SWEDEN",
+    "dialingCode": "+46",
+    "nationality": "SWEDISH",
+    "nationalityCode": "SWE"
+  },
+  {
+    "countryIso2": "CH",
+    "countryOfBirth": "SWITZERLAND",
+    "dialingCode": "+41",
+    "nationality": "SWISS",
+    "nationalityCode": "CHE"
+  },
+  {
+    "countryIso2": "SY",
+    "countryOfBirth": "SYRIA",
+    "dialingCode": "+963",
+    "nationality": "SYRIAN",
+    "nationalityCode": "SYR"
+  },
+  {
+    "countryIso2": "TW",
+    "countryOfBirth": "TAIWAN",
+    "dialingCode": "+886",
+    "nationality": "TAIWANESE",
+    "nationalityCode": "TWN"
+  },
+  {
+    "countryIso2": "TI",
+    "countryOfBirth": "TAJIKISTAN",
+    "dialingCode": "+992",
+    "nationality": "TAJIKISTANI",
+    "nationalityCode": "TJK"
+  },
+  {
+    "countryIso2": "TZ",
+    "countryOfBirth": "TANZANIA",
+    "dialingCode": "+255",
+    "nationality": "TANZANIAN",
+    "nationalityCode": "TZA"
+  },
+  {
+    "countryIso2": "TH",
+    "countryOfBirth": "THAILAND",
+    "dialingCode": "+66",
+    "nationality": "THAI",
+    "nationalityCode": "THA"
+  },
+  {
+    "countryIso2": "TP",
+    "countryOfBirth": "TIMOR-LESTE",
+    "dialingCode": "+670",
+    "nationality": "TIMORESE",
+    "nationalityCode": "TLS"
+  },
+  {
+    "countryIso2": "TG",
+    "countryOfBirth": "TOGO",
+    "dialingCode": "+228",
+    "nationality": "TOGOLESE",
+    "nationalityCode": "TGO"
+  },
+  {
+    "countryIso2": "TO",
+    "countryOfBirth": "TONGA",
+    "dialingCode": "+676",
+    "nationality": "TONGAN",
+    "nationalityCode": "TON"
+  },
+  {
+    "countryIso2": "TT",
+    "countryOfBirth": "TRINIDAD & TOBAGO",
+    "dialingCode": "+1868",
+    "nationality": "TRINIDADIAN & TOBAGONIAN",
+    "nationalityCode": "TTO"
+  },
+  {
+    "countryIso2": "TN",
+    "countryOfBirth": "TUNISIA",
+    "dialingCode": "+216",
+    "nationality": "TUNISIAN",
+    "nationalityCode": "TUN"
+  },
+  {
+    "countryIso2": "TR",
+    "countryOfBirth": "TÜRKIYE",
+    "dialingCode": "+90",
+    "nationality": "TURK",
+    "nationalityCode": "TUR"
+  },
+  {
+    "countryIso2": "TM",
+    "countryOfBirth": "TURKMENISTAN",
+    "dialingCode": "+993",
+    "nationality": "TURKMEN",
+    "nationalityCode": "TKM"
+  },
+  {
+    "countryIso2": "TV",
+    "countryOfBirth": "TUVALU",
+    "dialingCode": "+688",
+    "nationality": "TUVALU",
+    "nationalityCode": "TUV"
+  },
+  {
+    "countryIso2": "UG",
+    "countryOfBirth": "UGANDA",
+    "dialingCode": "+256",
+    "nationality": "UGANDAN",
+    "nationalityCode": "UGA"
+  },
+  {
+    "countryIso2": "UR",
+    "countryOfBirth": "UKRAINE",
+    "dialingCode": "+380",
+    "nationality": "UKRAINIAN",
+    "nationalityCode": "UKR"
+  },
+  {
+    "countryIso2": "AE",
+    "countryOfBirth": "UNITED ARAB EMIRATES",
+    "dialingCode": "+971",
+    "nationality": "UNITED ARAB EMIRATES",
+    "nationalityCode": "ARE"
+  },
+  {
+    "countryIso2": "US",
+    "countryOfBirth": "UNITED STATES",
+    "dialingCode": "+1",
+    "nationality": "UNITED STATES",
+    "nationalityCode": "USA"
+  },
+  {
+    "countryIso2": "UY",
+    "countryOfBirth": "URUGUAY",
+    "dialingCode": "+598",
+    "nationality": "URUGUAYAN",
+    "nationalityCode": "URY"
+  },
+  {
+    "countryIso2": "UZ",
+    "countryOfBirth": "UZBEKISTAN",
+    "dialingCode": "+998",
+    "nationality": "UZBEKISTAN",
+    "nationalityCode": "UZB"
+  },
+  {
+    "countryIso2": "VA",
+    "countryOfBirth": "VATICAN CITY STATE",
+    "dialingCode": "+379",
+    "nationality": "VATICAN CITY STATE (HOLY SEE)",
+    "nationalityCode": "VAT"
+  },
+  {
+    "countryIso2": "VE",
+    "countryOfBirth": "VENEZUELA",
+    "dialingCode": "+58",
+    "nationality": "VENEZUELAN",
+    "nationalityCode": "VEN"
+  },
+  {
+    "countryIso2": "VN",
+    "countryOfBirth": "VIETNAM",
+    "dialingCode": "+84",
+    "nationality": "VIETNAMESE",
+    "nationalityCode": "VNM"
+  },
+  {
+    "countryIso2": "YM",
+    "countryOfBirth": "YEMEN",
+    "dialingCode": "+967",
+    "nationality": "YEMENI",
+    "nationalityCode": "YEM"
+  },
+  {
+    "countryIso2": "ZM",
+    "countryOfBirth": "ZAMBIA",
+    "dialingCode": "+260",
+    "nationality": "ZAMBIAN",
+    "nationalityCode": "ZMB"
+  },
+  {
+    "countryIso2": "ZW",
+    "countryOfBirth": "ZIMBABWE",
+    "dialingCode": "+263",
+    "nationality": "ZIMBABWEAN",
+    "nationalityCode": "ZIM"
+  }
+]

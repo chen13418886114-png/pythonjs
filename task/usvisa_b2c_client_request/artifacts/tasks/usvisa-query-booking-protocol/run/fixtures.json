@@ -1,0 +1,14 @@
+{
+  "meta": {"version": "1", "phase": "PureExtraction", "capturedAt": "2026-12-08"},
+  "input": {"postName": "SHANGHAI (上海)", "isReschedule": "false"},
+  "intermediate": {
+    "routes": [
+      "query-consular-posts",
+      "query-family-members-consular",
+      "get-family-consular-schedule-days",
+      "get-family-consular-schedule-entries",
+      "schedule-consular-appointments-for-family"
+    ]
+  },
+  "output": {"httpStatus": 200, "scheduleDays": [], "hasError": false, "bookingLiveVerified": false}
+}

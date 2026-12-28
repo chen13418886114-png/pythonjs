@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-06T02:52:28.750Z",
+  "taskId": "spain-login-client",
+  "phase": "Observe",
+  "syncStatus": "initialized",
+  "activeTracks": [
+    "A"
+  ],
+  "activeEntrypoints": [
+    "EP-001"
+  ],
+  "vmTriage": {
+    "triageResult": "not-applicable",
+    "blackboxApi": "",
+    "rationale": "",
+    "notes": [],
+    "updatedAt": ""
+  },
+  "execution": {
+    "status": "ready-to-continue",
+    "autoAdvanceEligible": true,
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "nextEntrypointId": "EP-001",
+    "nextPhase": "Observe",
+    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+    "summary": "当前应直接执行 EP-001 的下一动作，不要停在状态汇报。",
+    "updatedAt": "2026-12-06T02:52:28.750Z",
+    "discipline": {
+      "workspaceRoot": "D:\\pythonPj\\task\\spain_login_client",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse",
+      "taskLocalRoot": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": true,
+      "statusOnlyReplyForbidden": true,
+      "promiseOnlyReplyForbidden": true,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前禁止只做状态汇报；必须先执行 nextExecutableAction，再汇报新的证据或结果。"
+    }
+  },
+  "tracks": [
+    {
+      "id": "a",
+      "title": "A",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "A1",
+      "updatedAt": ""
+    },
+    {
+      "id": "b",
+      "title": "B",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "B1",
+      "updatedAt": ""
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "EP-001",
+      "title": "先做最小成本分诊",
+      "hypothesis": "先用一个最便宜的观察性探针判断当前主阻塞更像 signer、session、env、vm 还是协议编排问题。",
+      "boundTopics": [],
+      "targetTrack": "A",
+      "rationale": "复合场景先做中性分诊，避免一开始就把某个 topic 误当成唯一主线。",
+      "cost": "low",
+      "expectedGain": "high",
+      "probe": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+      "successCriteria": "能明确缩窄主阻塞点，或激活下一条更高价值的切入点。",
+      "failureCriteria": "没有带来新的可执行分歧，且不能支持下一步判断。",
+      "status": "CANDIDATE",
+      "resultSummary": "",
+      "evidenceRefs": [],
+      "nextOnSuccess": "扩展该切入点并绑定更具体的 topic。",
+      "nextOnFailure": "切到下一个候选切入点。",
+      "updatedAt": "",
+      "attemptCount": 0,
+      "lastProductiveRound": "",
+      "productiveEvidenceCount": 0
+    }
+  ],
+  "retrospectives": [],
+  "clues": [
+    {
+      "id": "CLUE-001",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "Observed two-step flow: rotating decoy inputs; visible email/password are final rotating fields. Email POST /CHN/account/LoginSubmit redirects to /CHN/newcaptcha/logincaptcha. Captcha POST /CHN/NewCaptcha/LoginCaptchaSubmit carries SelectedImages and ResponseData. Captcha must be solved before password submission.",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-002",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "[acceptance-ready] SlotSelection 页面每次刷新轮换日期/时段字段名；应通过可见 Kendo DatePicker/DropDownList 的 wrapper 尺寸动态定位。可用日期嵌入 availDates；选择日期后 POST /CHN/appointment/GetAvailableSlotsByDate?data=<Data>&appointmentDate=YYYY-MM-DD，Header RequestVerificationToken，空 body。2026-11-23 实测 status=200, success=true, 36 个时段，24 个 Count>0。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-003",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "[acceptance-ready] ApplicantSelection POST 302 进入 Payment；字段包含 EmailCode、TravelDate、IntendedDateOfArrival/Departure、ApplicantPhotoId、SelectedApplicants、Server*Date、Data、ResponseData、antiforgery token。微信支付二维码页 GET /CHN/payment/paymentqr?idData=<opaque>，二维码为页面内 data:image base64；状态轮询 GET /CHN/payment/CheckPaymentStatus?idData=<same> 每15秒一次，成功或超时跳 /CHN/payment/paymentresponse?idData=<same>。本次金额 CNY 114，二维码已保存 run/payment_qr.png。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-004",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "[delivered] 已实现 run/appointment_api.py：load_dates 解析 availDates 与轮换字段；get_slots 查询日期时段；select_slot 提交动态日期/时段字段；submit_applicant 提交 OTP/行程/申请人/照片；create_wechat_qr 返回二维码字节、金额、订单号、idData、状态接口。新增 login_session 和 appointment_example.py。py_compile、动态字段/提交 payload 固件、二维码解析固件均通过。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-005",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "Recovery flow reached payment response parsing, then crashed locally because get_appointment_number contains an invalid regex beginning with ??; inspect the saved payment_response_page before changing network logic.",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-006",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "Confirmed order CAN-VL7G9GZBYM returns an already-processed page without appointment number, while saved successful payment response 20261201_172221 contains Appointment No CAN150703311626. Added order-matched saved-response recovery; end-to-end recovery downloaded a 398225-byte PDF and updated server record 1873.",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-007",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "Invalid QR root cause confirmed: BLS payment QR page for server_1878 returned CNY 0 and no order number; QR encoded /CHN/payment/PaymentResponse callback. Tightened parser to require positive amount and CAN-* order before saving/sending. Old session replay was rejected with HTTP 403, so a fresh valid order must be generated.",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-008",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "Corrected zero-amount semantics: CNY 0 is a child/free appointment, not an invalid QR. Payment form Id is the appointment ID and GetAppointmentLetterByAppointmentId returns the PDF directly. Record 1878 PDF downloaded (394342 bytes), uploaded, server updated, and WeCom notified. Main flow now skips QR notification for zero amount and downloads immediately by appointment ID.",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-009",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "北京中心已捕获：SlotSelection 页面内嵌 availDates；时间查询 POST /CHN/appointment/GetAvailableSlotsByDate，参数 data+appointmentDate，需 RequestVerificationToken、X-Requested-With、Referer；深圳/广州/福州/上海/南京/杭州保留原流程。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-010",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "最小请求边界观测完成：北京时间查询请求与现有 get_slots 的边界一致，均为 POST /CHN/appointment/GetAvailableSlotsByDate，query 参数 data/appointmentDate，header 携带 RequestVerificationToken、X-Requested-With、Referer；差异应隔离在中心会话状态和后续提交链。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    }
+  ]
+}

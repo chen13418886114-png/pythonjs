@@ -1,0 +1,1594 @@
+{
+  "source": {
+    "rscResponse": "D:\\pythonPj\\task\\artifacts\\tasks\\tlscontact-workflow-protocol\\run\\evidence\\travel-details.response.txt",
+    "schemaPath": "$record[12][3]"
+  },
+  "context": {
+    "applicantId": "914593",
+    "applicantType": "short_stay",
+    "applicantSubType": "visa_type_unselected",
+    "isDraft": true,
+    "defaultCountry": "cn",
+    "referenceNumberExample": "",
+    "hideVisaSelector": false,
+    "mobileIdentityVerificationEnabled": false
+  },
+  "fields": [
+    {
+      "key": "f_cai",
+      "label": "Reference number",
+      "placeholder": "Please complete the field",
+      "type": "text",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[0].fields[0]",
+      "protocolFormat": "string",
+      "options": []
+    },
+    {
+      "key": "f_pers_surnames",
+      "label": "Last name",
+      "placeholder": "Please complete the field",
+      "type": "text",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[0].fields[1]",
+      "protocolFormat": "string",
+      "options": []
+    },
+    {
+      "key": "f_pers_givennames",
+      "label": "First name",
+      "placeholder": "Please complete the field",
+      "type": "text",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[0].fields[2]",
+      "protocolFormat": "string",
+      "options": []
+    },
+    {
+      "key": "f_pers_sex",
+      "label": "Sex",
+      "placeholder": "Please select",
+      "type": "radios",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[0].fields[3]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "M",
+          "label": "Male"
+        },
+        {
+          "value": "F",
+          "label": "Female"
+        }
+      ]
+    },
+    {
+      "key": "f_pers_birth_date",
+      "label": "Date of birth",
+      "placeholder": "Please complete the field",
+      "type": "date",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": true,
+      "schemaPath": "form.groups[0].fields[4]",
+      "protocolFormat": "YYYY-MM-DD",
+      "options": []
+    },
+    {
+      "key": "f_pers_nationality",
+      "label": "Nationality",
+      "placeholder": "Please select",
+      "type": "select",
+      "required": true,
+      "initialValue": "cn",
+      "min": null,
+      "max": null,
+      "changeForm": true,
+      "schemaPath": "form.groups[0].fields[5]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "af",
+          "label": "Afghanistan"
+        },
+        {
+          "value": "al",
+          "label": "Albania"
+        },
+        {
+          "value": "dz",
+          "label": "Algeria"
+        },
+        {
+          "value": "as",
+          "label": "American Samoa"
+        },
+        {
+          "value": "ad",
+          "label": "Andorra"
+        },
+        {
+          "value": "ao",
+          "label": "Angola"
+        },
+        {
+          "value": "ai",
+          "label": "Anguilla"
+        },
+        {
+          "value": "aq",
+          "label": "Antarctica"
+        },
+        {
+          "value": "ag",
+          "label": "Antigua and Barbuda"
+        },
+        {
+          "value": "ar",
+          "label": "Argentina"
+        },
+        {
+          "value": "am",
+          "label": "Armenia"
+        },
+        {
+          "value": "aw",
+          "label": "Aruba"
+        },
+        {
+          "value": "au",
+          "label": "Australia"
+        },
+        {
+          "value": "at",
+          "label": "Austria"
+        },
+        {
+          "value": "az",
+          "label": "Azerbaijan"
+        },
+        {
+          "value": "bs",
+          "label": "Bahamas"
+        },
+        {
+          "value": "bh",
+          "label": "Bahrain"
+        },
+        {
+          "value": "bd",
+          "label": "Bangladesh"
+        },
+        {
+          "value": "bb",
+          "label": "Barbados"
+        },
+        {
+          "value": "by",
+          "label": "Belarus"
+        },
+        {
+          "value": "be",
+          "label": "Belgium"
+        },
+        {
+          "value": "bz",
+          "label": "Belize"
+        },
+        {
+          "value": "bj",
+          "label": "Benin"
+        },
+        {
+          "value": "bm",
+          "label": "Bermuda"
+        },
+        {
+          "value": "bt",
+          "label": "Bhutan"
+        },
+        {
+          "value": "bo",
+          "label": "Bolivia"
+        },
+        {
+          "value": "ba",
+          "label": "Bosnia and Herzegovina"
+        },
+        {
+          "value": "bw",
+          "label": "Botswana"
+        },
+        {
+          "value": "bv",
+          "label": "Bouvet Island"
+        },
+        {
+          "value": "br",
+          "label": "Brazil"
+        },
+        {
+          "value": "gbd",
+          "label": "British Dependent Territory Citizenship"
+        },
+        {
+          "value": "io",
+          "label": "British Indian Ocean Territory"
+        },
+        {
+          "value": "gbn",
+          "label": "British National"
+        },
+        {
+          "value": "gbo",
+          "label": "British Overseas Citizen"
+        },
+        {
+          "value": "gbp",
+          "label": "British Protected Person"
+        },
+        {
+          "value": "gbs",
+          "label": "British Subject"
+        },
+        {
+          "value": "bn",
+          "label": "Brunei Darussalam"
+        },
+        {
+          "value": "bg",
+          "label": "Bulgaria"
+        },
+        {
+          "value": "bf",
+          "label": "Burkina Faso"
+        },
+        {
+          "value": "bi",
+          "label": "Burundi"
+        },
+        {
+          "value": "kh",
+          "label": "Cambodia"
+        },
+        {
+          "value": "cm",
+          "label": "Cameroon"
+        },
+        {
+          "value": "ca",
+          "label": "Canada"
+        },
+        {
+          "value": "cv",
+          "label": "Cape Verde"
+        },
+        {
+          "value": "ky",
+          "label": "Cayman Islands"
+        },
+        {
+          "value": "cf",
+          "label": "Central African Republic"
+        },
+        {
+          "value": "td",
+          "label": "Chad"
+        },
+        {
+          "value": "cl",
+          "label": "Chile"
+        },
+        {
+          "value": "cn",
+          "label": "China"
+        },
+        {
+          "value": "cx",
+          "label": "Christmas Island"
+        },
+        {
+          "value": "cc",
+          "label": "Cocos (Keeling) Islands"
+        },
+        {
+          "value": "co",
+          "label": "Colombia"
+        },
+        {
+          "value": "km",
+          "label": "Comoros"
+        },
+        {
+          "value": "cg",
+          "label": "Congo, Republic of"
+        },
+        {
+          "value": "cd",
+          "label": "Congo, The Democratic Republic of the"
+        },
+        {
+          "value": "ck",
+          "label": "Cook Islands"
+        },
+        {
+          "value": "cr",
+          "label": "Costa Rica"
+        },
+        {
+          "value": "ci",
+          "label": "Cote dÂ´Ivoire"
+        },
+        {
+          "value": "hr",
+          "label": "Croatia"
+        },
+        {
+          "value": "cu",
+          "label": "Cuba"
+        },
+        {
+          "value": "cy",
+          "label": "Cyprus"
+        },
+        {
+          "value": "cz",
+          "label": "Czech Republic"
+        },
+        {
+          "value": "dk",
+          "label": "Denmark"
+        },
+        {
+          "value": "dj",
+          "label": "Djibouti"
+        },
+        {
+          "value": "dm",
+          "label": "Dominica"
+        },
+        {
+          "value": "do",
+          "label": "Dominican Republic"
+        },
+        {
+          "value": "tptl",
+          "label": "East Timor"
+        },
+        {
+          "value": "ec",
+          "label": "Ecuador"
+        },
+        {
+          "value": "eg",
+          "label": "Egypt"
+        },
+        {
+          "value": "sv",
+          "label": "El Salvador"
+        },
+        {
+          "value": "gq",
+          "label": "Equatorial Guinea"
+        },
+        {
+          "value": "er",
+          "label": "Eritrea"
+        },
+        {
+          "value": "ee",
+          "label": "Estonia"
+        },
+        {
+          "value": "et",
+          "label": "Ethiopia"
+        },
+        {
+          "value": "fk",
+          "label": "Falkland Islands"
+        },
+        {
+          "value": "fo",
+          "label": "Faroe Islands"
+        },
+        {
+          "value": "fj",
+          "label": "Fiji"
+        },
+        {
+          "value": "fi",
+          "label": "Finland"
+        },
+        {
+          "value": "fr",
+          "label": "France"
+        },
+        {
+          "value": "gf",
+          "label": "French Guiana"
+        },
+        {
+          "value": "pf",
+          "label": "French Polynesia"
+        },
+        {
+          "value": "tf",
+          "label": "French Southern Territories"
+        },
+        {
+          "value": "ga",
+          "label": "Gabon"
+        },
+        {
+          "value": "gm",
+          "label": "Gambia"
+        },
+        {
+          "value": "ge",
+          "label": "Georgia"
+        },
+        {
+          "value": "de",
+          "label": "Germany"
+        },
+        {
+          "value": "gh",
+          "label": "Ghana"
+        },
+        {
+          "value": "gi",
+          "label": "Gibraltar"
+        },
+        {
+          "value": "gr",
+          "label": "Greece"
+        },
+        {
+          "value": "gl",
+          "label": "Greenland"
+        },
+        {
+          "value": "gd",
+          "label": "Grenada"
+        },
+        {
+          "value": "gp",
+          "label": "Guadeloupe"
+        },
+        {
+          "value": "gu",
+          "label": "Guam"
+        },
+        {
+          "value": "gt",
+          "label": "Guatemala"
+        },
+        {
+          "value": "gn",
+          "label": "Guinea"
+        },
+        {
+          "value": "gw",
+          "label": "Guinea-Bissau"
+        },
+        {
+          "value": "gy",
+          "label": "Guyana"
+        },
+        {
+          "value": "ht",
+          "label": "Haiti"
+        },
+        {
+          "value": "hm",
+          "label": "Heard Island and McDonald Island"
+        },
+        {
+          "value": "va",
+          "label": "Holy See (Vatican City State)"
+        },
+        {
+          "value": "hn",
+          "label": "Honduras"
+        },
+        {
+          "value": "hk",
+          "label": "Hong Kong SAR (China)"
+        },
+        {
+          "value": "hu",
+          "label": "Hungary"
+        },
+        {
+          "value": "is",
+          "label": "Iceland"
+        },
+        {
+          "value": "in",
+          "label": "India"
+        },
+        {
+          "value": "id",
+          "label": "Indonesia"
+        },
+        {
+          "value": "iq",
+          "label": "Iraq"
+        },
+        {
+          "value": "ie",
+          "label": "Ireland"
+        },
+        {
+          "value": "ir",
+          "label": "Islamic Republic of Iran"
+        },
+        {
+          "value": "il",
+          "label": "Israel"
+        },
+        {
+          "value": "it",
+          "label": "Italy"
+        },
+        {
+          "value": "jm",
+          "label": "Jamaica"
+        },
+        {
+          "value": "jp",
+          "label": "Japan"
+        },
+        {
+          "value": "jo",
+          "label": "Jordan"
+        },
+        {
+          "value": "kz",
+          "label": "Kazakhstan"
+        },
+        {
+          "value": "ke",
+          "label": "Kenya"
+        },
+        {
+          "value": "ki",
+          "label": "Kiribati"
+        },
+        {
+          "value": "kp",
+          "label": "Korea, Democratic People's Republic"
+        },
+        {
+          "value": "kr",
+          "label": "Korea, Republic of"
+        },
+        {
+          "value": "ks",
+          "label": "Kosovo"
+        },
+        {
+          "value": "kw",
+          "label": "Kuwait"
+        },
+        {
+          "value": "kg",
+          "label": "Kyrgyzstan"
+        },
+        {
+          "value": "la",
+          "label": "Lao People's Democratic Republic"
+        },
+        {
+          "value": "lv",
+          "label": "Latvia"
+        },
+        {
+          "value": "lb",
+          "label": "Lebanon"
+        },
+        {
+          "value": "ls",
+          "label": "Lesotho"
+        },
+        {
+          "value": "lr",
+          "label": "Liberia"
+        },
+        {
+          "value": "ly",
+          "label": "Libya"
+        },
+        {
+          "value": "li",
+          "label": "Liechtenstein"
+        },
+        {
+          "value": "lt",
+          "label": "Lithuania"
+        },
+        {
+          "value": "lu",
+          "label": "Luxembourg"
+        },
+        {
+          "value": "mo",
+          "label": "Macau"
+        },
+        {
+          "value": "mk",
+          "label": "Republic of North Macedonia"
+        },
+        {
+          "value": "mg",
+          "label": "Madagascar"
+        },
+        {
+          "value": "mw",
+          "label": "Malawi"
+        },
+        {
+          "value": "my",
+          "label": "Malaysia"
+        },
+        {
+          "value": "mv",
+          "label": "Maldives"
+        },
+        {
+          "value": "ml",
+          "label": "Mali"
+        },
+        {
+          "value": "mt",
+          "label": "Malta"
+        },
+        {
+          "value": "mh",
+          "label": "Marshall Islands"
+        },
+        {
+          "value": "mq",
+          "label": "Martinique"
+        },
+        {
+          "value": "mr",
+          "label": "Mauritania"
+        },
+        {
+          "value": "mu",
+          "label": "Mauritius"
+        },
+        {
+          "value": "yt",
+          "label": "Mayotte"
+        },
+        {
+          "value": "fxx",
+          "label": "Metropolitan France"
+        },
+        {
+          "value": "mx",
+          "label": "Mexico"
+        },
+        {
+          "value": "fm",
+          "label": "Micronesia, Federal State of"
+        },
+        {
+          "value": "md",
+          "label": "Moldova, Republic of"
+        },
+        {
+          "value": "mc",
+          "label": "Monaco"
+        },
+        {
+          "value": "mn",
+          "label": "Mongolia"
+        },
+        {
+          "value": "me",
+          "label": "Montenegro"
+        },
+        {
+          "value": "ms",
+          "label": "Montserrat"
+        },
+        {
+          "value": "ma",
+          "label": "Morocco"
+        },
+        {
+          "value": "mz",
+          "label": "Mozambique"
+        },
+        {
+          "value": "mm",
+          "label": "Myanmar"
+        },
+        {
+          "value": "na",
+          "label": "Namibia"
+        },
+        {
+          "value": "nr",
+          "label": "Nauru"
+        },
+        {
+          "value": "np",
+          "label": "Nepal"
+        },
+        {
+          "value": "nl",
+          "label": "Netherlands"
+        },
+        {
+          "value": "an",
+          "label": "Netherlands Antilles"
+        },
+        {
+          "value": "nthh",
+          "label": "Neutral Zone"
+        },
+        {
+          "value": "nc",
+          "label": "New Caledonia"
+        },
+        {
+          "value": "nz",
+          "label": "New Zealand"
+        },
+        {
+          "value": "ni",
+          "label": "Nicaragua"
+        },
+        {
+          "value": "ne",
+          "label": "Niger"
+        },
+        {
+          "value": "ng",
+          "label": "Nigeria"
+        },
+        {
+          "value": "nu",
+          "label": "Niue"
+        },
+        {
+          "value": "nf",
+          "label": "Norfolk Island"
+        },
+        {
+          "value": "mp",
+          "label": "Northern Mariana Islands"
+        },
+        {
+          "value": "no",
+          "label": "Norway"
+        },
+        {
+          "value": "om",
+          "label": "Oman"
+        },
+        {
+          "value": "pk",
+          "label": "Pakistan"
+        },
+        {
+          "value": "pw",
+          "label": "Palau"
+        },
+        {
+          "value": "ps",
+          "label": "Palestine"
+        },
+        {
+          "value": "pa",
+          "label": "Panama"
+        },
+        {
+          "value": "pg",
+          "label": "Papua New Guinea"
+        },
+        {
+          "value": "py",
+          "label": "Paraguay"
+        },
+        {
+          "value": "pe",
+          "label": "Peru"
+        },
+        {
+          "value": "ph",
+          "label": "Philippines"
+        },
+        {
+          "value": "pn",
+          "label": "Pitcairn"
+        },
+        {
+          "value": "pl",
+          "label": "Poland"
+        },
+        {
+          "value": "pt",
+          "label": "Portugal"
+        },
+        {
+          "value": "pr",
+          "label": "Puerto Rico"
+        },
+        {
+          "value": "qa",
+          "label": "Qatar"
+        },
+        {
+          "value": "xxb",
+          "label": "Refugee as per Article 1"
+        },
+        {
+          "value": "xxc",
+          "label": "Refugee Other"
+        },
+        {
+          "value": "re",
+          "label": "RÃ©union"
+        },
+        {
+          "value": "ro",
+          "label": "Romania"
+        },
+        {
+          "value": "rom",
+          "label": "Romania pre 1/2/2002"
+        },
+        {
+          "value": "ru",
+          "label": "Russian Federation"
+        },
+        {
+          "value": "rw",
+          "label": "Rwanda"
+        },
+        {
+          "value": "sh",
+          "label": "Saint Helena"
+        },
+        {
+          "value": "kn",
+          "label": "Saint Kitts and Nevis"
+        },
+        {
+          "value": "lc",
+          "label": "Saint Lucia"
+        },
+        {
+          "value": "pm",
+          "label": "Saint Pierre and Miquelon"
+        },
+        {
+          "value": "vc",
+          "label": "Saint Vincent and the Grenadines"
+        },
+        {
+          "value": "ws",
+          "label": "Samoa"
+        },
+        {
+          "value": "sm",
+          "label": "San Marino"
+        },
+        {
+          "value": "st",
+          "label": "Sao Tome and Principe"
+        },
+        {
+          "value": "sa",
+          "label": "Saudi Arabia"
+        },
+        {
+          "value": "sn",
+          "label": "Senegal"
+        },
+        {
+          "value": "rs",
+          "label": "Serbia"
+        },
+        {
+          "value": "csxx",
+          "label": "Serbia and Montenegro"
+        },
+        {
+          "value": "sc",
+          "label": "Seychelles"
+        },
+        {
+          "value": "sl",
+          "label": "Sierra Leone"
+        },
+        {
+          "value": "sg",
+          "label": "Singapore"
+        },
+        {
+          "value": "sk",
+          "label": "Slovak Republic"
+        },
+        {
+          "value": "si",
+          "label": "Slovenia"
+        },
+        {
+          "value": "sb",
+          "label": "Solomon Islands"
+        },
+        {
+          "value": "so",
+          "label": "Somalia"
+        },
+        {
+          "value": "za",
+          "label": "South Africa"
+        },
+        {
+          "value": "gs",
+          "label": "South Georgia and the South Sandwich Islands"
+        },
+        {
+          "value": "ss",
+          "label": "South Sudan"
+        },
+        {
+          "value": "es",
+          "label": "Spain"
+        },
+        {
+          "value": "lk",
+          "label": "Sri Lanka"
+        },
+        {
+          "value": "xxa",
+          "label": "Stateless Person"
+        },
+        {
+          "value": "sd",
+          "label": "Sudan"
+        },
+        {
+          "value": "sr",
+          "label": "Suriname"
+        },
+        {
+          "value": "sj",
+          "label": "Svalbard and Jan Mayen"
+        },
+        {
+          "value": "sz",
+          "label": "Eswatini"
+        },
+        {
+          "value": "se",
+          "label": "Sweden"
+        },
+        {
+          "value": "ch",
+          "label": "Switzerland"
+        },
+        {
+          "value": "sy",
+          "label": "Syrian Arab Republic"
+        },
+        {
+          "value": "tw",
+          "label": "Taiwan"
+        },
+        {
+          "value": "tj",
+          "label": "Tajikistan"
+        },
+        {
+          "value": "tz",
+          "label": "Tanzania"
+        },
+        {
+          "value": "th",
+          "label": "Thailand"
+        },
+        {
+          "value": "tl",
+          "label": "Timor-Leste"
+        },
+        {
+          "value": "tg",
+          "label": "Togo"
+        },
+        {
+          "value": "tk",
+          "label": "Tokelau"
+        },
+        {
+          "value": "to",
+          "label": "Tonga"
+        },
+        {
+          "value": "tt",
+          "label": "Trinidad and Tobago"
+        },
+        {
+          "value": "tn",
+          "label": "Tunisia"
+        },
+        {
+          "value": "tr",
+          "label": "Turkey"
+        },
+        {
+          "value": "tm",
+          "label": "Turkmenistan"
+        },
+        {
+          "value": "tc",
+          "label": "Turks and Caicos Islands"
+        },
+        {
+          "value": "tv",
+          "label": "Tuvalu"
+        },
+        {
+          "value": "ug",
+          "label": "Uganda"
+        },
+        {
+          "value": "ua",
+          "label": "Ukraine"
+        },
+        {
+          "value": "ae",
+          "label": "United Arab Emirates"
+        },
+        {
+          "value": "uk",
+          "label": "United Kingdom"
+        },
+        {
+          "value": "una",
+          "label": "United Nations Agency"
+        },
+        {
+          "value": "uno",
+          "label": "United Nations Organisation"
+        },
+        {
+          "value": "us",
+          "label": "United States"
+        },
+        {
+          "value": "um",
+          "label": "United States Minor Outlying Islands"
+        },
+        {
+          "value": "aak",
+          "label": "Unmik Travel Doc - United Nations"
+        },
+        {
+          "value": "xxx",
+          "label": "Unspecified Nationality"
+        },
+        {
+          "value": "uy",
+          "label": "Uruguay"
+        },
+        {
+          "value": "uz",
+          "label": "Uzbekistan"
+        },
+        {
+          "value": "vu",
+          "label": "Vanuatu"
+        },
+        {
+          "value": "ve",
+          "label": "Venezuela"
+        },
+        {
+          "value": "vn",
+          "label": "Vietnam"
+        },
+        {
+          "value": "vg",
+          "label": "Virgin Islands (British)"
+        },
+        {
+          "value": "vi",
+          "label": "Virgin Islands (USA)"
+        },
+        {
+          "value": "wf",
+          "label": "Wallis and Futuna"
+        },
+        {
+          "value": "wes",
+          "label": "West Bank"
+        },
+        {
+          "value": "eh",
+          "label": "Western Sahara"
+        },
+        {
+          "value": "ye",
+          "label": "Yemen"
+        },
+        {
+          "value": "yucs",
+          "label": "Yugoslavia"
+        },
+        {
+          "value": "zrcd",
+          "label": "Zaire"
+        },
+        {
+          "value": "zm",
+          "label": "Zambia"
+        },
+        {
+          "value": "zw",
+          "label": "Zimbabwe"
+        }
+      ]
+    },
+    {
+      "key": "f_identity_type",
+      "label": "Passport type",
+      "placeholder": "Please select",
+      "type": "select",
+      "required": true,
+      "initialValue": "ordinary_passport",
+      "min": null,
+      "max": null,
+      "changeForm": true,
+      "schemaPath": "form.groups[0].fields[6]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "ordinary_passport",
+          "label": "Ordinary passport"
+        },
+        {
+          "value": "diplomatic_passport",
+          "label": "Diplomatic passport"
+        },
+        {
+          "value": "official_passport",
+          "label": "Official passport"
+        },
+        {
+          "value": "service_passport",
+          "label": "Service passport"
+        }
+      ]
+    },
+    {
+      "key": "f_pass_num",
+      "label": "Passport number",
+      "placeholder": "Please complete the field",
+      "type": "text",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[0].fields[7]",
+      "protocolFormat": "string",
+      "options": []
+    },
+    {
+      "key": "f_pers_occupation",
+      "label": "Occupation",
+      "placeholder": "Please select",
+      "type": "select",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": true,
+      "schemaPath": "form.groups[0].fields[8]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "Employed",
+          "label": "Employed"
+        },
+        {
+          "value": "Self-employed",
+          "label": "Self-employed"
+        },
+        {
+          "value": "Retired",
+          "label": "Retired"
+        },
+        {
+          "value": "Student",
+          "label": "Student/Pupil"
+        },
+        {
+          "value": "Unemployed",
+          "label": "Unemployed"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "key": "f_pers_mobile_phone",
+      "label": "Phone number",
+      "placeholder": "Enter your phone number",
+      "type": "phone",
+      "required": true,
+      "initialValue": "+86",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[0].fields[9]",
+      "protocolFormat": "string",
+      "options": []
+    },
+    {
+      "key": "fi_trav_first_entry",
+      "label": "Country of first entry into the Schengen area",
+      "placeholder": "Please select",
+      "type": "select",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[1].fields[0]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "at",
+          "label": "Austria"
+        },
+        {
+          "value": "be",
+          "label": "Belgium"
+        },
+        {
+          "value": "bg",
+          "label": "Bulgaria"
+        },
+        {
+          "value": "hr",
+          "label": "Croatia"
+        },
+        {
+          "value": "cy",
+          "label": "Cyprus"
+        },
+        {
+          "value": "cz",
+          "label": "Czech Republic"
+        },
+        {
+          "value": "dk",
+          "label": "Denmark"
+        },
+        {
+          "value": "ee",
+          "label": "Estonia"
+        },
+        {
+          "value": "fi",
+          "label": "Finland"
+        },
+        {
+          "value": "fr",
+          "label": "France"
+        },
+        {
+          "value": "de",
+          "label": "Germany"
+        },
+        {
+          "value": "gr",
+          "label": "Greece"
+        },
+        {
+          "value": "hu",
+          "label": "Hungary"
+        },
+        {
+          "value": "is",
+          "label": "Iceland"
+        },
+        {
+          "value": "it",
+          "label": "Italy"
+        },
+        {
+          "value": "lv",
+          "label": "Latvia"
+        },
+        {
+          "value": "li",
+          "label": "Liechtenstein"
+        },
+        {
+          "value": "lt",
+          "label": "Lithuania"
+        },
+        {
+          "value": "lu",
+          "label": "Luxembourg"
+        },
+        {
+          "value": "mt",
+          "label": "Malta"
+        },
+        {
+          "value": "nl",
+          "label": "Netherlands"
+        },
+        {
+          "value": "no",
+          "label": "Norway"
+        },
+        {
+          "value": "pl",
+          "label": "Poland"
+        },
+        {
+          "value": "pt",
+          "label": "Portugal"
+        },
+        {
+          "value": "ro",
+          "label": "Romania"
+        },
+        {
+          "value": "xs",
+          "label": "Schengen Area"
+        },
+        {
+          "value": "sk",
+          "label": "Slovak Republic"
+        },
+        {
+          "value": "si",
+          "label": "Slovenia"
+        },
+        {
+          "value": "es",
+          "label": "Spain"
+        },
+        {
+          "value": "se",
+          "label": "Sweden"
+        },
+        {
+          "value": "ch",
+          "label": "Switzerland"
+        }
+      ]
+    },
+    {
+      "key": "fi_trav_main_dest",
+      "label": "Main destination",
+      "placeholder": "Please select",
+      "type": "select",
+      "required": true,
+      "initialValue": "nl",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[1].fields[1]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "nl",
+          "label": "Netherlands"
+        },
+        {
+          "value": "lt",
+          "label": "Lithuania"
+        }
+      ]
+    },
+    {
+      "key": "fi_trav_origin_departure_date",
+      "label": "Date of departure from origin",
+      "placeholder": "Date of departure from origin",
+      "type": "date",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[1].fields[2]",
+      "protocolFormat": "YYYY-MM-DD",
+      "options": []
+    },
+    {
+      "key": "f_trav_departure_date",
+      "label": "Date of arrival in Schengen area",
+      "placeholder": "Date of arrival in Schengen area",
+      "type": "date",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[1].fields[3]",
+      "protocolFormat": "YYYY-MM-DD",
+      "options": []
+    },
+    {
+      "key": "f_trav_arrival_date",
+      "label": "Date of departure from Schengen area",
+      "placeholder": "Date of departure from Schengen area",
+      "type": "date",
+      "required": true,
+      "initialValue": "",
+      "min": null,
+      "max": null,
+      "changeForm": false,
+      "schemaPath": "form.groups[1].fields[4]",
+      "protocolFormat": "YYYY-MM-DD",
+      "options": []
+    },
+    {
+      "key": "fi_fingerprints_collected",
+      "label": "Have you previously submitted fingerprints for a Schengen visa application?",
+      "placeholder": "$26:props:messages:formField.fi_fingerprints_collected.placeholder",
+      "type": "radios",
+      "required": true,
+      "initialValue": "f",
+      "min": null,
+      "max": null,
+      "changeForm": true,
+      "schemaPath": "form.groups[2].fields[0]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "t",
+          "label": "Yes"
+        },
+        {
+          "value": "f",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "key": "fi_first_schengen_trip",
+      "label": "Have you obtained a Schengen visa over the past 5 years?",
+      "placeholder": "$26:props:messages:formField.fi_first_schengen_trip.placeholder",
+      "type": "radios",
+      "required": true,
+      "initialValue": "f",
+      "min": null,
+      "max": null,
+      "changeForm": true,
+      "schemaPath": "form.groups[2].fields[1]",
+      "protocolFormat": "enum value",
+      "options": [
+        {
+          "value": "t",
+          "label": "Yes"
+        },
+        {
+          "value": "f",
+          "label": "No"
+        }
+      ]
+    }
+  ],
+  "visaGroups": [
+    {
+      "category": "caribbean_visa",
+      "name": "Caribbean visa",
+      "children": [
+        {
+          "visaType": "other",
+          "travelPurpose": "caribbean_visa",
+          "viewOnly": false,
+          "checkWorkflowConflict": false,
+          "workflow": "insurance_digital_scanning_without_dataentry",
+          "name": "Caribbean visa",
+          "popupContent": "<p>For travel to the Caribbean parts of the Kingdom of the Netherlands. For stays of up to 90 days in any 180-day period, a short-stay visa may be required. For stays longer than 90 days, you generally need a residence permit. If a visa is required, it allows you to travel to collect your residence permit. This visa is not valid for travel to the Schengen area.</p>\n<p>Find your Caribbean visa checklist:</p>\n<ul>\n<li><a href=\"https://www.netherlandsworldwide.nl/caribbean-visa/short-stay/apply\" target=\"_blank\" rel=\"noopener\">Short stay (up to 90 days)</a></li>\n<li><a href=\"https://www.netherlandsworldwide.nl/caribbean-visa/checklist/long-stay\" target=\"_blank\" rel=\"noopener\">Long stay (more than 90 days)</a></li>\n</ul>"
+        }
+      ]
+    },
+    {
+      "category": "other_schengen_visa_airport_transit_visa",
+      "name": "Other Schengen visa or Airport Transit visa",
+      "children": [
+        {
+          "visaType": "other",
+          "travelPurpose": "schengen_visa_airport_transit_visa",
+          "viewOnly": false,
+          "checkWorkflowConflict": false,
+          "workflow": "insurance_digital_scanning_without_dataentry",
+          "name": "Other Schengen visa or Airport Transit visa",
+          "popupContent": "$64"
+        }
+      ]
+    },
+    {
+      "category": "business_cultural_and_sporting_events",
+      "name": "Short stay (<90 days) - Business cultural and sporting events",
+      "children": [
+        {
+          "visaType": "short_stay",
+          "travelPurpose": "business",
+          "viewOnly": false,
+          "checkWorkflowConflict": false,
+          "workflow": "insurance_digital_scanning_without_dataentry",
+          "name": "Business and short professional training",
+          "popupContent": "<p>You wish to go to the Netherlands for <strong>business or professional training purposes</strong> and will stay no longer than 90 days. You must provide a letter of invitation from a company in Netherlands.</p>\n<p><strong>In accordance with the requirements of the Dutch MFA and the Dutch Mission in China, travellers need to be directed to the <a href=\"https://consular.mfaservices.nl/\" target=\"_blank\" rel=\"noopener\">&ldquo;Consular services portal&rdquo;</a> of Dutch MFA to fill out the visa application form online before submitting the visa application. The Chinese version of the visa application form is suspended to use.</strong></p>"
+        }
+      ]
+    },
+    {
+      "category": "tourism",
+      "name": "Short stay (<90 days) - Tourism",
+      "children": [
+        {
+          "visaType": "short_stay",
+          "travelPurpose": "tourism",
+          "viewOnly": false,
+          "checkWorkflowConflict": false,
+          "workflow": "insurance_digital_scanning_without_dataentry",
+          "name": "Tourism",
+          "popupContent": "<p>You wish to go to the Netherlands for a tourist visit and will stay no longer than 90 days. You must provide a hotel booking and an itinerary covering the whole stay in Netherlands and Schengen space, stating the dates and place of stay.</p>\n<p><strong>In accordance with the requirements of the Dutch MFA and the Dutch Mission in China, travellers need to be directed to the <a href=\"https://consular.mfaservices.nl/\" target=\"_blank\" rel=\"noopener\">&ldquo;Consular services portal&rdquo;</a> of Dutch MFA to fill out the visa application form online before submitting the visa application. The Chinese version of the visa application form is suspended to use.</strong></p>"
+        }
+      ]
+    },
+    {
+      "category": "visiting_family_or_friends",
+      "name": "Short stay (<90 days) - Visiting family or friends",
+      "children": [
+        {
+          "visaType": "short_stay",
+          "travelPurpose": "family_eu",
+          "viewOnly": false,
+          "checkWorkflowConflict": false,
+          "workflow": "insurance_digital_scanning_without_dataentry",
+          "name": "Family member of EU/EEA/Swiss citizen",
+          "popupContent": "<p>You wish to go to the Netherlands as a spouse, a child (under 21 years of age) or a financially dependent parent of a citizen of the European Union. Your spouse/parent/child either lives in the Netherlands or will travel there with you.</p>\n<p><strong>In accordance with the requirements of the Dutch MFA and the Dutch Mission in China, travellers need to be directed to the <a href=\"https://consular.mfaservices.nl/\" target=\"_blank\" rel=\"noopener\">&ldquo;Consular services portal&rdquo;</a> of Dutch MFA to fill out the visa application form online before submitting the visa application. The Chinese version of the visa application form is suspended to use.</strong></p>"
+        },
+        {
+          "visaType": "short_stay",
+          "travelPurpose": "family",
+          "viewOnly": false,
+          "checkWorkflowConflict": false,
+          "workflow": "insurance_digital_scanning_without_dataentry",
+          "name": "Visiting family/friends",
+          "popupContent": "<p>You wish to go to the Netherlands for a family or friend visit and will stay no longer than 90 days. An official invitation issued by the authorities of the country of destination is mandatory if the inviter's place of residence is in Netherland.</p>\n<p><strong>In accordance with the requirements of the Dutch MFA and the Dutch Mission in China, travellers need to be directed to the <a href=\"https://consular.mfaservices.nl/\" target=\"_blank\" rel=\"noopener\">&ldquo;Consular services portal&rdquo;</a> of Dutch MFA to fill out the visa application form online before submitting the visa application. The Chinese version of the visa application form is suspended to use.</strong></p>"
+        }
+      ]
+    }
+  ]
+}

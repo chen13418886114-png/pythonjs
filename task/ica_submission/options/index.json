@@ -1,0 +1,104 @@
+[
+  {
+    "name": "airlines",
+    "count": 122,
+    "json": "airlines.json",
+    "csv": "airlines.csv"
+  },
+  {
+    "name": "cities",
+    "count": 2267,
+    "json": "cities.json",
+    "csv": "cities.csv"
+  },
+  {
+    "name": "cruises",
+    "count": 291,
+    "json": "cruises.json",
+    "csv": "cruises.csv"
+  },
+  {
+    "name": "hotels",
+    "count": 472,
+    "json": "hotels.json",
+    "csv": "hotels.csv"
+  },
+  {
+    "name": "natCountryMappings",
+    "count": 215,
+    "json": "natCountryMappings.json",
+    "csv": "natCountryMappings.csv"
+  },
+  {
+    "name": "ports",
+    "count": 2267,
+    "json": "ports.json",
+    "csv": "ports.csv"
+  },
+  {
+    "name": "yesNoOptions",
+    "count": 2,
+    "json": "yesNoOptions.json",
+    "csv": "yesNoOptions.csv"
+  },
+  {
+    "name": "sexOptions",
+    "count": 3,
+    "json": "sexOptions.json",
+    "csv": "sexOptions.csv"
+  },
+  {
+    "name": "purposeOfTravelOptions",
+    "count": 12,
+    "json": "purposeOfTravelOptions.json",
+    "csv": "purposeOfTravelOptions.csv"
+  },
+  {
+    "name": "modeOfTravelOptions",
+    "count": 3,
+    "json": "modeOfTravelOptions.json",
+    "csv": "modeOfTravelOptions.csv"
+  },
+  {
+    "name": "airTransportOptions",
+    "count": 2,
+    "json": "airTransportOptions.json",
+    "csv": "airTransportOptions.csv"
+  },
+  {
+    "name": "landTransportOptions",
+    "count": 6,
+    "json": "landTransportOptions.json",
+    "csv": "landTransportOptions.csv"
+  },
+  {
+    "name": "seaTransportOptions",
+    "count": 4,
+    "json": "seaTransportOptions.json",
+    "csv": "seaTransportOptions.csv"
+  },
+  {
+    "name": "typeOfAccommodationOptions",
+    "count": 4,
+    "json": "typeOfAccommodationOptions.json",
+    "csv": "typeOfAccommodationOptions.csv"
+  },
+  {
+    "name": "nationalityOptions",
+    "count": 204,
+    "json": "nationalityOptions.json",
+    "csv": "nationalityOptions.csv"
+  },
+  {
+    "name": "countryOfBirthOptions",
+    "count": 207,
+    "json": "countryOfBirthOptions.json",
+    "csv": "countryOfBirthOptions.csv"
+  },
+  {
+    "name": "dialingCodeOptions",
+    "count": 188,
+    "json": "dialingCodeOptions.json",
+    "csv": "dialingCodeOptions.csv"
+  }
+]

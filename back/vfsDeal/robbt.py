@@ -1,0 +1,35 @@
+import json
+import requests
+
+class Robbit:
+    def send_wechat_work_message(self, webhook_url, msg):
+        """
+        通过企业微信机器人发送消息
+
+        :param webhook_url: 企业微信机器人的Webhook URL
+        :param msg: 要发送的消息内容
+        """
+        headers = {'Content-Type': 'application/json'}
+        data = {
+            "msgtype": "text",
+            "text": {
+                "content": msg,
+                "mentioned_list": []  # 可以@所有人，或指定成员的userid
+            }
+        }
+        response = requests.post(webhook_url, headers=headers, data=json.dumps(data))
+        print(response.text)
+
+
+
+
+# 使用示例
+
+
+
+if __name__ == '__main__':
+    robbit = Robbit()
+    webhook_url = 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=c870b129-511e-4ba2-8a56-57fd99cdc799'
+    message = '测试'
+    robbit.send_wechat_work_message(webhook_url, message)
+

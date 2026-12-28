@@ -1,0 +1,25 @@
+== R1：仅传 os + platformVersion，GPU/resolution 全随机 ==
+WINDOWS_ONLY vendors=["NVIDIA","Intel","AMD","VMware","NULL"]
+MACOS_ONLY vendors=["Intel Inc.","Apple"]
+os=Windows ver=11 抽样 40 次：GL 全在 OS 池内，无跨 OS 泄漏 ✓
+os=macOS ver=26 抽样 40 次：GL 全在 OS 池内，无跨 OS 泄漏 ✓
+os=Linux ver=ALL 抽样 40 次：GL 全在 OS 池内，无跨 OS 泄漏 ✓
+os=Android ver=15 抽样 40 次：GL 全在 OS 池内，无跨 OS 泄漏 ✓
+os=iOS ver=26 抽样 40 次：GL 全在 OS 池内，无跨 OS 泄漏 ✓
+
+== R2：自定义 UA / GPU / 分辨率 / cpu / ram，验证保留 + 其余随机 ==
+自定义 UA/GPU/分辨率/cpu/ram 全部原样保留 ✓
+未传字段（fonts/deviceName/macAddress/devicePixelRatio）仍自动随机填充 ✓
+
+== R3：自定义 UA（其余随机）==
+macOS + 自定义桌面 UA：UA 保留，GPU 仍为 macOS 池（Apple/Intel/AMD）✓
+Android + 自定义 UA(SM-S928B)：机型收敛=Samsung SM-S928B，GPU 在 Android 池 ✓
+
+== R4：Android 自定义 UA(Xiaomi MI 5; Android 10) + 请求 15，应收敛到机型真实上限 ==
+机型=Xiaomi MI 5 平台版本收敛到=10.0.0（≤10，未被 15 覆盖）✓
+
+== R5：iOS 自定义 UA(iPhone OS 18_5) + 请求 26 ==
+UA 保留，平台版本由 UA 收敛到=18.0.0（非请求的 26）✓
+
+== R6：落库 os 与请求 os 同源 ==
+落库 os 与请求 os 全程同源 ✓

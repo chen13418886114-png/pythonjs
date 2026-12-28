@@ -1,0 +1,75 @@
+﻿  console.log
+    
+    ===== B. 闅忔満鏈哄瀷 / Android 14 / N=4000 =====
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:273:17)
+
+  console.log
+    钀藉簱鏍锋湰鏁?= 4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:274:17)
+
+  console.log
+    distinct 鍏ㄨ韩浠?23 瀛楁) = 4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:275:17)
+
+  console.log
+    distinct mobileDeviceName = 894
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:276:17)
+
+  console.log
+    distinct (鏈哄瀷) = 894
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:277:17)
+
+  console.log
+    distinct (鏈哄瀷,resolution) = 894
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:278:17)
+
+  console.log
+    distinct (鏈哄瀷,seed) = 3999
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:279:17)
+
+  console.log
+    distinct seed = 3326
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:280:17)
+
+  console.log
+    distinct userAgent = 3925
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:281:17)
+
+  console.log
+    distinct 鏈哄瀷姹犲疄闄呭懡涓垎甯冿紙鍓?15锛? Motorola moto g52脳14, Tecno CI7n脳11, vivo 1806脳11, Motorola moto g(60)脳11, Samsung SM-A920N脳11, Samsung SM-A057F脳11, Xiaomi 2203129G脳11, POCO 2312FPCA6G脳11, Xiaomi MI 8 Lite脳10, OPPO CPH2251脳10, Samsung SM-A055M脳10, Samsung SM-G525F脳10, Samsung SC-51B脳10, POCO M2006C3MI脳10, Redmi 220333QL脳10
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:282:17)
+
+  console.log
+      鏈哄瀷鍛戒腑娆℃暟 max=14 min=1 鍛戒腑娆℃暟=1 鐨勬満鍨嬫暟=55
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:288:17)
+
+node.exe : PASS .workbuddy/scripts/real-create-data-probe.test.ts (13.444 s)
+所在位置 行:445 字符: 40
++ ... ser-client; & "C:\Users\Administrator\.workbuddy\binaries\node\versio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS .workbuddy...t.ts (13.444 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  鐪熷疄鍒涘缓鏁版嵁
+    鈭?鎵规 B锛氫笉鎸囧畾鏈哄瀷锛堥殢鏈鸿澶囷級锛岃娴?璁惧杞?脳 鎸囩汗杞?(12776 ms)
+    鈼?skipped 鎵规 A锛氬浐瀹氭満鍨?29锛圓ndroid 14锛夛紝闅旂鎸囩汗杞?    鈼?skipped 鎵规 C锛氬悓涓€鏈哄瀷杩炵画鍒涘缓锛岀洿鎺ユ祴鎾炶溅锛堝悓 IP 澶嶇敤鍦烘櫙锛?
+Test Suites: 1 passed, 1 total
+Tests:       2 skipped, 1 passed, 3 total
+Snapshots:   0 total
+Time:        13.833 s
+Ran all test suites with tests matching "鎵规 B".
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest wi
+th `--detectOpenHandles` to troubleshoot this issue.

@@ -1,0 +1,68 @@
+指纹一致性修复 — 「其他路径」补充测试报告
+================================================
+日期: 2026-09-15
+范围: 在 create 路径(部分自定义/全矩阵/多样性/全字段/前后对比)之外，继续覆盖两条「其他」路径：
+
+┌─ A. 桌面分辨率固定缺陷（既有，非本轮引入）─────────────────────────┐
+│ 数据源: compare-before.json / compare-after.json（各 OS S=20 落库指纹）│
+│                                                                │
+│ 字段            Windows  macOS  Linux  Android  iOS            │
+│ resolution       1       1      1     16/17   10/11           │
+│ windowWidth      1       1      1       1       1             │
+│ windowHeight     1       1      1       1       1             │
+│ devicePixelRatio 1       1      1       1       1             │
+│                                                                │
+│ 结论:                                                            │
+│ - 桌面 OS(Windows/macOS/Linux): resolution 固定=1（即 1000x1000）│
+│   windowWidth/Height/dpr 在所有 OS 下均固定=1 → 既有的硬缺陷。    │
+│ - 移动 OS: resolution 随机型派生(distinct>1)，属正常；但         │
+│   windowWidth/Height/dpr 仍然固定=1（全 OS 一致）。              │
+│ - 修改前/后完全一致 → 本轮修复未触碰也未恶化此缺陷。              │
+│ - 根因: buildFingerprint 对桌面 resolution 走 `?? '1000x1000'`   │
+│   默认分支（browser.ts 行 ~888/926）。                          │
+└────────────────────────────────────────────────────────────────┘
+
+┌─ B. 导入(xlsx)链路 OS↔GPU 一致性（原始 bug 复现）────────────────┐
+│ 探针: import-overlay.probe.test.ts（mock 三 Repository + 重型依赖，│
+│       实例化 EnvService，ExcelJS 构造 xlsx 调真实                │
+│       importAndUpdateEnvsFromExcel）                            │
+│ 场景: 现有 env 为 win 指纹(glVendor=Intel Inc./gpuVendor=Intel/  │
+│       resolution=1920x1080)，导入行 操作系统=macOS + 系统版本=14  │
+│       + Mac UA。                                                │
+│                                                                │
+│ 实测落库 fingerprint (import-overlay.json):                     │
+│   os:               macOS   ✅ 已覆盖                           │
+│   platformVersion:  14      ✅ 已覆盖                           │
+│   glVendor:         Intel Inc.  ❌ win 残留（应为 Apple）        │
+│   gpuVendor:        Intel       ❌ win 残留（应为 Apple）        │
+│   glRender:         Intel(R) UHD Graphics 630  ❌ win 残留      │
+│   resolution:       1920x1080   ❌ win 残留（mac 应无此概念）     │
+│   IMPORT_OS_CONSISTENT = false                                  │
+│                                                                │
+│ 代码根因 (env.service.ts):                                      │
+│ - headerFieldMap(1510-1519) 仅映射                             │
+│     操作系统→fingerprint.os / 系统版本→platformVersion /        │
+│     User-Agent→userAgent (+ cookie/remark/proxy/启动页)。       │
+│ - overlay 循环(1565-1569) 仅 setNested 这 3 个字段；            │
+│   merge+save(1708-1709) 直接落库。                              │
+│ - 全程不调用 buildFingerprint / 不按新 OS 重新派生 GPU/分辨率。  │
+│                                                                │
+│ 结论: 导入只 overlay os/版本/UA，不重派生 GPU → 把 win 模板      │
+│       导入并改 OS=mac 后，win 的 GPU/分辨率细节残留，指纹不自洽。│
+│       这正是用户最初报的「win 电脑导入 mac，细节指纹都是 win 的」│
+│       根因。create 路径的修复(buildFingerprint OS↔GPU 同源)对    │
+│       导入链路无效 —— 导入是独立的 update-overlay 流程。         │
+└────────────────────────────────────────────────────────────────┘
+
+修复建议（待确认，非本轮范围）:
+1. 桌面分辨率: buildFingerprint 桌面分支按 OS 真实分辨率池派生
+   （与移动端一致），消除 1000x1000 硬编码。
+2. 导入链路: importAndUpdateEnvsFromExcel 在 overlay os 后，若该 env
+   的 GPU/分辨率与旧 OS 同源、而新 OS 不同，则调用 buildFingerprint
+   的派生逻辑重算 GPU/分辨率/webgl 等，保证导入后 OS↔GPU 自洽。
+
+证据文件:
+- .workbuddy/new-devices/import-overlay.json   (B 实测落库指纹)
+- .workbuddy/new-devices/compare-before.json   (A 数据源: 修改前)
+- .workbuddy/new-devices/compare-after.json    (A 数据源: 修改后)
+- .workbuddy/scripts/import-overlay.probe.test.ts (B 探针)

@@ -1,0 +1,26 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.node.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+FAIL .workbuddy/scripts/platform-version-probe.test.ts
+  × 平台版本与 UA 一致性 (59 ms)
+
+  ● 平台版本与 UA 一致性
+
+    create HTTP 400 body={"success":false,"message":"platformVersion 必须在 7 到 26 之间"}
+
+    [0m [90m 159 |[39m         res[33m.[39mon([32m'data'[39m[33m,[39m (c) [33m=>[39m (raw [33m+=[39m c))
+     [90m 160 |[39m         res[33m.[39mon([32m'end'[39m[33m,[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 161 |[39m           [36mtry[39m {
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 162 |[39m             resolve({ status[33m:[39m res[33m.[39mstatusCode [36mas[39m number[33m,[39m body[33m:[39m [33mJSON[39m[33m.[39mparse(raw) })
+     [90m 163 |[39m           } [36mcatch[39m {
+     [90m 164 |[39m             resolve({ status[33m:[39m res[33m.[39mstatusCode [36mas[39m number[33m,[39m body[33m:[39m { raw } })[0m
+
+      at createOnce (.workbuddy/scripts/platform-version-probe.test.ts:161:15)
+      at Object.<anonymous> (.workbuddy/scripts/platform-version-probe.test.ts:206:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.359 s, estimated 2 s
+Ran all test suites.

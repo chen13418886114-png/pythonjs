@@ -1,0 +1,16 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.node.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+  console.log
+    PROBE_OUT=.workbuddy/new-devices/platform-version-probe.txt
+
+      at Object.<anonymous> (.workbuddy/scripts/platform-version-probe.test.ts:257:13)
+
+PASS .workbuddy/scripts/platform-version-probe.test.ts
+  √ 平台版本与 UA 一致性 (176 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.946 s
+Ran all test suites.

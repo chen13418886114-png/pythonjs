@@ -1,0 +1,1682 @@
+/**
+ * UA 生成模块 — 数据常量与工具函数
+ * 独立于 Express/Electron，可在 Jest 测试中直接导入
+ */
+
+// ==================== iOS 型号映射（紧凑格式） ====================
+
+/** iOS 大版本 → 子版本号列表（统一格式） */
+export const IOS_MINOR_VERSIONS: Record<number, number[]> = {
+  8: [0, 1, 2],
+  9: [0, 1, 2, 3],
+  10: [0, 1, 2, 3],
+  11: [0, 1, 2, 3],
+  12: [0, 1, 2, 3, 4, 5],
+  13: [0, 1, 2, 3, 4, 5, 6, 7],
+  14: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  15: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  16: [0, 1, 2, 3, 4, 5, 6, 7],
+  17: [0, 1, 2, 3, 4, 5, 6],
+  18: [0, 1, 2, 3, 4, 5, 6, 7],
+  // 19-25: Apple 跳过了这些版本号（18→26）
+  26: [0, 1, 2, 3, 4, 5]
+}
+
+/**
+ * 生成指定范围内的 iOS 版本列表
+ * @example genVersions(16, 0, 18, 7) => ['iOS 16.0', ..., 'iOS 18.7']
+ */
+export function genVersions(
+  fromMajor: number,
+  fromMinor: number,
+  toMajor: number,
+  toMinor: number
+): string[] {
+  const versions: string[] = []
+  for (let major = fromMajor; major <= toMajor; major++) {
+    const minors = IOS_MINOR_VERSIONS[major] ?? []
+    for (const minor of minors) {
+      if (major === fromMajor && minor < fromMinor) continue
+      if (major === toMajor && minor > toMinor) continue
+      versions.push(`iOS ${major}.${minor}`)
+    }
+  }
+  return versions
+}
+
+/**
+ * 设备名称 → iOS 版本范围（紧凑定义）
+ * 从 iPhone 11 到 iPhone 17 系列，覆盖 iOS 13 ~ iOS 26
+ */
+export const DEVICE_IOS_RANGES: Record<string, [number, number, number, number] | null> = {
+  // iPhone 17 系列 (2025年9月发布，预装 iOS 26)
+  'iPhone 17 Pro Max': [26, 0, 26, 0],
+  'iPhone 17 Pro': [26, 0, 26, 0],
+  'iPhone 17 Plus': [26, 0, 26, 0],
+  'iPhone 17': [26, 0, 26, 0],
+  'iPhone 17 Air': [26, 0, 26, 0],
+  // iPhone 16 系列 (2024年9月发布，支持 iOS 18-26)
+  'iPhone 16 Pro Max': [18, 0, 26, 5],
+  'iPhone 16 Pro': [18, 0, 26, 5],
+  'iPhone 16 Plus': [18, 0, 26, 5],
+  'iPhone 16': [18, 0, 26, 5],
+  'iPhone 16e': [18, 0, 26, 5],
+  // iPhone 15 系列 (2023年9月发布，支持 iOS 17-26)
+  'iPhone 15 Pro Max': [17, 0, 26, 5],
+  'iPhone 15 Pro': [17, 0, 26, 5],
+  'iPhone 15 Plus': [17, 0, 26, 5],
+  'iPhone 15': [17, 0, 26, 5],
+  // iPhone 14 系列 (2022年9月发布，支持 iOS 16-18)
+  'iPhone 14 Pro Max': [16, 0, 18, 7],
+  'iPhone 14 Pro': [16, 0, 18, 7],
+  'iPhone 14 Plus': [16, 0, 18, 7],
+  'iPhone 14': [16, 0, 18, 7],
+  // iPhone 13 系列 (2021年9月发布，支持 iOS 15-18)
+  'iPhone 13 Pro Max': [15, 0, 18, 7],
+  'iPhone 13 Pro': [15, 0, 18, 7],
+  'iPhone 13 mini': [15, 0, 18, 7],
+  'iPhone 13': [15, 0, 18, 7],
+  // iPhone 12 系列 (2020年9月发布，支持 iOS 14-18)
+  'iPhone 12 Pro Max': [14, 0, 18, 7],
+  'iPhone 12 Pro': [14, 0, 18, 7],
+  'iPhone 12 mini': [14, 0, 18, 7],
+  'iPhone 12': [14, 0, 18, 7],
+  // iPhone 11 系列 (2019年9月发布，支持 iOS 13-18)
+  'iPhone 11 Pro Max': [13, 0, 18, 7],
+  'iPhone 11 Pro': [13, 0, 18, 7],
+  'iPhone 11': [13, 0, 18, 7],
+  // iPhone SE 系列
+  'iPhone SE 4': [18, 0, 26, 5],
+  'iPhone SE 3': [15, 0, 18, 7],
+  'iPhone SE 2': [13, 0, 16, 5],
+  // iPhone X 系列 (2017-2018，支持 iOS 11-16)
+  'iPhone XS Max': [12, 0, 16, 7],
+  'iPhone XS': [12, 0, 16, 7],
+  'iPhone XR': [12, 0, 16, 7],
+  'iPhone X': [11, 0, 16, 7],
+  // iPhone 8 系列 (2017，支持 iOS 11-16)
+  'iPhone 8 Plus': [11, 0, 16, 7],
+  'iPhone 8': [11, 0, 16, 7],
+  // iPhone 7 系列 (2016，支持 iOS 10-15)
+  'iPhone 7 Plus': [10, 0, 15, 8],
+  'iPhone 7': [10, 0, 15, 8],
+  // iPhone 6 系列 (2014，支持 iOS 8-12)
+  'iPhone 6 Plus': [8, 0, 12, 5],
+  'iPhone 6': [8, 0, 12, 5],
+  // iPad (部分用户使用 iPad 上微信)
+  'iPad Pro 13-inch (M4)': [17, 0, 26, 5],
+  'iPad Pro 11-inch (M4)': [17, 0, 26, 5],
+  'iPad Air 13-inch (M2)': [17, 0, 26, 5],
+  'iPad Air 11-inch (M2)': [17, 0, 26, 5],
+  'iPad mini 7': [18, 0, 26, 5],
+  'iPad 11': [18, 0, 26, 5]
+}
+
+/** 设备名称 -> iOS 版本列表（由 DEVICE_IOS_RANGES 自动生成） */
+export const IOS_VERSION_MAP: Record<string, string[]> = {}
+for (const [name, range] of Object.entries(DEVICE_IOS_RANGES)) {
+  IOS_VERSION_MAP[name] = range
+    ? genVersions(range[0], range[1], range[2], range[3])
+    : ['iOS 17.0', 'iOS 17.1', 'iOS 17.2']
+}
+
+// ==================== iOS Mobile Build 版本 ====================
+
+/** iOS 小版本 → Mobile Build 版本（每个小版本独立映射） */
+export const IOS_MOBILE_BUILDS: Record<string, string> = {
+  // iOS 8
+  'iOS 8.0': '12A365',
+  'iOS 8.1': '12B411',
+  'iOS 8.2': '12D508',
+  // iOS 9
+  'iOS 9.0': '13A344',
+  'iOS 9.1': '13B143',
+  'iOS 9.2': '13C75',
+  'iOS 9.3': '13E233',
+  // iOS 10
+  'iOS 10.0': '14A403',
+  'iOS 10.1': '14B72',
+  'iOS 10.2': '14C92',
+  'iOS 10.3': '14E277',
+  // iOS 11
+  'iOS 11.0': '15A372',
+  'iOS 11.1': '15B87',
+  'iOS 11.2': '15C118',
+  'iOS 11.3': '15E216',
+  // iOS 12
+  'iOS 12.0': '16A366',
+  'iOS 12.1': '16B92',
+  'iOS 12.2': '16E227',
+  'iOS 12.3': '16F156',
+  'iOS 12.4': '16G77',
+  'iOS 12.5': '16H22',
+  // iOS 13
+  'iOS 13.0': '17A379',
+  'iOS 13.1': '17A844',
+  'iOS 13.2': '17B84',
+  'iOS 13.3': '17C54',
+  'iOS 13.4': '17E255',
+  'iOS 13.5': '17F75',
+  'iOS 13.6': '17G68',
+  'iOS 13.7': '17H35',
+  // iOS 14
+  'iOS 14.0': '18A373',
+  'iOS 14.1': '18B83',
+  'iOS 14.2': '18B92',
+  'iOS 14.3': '18C66',
+  'iOS 14.4': '18D52',
+  'iOS 14.5': '18E199',
+  'iOS 14.6': '18F203',
+  'iOS 14.7': '18H67',
+  'iOS 14.8': '18H70',
+  // iOS 15
+  'iOS 15.0': '19A346',
+  'iOS 15.1': '19B74',
+  'iOS 15.2': '19C56',
+  'iOS 15.3': '19D50',
+  'iOS 15.4': '19E241',
+  'iOS 15.5': '19F50',
+  'iOS 15.6': '19G71',
+  'iOS 15.7': '19H365',
+  'iOS 15.8': '19H370',
+  // iOS 16
+  'iOS 16.0': '20A357',
+  'iOS 16.1': '20B82',
+  'iOS 16.2': '20C65',
+  'iOS 16.3': '20D47',
+  'iOS 16.4': '21E219',
+  'iOS 16.5': '21F79',
+  'iOS 16.6': '22G86',
+  'iOS 16.7': '21H35',
+  // iOS 17
+  'iOS 17.0': '21A328',
+  'iOS 17.1': '21B74',
+  'iOS 17.2': '21C62',
+  'iOS 17.3': '21D61',
+  'iOS 17.4': '21E219',
+  'iOS 17.5': '21F79',
+  'iOS 17.6': '21G71',
+  // iOS 18
+  'iOS 18.0': '22A3354',
+  'iOS 18.1': '22B83',
+  'iOS 18.2': '22C152',
+  'iOS 18.3': '22D63',
+  'iOS 18.4': '22E240',
+  'iOS 18.5': '22F76',
+  'iOS 18.6': '22G86',
+  'iOS 18.7': '22H123',
+  // iOS 26
+  'iOS 26.0': '23A2345',
+  'iOS 26.1': '23B5044',
+  'iOS 26.2': '23C5028',
+  'iOS 26.3': '23D5038',
+  'iOS 26.4': '23E5048',
+  'iOS 26.5': '23F5058'
+}
+
+// ==================== Android 版本数据 ====================
+
+/** 默认 Android 版本池（未指定版本时从这里随机） */
+export const RECENT_ANDROID_VERSIONS = ['Android 14', 'Android 15', 'Android 16']
+
+/** Android版本 -> Build前缀映射（基于 AOSP 官方 build-numbers 页面真实数据） */
+export const ANDROID_BUILDS: Record<string, string[]> = {
+  'Android 10': [
+    'QP1A.190711.020',
+    'QP1A.191005.007',
+    'QP1A.191105.003',
+    'RD1A.200810.020',
+    'RD1A.201105.003'
+  ],
+  'Android 11': ['RP1A.200720.011', 'RP1A.201005.004', 'RP1A.201105.002'],
+  'Android 12': ['SP1A.210812.016', 'SQ3A.220605.009', 'SQ3A.220705.003', 'SQ3A.220705.004'],
+  'Android 13': [
+    'TP1A.220905.004',
+    'TP1A.221005.002',
+    'TP1A.221005.003',
+    'TP1A.221105.002',
+    'TQ3A.230901.001'
+  ],
+  'Android 14': [
+    'UP1A.231005.007',
+    'UP1A.231105.001',
+    'UP1A.231105.003',
+    'UD1A.230803.022',
+    'UD1A.231105.004'
+  ],
+  'Android 15': [
+    'AP1A.240305.019',
+    'AP1A.240405.002',
+    'AP1A.240505.005',
+    'AP2A.240605.024',
+    'AP2A.240705.004',
+    'AP2A.240805.005',
+    'AP2A.240905.003'
+  ],
+  'Android 16': [
+    'BP1A.250305.019',
+    'BP1A.250305.020',
+    'BP1A.250405.007',
+    'BP1A.250505.005',
+    'BP2A.250605.031'
+  ]
+}
+
+/**
+ * Android版本 -> Chrome版本范围（基于 Google Version History API 真实数据）
+ * 格式: major.0.minor.0 — 生成时 patch 会随机替换为 1~260 的真实值
+ *
+ * 注意：Android 10-16 的 Chrome 版本有较大重叠（120-148），这是现实情况：
+ * - Chrome 120+ 从 Android 8.0 开始支持
+ * - 不同 Android 版本在特定时间段内共存相同的 Chrome 版本
+ * - 这种重叠符合真实设备分布情况
+ */
+export const CHROME_VERSIONS: Record<string, string[]> = {
+  // Android 10: Chrome 100-105
+  'Android 10': [
+    '100.0.4896.79',
+    '101.0.4951.41',
+    '102.0.5005.115',
+    '103.0.5060.134',
+    '104.0.5112.102',
+    '105.0.5195.125'
+  ],
+  // Android 11: Chrome 100-105
+  'Android 11': [
+    '100.0.4896.79',
+    '101.0.4951.41',
+    '102.0.5005.115',
+    '103.0.5060.134',
+    '104.0.5112.102',
+    '105.0.5195.125'
+  ],
+  // Android 12: Chrome 100-115
+  'Android 12': [
+    '100.0.4896.79',
+    '101.0.4951.41',
+    '102.0.5005.115',
+    '103.0.5060.134',
+    '104.0.5112.102',
+    '105.0.5195.125',
+    '106.0.5249.126',
+    '107.0.5304.107',
+    '108.0.5359.128',
+    '109.0.5414.118',
+    '110.0.5481.153',
+    '111.0.5563.116',
+    '112.0.5615.135',
+    '113.0.5672.131',
+    '114.0.5735.130',
+    '115.0.5790.166'
+  ],
+  // Android 13: Chrome 110-125
+  'Android 13': [
+    '110.0.5481.153',
+    '111.0.5563.116',
+    '112.0.5615.135',
+    '113.0.5672.131',
+    '114.0.5735.130',
+    '115.0.5790.166',
+    '116.0.5845.163',
+    '117.0.5938.149',
+    '118.0.5993.118',
+    '119.0.6045.163',
+    '120.0.6099.210',
+    '121.0.6167.178',
+    '122.0.6261.119',
+    '123.0.6312.118',
+    '124.0.6367.155',
+    '125.0.6422.165'
+  ],
+  // Android 14: Chrome 120-135
+  'Android 14': [
+    '120.0.6099.210',
+    '121.0.6167.178',
+    '122.0.6261.119',
+    '123.0.6312.118',
+    '124.0.6367.155',
+    '125.0.6422.165',
+    '126.0.6478.186',
+    '127.0.6533.88',
+    '128.0.6613.137',
+    '129.0.6668.100',
+    '130.0.6723.116',
+    '131.0.6778.108',
+    '132.0.6834.110',
+    '133.0.6943.141',
+    '134.0.6998.165',
+    '135.0.7049.115'
+  ],
+  // Android 15: Chrome 130-140
+  'Android 15': [
+    '130.0.6723.116',
+    '131.0.6778.108',
+    '132.0.6834.110',
+    '133.0.6943.141',
+    '134.0.6998.165',
+    '135.0.7049.115',
+    '136.0.7103.114',
+    '137.0.7151.105',
+    '138.0.7204.157',
+    '139.0.7258.138',
+    '140.0.7339.126'
+  ],
+  // Android 16: Chrome 135-151
+  'Android 16': [
+    '135.0.7049.115',
+    '136.0.7103.114',
+    '137.0.7151.105',
+    '138.0.7204.157',
+    '139.0.7258.138',
+    '140.0.7339.126',
+    '141.0.7390.122',
+    '142.0.7444.131',
+    '143.0.7499.112',
+    '144.0.7559.100',
+    '145.0.7632.120',
+    '146.0.7680.155',
+    '147.0.7727.119',
+    '148.0.7778.200',
+    '149.0.7827.90',
+    '150.0.7871.100',
+    '151.0.7922.100'
+  ]
+}
+
+/** 微信版本库（全部版本，近期版本在末尾） */
+export const WECHAT_VERSIONS = [
+  // old
+  '8.0.30(0x18001e31)',
+  '8.0.31(0x18001f33)',
+  '8.0.32(0x18002035)',
+  '8.0.33(0x18002137)',
+  '8.0.34(0x18002239)',
+  '8.0.35(0x1800233b)',
+  '8.0.36(0x1800243d)',
+  '8.0.37(0x1800253f)',
+  '8.0.38(0x18002641)',
+  '8.0.40(0x18002845)',
+  '8.0.41(0x18002947)',
+  '8.0.42(0x18002a49)',
+  '8.0.43(0x18002b4b)',
+  '8.0.44(0x18002c4d)',
+  '8.0.45(0x18002d4f)',
+  // mid
+  '8.0.47(0x18002f53)',
+  '8.0.48(0x18003055)',
+  '8.0.49(0x18003157)',
+  '8.0.50(0x18003259)',
+  '8.0.51(0x1800335b)',
+  '8.0.52(0x180034c3)',
+  '8.0.53(0x180035b3)',
+  '8.0.54(0x180036a4)',
+  '8.0.55(0x18003795)',
+  '8.0.56(0x18003887)',
+  '8.0.57(0x18003977)',
+  '8.0.58(0x18003a69)',
+  '8.0.59(0x18003b5a)',
+  // new (近期版本)
+  '8.0.60(0x18003c4b)',
+  '8.0.61(0x18003d3c)',
+  '8.0.62(0x18003e2d)',
+  '8.0.63(0x18003f1e)',
+  '8.0.64(0x28004034)',
+  '8.0.65(0x28004161)',
+  '8.0.66(0x2800423a)',
+  '8.0.67(0x2800434c)',
+  '8.0.68(0x2800444c)',
+  '8.0.69(0x2800455e)',
+  '8.0.70(0x2800465e)',
+  '8.0.71(0x2800476f)',
+  '8.0.72(0x2800486f)',
+  '8.0.73(0x28004980)',
+  '8.0.74(0x28004a80)',
+  '8.0.75(0x28004b8a)'
+]
+
+/** 默认微信版本池（近期版本，未指定时使用） */
+export const RECENT_WECHAT_VERSIONS = WECHAT_VERSIONS.slice(-16)
+
+/** 网络类型（按权重） */
+export const NETWORK_TYPES = [
+  { type: '5G', weight: 45 },
+  { type: '4G', weight: 30 },
+  { type: 'WIFI', weight: 20 },
+  { type: '3G', weight: 5 }
+]
+
+// ==================== Safari 版本映射 ====================
+
+/** Safari 版本映射：iOS 大版本 → WebKit/Safari 版本 */
+export const SAFARI_VERSIONS: Record<string, { webkit: string; safari: string }> = {
+  'iOS 11': { webkit: '604.1.34', safari: '604.1' },
+  'iOS 12': { webkit: '605.1.15', safari: '604.1' },
+  'iOS 13': { webkit: '605.1.15', safari: '604.1' },
+  'iOS 14': { webkit: '605.1.15', safari: '604.1' },
+  'iOS 15': { webkit: '605.1.15', safari: '605.1.15' },
+  'iOS 16': { webkit: '605.1.15', safari: '605.1.15' },
+  'iOS 17': { webkit: '605.1.15', safari: '605.1.15' },
+  'iOS 18': { webkit: '605.1.15', safari: '605.1.15' },
+  'iOS 26': { webkit: '605.1.15', safari: '605.1.15' }
+}
+
+// ==================== 工具函数 ====================
+
+export function randomPick<T>(arr: T[]): T {
+  if (arr.length === 0) throw new Error('randomPick: empty array')
+  return arr[Math.floor(Math.random() * arr.length)]
+}
+
+export function randomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
+export function weightedRandom<T>(items: Array<{ value: T; weight: number }>): T {
+  const total = items.reduce((sum, item) => sum + item.weight, 0)
+  let r = Math.random() * total
+  for (const item of items) {
+    r -= item.weight
+    if (r <= 0) return item.value
+  }
+  return items[items.length - 1].value
+}
+
+/** 判断设备名称是否为 iPad */
+export function isIpad(deviceName: string): boolean {
+  return deviceName.startsWith('iPad')
+}
+
+// ==================== 设备型号 → 安卓版本映射（按品牌） ====================
+
+/**
+ * 品牌默认安卓版本范围: 品牌名 → [最低版本, 最高版本]，纯数字
+ */
+const BRAND_VERSIONS: Record<string, [number, number]> = {
+  // 有 androidDeviceConfigs 权威数据的品牌
+  Samsung: [9, 15], // S9(Android9) ~ S25(Android15)
+  Google: [9, 16], // Pixel3(Android9) ~ Pixel10(Android16)
+  Xiaomi: [9, 15], // Mi8(Android9) ~ Xiaomi15(Android15)
+  Redmi: [9, 15],
+  OnePlus: [9, 15], // OnePlus6(Android9) ~ OnePlus13(Android15)
+  ONEPLUS: [9, 15],
+  OPPO: [9, 15],
+  vivo: [9, 15],
+  realme: [9, 15],
+  ASUS: [11, 13],
+  POCO: [10, 15],
+
+  // 无权威数据的品牌（最低Android 9）
+  Motorola: [9, 15],
+  Tecno: [9, 14],
+  TECNO: [9, 14],
+  Infinix: [9, 14],
+  iQOO: [10, 15],
+  LGE: [9, 13],
+  Nokia: [9, 14],
+  Sony: [9, 13],
+  Lenovo: [9, 13],
+  Hisense: [9, 13],
+  Alcatel: [9, 11],
+  itel: [9, 13],
+  BLU: [9, 13],
+  Nothing: [12, 14],
+  ZUUM: [10, 14],
+  LAVA: [10, 13],
+  UMIDIGI: [10, 13],
+  Symphony: [10, 13],
+  'T-Mobile': [10, 13],
+  LT: [10, 13],
+  Blackview: [10, 13],
+  WIKO: [10, 13],
+  Benco: [10, 13],
+  Cricket: [10, 13],
+  OUKITEL: [10, 13],
+  Walton: [10, 13],
+  DIALN: [10, 13],
+  KDDI: [10, 13],
+  Blackshark: [10, 13],
+  CAT: [9, 11],
+  Coolpad: [9, 11],
+  Cubot: [10, 13],
+  Hyundai: [9, 12],
+  Kyocera: [9, 12],
+  Micromax: [9, 12],
+  nubia: [10, 15], // Z60/Z70 Ultra 为 Android 14/15，原 [10,13] 会把新旗舰发成 Android 13
+  ONN: [10, 13],
+  RAVOZ: [10, 13],
+  SkyDevices: [10, 13],
+  Ulefone: [10, 13],
+  Vsmart: [10, 13],
+  Whoop: [10, 13],
+  '8849': [11, 14],
+  Digicel: [10, 13],
+  DOOGEE: [10, 13],
+  Evertek: [10, 13],
+  GIONEE: [9, 11],
+  HTC: [9, 11],
+  Jio: [10, 13],
+  Maxwest: [10, 13],
+  Mi: [11, 14],
+  Orbic: [10, 13],
+  Safaricom: [10, 13],
+  SG: [10, 13],
+  SKY: [10, 13],
+  SSmooth: [10, 13],
+  Sylvania: [10, 13],
+  VGOTEL: [10, 13],
+  Vortex: [10, 13],
+
+  // 后续补录的品牌（下界取该品牌在库机型的最老出厂版本）
+  Honor: [12, 15], // 荣耀 Magic4 Pro(Android12) ~ Magic8(Android15/16)
+  RedMagic: [14, 15], // 红魔 9 Pro(Android14) ~ 10 Pro(Android15)
+  Meizu: [13, 15] // 魅族 20(Android13) ~ 21(Android14)
+}
+
+/**
+ * 根据设备名称获取品牌（统一返回规范大小写）
+ * 所有品牌名在 BRAND_VERSIONS 和 generateBuildId 中仅保留一种大小写形式
+ */
+function getDeviceBrand(deviceName: string): string {
+  const first = deviceName.split(' ')[0]
+  const upper = first.toUpperCase()
+  if (upper.startsWith('SM-') || upper.startsWith('SAMSUNG-') || upper.startsWith('SC-'))
+    return 'Samsung'
+  // 规范化常见品牌大小写
+  const BRAND_CANONICAL: Record<string, string> = {
+    ONEPLUS: 'OnePlus',
+    TECNO: 'Tecno',
+    POCO: 'POCO',
+    OPPO: 'OPPO',
+    VIVO: 'vivo',
+    ASUS: 'ASUS',
+    LGE: 'LGE',
+    HTC: 'HTC',
+    SONY: 'Sony',
+    NOKIA: 'Nokia',
+    ITEL: 'itel',
+    NUBIA: 'nubia',
+    REDMI: 'Redmi', // 库里既有条目为 'Redmi'，但官方 2024 起改用全大写 REDMI
+    HONOR: 'Honor',
+    MEIZU: 'Meizu',
+    REDMAGIC: 'RedMagic'
+  }
+  return BRAND_CANONICAL[upper] ?? first
+}
+
+/**
+ * 在「型号词表」里查区间，未命中返回 undefined。
+ *
+ * 替代原来的裸 `deviceName.includes(key)`：
+ * - 先剥掉品牌 token，只在型号部分匹配；
+ * - 含空格的 key（'Note 13' / 'MIX Fold 4' / 'Ace 5 Pro'）用子串匹配；
+ * - 不含空格的 key 要求命中某个型号词的**词首**（token.startsWith(key)）；
+ * - 多个命中取最长的 key。
+ *
+ * 背景：`REDMI_MODEL_VERSIONS` 里有 '5'/'6'/'7' 这类单字符 key，裸 includes 会让
+ * `Redmi K50` 命中 '5'（→Android 9-10）、`Redmi K60` 命中 '6'（→9-10）、
+ * `Redmi K70` 命中 '7'（→9-11）；同理 `Xiaomi MIX Fold 4` 会先命中 'MIX Fold' 而非
+ * 'MIX Fold 4'。这些都把 2022-2023 的机器发成了 Android 9/10。
+ */
+function matchModelRange(
+  deviceName: string,
+  table: Record<string, [number, number]>
+): [number, number] | undefined {
+  const parts = deviceName.trim().split(/\s+/)
+  const model = parts.slice(1).join(' ') // 去掉品牌 token
+  if (!model) return undefined
+  const modelUp = model.toUpperCase()
+  const tokens = modelUp.split(/[\s(]+/).filter(Boolean)
+  let best: [number, number] | undefined
+  let bestLen = -1
+  for (const [key, range] of Object.entries(table)) {
+    const k = key.toUpperCase()
+    const hit = k.includes(' ') ? modelUp.includes(k) : tokens.some((t) => t.startsWith(k))
+    if (hit && k.length > bestLen) {
+      best = range
+      bestLen = k.length
+    }
+  }
+  return best
+}
+
+/**
+ * Google Pixel 型号 → [最低版本, 最高版本]
+ */
+const PIXEL_MODEL_VERSIONS: Record<string, [number, number]> = {
+  'Pixel 2': [9, 9],
+  'Pixel 2 XL': [9, 9],
+  'Pixel 3': [9, 11],
+  'Pixel 3 XL': [9, 11],
+  'Pixel 3a': [9, 11],
+  'Pixel 3a XL': [9, 11],
+  'Pixel 4': [10, 12],
+  'Pixel 4 XL': [10, 12],
+  'Pixel 4a': [10, 12],
+  'Pixel 4a (5G)': [10, 12],
+  'Pixel 5': [11, 13],
+  'Pixel 5a': [11, 13],
+  'Pixel 6': [12, 14],
+  'Pixel 6 Pro': [12, 14],
+  'Pixel 6a': [12, 14],
+  'Pixel 7': [13, 15],
+  'Pixel 7 Pro': [13, 15],
+  'Pixel 7a': [13, 15],
+  'Pixel 8': [14, 15],
+  'Pixel 8 Pro': [14, 15],
+  'Pixel 8a': [14, 15],
+  'Pixel 9': [14, 16],
+  'Pixel 9 Pro': [14, 16],
+  'Pixel 9 Pro XL': [14, 16],
+  'Pixel 9a': [14, 16],
+  'Pixel 10': [16, 16],
+  'Pixel 10 Pro': [16, 16],
+  'Pixel 10 Pro XL': [16, 16],
+  'Pixel 10a': [16, 16]
+}
+
+/**
+ * Android 16 白名单 — 只有这些设备支持 Android 16
+ * 其他所有设备最高只到 Android 15
+ */
+const ANDROID_16_WHITELIST = new Set([
+  'Google Pixel 9',
+  'Google Pixel 9 Pro',
+  'Google Pixel 9 Pro XL',
+  'Google Pixel 9a',
+  'Google Pixel 10',
+  'Google Pixel 10 Pro',
+  'Google Pixel 10 Pro XL',
+  'Google Pixel 10a',
+  'Samsung Galaxy S24',
+  'Samsung Galaxy S24+',
+  'Samsung Galaxy S24 Ultra',
+  'Samsung Galaxy S25',
+  'Samsung Galaxy S25+',
+  'Samsung Galaxy S25 Ultra',
+  'Samsung SM-S921',
+  'Samsung SM-S926',
+  'Samsung SM-S928',
+  'Samsung SM-S931',
+  'Samsung SM-S936',
+  'Samsung SM-S938',
+  // 2025-2026 出厂即 Android 16 的机型（否则 range[1]>=16 会被压回 15）
+  'Samsung Galaxy S26',
+  'Xiaomi 17',
+  'Redmi K90',
+  'POCO F8',
+  'OPPO Find X9',
+  'vivo X300',
+  'iQOO 15',
+  'OnePlus 15',
+  'Honor Magic8'
+])
+
+/**
+ * OnePlus 型号 → [最低版本, 最高版本]
+ */
+const ONEPLUS_MODEL_VERSIONS: Record<string, [number, number]> = {
+  A3000: [9, 10], // OnePlus 5
+  A5000: [9, 10], // OnePlus 5T
+  A5010: [9, 10], // OnePlus 5T
+  A6000: [9, 11], // OnePlus 6
+  A6010: [9, 11], // OnePlus 6T
+  AC2001: [10, 12], // OnePlus Nord
+  AC2003: [10, 12], // OnePlus Nord
+  IN2017: [11, 13], // OnePlus 8T
+  IN2019: [11, 13], // OnePlus 8T
+  LE2123: [12, 14], // OnePlus 9 Pro
+  MT2111: [13, 15], // OnePlus 11
+  PHB110: [13, 15], // OnePlus 12
+  CPH2401: [14, 15], // OnePlus 13
+  CPH2409: [14, 15], // OnePlus 13
+  CPH2411: [14, 15], // OnePlus 13
+  CPH2413: [14, 15], // OnePlus 13
+  CPH2423: [14, 15], // OnePlus 13
+  CPH2447: [14, 15], // OnePlus 13
+  CPH2451: [14, 15], // OnePlus 13
+  CPH2465: [14, 15], // OnePlus 13
+  CPH2467: [14, 15], // OnePlus 13
+  CPH2469: [14, 15], // OnePlus 13
+  CPH2487: [14, 15], // OnePlus 13
+  CPH2491: [14, 15], // OnePlus 13
+  // Ace / Nord 营销名（下方数字正则只覆盖 "OnePlus <n>"，Ace/Nord 会落到品牌区间）
+  'Ace 2': [12, 14],
+  'Ace 3': [13, 14],
+  'Ace 3 Pro': [13, 14],
+  'Ace 5': [15, 16],
+  'Ace 5 Pro': [15, 16],
+  'Nord 4': [14, 15],
+  'Nord 5': [14, 15]
+}
+
+/**
+ * vivo 型号代码前缀 → [最低版本, 最高版本]
+ */
+const VIVO_MODEL_VERSIONS: Record<string, [number, number]> = {
+  V17: [9, 11],
+  V18: [9, 11],
+  V19: [10, 12],
+  V20: [10, 12],
+  V21: [11, 13],
+  V22: [12, 14],
+  V23: [13, 15],
+  V24: [14, 15],
+  Y11: [9, 11],
+  Y12: [9, 11],
+  Y15: [9, 11],
+  Y17: [9, 11],
+  Y19: [9, 11],
+  Y20: [10, 12],
+  Y21: [10, 12],
+  Y22: [11, 13],
+  Y27: [12, 14],
+  Y33: [11, 13],
+  Y35: [12, 14],
+  Y36: [13, 14],
+  Y56: [13, 14],
+  Y78: [13, 14],
+  Y79: [14, 15],
+  Y100: [13, 14],
+  Y100a: [13, 14],
+  X50: [10, 12],
+  X60: [11, 13],
+  X70: [12, 14],
+  X80: [12, 14],
+  X90: [13, 14],
+  X100: [14, 15],
+  X200: [14, 15],
+  S12: [11, 13],
+  S15: [12, 14],
+  S16: [13, 14],
+  S17: [14, 15],
+  T1: [11, 13],
+  T2: [12, 14],
+  T3: [13, 14],
+  iQOO: [11, 14],
+  // 2023-2025 新机
+  'X200 Ultra': [15, 15],
+  'X300': [15, 16],
+  S18: [13, 14],
+  S19: [14, 15],
+  S20: [14, 15],
+  'X Fold3': [13, 14],
+  'X Fold5': [14, 15]
+}
+
+/**
+ * realme 型号代码前缀 → [最低版本, 最高版本]
+ */
+const REALME_MODEL_VERSIONS: Record<string, [number, number]> = {
+  RMX1: [9, 11], // 2019 models
+  RMX2: [10, 12], // 2020 models
+  RMX3: [11, 13], // 2021-2022 models
+  RMP2: [13, 14], // 2023+ models
+  '14 P': [14, 15], // realme 14 Pro
+  GT: [12, 14] // GT series
+}
+
+/**
+ * Motorola 型号 → [最低版本, 最高版本]
+ */
+const MOTOROLA_MODEL_VERSIONS: Record<string, [number, number]> = {
+  'moto e32': [11, 13],
+  'moto e32s': [11, 13],
+  'moto e40': [11, 13],
+  'moto g32': [12, 14],
+  'moto g42': [12, 14],
+  'moto g52': [12, 14],
+  'moto g62': [12, 14],
+  'moto g72': [12, 14],
+  'moto g82': [12, 14],
+  'moto g30': [11, 13],
+  'moto g40': [11, 13],
+  'moto g50': [11, 13],
+  'moto g10': [10, 12],
+  'moto g20': [10, 12],
+  'moto g8': [9, 10],
+  'moto g7': [9, 10],
+  'moto g6': [9, 9],
+  'moto g5': [9, 9],
+  'moto e7': [10, 11],
+  'moto e7i': [10, 11],
+  'moto e7 Plus': [10, 11],
+  'moto e6': [9, 10],
+  'moto e5': [8, 9],
+  'moto g 5G': [11, 13],
+  'moto g 5G plus': [10, 12],
+  'moto g24': [13, 14],
+  'moto g34': [14, 15],
+  'moto g44': [14, 15],
+  'edge 20': [11, 13],
+  'edge 30': [12, 14],
+  'edge 40': [13, 14],
+  'edge 50': [14, 15],
+  one: [10, 12]
+}
+
+/**
+ * OPPO 型号代码前缀 → [最低版本, 最高版本]
+ */
+const OPPO_MODEL_VERSIONS: Record<string, [number, number]> = {
+  CPH1: [9, 10], // 2018-2019 models
+  CPH2: [10, 14], // 2020+ models
+  PGQ: [13, 14], // Find X series
+  PHB: [13, 14], // Reno series
+  RMX1: [9, 11], // realme-based
+  // Find / Reno 营销名（原表只有硬件代号，营销名机型会整体落到品牌区间 [9,15]）
+  'Find X3': [11, 13],
+  'Find X5': [12, 14],
+  'Find X6': [13, 14],
+  'Find X7': [14, 15],
+  'Find X8': [14, 15],
+  'Find X9': [15, 16],
+  'Find N3': [13, 14],
+  'Find N5': [14, 15],
+  Reno10: [13, 14],
+  Reno11: [13, 14],
+  Reno12: [14, 15],
+  Reno13: [14, 15],
+  Reno14: [15, 16]
+}
+
+/**
+ * Redmi 型号 → [最低版本, 最高版本]
+ */
+const REDMI_MODEL_VERSIONS: Record<string, [number, number]> = {
+  S2: [9, 9],
+  S3: [9, 9], // Redmi S2/S3 (2018)
+  '5': [9, 10],
+  '5A': [9, 10],
+  '5C': [9, 10],
+  '5Plus': [9, 10],
+  '5Pro': [9, 10],
+  '6': [9, 10],
+  '6A': [9, 10],
+  '6Pro': [9, 10],
+  '7': [9, 11],
+  '7A': [9, 11],
+  '7Pro': [9, 11],
+  '8': [9, 11],
+  '8A': [9, 11],
+  '8Pro': [9, 11],
+  '9A': [9, 11],
+  '9C': [9, 11],
+  '9AT': [9, 11],
+  '10': [10, 12],
+  '10C': [11, 13],
+  '10T': [10, 12],
+  '11': [11, 13],
+  '11C': [11, 13],
+  '11T': [11, 13],
+  '12': [12, 14],
+  '12C': [12, 14],
+  '12T': [12, 14],
+  '13': [13, 14],
+  '13C': [13, 14],
+  '13T': [13, 14],
+  '14': [14, 15],
+  '14C': [14, 15],
+  '14T': [14, 15],
+  'Note 10': [10, 12],
+  'Note 11': [11, 13],
+  'Note 12': [12, 14],
+  'Note 13': [13, 14],
+  'Note 7': [9, 11],
+  'Note 8': [9, 11],
+  'Note 9': [9, 11],
+  K20: [9, 11],
+  K30: [10, 12],
+  K40: [11, 13],
+  K50: [12, 14],
+  K60: [13, 14],
+  K70: [14, 15],
+  M2006: [9, 11],
+  M2101: [11, 13],
+  M2103: [12, 14],
+  M2112: [12, 14],
+  '2201': [11, 13],
+  '2202': [11, 13],
+  '2207': [12, 14],
+  '2210': [12, 14],
+  '2302': [13, 14],
+  '2304': [13, 14],
+  '2312': [13, 14],
+  'Redmi 9': [9, 11],
+  'Redmi 10': [10, 12],
+  'Redmi 12': [12, 14],
+  'Redmi 13': [13, 14],
+  // 2023-2026 新机
+  'K80': [14, 15],
+  'K80 Pro': [14, 15],
+  'K90': [15, 16],
+  'Turbo 3': [14, 15],
+  'Turbo 4': [15, 16],
+  'Turbo 4 Pro': [15, 16],
+  'Note 14': [14, 15],
+  'Note 15': [15, 16]
+}
+
+/**
+ * Infinix 型号代码前缀 → [最低版本, 最高版本]
+ */
+const INFINIX_MODEL_VERSIONS: Record<string, [number, number]> = {
+  X62: [9, 11],
+  X63: [9, 11],
+  X64: [9, 11],
+  X65: [9, 11],
+  X66: [10, 12],
+  X67: [11, 13],
+  X68: [12, 14],
+  X69: [13, 14],
+  X70: [14, 15],
+  Hot: [9, 13],
+  Note: [10, 14],
+  Zero: [11, 14]
+}
+
+/**
+ * Xiaomi 型号 → [最低版本, 最高版本]
+ */
+const XIAOMI_MODEL_VERSIONS: Record<string, [number, number]> = {
+  '10': [10, 12],
+  '11': [11, 13],
+  '12': [12, 14],
+  '13': [13, 14],
+  '14': [14, 15],
+  '15': [14, 15],
+  'MIX 4': [11, 13],
+  'MIX Fold': [11, 13],
+  'MIX Fold 2': [12, 14],
+  'MIX Fold 3': [13, 14],
+  'MIX Fold 4': [14, 15],
+  M2007: [10, 12],
+  M2101: [11, 13],
+  M2102: [12, 14],
+  M2103: [12, 14],
+  M2112: [12, 14],
+  M2124: [13, 14],
+  '2201': [12, 15],
+  '2202': [12, 14],
+  '2203': [12, 14],
+  '2207': [12, 14],
+  '2208': [12, 14],
+  '2210': [12, 14],
+  '2304': [13, 14],
+  '2305': [13, 14],
+  '2306': [13, 14],
+  '2307': [13, 14],
+  '2308': [13, 14],
+  '2309': [13, 14],
+  '2310': [13, 14],
+  '2311': [13, 14],
+  '2312': [13, 14],
+  '2401': [14, 15],
+  '2402': [14, 15],
+  '2403': [14, 15],
+  '2412': [14, 15],
+  '2501': [14, 15],
+  // 2025-2026 新旗舰（小米跳过 16 直接命名 17 系列）
+  '17': [15, 16],
+  'MIX Flip': [14, 15],
+  'MIX Flip 2': [15, 16]
+}
+
+/**
+ * POCO 型号 → [最低版本, 最高版本]
+ */
+const POCO_MODEL_VERSIONS: Record<string, [number, number]> = {
+  F3: [11, 13],
+  F4: [12, 14],
+  F5: [13, 14],
+  F6: [14, 15],
+  X3: [10, 12],
+  X4: [11, 13],
+  X5: [12, 14],
+  X6: [13, 14],
+  M3: [10, 12],
+  M4: [11, 13],
+  M5: [12, 14],
+  M6: [13, 14],
+  C40: [11, 13],
+  C50: [12, 14],
+  C55: [13, 14],
+  '2201': [11, 13],
+  '2202': [11, 13],
+  '2207': [12, 14],
+  '2210': [12, 14],
+  '2304': [13, 14],
+  '2310': [13, 14],
+  '2312': [13, 14],
+  // 2024-2025 新机
+  'F7': [14, 15],
+  'F7 Pro': [14, 15],
+  'F8 Pro': [14, 15],
+  'F8 Ultra': [15, 16],
+  'X7': [14, 15],
+  'X7 Pro': [14, 15]
+}
+
+/**
+ * Samsung 型号代码 → [最低版本, 最高版本]
+ * 基于 Samsung 官方更新政策
+ */
+const SAMSUNG_MODEL_VERSIONS: Record<string, [number, number]> = {
+  // Galaxy S 系列
+  G93: [9, 9], // S7 → 最低9
+  G95: [9, 9], // S8 → 最低9
+  G96: [9, 10], // S9
+  G97: [9, 12], // S10
+  G98: [10, 12], // S20
+  G99: [11, 13], // S21
+  S90: [12, 14], // S22
+  S91: [13, 15], // S23
+  S92: [14, 15], // S24
+  S93: [15, 16], // S25
+  // Galaxy Note 系列
+  N95: [9, 9], // Note 8 → 最低9
+  N96: [9, 9], // Note 9 → 最低9
+  N97: [9, 12], // Note 10
+  N98: [10, 13], // Note 20
+  // Galaxy Z 系列
+  F90: [9, 12], // Z Fold
+  F70: [10, 12], // Z Flip
+  // Galaxy A 系列
+  A01: [10, 11],
+  A02: [10, 12],
+  A03: [11, 13],
+  A10: [9, 11],
+  A11: [10, 12],
+  A12: [10, 13],
+  A13: [11, 14],
+  A14: [13, 14],
+  A15: [14, 15],
+  A16: [14, 15],
+  A20: [9, 11],
+  A21: [10, 12],
+  A22: [11, 13],
+  A23: [12, 14],
+  A24: [13, 14],
+  A25: [14, 15],
+  A30: [9, 11],
+  A31: [10, 12],
+  A32: [11, 13],
+  A33: [12, 14],
+  A34: [13, 14],
+  A35: [14, 15],
+  A50: [9, 11],
+  A51: [10, 12],
+  A52: [11, 14],
+  A53: [12, 14],
+  A54: [13, 14],
+  A55: [14, 15],
+  A56: [14, 15],
+  A60: [9, 10],
+  A70: [9, 11],
+  A71: [10, 13],
+  A72: [11, 13],
+  A73: [12, 14],
+  A75: [9, 10],
+  A80: [9, 11],
+  A90: [9, 11],
+  // Galaxy M 系列
+  M10: [9, 10],
+  M11: [10, 11],
+  M12: [11, 13],
+  M13: [12, 14],
+  M14: [13, 14],
+  M15: [14, 15],
+  M20: [9, 11],
+  M21: [10, 12],
+  M22: [11, 13],
+  M23: [12, 14],
+  M24: [13, 14],
+  M25: [14, 15],
+  M30: [9, 11],
+  M31: [10, 12],
+  M32: [11, 13],
+  M33: [12, 14],
+  M34: [13, 14],
+  M35: [14, 15],
+  M50: [9, 11],
+  M51: [10, 12],
+  M52: [11, 13],
+  M53: [12, 14],
+  M54: [13, 14],
+  M55: [14, 15],
+  // Galaxy F 系列
+  F12: [11, 13],
+  F13: [12, 14],
+  F14: [13, 14],
+  F15: [14, 15],
+  F22: [11, 13],
+  F23: [12, 14],
+  F24: [13, 14],
+  F25: [14, 15],
+  F32: [12, 14],
+  F34: [13, 14],
+  F35: [14, 15],
+  F41: [10, 12],
+  F52: [11, 13],
+  F54: [13, 14],
+  // Galaxy Tab 系列
+  X20: [14, 15],
+  X30: [13, 14],
+  X40: [12, 14],
+  X50: [11, 13],
+  T22: [11, 13],
+  T23: [12, 14],
+  T24: [13, 14],
+  T25: [14, 15],
+  T38: [10, 12],
+  T50: [10, 12],
+  T55: [11, 13],
+  T86: [12, 14],
+  T87: [13, 14],
+  T73: [11, 13],
+  T74: [12, 14],
+  T83: [11, 13],
+  T84: [12, 14],
+  // Galaxy J 系列
+  J20: [9, 9],
+  J26: [9, 9],
+  J30: [9, 9],
+  J33: [9, 9],
+  J40: [9, 10],
+  J50: [9, 10],
+  J51: [9, 10],
+  J53: [9, 10],
+  J60: [9, 10],
+  J70: [9, 9],
+  J72: [9, 9],
+  J73: [9, 9],
+  J80: [9, 10]
+}
+
+/**
+ * 小品牌 / 后续补录品牌的型号级覆盖：品牌 → { 型号词: [最低版本, 最高版本] }
+ *
+ * 这些品牌在 BRAND_VERSIONS 里只有一个很宽的区间（如 Honor [12,15]），
+ * 单靠品牌级会把 2025 年的 Magic8 发成 Android 12。此处按型号收敛。
+ */
+const BRAND_MODEL_VERSIONS: Record<string, Record<string, [number, number]>> = {
+  Honor: {
+    'Magic4': [12, 13],
+    'Magic5': [13, 14],
+    'Magic6': [14, 15],
+    'Magic7': [14, 15],
+    'Magic8': [15, 16],
+    'Magic V3': [14, 15],
+    '100': [13, 14],
+    '200': [14, 15],
+    '300': [14, 15]
+  },
+  iQOO: {
+    '10': [12, 14],
+    '11': [13, 15],
+    '12': [13, 15],
+    '13': [14, 15],
+    '15': [15, 16],
+    'Neo8': [13, 14],
+    'Neo9': [13, 14],
+    'Neo10': [14, 15],
+    'Neo11': [15, 16]
+  },
+  RedMagic: {
+    '9 Pro': [14, 15],
+    '10 Pro': [15, 16]
+  },
+  Meizu: {
+    '20': [13, 14],
+    '21': [14, 15]
+  },
+  nubia: {
+    'Z60': [14, 15],
+    'Z70': [15, 16]
+  }
+}
+
+/**
+ * 根据设备型号获取合理的安卓版本范围
+ * 优先查设备级映射，再查品牌级映射
+ */
+function getAndroidVersionRange(deviceName: string): [number, number] {
+  const brand = getDeviceBrand(deviceName)
+  let range: [number, number]
+
+  if (brand === 'Samsung') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    // SM-xxx 型号代码匹配
+    const match = deviceName.match(/SM-([A-Z])(\d{2})/i)
+    if (match) {
+      const prefix = match[1].toUpperCase() + match[2]
+      const modelRange = SAMSUNG_MODEL_VERSIONS[prefix]
+      if (modelRange) range = modelRange
+    }
+    // Galaxy 名称匹配（如 Galaxy S25 Ultra → S25 系列）
+    if (deviceName.includes('Galaxy S26')) range = [15, 16]
+    else if (deviceName.includes('Galaxy S25')) range = [15, 16]
+    else if (deviceName.includes('Galaxy S24')) range = [14, 16]
+    else if (deviceName.includes('Galaxy S23')) range = [13, 15]
+    else if (deviceName.includes('Galaxy S22')) range = [12, 14]
+    else if (deviceName.includes('Galaxy S21')) range = [11, 13]
+    else if (deviceName.includes('Galaxy S20')) range = [10, 12]
+    else if (deviceName.includes('Galaxy A5')) range = [13, 15] // A54/A55/A56/A57
+    else if (deviceName.includes('Galaxy Z Fold7') || deviceName.includes('Galaxy Z Flip7'))
+      range = [15, 16]
+    else if (deviceName.includes('Galaxy Z Fold6') || deviceName.includes('Galaxy Z Flip6'))
+      range = [14, 15]
+    else if (deviceName.includes('Galaxy Z Fold5') || deviceName.includes('Galaxy Z Flip5'))
+      range = [14, 15]
+    else if (deviceName.includes('Galaxy Z Fold4') || deviceName.includes('Galaxy Z Flip4'))
+      range = [12, 14]
+    else if (deviceName.includes('Galaxy Z Fold3') || deviceName.includes('Galaxy Z Flip3'))
+      range = [11, 13]
+    else if (deviceName.includes('Galaxy Z Fold2')) range = [10, 12]
+    else if (deviceName.includes('Galaxy Z Fold')) range = [9, 11]
+    else if (deviceName.includes('Galaxy Z Flip')) range = [10, 12]
+    else if (deviceName.includes('Galaxy Note20')) range = [10, 13]
+    else if (deviceName.includes('Galaxy Note10')) range = [9, 12]
+    else if (deviceName.includes('Galaxy Note9')) range = [9, 9]
+    else if (deviceName.includes('Galaxy Note8')) range = [9, 9]
+  } else if (brand === 'Google') {
+    range = BRAND_VERSIONS[brand] ?? [9, 16]
+    for (const [model, modelRange] of Object.entries(PIXEL_MODEL_VERSIONS)) {
+      if (deviceName.includes(model)) {
+        range = modelRange
+        break
+      }
+    }
+  } else if (brand === 'OnePlus' || brand === 'ONEPLUS') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    // 优先匹配型号代码 / 型号名
+    range = matchModelRange(deviceName, ONEPLUS_MODEL_VERSIONS) ?? range
+    // 再匹配型号名称（如 OnePlus 6T, 13T）
+    const m = deviceName.match(/OnePlus\s*(\d+T?)/i)
+    if (m) {
+      const n = m[1].replace('T', '') // 去掉T后缀
+      if (n === '6') range = [9, 11]
+      else if (n === '7') range = [9, 12]
+      else if (n === '8') range = [10, 13]
+      else if (n === '9') range = [11, 14]
+      else if (n === '10') range = [12, 15]
+      else if (n === '11') range = [12, 15]
+      else if (n === '12') range = [13, 15]
+      else if (n === '13') range = [13, 15]
+      else if (n === '15') range = [15, 16]
+    }
+  } else if (brand === 'vivo') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    range = matchModelRange(deviceName, VIVO_MODEL_VERSIONS) ?? range
+  } else if (brand === 'realme') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    range = matchModelRange(deviceName, REALME_MODEL_VERSIONS) ?? range
+  } else if (brand === 'Motorola') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    range = matchModelRange(deviceName, MOTOROLA_MODEL_VERSIONS) ?? range
+  } else if (brand === 'OPPO') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    range = matchModelRange(deviceName, OPPO_MODEL_VERSIONS) ?? range
+  } else if (brand === 'Redmi') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    range = matchModelRange(deviceName, REDMI_MODEL_VERSIONS) ?? range
+  } else if (brand === 'Infinix') {
+    range = BRAND_VERSIONS[brand] ?? [9, 14]
+    range = matchModelRange(deviceName, INFINIX_MODEL_VERSIONS) ?? range
+  } else if (brand === 'Xiaomi' || brand === 'Mi') {
+    range = BRAND_VERSIONS[brand] ?? [9, 15]
+    range = matchModelRange(deviceName, XIAOMI_MODEL_VERSIONS) ?? range
+  } else if (brand === 'POCO') {
+    range = BRAND_VERSIONS[brand] ?? [10, 15]
+    range = matchModelRange(deviceName, POCO_MODEL_VERSIONS) ?? range
+  } else {
+    range = BRAND_VERSIONS[brand] ?? [10, 13]
+  }
+
+  // 小品牌 / 后续补录品牌的型号级覆盖（Honor / iQOO / RedMagic / Meizu / nubia）
+  const perBrand = BRAND_MODEL_VERSIONS[brand]
+  if (perBrand) range = matchModelRange(deviceName, perBrand) ?? range
+
+  // Android 16 白名单检查：只有白名单中的设备才能用 Android 16
+  const isWhiteListed = Array.from(ANDROID_16_WHITELIST).some((w) => deviceName.includes(w))
+  if (isWhiteListed) return [range[0], 16]
+  if (range[1] >= 16) return [range[0], 15]
+  return range
+}
+
+/**
+ * 检查设备是否支持指定安卓版本（**点查询**）
+ *
+ * 注意：这是"该设备能不能装 version 这一个版本"，不等价于"该设备够不够新"。
+ * 判断"够不够新"请用 canEmitAndroidVersionAtLeast —— 否则会误杀新机型
+ * （如 Galaxy S25 区间 [15,16]，不支持 Android 10，但显然是最新机型）。
+ */
+export function isAndroidVersionSupported(deviceName: string, version: number): boolean {
+  const [min, max] = getAndroidVersionRange(deviceName)
+  return version >= min && version <= max
+}
+
+/**
+ * 该设备能否产出 >= minVersion 的 Android 版本（**区间上界判定**）
+ *
+ * 用于"随机池是否够新"这类筛选。Android 版本只增不减，2021 年后上市的机型出厂即
+ * Android 11+，用 isAndroidVersionSupported(name, 10) 筛选会把它们全部误杀。
+ */
+export function canEmitAndroidVersionAtLeast(deviceName: string, minVersion: number): boolean {
+  const [, max] = getAndroidVersionRange(deviceName)
+  return max >= minVersion
+}
+
+/**
+ * 根据设备型号随机选择一个合理的安卓版本（带 "Android " 前缀）
+ */
+export function pickAndroidVersionForDevice(deviceName: string): string {
+  const [min, max] = getAndroidVersionRange(deviceName)
+  return `Android ${randomInt(min, max)}`
+}
+
+export function generateBuildId(androidVer: string, deviceName?: string): string {
+  if (deviceName) {
+    const brand = getDeviceBrand(deviceName)
+    if (brand === 'Samsung') return generateSamsungBuildId(androidVer, deviceName)
+    if (brand === 'Google') return generatePixelBuildId(androidVer)
+    if (brand === 'OPPO') return generateOppoBuildId(androidVer)
+    if (brand === 'vivo') return generateVivoBuildId(androidVer)
+    if (brand === 'Xiaomi' || brand === 'Redmi' || brand === 'POCO')
+      return generateXiaomiBuildId(androidVer)
+    if (brand === 'OnePlus' || brand === 'ONEPLUS') return generateOnePlusBuildId(androidVer)
+    if (brand === 'Motorola') return generateMotorolaBuildId(androidVer)
+    if (brand === 'realme') return generateRealmeBuildId(androidVer)
+    if (brand === 'Nokia') return generateNokiaBuildId(androidVer)
+    if (brand === 'Sony') return generateSonyBuildId(androidVer)
+    if (brand === 'Tecno' || brand === 'TECNO') return generateTecnoBuildId(androidVer)
+    if (brand === 'Infinix') return generateInfinixBuildId(androidVer)
+    if (brand === 'Lenovo') return generateLenovoBuildId(androidVer)
+    if (brand === 'Hisense') return generateHisenseBuildId(androidVer)
+    if (brand === 'Alcatel') return generateAlcatelBuildId(androidVer)
+    if (brand === 'itel') return generateItelBuildId(androidVer)
+    if (brand === 'BLU') return generateBLUBuildId(androidVer)
+    if (brand === 'Nothing') return generateNothingBuildId(androidVer)
+    if (brand === 'Blackshark') return generateBlacksharkBuildId(androidVer)
+    if (brand === 'nubia') return generateNubiaBuildId(androidVer)
+  }
+  return generatePixelBuildId(androidVer)
+}
+
+/** Google Pixel 风格 Build ID: BP1A.250305.019 */
+function generatePixelBuildId(androidVer: string): string {
+  const prefixes = ANDROID_BUILDS[androidVer] || ['UP1A.231005.007']
+  const prefix = randomPick(prefixes)
+  if (Math.random() < 0.3) return prefix
+  const parts = prefix.split('.')
+  if (parts.length >= 2) {
+    parts[parts.length - 1] = String(randomInt(100, 999)).padStart(3, '0')
+  }
+  return parts.join('.')
+}
+
+/** Samsung 风格 Build ID: S928BXXS3AXE5 */
+function generateSamsungBuildId(_androidVer: string, deviceName?: string): string {
+  // 从设备名提取型号代码作为 Build 前缀
+  let base = 'G991BXXS' // 默认
+  if (deviceName) {
+    // SM-xxx 型号
+    const smMatch = deviceName.match(/SM-([A-Z])(\d{2})/i)
+    if (smMatch) {
+      base = smMatch[1].toUpperCase() + smMatch[2] + 'BXXS'
+    }
+    // SC-xxx 日本运营商型号
+    else if (deviceName.includes('SC-')) {
+      const scMatch = deviceName.match(/SC-(\d{2}[A-Z])/i)
+      if (scMatch) base = 'SC' + scMatch[1] + 'XXS'
+      else base = 'SC42XXS'
+    }
+    // SAMSUNG-xxx 运营商定制版
+    else if (deviceName.includes('SAMSUNG-SM-')) {
+      const smsMatch = deviceName.match(/SAMSUNG-SM-([A-Z])(\d{2})/i)
+      if (smsMatch) base = smsMatch[1].toUpperCase() + smsMatch[2] + 'BXXS'
+    } else {
+      // Galaxy 名称匹配
+      if (deviceName.includes('Galaxy S25')) base = 'S931BXXS'
+      else if (deviceName.includes('Galaxy S24')) base = 'S921BXXS'
+      else if (deviceName.includes('Galaxy S23')) base = 'S911BXXS'
+      else if (deviceName.includes('Galaxy S22')) base = 'S901BXXS'
+      else if (deviceName.includes('Galaxy S21')) base = 'G991BXXS'
+      else if (deviceName.includes('Galaxy S20')) base = 'G981BXXS'
+      else if (deviceName.includes('Galaxy Note20')) base = 'N986BXXS'
+      else if (deviceName.includes('Galaxy Note10')) base = 'N976BXXS'
+      else if (deviceName.includes('Galaxy Note9')) base = 'N960FXXS'
+      else if (deviceName.includes('Galaxy Note8')) base = 'N950FXXS'
+      else if (deviceName.includes('Galaxy A')) base = 'A546BXXS'
+      else if (deviceName.includes('Galaxy M')) base = 'M546BXXS'
+      else if (deviceName.includes('Galaxy Tab')) base = 'T870XXS'
+    }
+  }
+  const patchLetter = String.fromCharCode(65 + randomInt(0, 5))
+  const patchNum = randomInt(1, 28)
+  const patchMonth = String.fromCharCode(65 + randomInt(0, 11))
+  return `${base}${patchLetter}${String(patchNum).padStart(2, '0')}${patchMonth}${randomInt(10, 99)}`
+}
+
+/** OPPO 风格 Build ID: CPH2557_14.1.0.600(EX01V110P02) */
+function generateOppoBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 15': '15.1.0',
+    'Android 14': '14.1.0',
+    'Android 13': '13.1.0',
+    'Android 12': '12.1.0',
+    'Android 11': '11.1.0',
+    'Android 10': '10.0.1'
+  }
+  const ver = verMap[androidVer] || '14.1.0'
+  const build = randomInt(100, 999)
+  const suffix = `EX${String(randomInt(1, 99)).padStart(2, '0')}V${String(randomInt(100, 999)).padStart(3, '0')}P${String(randomInt(10, 99)).padStart(2, '0')}`
+  return `${ver}.${build}(${suffix})`
+}
+
+/** vivo 风格 Build ID: PD2230MF_EX_A_14.0.22.0.W11.V000L1 */
+function generateVivoBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 15': '15',
+    'Android 14': '14',
+    'Android 13': '13',
+    'Android 12': '12',
+    'Android 11': '11',
+    'Android 10': '10'
+  }
+  const ver = verMap[androidVer] || '14'
+  const build = randomInt(10, 99)
+  const suffix = `W${randomInt(10, 99)}V${String(randomInt(10000, 99999))}`
+  return `PD${randomInt(2000, 2999)}MF_EX_A_${ver}.0.${build}.${suffix}`
+}
+
+/** 小米/Redmi/POCO 风格 Build ID: SKQ1.221119.001 */
+function generateXiaomiBuildId(androidVer: string): string {
+  const verMap: Record<string, string[]> = {
+    'Android 15': ['AP2A.240605', 'AP2A.240705'],
+    'Android 14': ['UP1A.231005', 'UP1A.231105', 'UD1A.230803'],
+    'Android 13': ['TP1A.220905', 'TP1A.221005', 'TQ3A.230901'],
+    'Android 12': ['SP1A.210812', 'SQ3A.220605'],
+    'Android 11': ['RP1A.200720', 'RP1A.201005'],
+    'Android 10': ['QP1A.190711', 'QP1A.191005']
+  }
+  const bases = verMap[androidVer] || verMap['Android 10']
+  const base = randomPick(bases)
+  return `${base}.${String(randomInt(100, 999)).padStart(3, '0')}`
+}
+
+/** OnePlus 风格 Build ID: LE2123_14.0.0.500(EX01) */
+function generateOnePlusBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 15': '15.0.0',
+    'Android 14': '14.0.0',
+    'Android 13': '13.0.0',
+    'Android 12': '12.0.0',
+    'Android 11': '11.0.0',
+    'Android 10': '10.0.0'
+  }
+  const ver = verMap[androidVer] || '14.0.0'
+  const build = randomInt(100, 999)
+  return `${ver}.${build}(EX${String(randomInt(1, 99)).padStart(2, '0')})`
+}
+
+/** Motorola 风格 Build ID: SREL32.28-42-22 */
+function generateMotorolaBuildId(androidVer: string): string {
+  const verMap: Record<string, string[]> = {
+    'Android 15': ['SREL32.28', 'SREL32.27'],
+    'Android 14': ['SREL32.26', 'SREL32.25', 'SREL32.24'],
+    'Android 13': ['SREL32.22', 'SREL32.21', 'SREL32.20'],
+    'Android 12': ['SREL32.18', 'SREL32.17'],
+    'Android 11': ['SREL32.14', 'SREL32.13'],
+    'Android 10': ['SREL32.10', 'SREL32.9']
+  }
+  const bases = verMap[androidVer] || verMap['Android 14']
+  const base = randomPick(bases)
+  return `${base}-${randomInt(1, 99)}-${randomInt(10, 99)}`
+}
+
+/** realme 风格 Build ID: RMX3085_14.0.0.500(EX01) */
+function generateRealmeBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 15': '15.0.0',
+    'Android 14': '14.0.0',
+    'Android 13': '13.0.0',
+    'Android 12': '12.0.0',
+    'Android 11': '11.0.0',
+    'Android 10': '10.0.0'
+  }
+  const ver = verMap[androidVer] || '14.0.0'
+  const build = randomInt(100, 999)
+  return `${ver}.${build}(EX${String(randomInt(1, 99)).padStart(2, '0')})`
+}
+
+/** Nokia 风格 Build ID: 00WW_3_310 */
+function generateNokiaBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 15': '6.310',
+    'Android 14': '6.300',
+    'Android 13': '6.290',
+    'Android 12': '6.270',
+    'Android 11': '6.230',
+    'Android 10': '6.210'
+  }
+  return `${verMap[androidVer] || '6.300'}.${randomInt(100, 999)}`
+}
+
+/** Sony 风格 Build ID: 61.1.A.4.105 */
+function generateSonyBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 15': '62.1',
+    'Android 14': '61.1',
+    'Android 13': '60.1',
+    'Android 12': '58.1',
+    'Android 11': '55.1',
+    'Android 10': '52.1'
+  }
+  return `${verMap[androidVer] || '61.1'}.${randomInt(1, 5)}.A.${randomInt(1, 4)}.${randomInt(100, 500)}`
+}
+
+/** Tecno 风格 Build ID: TE622-KE7n-V-221128V236 */
+function generateTecnoBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 14': 'V',
+    'Android 13': 'U',
+    'Android 12': 'T',
+    'Android 11': 'S',
+    'Android 10': 'R'
+  }
+  const model = randomPick(['KE7n', 'KL7', 'CD7j', 'BD4k', 'KG5k'])
+  return `TE${randomInt(600, 699)}-${model}-${verMap[androidVer] || 'V'}-${randomInt(220000, 250000)}V${randomInt(100, 999)}`
+}
+
+/** Infinix 风格 Build ID: X688B-H627FGHI-J-OP-220614V236 */
+function generateInfinixBuildId(_androidVer: string): string {
+  const model = randomPick(['X688B', 'X6885', 'X6725', 'X688C'])
+  return `${model}-H${randomInt(600, 999)}FGHI-${String.fromCharCode(65 + randomInt(0, 5))}-OP-${randomInt(220000, 250000)}V${randomInt(100, 999)}`
+}
+
+/** Lenovo 风格 Build ID: LB5501LI-S6000306-220908 */
+function generateLenovoBuildId(_androidVer: string): string {
+  const model = randomPick(['LB5501', 'TB-X505', 'TB-8505'])
+  return `${model}LI-S${randomInt(6000000, 6999999)}-${randomInt(220000, 250000)}`
+}
+
+/** Hisense 风格 Build ID: HIS V50 */
+function generateHisenseBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 14': 'V50',
+    'Android 13': 'U50',
+    'Android 12': 'T50',
+    'Android 11': 'S50',
+    'Android 10': 'R50'
+  }
+  return `HIS ${verMap[androidVer] || 'V50'}`
+}
+
+/** Alcatel 风格 Build ID: 5049C_6A */
+function generateAlcatelBuildId(_androidVer: string): string {
+  const model = randomPick(['5049C', '5027D', '5029E', '4065F'])
+  return `${model}_${randomInt(5, 9)}${String.fromCharCode(65 + randomInt(0, 5))}`
+}
+
+/** itel 风格 Build ID: A661W-V0370-221128 */
+function generateItelBuildId(_androidVer: string): string {
+  const model = randomPick(['A661W', 'A571W', 'A551L', 'A512W'])
+  return `${model}-V${randomInt(100, 999)}-${randomInt(220000, 250000)}`
+}
+
+/** BLU 风格 Build ID: BLU-G91.100 */
+function generateBLUBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 14': 'G91',
+    'Android 13': 'G90',
+    'Android 12': 'G89',
+    'Android 11': 'G88',
+    'Android 10': 'G87'
+  }
+  return `BLU-${verMap[androidVer] || 'G90'}.${randomInt(100, 999)}`
+}
+
+/** Nothing 风格 Build ID: Nothing/Phone/Phone:13 */
+function generateNothingBuildId(androidVer: string): string {
+  const verMap: Record<string, string> = {
+    'Android 14': '14',
+    'Android 13': '13',
+    'Android 12': '12'
+  }
+  return `Nothing/Phone/Phone:${verMap[androidVer] || '13'}.0`
+}
+
+/** Blackshark 风格 Build ID: BSPQ1.220829.002 */
+function generateBlacksharkBuildId(androidVer: string): string {
+  const prefixes = ANDROID_BUILDS[androidVer] || ['UP1A.231005.007']
+  const prefix = randomPick(prefixes)
+  return `${prefix.substring(0, 3)}Q${prefix.substring(4)}.${randomInt(100, 999)}`
+}
+
+/** nubia 风格 Build ID: NX669J_V1.0.0.B09 */
+function generateNubiaBuildId(_androidVer: string): string {
+  const model = randomPick(['NX669J', 'NX709J'])
+  return `${model}_V1.0.${randomInt(0, 2)}.B${String(randomInt(1, 99)).padStart(2, '0')}`
+}
+
+/** 生成 Chrome patch 版本号（第四位），模拟真实 Chrome 小版本更新 */
+export function generateChromePatch(): string {
+  return String(randomInt(1, 260))
+}
+
+/** 公共 Chrome 版本选择逻辑 */
+export function pickChromeVersion(androidVer: string, chromeVersion?: string): string {
+  let base: string
+  if (chromeVersion) {
+    const candidates = (CHROME_VERSIONS[androidVer] || CHROME_VERSIONS['Android 10']).filter((v) =>
+      v.startsWith(`${chromeVersion}.`)
+    )
+    base =
+      candidates.length > 0
+        ? randomPick(candidates)
+        : randomPick(CHROME_VERSIONS[androidVer] || CHROME_VERSIONS['Android 10'])
+  } else {
+    base = randomPick(CHROME_VERSIONS[androidVer] || CHROME_VERSIONS['Android 10'])
+  }
+  return base.replace(/\.\d+$/, `.${generateChromePatch()}`)
+}

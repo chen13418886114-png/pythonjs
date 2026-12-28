@@ -1,0 +1,15 @@
+beautifulsoup4
+curl-cffi
+DrissionPage
+easyocr==1.6.2
+imap-tools
+loguru
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+openpyxl
+playwright
+pycryptodome
+PySocks
+python-dateutil
+requests
+zmail

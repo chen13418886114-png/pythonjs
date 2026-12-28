@@ -1,0 +1,24 @@
+== 假设 A：UI/导入发的内部版本串会不会被改写成 defaultVersion ==
+deviceIds: low=30(Alcatel 4065F) high=109(Google Pixel 7) oldIphone=9(iPhone 14 Pro Max)
+
+os          | 请求主版本 | 落库 platformVersion | 期望(UI 下拉) | 一致? | UA 里的版本
+------------|------------|----------------------|---------------|-------|------------
+Windows     | 11         | 15.0.0               | 15.0.0        | OK | -
+Windows     | 10         | 10.0.0               | 10.0.0        | OK | -
+macOS       | 26         | 26.1                 | 26.1          | OK | -
+macOS       | 15         | 15.7.6               | 15.7.6        | OK | -
+macOS       | 14         | 14.7.2               | 14.7.2        | OK | -
+Linux       | ALL        | 6.2.0                | 6.2.0         | OK | -
+Android     | 15         | 15.0.0               | 15.0.0        | OK | 15
+Android     | 12         | 12.0.0               | 12.0.0        | OK | 12
+iOS         | 18         | 18.0.0               | 18.0.0        | OK | 18_0
+macOS       | undefined  | 26.1                 | 26.1          | OK | -
+
+== 假设 B：自带 UA 时，机型/版本是否被拉回自洽 ==
+case | 传入 | 落库 platformVersion | 落库 mobileDeviceName | UA 里的机型/版本
+-----|------|----------------------|----------------------|------------------
+B1 Android 无UA + 指定老机(Alcatel 4065F) + major 15 | 机型真实上限 < 12，请求 15 → 机型与版本矛盾 | 11.0.0 | Alcatel 4065F | 4065F
+B2 Android 带UA(Android 10; Xiaomi MI 5) + 指定新机(Google Pixel 7) + major 15 | UA 说 Android 10 / MI 5，却指定了支持 15 的新机 | 10.0.0 | Xiaomi MI 5 | Xiaomi MI 5
+B3 Android 带UA(Android 15; SM-S928B) + major 15 | UA 机型应被落库指纹接受 | 15.0.0 | Samsung SM-S928B | SM-S928B
+B4 iOS 带UA(iPhone OS 18_5) + major 26 | UA 说 iOS 18，请求 26 | 18.0.0 | iPhone 16 | iPhone OS 18_5
+B5 iOS 无UA + 指定老 iPhone(iPhone 14 Pro Max) + major 26 | 老 iPhone 不支持 iOS 26 | 18.0.0 | iPhone 14 Pro Max | iPhone OS 18_0

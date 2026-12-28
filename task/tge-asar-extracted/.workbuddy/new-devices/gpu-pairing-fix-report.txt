@@ -1,0 +1,131 @@
+GPU ↔ 机型 配对修复 + 三处 OS 过滤统一 —— 明细与验证
+======================================================================
+执行时间：2026-09-14
+范围（用户确认）：① 机型↔GPU 配对（根因）  ② 统一三处 OS 过滤池
+未含（用户未选）：清 GPU 脏数据（14 条空 gpuVendor/gpuArch + SwiftShader 软渲染器）
+
+----------------------------------------------------------------------
+一、修了什么
+----------------------------------------------------------------------
+
+[1] 新增 `src/shared/gpu-profile.ts`（唯一事实源，替代三处各写一套的过滤逻辑）
+
+    · getGpuPoolForOS(os)              OS → 池。Android 取 constant.ts 的白名单
+                                       （含 Google Inc.），故统一后 = 143 条
+    · getGpuCandidatesForDevice(os,d)  按机型收窄到该机型真实 SoC 阵营的 GPU
+    · getGpuForDevice / …BySeed        抽样（后者供指纹生成器按 seed 复现）
+
+    两条契约与 `hardware-profile.ts` 同构：
+      ① 保留随机性：任何 (os, 机型) 组合的池 ≥2 项，不足则退回 OS 全池
+      ② 不拆散：glVendor/glRender/gpuVendor/gpuArch 四字段一次抽样、同源
+
+    档位按「SoC 阵营 + 上市年代」而非厂商笼统划分（13 档）：
+      adreno-current   骁龙 8 Gen 3/8 Elite/8 Elite Gen 5 等 2024+ 旗舰  → Adreno 830/840/850/829
+      adreno-recent    骁龙 8 Gen 2 / 8 Gen 3（2022-2023 旗舰）        → Adreno 740/750
+      adreno-prev / mid / legacy    710-735 / 5xx-6xx / 3xx-4xx
+      arm-current      天玑 9300/9400/9500/9600（2023-2026）           → Mali-G720/G925/G1/G2-Ultra
+      arm-recent       天玑 9000/9200                                 → Mali-G710/G715、Immortalis-G715
+      arm-mid          天玑 8000/G 系与 2020 旗舰                      → Mali-G6xx/G5x/G68/G77/G78
+      arm-legacy       Midgard/Utgard/Bifrost 早期（≤2018）           → Mali-T*、Mali-4xx、G31/G51/G71/G72/G76
+      xclipse-current / xclipse-recent   Exynos 2400/2500/2600 | 2200/1480/1580
+      tensor-current   Tensor G5/G6（Pixel 10/11）                   → PowerVR D/C-Series
+      powervr-legacy   PowerVR Rogue / B-Series
+
+    机型规则依据为厂商公开型号（不是按命名规律外推）：
+      三星 SM-S90x=S22 / SM-S91x=S23 / SM-S92x=S24 / SM-S93x=S25 / SM-S94x=S26；
+      Redmi K80=骁龙 8 Gen 3、K80 至尊版=天玑 9400；vivo X300=天玑 9500；
+      Pixel 10/11=Tensor G5/G6；Honor Magic8 Pro=骁龙 8 Elite Gen 5 …
+
+[2] 接入调用点（统一过滤 + 传机型）
+
+    src/main/server/constant.ts               getRandomDeviceByOS(os, deviceName?)
+    src/main/fingerprint/gen_random_config.ts getGLDeviceByOS(os, seed, deviceName?)
+                                              （用已有的 phone 参数作机型）
+    src/renderer/…/envs/utils.ts              getRandomDeviceByOS / getCreateDeviceByOS 加 deviceName
+    src/main/server/routes/browser.ts         GPU 抽样**移到机型确定之后**并传机型
+                                              （原来在 1065 行、机型 1078 行才定，顺序反了）
+    renderer 6 处已能拿到机型的调用点补传（BatchCreate ×2、BatchImport ×3、create ×3、edit ×3 共 8 处）
+
+三处过滤条件的差异（本次消除）：
+    constant.ts        Android 143（含 Google Inc.）
+    envs/utils.ts      Android 140（漏 Google Inc. 3 条）
+    gen_random_config  Windows 用 `Direct3D || vendor∈{Intel,NVIDIA,AMD}`、Android 用子串匹配
+    → 现全部走 getGpuPoolForOS；预览与落库两条路径的池一致
+
+----------------------------------------------------------------------
+二、验证（真实 POST /api/browser/create 探针，非读源码推算）
+----------------------------------------------------------------------
+
+统一后各平台池（与改动前逐条一致，仅 Android 的 140→143 归位）：
+    windows 2696 / macos 108 / linux 25 / android 143 / ios 1
+
+机型子集（样本，全部 absurd=0 即不含 Adreno 302/Mali-T880/SwiftShader 等）：
+    Samsung SM-S942B / Galaxy S26 Ultra / S24 Ultra / 小米 17 Pro Max /
+    K80 / vivo X300 / Find X9 / iQOO 13 / Honor Magic8 Pro  → 31 条（全为 2023+ GPU）
+    Samsung SM-S901B（S22）→ 27 条    Galaxy 中端 → 55 条
+    Pixel 10 → 3 条 PowerVR        Pixel 9 → 14 条 Mali
+    未识别品牌（BLU/itel/Tecno…）→ 72 条（中低端档，501 台机型）
+    全 2087 台机型：子集均 ≥2 且严格 ⊂ 全池，无一越界
+
+配对效果对比（批次 B：14 台 2024-2026 机型 × 各 30 次 = 420 次）
+
+                    修复前            修复后
+    2024+ GPU       16.7%            61.9%   （260 / 420）
+    legacy(≤2019)   ≈30%             0%      ← 归零
+    2020-2021       ≈20%             0%      ← 归零
+    2022-2023       剩余             38.1%
+
+    剩余的 38.1% 已全部核对，无一是"新机配老卡"：
+      · 120 / 160 次 = Pixel 8 / 8 Pro / 8a / 9a 配 Mali-G710/G715
+        —— 这正是 Tensor G2/G3/G4 的真实 GPU，属正确配对；
+           探针按「GPU 发布年」归档，故标为 2022-2023。
+      · 40 / 160 次 = Adreno 740 / 750（骁龙 8 Gen 2/8 Gen 3）与 Xclipse 940，
+        均为 2023 末-2024 初发布的跨年 GPU。
+    单机型抽样：Meizu 21 / nubia Z60-70 Ultra / RedMagic 9-10 Pro / Galaxy S26 系列
+                / Honor Magic8 系列 → 非 2024+ 占 3~6 / 30（且全是上述跨年 GPU）
+                修复前同一批机型为 17~18 / 30（含 Adreno 302、Mali-T880、SwiftShader）
+
+修复前的最荒谬组合（现已被结构性排除）：
+    Galaxy S26 → Adreno (TM) 302（2013）
+    Honor Magic8 Pro → Google SwiftShader（软件渲染器）
+    Meizu 21 → Mali-T880（2015）
+
+----------------------------------------------------------------------
+三、改动文件
+----------------------------------------------------------------------
+
+  A  src/shared/gpu-profile.ts                                  （新增，核心）
+  M  src/main/server/constant.ts
+  M  src/main/server/routes/browser.ts
+  M  src/main/fingerprint/gen_random_config.ts
+  M  src/renderer/src/pages/envs/utils.ts
+  M  src/renderer/src/pages/envs/create/BatchCreateBrowser.tsx
+  M  src/renderer/src/pages/envs/create/BatchImportBrowser.tsx
+  M  src/renderer/src/pages/envs/create/index.tsx
+  M  src/renderer/src/pages/envs/edit/index.tsx
+  探针（不属于业务代码）：
+     .workbuddy/scripts/gpu-profile.probe.test.ts（8 用例，全过）
+     .workbuddy/scripts/patch-gpu-pairing.py（字节级替换脚本）
+
+  tsc：node / web 两侧 0 错误
+  jest node：389 passed / 390（唯一失败 = release-preflight-guard，
+             依赖本轮之前已被删除的 build/scripts/evsign-client-cli-win_v1.0.1.exe）
+  jest web ：139 passed / 144（失败 = hardware-dropdown-coverage 的 CPU/RAM 下拉覆盖率
+             与 deploymentConfig，均与 GPU 无关，改动前后同一批）
+  → 无新增失败。
+
+----------------------------------------------------------------------
+四、仍然存在、本次未动的缺陷（等指示）
+----------------------------------------------------------------------
+
+  1. Android 池里 14 条 gpuVendor/gpuArch 同时为空
+     （PowerVR Rogue 6 条 + Xclipse 920/940/530/950 7 条 + SwiftShader 1 条）
+     → 实测落库 payload 中 gpu_vendor/gpu_arch 为空占 2.4%。
+     可补真值：PowerVR Rogue GE8xxx→imagination/rogue、B-Series→imagination/b-series、
+     Xclipse 920→samsung/rdna-2、940/950→samsung/rdna-3（530 代际待核）。
+
+  2. Google SwiftShader 4.1.0.7 仍在 Android 池内（属 arm-legacy 档，实测命中 0.8%）
+     —— 它是软件渲染器，不该出现在真机池。
+
+  3. 档位内仍跨代：2024+ 旗舰池 31 条里含 Adreno 740/750 与 Xclipse 940（2023 末发布）。
+     若要"只配当季"，需再拆 adreno-recent / xclipse-current 两个档，会进一步压缩随机性。

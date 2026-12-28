@@ -1,0 +1,7 @@
+== 桌面：Windows/macOS/Linux × 14 内核 ==
+桌面 42 组合：UA 内核==请求内核 & 平台 token 正确 ✓
+== 移动：Android/iOS × 版本 × 14 内核 ==
+移动 238 组合：UA 内核落地 ✓；机型×版本兼容 238/238 ✓
+== GPU 池按 OS 隔离 ==
+Windows 专用 vendor=["NVIDIA","Intel","AMD","VMware","NULL"]
+macOS 专用 vendor=["Intel Inc.","Apple"]

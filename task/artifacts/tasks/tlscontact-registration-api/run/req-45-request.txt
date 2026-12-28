@@ -1,0 +1,13 @@
+------WebKitFormBoundaryAoB4WLPeN8SW8IlK
+Content-Disposition: form-data; name="_1_code"
+
+RRTGTT
+------WebKitFormBoundaryAoB4WLPeN8SW8IlK
+Content-Disposition: form-data; name="_1_captchaToken"
+
+
+------WebKitFormBoundaryAoB4WLPeN8SW8IlK
+Content-Disposition: form-data; name="0"
+
+["cnSZX2nl",null,"demo002@easy-good.com",{"status":"INVALID","error":"ACC_E00009"},"$K1"]
+------WebKitFormBoundaryAoB4WLPeN8SW8IlK--

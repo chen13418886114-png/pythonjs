@@ -1,0 +1,26 @@
+[
+  {
+    "label": "酒店",
+    "value": "H",
+    "icon": "fa-building",
+    "labelKey": "HOTEL"
+  },
+  {
+    "label": "住宅",
+    "value": "P",
+    "icon": "fa-house",
+    "labelKey": "RESIDENTIAL"
+  },
+  {
+    "label": "过境",
+    "value": "TRANSIT",
+    "icon": "fa-person-walking-luggage",
+    "labelKey": "TRANSIT"
+  },
+  {
+    "label": "一日游",
+    "value": "DAY_TRIP",
+    "icon": "fa-sun-bright",
+    "labelKey": "DAY_TRIP"
+  }
+]

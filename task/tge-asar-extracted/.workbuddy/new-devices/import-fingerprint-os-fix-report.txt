@@ -1,0 +1,88 @@
+批量导入「按 OS 生成指纹」修复报告
+=================================
+日期：2026-09-14
+触发：用户报告「win 电脑导入 mac 行（envs_template.xlsx 的操作系统列全填 macOS），
+      导入后指纹不对——mac 指纹不是应该自动识别、把 WebGL/WebGPU 这些一起配好吗」
+
+结论（先说要点）
+----------------
+导入路径**本身是逐行按「操作系统」列重抽指纹**的（不受导入主机是 Windows 影响），
+但两处「按 OS 取随机值」的实现有缺陷，导致 mac 行拿到非 Mac 的值：
+
+1. **分辨率池三端共用**：Windows/macOS/Linux 共用同一张 23 项池 →
+   macOS 行抽到 1366x768 / 800x600 / 1536x864 / 1000x1080 这类 PC 面板，
+   Windows 行抽到 2880x1800 / 5120x2880 这类 Mac 面板。**已修**。
+2. **macOS GPU 池代际失衡**：池内 Intel 老 Mac 89 条 vs Apple Silicon 19 条，
+   均匀抽样 → 78.75% 的 macOS 环境落到 2012-2019 的 Intel 核显。**已修**（代际加权）。
+
+按用户确认的口径「导入没有自定义的设置，那就按对应系统的随机」——
+只修「随机出来的值是否真是该 OS 的样子」，不去保留表单里的自定义值。
+
+实测（复现 BatchImportBrowser.handleCreate 的逐行推导，n=400/OS）
+----------------------------------------------------------------
+                       修复前                  修复后
+macOS · Direct3D       0/400                   0/400
+macOS · Apple Silicon  21.3% (Intel Inc. 78.8%)  **85.8%**
+macOS · 跨平台分辨率错配 大量（1366x768/800x600…）   **0/400**
+Windows · 跨平台分辨率错配 大量（2880x1800/5120x2880） **0/400**
+Windows · Direct3D     400/400                 400/400
+
+分辨率池拆分结果
+----------------
+- windowsResolutions（21）：1024x768, 1280x720, 1280x800, 1280x960, 1280x1024, 1360x768,
+  1366x768, 1440x900, 1536x864, 1600x900, 1600x1200, 1680x1050, 1920x1080, 1920x1200,
+  2048x1152, 2304x1440, 2560x1440, 2560x1600, 3440x1440, 3840x2160, 5120x1440
+- macosResolutions（21，Apple 面板原生/缩放档 + 常见外接）：1280x800, 1440x900, 1512x982,
+  1680x1050, 1728x1117, 1800x1169, 1920x1200, 2056x1329, 2304x1440, 2560x1440, 2560x1600,
+  2560x1664, 2880x1800, 2880x1864, 3024x1964, 3456x2234, 3840x2160, 4096x2304, 4480x2520,
+  5120x2880, 6016x3384
+- `resolutions` = 两者并集（34 项），仅供「OS 未知 / 多 OS 混合」场景（如批量编辑弹窗）
+  与既有测试使用；给具体 OS 取值一律走 `getRandomResolutionForOS(os)`。
+- 顺带移除原池里的 `1000x1080`（不是任何真实面板，疑似录入错误），
+  并补上 PC 侧缺失的 2160p / 带鱼屏档位。
+
+改动文件
+--------
+1. `src/renderer/src/pages/envs/constants.ts`
+   新增 `windowsResolutions` / `macosResolutions`；`resolutions` 改为两者并集。
+2. `src/renderer/src/pages/envs/utils.ts`
+   新增 `getDesktopResolutionsForOS(os)`（macOS→Mac 池 / Windows·Linux→PC 池 / 未知→并集）；
+   `getResolutionOptionsForOS` 与 `getRandomResolutionForOS` 均改走该函数。
+3. `src/shared/gpu-profile.ts`
+   新增 `MACOS_SILICON_WEIGHT = 0.85`、`isAppleSilicon()`、`pickMacosGpu()`、`seedRandom()`；
+   `getGpuForDevice` / `getGpuForDeviceBySeed` 对 macOS 走代际加权抽样，
+   其余平台抽样逻辑与入参完全不变。文件头补记该缺陷。
+4. `src/renderer/src/pages/envs/create/index.tsx`、`create/BatchCreateBrowser.tsx`、
+   `create/BatchImportBrowser.tsx`、`edit/index.tsx`
+   初始表单的随机分辨率由「并集随机」改为 `getRandomResolutionForOS('Windows')`
+   （初始 os 即 Windows），并移除随之不再使用的 `resolutions` 导入。
+   注：导入路径的 per-row 分辨率在 2318 行会被覆盖，这里修的是表单初始值本身跨 OS 的问题。
+
+验证
+----
+- `tsc --noEmit -p tsconfig.web.json --composite false` → 0 错误
+- `tsc --noEmit -p tsconfig.node.json --composite false` → 0 错误
+- node jest：389/390（唯一失败 `release-preflight-guard`，缺 evsign-client exe，既有无关）
+- web jest：139/144（5 项失败 = `hardware-dropdown-coverage` 4 + `deploymentConfig` 1，
+  均为既有的 CPU/RAM 下拉与部署配置问题，与本次改动无关）
+  · `os-device-consistency.test.ts`（锁定「按 OS 生成整套指纹」不变量）**通过**
+- 探针：`.workbuddy/scripts/import-fp-macos.probe.test.ts`（新增，见上表）
+  · 配置 `.workbuddy/scripts/jest.import-fp.config.js`（带 @renderer/@shared 映射）
+  · 输出 `.workbuddy/new-devices/import-fp-macos.txt`
+- 探针 `.workbuddy/scripts/gpu-profile.probe.test.ts` 仍通过（macOS 池大小 108 不变）
+
+本次未动（需确认后再决定）
+--------------------------
+1. **Windows GPU 池同样偏老**：Windows 抽样实测以 GT 220 / GT 430 / GT 610 / GT 730 /
+   Quadro K1200 / HD Graphics 4600 为主（2009-2014），2026 年的 Windows 环境
+   应偏向 RTX 30/40/50 与 12-14 代核显。同属「代际失衡」，但需要按年代重标 2696 条
+   Windows 条目，改动面比 macOS 大得多。另池内存在 1 条 `glVendor='NULL'`
+   和 1 条 `glVendor='Intel'` 但 renderer 里写着 `aticfx64.dll`（AMD 驱动）的脏数据。
+2. **macOS 平台版本存在三套表**：导入用的 versionMaps 与 server 侧
+   `getPlatformVersionMap` / `convertToDisplayVersion` 一致（26.0.0 / 15.0.0 / 14.1.1），
+   但 UI 的 Segmented 选项用的是 26.1 / 15.7.6 / 14.7.2（见 `osVersionLabel.js`）。
+   显示侧有主版本号兜底（26.0.0→macOS 26），影响限于「详情页改版本时下拉选不中」。
+3. **导入会覆盖 WebGL/WebGPU 的「真实/禁用」模式**：细节指纹配置里选 WebGL「真实」
+   或 WebGPU「真实 / 禁用」，`BatchImportBrowser.tsx` 2313-2335 段仍无条件重抽 GPU，
+   模式被静默改成伪装值。按用户口径（导入不保留自定义）本次**未改**。
+4. macOS 池里 SwiftShader 之类软件渲染器不涉及（仅 Android 池有）。

@@ -1,0 +1,387 @@
+{
+  "taskId": "helan-workflow-integration",
+  "phase": "Close",
+  "protectionTier": "T3",
+  "runtime": {
+    "browser": "unknown",
+    "bundleSystem": "unknown",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": false,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "",
+    "pinnedMcpSource": "",
+    "pinnedMcpLockedAt": ""
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "closeout-completed",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [],
+    "activeEntrypoints": [],
+    "executionStatus": "completed",
+    "nextEntrypointId": "",
+    "nextExecutableAction": "",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-23T10:44:56.894Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+      "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\helan-workflow-integration",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\helan-workflow-integration",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": false,
+      "statusOnlyReplyForbidden": false,
+      "promiseOnlyReplyForbidden": false,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "",
+      "summary": "当前可以根据 execution.status 与 pauseCategory 判断是否继续、修路由或等待用户。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    },
+    "stateFreshnessStatus": "fresh",
+    "lastFreshnessCheckAt": "2026-12-23T10:44:56.894Z"
+  },
+  "externalRefs": {
+    "searchStatus": "not-started",
+    "searchProvider": "",
+    "searchMode": "auto",
+    "searchRounds": 0,
+    "triggerSignals": [
+      "protocol"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [],
+    "lastQueries": [],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [],
+    "decisions": [],
+    "resultDigest": [],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 0,
+    "lastDecisionSummary": "",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "not-evaluated",
+      "reasons": [],
+      "searchabilityScore": 0,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "",
+    "notes": [],
+    "lastSearchRound": 0
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "protocol",
+      "framework-runtime",
+      "session"
+    ],
+    "selectedExtensions": [
+      "protocol.json",
+      "framework-runtime.json",
+      "session.json"
+    ],
+    "activatedTopics": [
+      "protocol",
+      "framework-runtime",
+      "session"
+    ],
+    "activatedExtensions": [
+      "protocol.json",
+      "framework-runtime.json",
+      "session.json",
+      "protocol.json",
+      "framework-runtime.json",
+      "session.json"
+    ],
+    "explicitTopics": [
+      "protocol"
+    ],
+    "explicitExtensions": []
+  },
+  "targetContext": {
+    "objective": "将 helanFromInline.py 重构为荷兰 TLScontact 协议状态机，加入邮箱 OTP 收取，完成注册回填、全员表格判断、预约、PDF 上传和状态 3 回写。",
+    "targetActionDescription": "protocol workflow, IMAP OTP, verified transaction",
+    "targetUrlPatterns": [],
+    "targetKeywords": [],
+    "targetFunctionNames": [
+      "ServerBridge.fetch_pending",
+      "ServerBridge.fetch_mail_account",
+      "ImapOtpReader.wait_for_code",
+      "TLScontactProtocol.call_action",
+      "WorkflowCoordinator.register_with_server_mailbox",
+      "WorkflowCoordinator.login_with_mail_otp",
+      "WorkflowCoordinator.next_step",
+      "WorkflowCoordinator.finalize_booking"
+    ],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": "C:/Users/27137/Desktop/helanFromInline.py"
+  },
+  "validation": {
+    "status": "passed",
+    "lastVerifiedAt": "2026-12-23T10:44:15.950Z",
+    "notes": [
+      "formal one-shot validation passed",
+      "warning: report.md narrative 建议用中文；line 30: exit 0 | DIFF_FILE reconstructs MODIFIED_FILE | ROLLBACK restores original SHA256 | deterministic self-test covers regis | line 31: syntax compile only | unverified request template | line 65: acceptancePath: offline deterministic protocol, IMAP OTP, patch reconstruction and rollback verification"
+    ]
+  },
+  "taskContract": {
+    "objective": "将 helanFromInline.py 重构为荷兰 TLScontact 协议状态机，加入邮箱 OTP 收取，完成注册回填、全员表格判断、预约、PDF 上传和状态 3 回写。",
+    "nonNegotiables": [
+      "保持原文件字节不变",
+      "TLScontact 站点操作用协议请求封装，不用 UI 点击作为主交付",
+      "验证码邮箱通过账号池与 IMAP 协议读取，保留主机、端口、登录用户、目录、超时等参数",
+      "仅预约成功后写 bookStatue=3",
+      "产出修改、补丁、验证、回滚四角色"
+    ],
+    "deliverableTier": "local-reproduction",
+    "completionCriteria": [
+      "verify-once.mjs exit 0",
+      "DIFF_FILE reconstructs MODIFIED_FILE",
+      "ROLLBACK restores original SHA256",
+      "deterministic self-test covers registration/login IMAP OTP with zero live TLScontact calls"
+    ],
+    "disallowedFallbacks": [
+      "replace protocol transport with browser clicking",
+      "update status 3 before booking confirmation"
+    ],
+    "intermediateStatesNotDelivery": [
+      "syntax compile only",
+      "unverified request template"
+    ],
+    "status": "fulfilled",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Port",
+    "taskMode": "本地复现 / Port",
+    "fallbackMode": "",
+    "primaryTopic": "protocol",
+    "secondaryTopics": [
+      "framework-runtime",
+      "session"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "next-server-action-plus-imap-otp-state-machine",
+    "experimentClass": "offline-deterministic-verified-transaction",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "",
+    "lastHighValueEvidence": "OTP account pool + IMAP parser + registration/login verification self-test passed; diff and rollback hashes verified",
+    "nextUpgradeGate": "live run requires current route state, CAPTCHA/risk inputs, real mailbox credentials, applicant IDs and enabled appointment slot",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "explicit",
+      "primaryEntrypoint": "explicit",
+      "taskMode": "explicit",
+      "fallbackMode": "unset",
+      "primaryTopic": "explicit",
+      "secondaryTopics": "explicit",
+      "microRoute": "explicit",
+      "experimentClass": "explicit",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 0,
+    "progressionRounds": 0,
+    "progressClueBaseline": 0,
+    "searchProgressBaseline": 0
+  },
+  "acceptanceModel": {
+    "claimLevel": "delivered",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "offline deterministic protocol, IMAP OTP, patch reconstruction and rollback verification",
+    "validators": [
+      "run/verify-once.mjs",
+      "run/VERIFICATION.txt"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": true,
+    "acceptanceGapDefined": true,
+    "claimLevelHistory": [
+      {
+        "from": "provisional",
+        "to": "route-ready",
+        "at": "2026-12-23T10:46:53.070754+00:00",
+        "evidence": "protocol request schema and state branches mapped"
+      },
+      {
+        "from": "route-ready",
+        "to": "acceptance-ready",
+        "at": "2026-12-23T10:46:53.070754+00:00",
+        "evidence": "offline registration/login OTP and booking transaction self-test passed"
+      },
+      {
+        "from": "acceptance-ready",
+        "to": "delivered",
+        "at": "2026-12-23T10:46:53.070754+00:00",
+        "evidence": "verify-once and task-close exited 0; diff and rollback hashes verified"
+      }
+    ]
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [
+    {
+      "criterion": "original hash unchanged",
+      "hit": true,
+      "evidence": "run/VERIFICATION.txt original SHA256 equals baseline"
+    },
+    {
+      "criterion": "modified self-test covers mailbox OTP and booking state",
+      "hit": true,
+      "evidence": "node run/verify-once.mjs exit 0"
+    },
+    {
+      "criterion": "patch reconstructs and rollback restores",
+      "hit": true,
+      "evidence": "diffReconstructed=true; rollbackRestored=true"
+    }
+  ],
+  "deliveryRequirements": {
+    "localReproductionRequested": true,
+    "apiCallExampleRequired": true,
+    "reportDepth": "deep"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+    "workspaceRoot": "D:\\pythonPj\\task",
+    "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\helan-workflow-integration"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-12-23T09:17:47.514Z",
+  "target": {},
+  "protocol": {
+    "version": 1,
+    "present": true,
+    "transport": "https-next-server-actions-plus-imap",
+    "schemaStatus": "mapped",
+    "channelKinds": [
+      "multipart/form-data",
+      "text/x-component",
+      "IMAP RFC822"
+    ],
+    "streamModelStatus": "framed",
+    "sampleKinds": [
+      "registration-otp",
+      "login-otp",
+      "applicant-form",
+      "appointment-booking",
+      "mail-message"
+    ],
+    "artifacts": [
+      "run/protocol-notes.md",
+      "run/websocket-frame-notes.md",
+      "run/protocol-inspector-template.js",
+      "run/helanFromInline.modified.py",
+      "run/VERIFICATION.txt"
+    ]
+  },
+  "frameworkRuntime": {
+    "version": 1,
+    "present": true,
+    "runtimeKind": "nextjs-app-router",
+    "loaderFamily": "next-client-chunks",
+    "payloadMode": "react-server-components-server-actions",
+    "boundaryStatus": "mapped",
+    "hydrationStatus": "boundary-mapped",
+    "modulePreloadStatus": "not-required-for-protocol-client",
+    "islandBoundaryStatus": "not-applicable",
+    "payloadArtifacts": [
+      "createServerReference action identifiers",
+      "Next-Router-State-Tree request header",
+      "numbered text/x-component RSC response frames"
+    ],
+    "artifacts": [
+      "run/framework-runtime-notes.md",
+      "run/framework-payload-map.json"
+    ]
+  },
+  "sessionLifecycle": {
+    "version": 1,
+    "present": true,
+    "bootstrapStatus": "mapped",
+    "tokenCarrier": "_auth_session cookie",
+    "refreshStatus": "not-observed",
+    "artifacts": [
+      "run/session-notes.md",
+      "run/VERIFICATION.txt"
+    ]
+  }
+}

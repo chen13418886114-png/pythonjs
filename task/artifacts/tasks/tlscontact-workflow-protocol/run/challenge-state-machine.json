@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "states": [
+    "provider-initializing",
+    "token-optional-or-ready",
+    "server-action-submitted",
+    "client-pre-submit-failure"
+  ],
+  "carriers": [
+    "_1_captchaToken",
+    "_1_riskRequestToken"
+  ],
+  "actions": [
+    "sendLoginOtp",
+    "otpLogin",
+    "bookAppointment"
+  ],
+  "notes": "Observed successful requests carried an empty captcha field; policy is runtime dependent."
+}

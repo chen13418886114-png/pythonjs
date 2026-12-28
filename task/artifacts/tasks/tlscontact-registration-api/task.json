@@ -1,0 +1,427 @@
+{
+  "taskId": "tlscontact-registration-api",
+  "phase": "Close",
+  "protectionTier": "T2",
+  "runtime": {
+    "browser": "Chrome 143",
+    "bundleSystem": "Next.js App Router / Turbopack",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "chrome-devtools:9222",
+    "attached": true,
+    "authenticated": true,
+    "reusedSession": true,
+    "reloginRequired": false,
+    "pinnedMcp": "chrome-devtools",
+    "pinnedMcpSource": "cli",
+    "pinnedMcpLockedAt": "2026-12-23T02:38:06.339Z"
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "closeout-completed",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [],
+    "activeEntrypoints": [],
+    "executionStatus": "completed",
+    "nextEntrypointId": "",
+    "nextExecutableAction": "",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-23T03:44:18.819Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+      "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\tlscontact-registration-api",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\tlscontact-registration-api",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": false,
+      "statusOnlyReplyForbidden": false,
+      "promiseOnlyReplyForbidden": false,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前可以根据 execution.status 与 pauseCategory 判断是否继续、修路由或等待用户。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    },
+    "stateFreshnessStatus": "fresh",
+    "lastFreshnessCheckAt": "2026-12-23T03:44:18.819Z"
+  },
+  "externalRefs": {
+    "searchStatus": "completed",
+    "searchProvider": "websearch",
+    "searchMode": "auto",
+    "searchRounds": 1,
+    "triggerSignals": [
+      "protocol",
+      "signature"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [
+      "official-docs",
+      "official-site"
+    ],
+    "lastQueries": [
+      "Next.js App Router Server Actions forms",
+      "TLScontact official service"
+    ],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [],
+    "decisions": [
+      "External sources only confirm framework semantics and service provenance; live captures remain endpoint truth."
+    ],
+    "resultDigest": [
+      "Official Next.js documentation confirms forms can invoke Server Actions.",
+      "Official TLScontact pages confirm service provenance."
+    ],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 1,
+    "lastDecisionSummary": "Official references corroborate the framework and service identity.",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "searched",
+      "reasons": [
+        "One structured external confirmation round was completed."
+      ],
+      "searchabilityScore": 1,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "2026-12-23T03:48:00+08:00",
+    "notes": [
+      "No external snippet was copied into the implementation."
+    ],
+    "lastSearchRound": 8
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "protocol",
+      "anti-debug",
+      "framework-runtime",
+      "session",
+      "signature"
+    ],
+    "selectedExtensions": [
+      "protocol.json",
+      "anti-debug.json",
+      "framework-runtime.json",
+      "session.json",
+      "signature.json"
+    ],
+    "activatedTopics": [
+      "protocol",
+      "framework-runtime",
+      "signature",
+      "anti-debug",
+      "session"
+    ],
+    "activatedExtensions": [
+      "protocol.json",
+      "framework-runtime.json",
+      "signature.json",
+      "anti-debug.json",
+      "session.json",
+      "protocol.json",
+      "framework-runtime.json",
+      "signature.json",
+      "anti-debug.json",
+      "session.json"
+    ],
+    "explicitTopics": [
+      "protocol"
+    ],
+    "explicitExtensions": [
+      "protocol.json"
+    ]
+  },
+  "targetContext": {
+    "objective": "Build and verify a Python client and local JSON API for the observed registration flow.",
+    "targetActionDescription": "Send and verify a registration email code.",
+    "targetUrlPatterns": [],
+    "targetKeywords": [],
+    "targetFunctionNames": [],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "passed",
+    "lastVerifiedAt": "2026-12-23T03:49:45.318Z",
+    "notes": [
+      "formal one-shot validation passed",
+      "warning: report.md narrative 建议用中文；line 21: secondaryTopics: anti-debug, framework-runtime | line 35: Deliver a tested Python reconstruction with send-code and verify-code JSON endpoints. | line 36: retain one upstream session across both steps | omit session values from API output | discover current action IDs dynami"
+    ]
+  },
+  "taskContract": {
+    "objective": "Deliver a tested Python reconstruction with send-code and verify-code JSON endpoints.",
+    "nonNegotiables": [
+      "retain one upstream session across both steps",
+      "omit session values from API output",
+      "discover current action IDs dynamically"
+    ],
+    "deliverableTier": "local-reproduction",
+    "completionCriteria": [
+      "Python compilation passes",
+      "self-test passes",
+      "live action discovery passes",
+      "local API smoke test passes",
+      "browser observation covers success and error branches"
+    ],
+    "disallowedFallbacks": [],
+    "intermediateStatesNotDelivery": [
+      "Only opening the page or listing network requests",
+      "Capturing requests without runnable reconstruction",
+      "Generating code before compilation and repeatable verification",
+      "Passing local smoke tests without observing the successful browser branch"
+    ],
+    "status": "fulfilled",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Port",
+    "taskMode": "本地复现 / Port",
+    "fallbackMode": "",
+    "primaryTopic": "protocol",
+    "secondaryTopics": [
+      "anti-debug",
+      "framework-runtime"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "browser observation -> request reconstruction -> local API verification",
+    "experimentClass": "request acceptance",
+    "roundBudget": 2,
+    "roundsConsumed": 2,
+    "highValueEvidenceGoal": "successful confirmation plus repeatable client and API checks",
+    "lastHighValueEvidence": "successful confirmation created a session and the repeatable verifier passed",
+    "nextUpgradeGate": "delivery complete",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "explicit",
+      "primaryEntrypoint": "explicit",
+      "taskMode": "explicit",
+      "fallbackMode": "unset",
+      "primaryTopic": "explicit",
+      "secondaryTopics": "explicit",
+      "microRoute": "explicit",
+      "experimentClass": "explicit",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 4,
+    "progressionRounds": 8,
+    "progressClueBaseline": 6,
+    "searchProgressBaseline": 0,
+    "solverSignatureBaseline": "2bd9b05b6685b61737f558fde8e541b246305596"
+  },
+  "acceptanceModel": {
+    "claimLevel": "delivered",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "run/verify_registration_api.py and the observed browser success branch",
+    "validators": [
+      "generic-contract"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": true,
+    "acceptanceGapDefined": true,
+    "claimLevelHistory": [
+      {
+        "from": "provisional",
+        "to": "route-ready",
+        "reason": "Both Server Action request shapes and error behavior were captured."
+      },
+      {
+        "from": "route-ready",
+        "to": "acceptance-ready",
+        "reason": "Python client, JSON API, and repeatable verifier passed."
+      },
+      {
+        "from": "acceptance-ready",
+        "to": "delivered",
+        "reason": "Successful browser confirmation established the authenticated session and closeout passed."
+      }
+    ]
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [
+    {
+      "id": "SC-001",
+      "description": "Repeatable verifier passes unit parsing, live action discovery, and local API smoke checks.",
+      "status": "hit",
+      "evidence": "run/verify_registration_api.py exited 0"
+    },
+    {
+      "id": "SC-002",
+      "description": "Browser flow confirms send success, invalid-code response, and authenticated success transition.",
+      "status": "hit",
+      "evidence": "captured request/response artifacts and pinned Chrome observation"
+    }
+  ],
+  "deliveryRequirements": {
+    "localReproductionRequested": true,
+    "apiCallExampleRequired": true,
+    "reportDepth": "standard"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "protocol": {
+    "version": 1,
+    "present": true,
+    "transport": "HTTPS Next.js Server Actions",
+    "schemaStatus": "complete",
+    "channelKinds": [
+      "multipart/form-data request",
+      "text/x-component response"
+    ],
+    "streamModelStatus": "line-framed RSC payload parsed",
+    "sampleKinds": [
+      "send success",
+      "verification error",
+      "verification success request"
+    ],
+    "artifacts": [
+      "run/req-41-request.txt",
+      "run/req-41-response.txt",
+      "run/req-42-request.txt",
+      "run/req-42-response.txt",
+      "run/req-45-request.txt"
+    ]
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+    "workspaceRoot": "D:\\pythonPj\\task",
+    "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\tlscontact-registration-api"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-12-23T02:38:06.342Z",
+  "target": {},
+  "frameworkRuntime": {
+    "version": 1,
+    "present": true,
+    "runtimeKind": "Next.js App Router",
+    "loaderFamily": "Turbopack",
+    "payloadMode": "React Server Actions and RSC",
+    "boundaryStatus": "complete",
+    "hydrationStatus": "observed client component",
+    "modulePreloadStatus": "observed registration chunk",
+    "islandBoundaryStatus": "not-applicable",
+    "payloadArtifacts": [
+      "run/registration-actions.js",
+      "run/req-41-request.txt",
+      "run/req-42-request.txt"
+    ],
+    "artifacts": [
+      "run/framework-runtime-notes.md",
+      "run/framework-payload-map.json"
+    ]
+  },
+  "signatureAnalysis": {
+    "version": 1,
+    "present": false,
+    "algorithmFamily": "unknown",
+    "inputBoundaryStatus": "not-started",
+    "canonicalizationStatus": "not-started",
+    "determinismMode": "unknown",
+    "randomnessSource": "unknown",
+    "clockSource": "unknown",
+    "stateDependencyStatus": "unknown",
+    "carrierCoverageStatus": "not-started",
+    "runtimeSyncStatus": "not-started",
+    "requestAcceptanceStatus": "not-started",
+    "signFields": [],
+    "artifacts": [
+      "run/signature-input-map.md",
+      "run/signature-fixtures.json"
+    ]
+  },
+  "antiDebug": {
+    "version": 1,
+    "present": false,
+    "triggerStage": "unknown",
+    "injectionStrategy": "unknown",
+    "patterns": [],
+    "bypassStatus": "not-started",
+    "unresolved": [],
+    "artifacts": [
+      "run/anti-debug-preload.js",
+      "run/anti-debug-runtime.js",
+      "run/anti-debug-snippets.js"
+    ]
+  },
+  "sessionLifecycle": {
+    "version": 1,
+    "present": true,
+    "bootstrapStatus": "complete",
+    "tokenCarrier": "requests.Session cookie jar",
+    "refreshStatus": "not-observed; cookie max-age was observed",
+    "artifacts": [
+      "run/session-notes.md"
+    ]
+  }
+}

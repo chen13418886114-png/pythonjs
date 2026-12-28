@@ -1,0 +1,371 @@
+{
+  "brand_group": "OPPO/OnePlus/realme",
+  "devices": [
+    {
+      "name": "Find X6 Pro",
+      "brand": "OPPO",
+      "ua_model": "PGEM110",
+      "ua_resolution": "1440*3168",
+      "devicePixelRatio": 3,
+      "launch_android": 13,
+      "max_android": 17,
+      "sources": [
+        "https://m.gsmarena.com/oppo_find_x6_pro-12105.php"
+      ],
+      "notes": "入网型号 PGEM110（PGEM10）；GSMArena 标注 'up to 4 major Android upgrades'，出厂 Android 13 故最高 17。DPR 510ppi→3.0。"
+    },
+    {
+      "name": "Find X6",
+      "brand": "OPPO",
+      "ua_model": "PGFM110",
+      "ua_resolution": "1240*2772",
+      "devicePixelRatio": 2.81,
+      "launch_android": 13,
+      "max_android": 15,
+      "max_android_guess": true,
+      "sources": [
+        "https://gsm-arena.com/compare.php3?idPhone1=12031&idPhone2=12105",
+        "https://www.gsmarena.com.bd/oppo-find-x6-price/"
+      ],
+      "notes": "入网型号 PGFM110（PGFM10）；451ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Find X7 Ultra",
+      "brand": "OPPO",
+      "ua_model": "PHY110",
+      "ua_resolution": "1440*3168",
+      "devicePixelRatio": 3,
+      "launch_android": 14,
+      "max_android": 16,
+      "sources": [
+        "https://www.gsmarena.com/oppo_find_x7_ultra-12752.php"
+      ],
+      "notes": "入网型号 PHY110（PHY120）。GSMArena 标注 'upgradable to Android 16, up to 4 major OS updates'，存在歧义，保守取已证实的 16。"
+    },
+    {
+      "name": "Find X7",
+      "brand": "OPPO",
+      "ua_model": "PHZ110",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 14,
+      "max_android": 16,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.oppo.com/cn/smartphones/series-find-x/find-x7/specs/",
+        "https://www.gsmarena.com.bd/oppo-find-x7-price/"
+      ],
+      "notes": "入网型号 PHZ110；450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Find X8 Pro",
+      "brand": "OPPO",
+      "ua_model": "CPH2659",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 15,
+      "max_android": 20,
+      "sources": [
+        "https://www.gsmarena.com/oppo_find_x8_pro-13467.php"
+      ],
+      "notes": "国际型号 CPH2659（国行 PKC110/PKC130）；450ppi→DPR 2.81。GSMArena 标注 'up to 5 major OS updates'，15+5=20。"
+    },
+    {
+      "name": "Find X8",
+      "brand": "OPPO",
+      "ua_model": "CPH2651",
+      "ua_resolution": "1256*2760",
+      "devicePixelRatio": 2.81,
+      "launch_android": 15,
+      "max_android": 20,
+      "sources": [
+        "https://www.oppo.com/cn/smartphones/series-find-x/find-x8/specs/",
+        "https://www.gsmarena.com.ng/oppo-find-x8-price/"
+      ],
+      "notes": "国际型号 CPH2651（国行 PKB110）；460ppi→DPR 2.81。GSMArena 标注 'up to 5 major OS updates'，15+5=20。"
+    },
+    {
+      "name": "Find X8s",
+      "brand": "OPPO",
+      "ua_model": "PKT110",
+      "ua_resolution": "1216*2640",
+      "devicePixelRatio": 2.81,
+      "launch_android": 15,
+      "max_android": 17,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.oppo.com/cn/smartphones/series-find-x/find-x8s/specs/",
+        "https://www.gsmarena.com.bd/oppo-find-x8s-price/"
+      ],
+      "notes": "入网型号 PKT110；460ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Find X9 Ultra",
+      "brand": "OPPO",
+      "ua_model": "CPH2841",
+      "ua_resolution": "1440*3168",
+      "devicePixelRatio": 3,
+      "launch_android": 16,
+      "max_android": 21,
+      "sources": [
+        "https://www.gsmarena.com/oppo_find_x9_ultra_5g-14548.php",
+        "https://www.gsmarena.com.ng/oppo-find-x9-ultra-price/"
+      ],
+      "notes": "国际型号 CPH2841（国行 PMA110）；510ppi→DPR 3.0。'up to 5 major OS updates'，16+5=21。"
+    },
+    {
+      "name": "Find N3",
+      "brand": "OPPO",
+      "ua_model": "PHN110",
+      "ua_resolution": "2268*2440",
+      "devicePixelRatio": 2.5,
+      "launch_android": 13,
+      "max_android": 15,
+      "max_android_guess": true,
+      "sources": [
+        "https://forum.gsmhosting.com/vbb/f475/hydra-tool-v2025-12-11-0-oppo-realme-oneplus-qualcomm-latest-models-3432078"
+      ],
+      "notes": "入网型号 PHN110（国际 CPH2499）；主屏 2268*2440，426ppi→DPR 2.5。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Find N5",
+      "brand": "OPPO",
+      "ua_model": "CPH2671",
+      "ua_resolution": "2248*2480",
+      "devicePixelRatio": 2.5,
+      "launch_android": 15,
+      "max_android": 17,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.gsmarena.com.bd/oppo-find-n5-price/",
+        "https://www.gsmarena.com.ng/oppo-find-n5-price/"
+      ],
+      "notes": "国际型号 CPH2671（国行 PKH110/PKH120）；主屏 2248*2480，412ppi→DPR 2.5。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Reno 12",
+      "brand": "OPPO",
+      "ua_model": "PJV110",
+      "ua_resolution": "1080*2412",
+      "devicePixelRatio": 2.5,
+      "launch_android": 14,
+      "max_android": 16,
+      "max_android_guess": true,
+      "sources": [
+        "https://mobile.gsmarena.com/compare.php3?idPhone1=13046&idPhone2=13199",
+        "https://www.gsmarena.com.bd/oppo-reno-12-price/"
+      ],
+      "notes": "国行 PJV110（国际 CPH2625）；394ppi→DPR 2.5。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Reno 14",
+      "brand": "OPPO",
+      "ua_model": "PLA110",
+      "ua_resolution": "1256*2760",
+      "devicePixelRatio": 2.81,
+      "launch_android": 15,
+      "max_android": 17,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.gsmarena.com.ng/oppo-reno-14-price/",
+        "https://www.gsmarena.com/oppo_reno14-13856.php"
+      ],
+      "notes": "国行 PLA110（国际 CPH2737）；460ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "11",
+      "brand": "OnePlus",
+      "ua_model": "CPH2451",
+      "ua_resolution": "1440*3216",
+      "devicePixelRatio": 3,
+      "launch_android": 13,
+      "max_android": 15,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.gsmarena.com/newsdetail.php3?idNews=57188&c=10001",
+        "https://phonedb.net/index.php?d=detailed_specs&id=21933&m=Device"
+      ],
+      "notes": "国际/北美型号 CPH2451（国行 PHB110，印 CPH2447，欧 CPH2449）；526ppi→DPR 3.0。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "15",
+      "brand": "OnePlus",
+      "ua_model": "CPH2745",
+      "ua_resolution": "1272*2772",
+      "devicePixelRatio": 2.81,
+      "launch_android": 16,
+      "max_android": 18,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.techspecs.info/oneplus-15/",
+        "https://phoneprice.com.pk/?p=6775"
+      ],
+      "notes": "型号 CPH2745/CPH2747（国行 PLK110）；450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "15T",
+      "brand": "OnePlus",
+      "ua_model": "PLZ110",
+      "ua_resolution": "1216*2640",
+      "devicePixelRatio": 2.81,
+      "launch_android": 16,
+      "max_android": 18,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.gsmarena.com.bd/oneplus-15t-5g/",
+        "https://www.kimovil.com/en/compare/oneplus-15,oneplus-15t"
+      ],
+      "notes": "国行型号 PLZ110；460ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Ace 3",
+      "brand": "OnePlus",
+      "ua_model": "PJE110",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 14,
+      "max_android": 16,
+      "max_android_guess": true,
+      "sources": [
+        "https://github.com/luckyzyx/MobileModels_Fork/blob/master/brands/oneplus_en.md",
+        "https://wap.zol.com.cn/1972/1971540/index.html"
+      ],
+      "notes": "国行型号 PJE110（对应国际 12R CPH2585）；450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Ace 3 Pro",
+      "brand": "OnePlus",
+      "ua_model": "PJX110",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 14,
+      "max_android": 16,
+      "max_android_guess": true,
+      "sources": [
+        "https://github.com/luckyzyx/MobileModels_Fork/blob/master/brands/oneplus_en.md",
+        "https://wap.zol.com.cn/2031/2030190/index.html"
+      ],
+      "notes": "国行型号 PJX110；450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Ace 5",
+      "brand": "OnePlus",
+      "ua_model": "PKG110",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 15,
+      "max_android": 17,
+      "max_android_guess": true,
+      "sources": [
+        "https://github.com/luckyzyx/MobileModels_Fork/blob/master/brands/oneplus_en.md",
+        "https://wap.zol.com.cn/2114/2113677/index.html"
+      ],
+      "notes": "国行型号 PKG110（对应国际 13R CPH2645）；450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "Nord 4",
+      "brand": "OnePlus",
+      "ua_model": "CPH2661",
+      "ua_resolution": "1240*2772",
+      "devicePixelRatio": 2.81,
+      "launch_android": 14,
+      "max_android": 18,
+      "sources": [
+        "https://www.gsmarenalite.my/official-mobile-phones/?sort=price-lh&brand=oneplus",
+        "https://firmwarefile.com/category/oneplus"
+      ],
+      "notes": "型号 CPH2661（另有 CPH2663）；~450ppi→DPR 2.81。GSMArena 标注 'up to 4 major Android upgrades'，14+4=18。"
+    },
+    {
+      "name": "GT5",
+      "brand": "realme",
+      "ua_model": "RMX3820",
+      "ua_resolution": "1240*2772",
+      "devicePixelRatio": 2.81,
+      "launch_android": 13,
+      "max_android": 15,
+      "max_android_guess": true,
+      "sources": [
+        "https://www.realme.com/cn/support/kw/doc/2266172",
+        "https://wap.zol.com.cn/1857/1856215/index.html"
+      ],
+      "notes": "150W 版 RMX3820（240W 版 RMX3823）；~450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "GT5 Pro",
+      "brand": "realme",
+      "ua_model": "RMX3888",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 14,
+      "max_android": 15,
+      "sources": [
+        "https://www.gsmchoice.com/zh-cn/catalogue/realme/gt5pro/",
+        "https://repairfully.com/devices/realme/gt/gt5-pro"
+      ],
+      "notes": "型号 RMX3888；450ppi→DPR 2.81。来源明确标注 'Android 14, upgradable to Android 15'。"
+    },
+    {
+      "name": "GT6",
+      "brand": "realme",
+      "ua_model": "RMX3851",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 14,
+      "max_android": 16,
+      "max_android_guess": true,
+      "sources": [
+        "https://wap.zol.com.cn/2031/2030596/index.html",
+        "https://www.realme.com/cn/realme-gt-6/specs"
+      ],
+      "notes": "国际型号 RMX3851（国行 RMX3800）；450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "GT7 Pro",
+      "brand": "realme",
+      "ua_model": "RMX5010",
+      "ua_resolution": "1264*2780",
+      "devicePixelRatio": 2.81,
+      "launch_android": 15,
+      "max_android": 17,
+      "max_android_guess": true,
+      "sources": [
+        "https://wap.zol.com.cn/2103/2102663/index.html",
+        "https://www.realme.com/sg/realme-gt-7-pro/specs"
+      ],
+      "notes": "国际型号 RMX5010（另有 RMX5011/RMX5090 竞速版）；450ppi→DPR 2.81。无明确升级承诺，launch+2 估算。"
+    },
+    {
+      "name": "GT8 Pro",
+      "brand": "realme",
+      "ua_model": "RMX5210",
+      "ua_resolution": "1440*3136",
+      "devicePixelRatio": 3,
+      "launch_android": 16,
+      "max_android": 20,
+      "sources": [
+        "https://www.repairfully.com/devices/compare?d=realme%2Fgt%2Fgt5-pro&d=realme%2Fgt%2Fgt-8-pro",
+        "https://www.deviceinfohw.ru/devices/item.php?item=124154"
+      ],
+      "notes": "国际型号 RMX5210（国行 RMX5200）；508ppi→DPR 3.0。来源标注 'Android 16, up to 4 major Android upgrades'，16+4=20。"
+    }
+  ],
+  "not_found": [
+    {
+      "brand": "OPPO",
+      "name": "Find X10 系列",
+      "reason": "2026-09-14 官宣，发布会 2026-09-22，尚未发布，无真实 Build.MODEL，无法核证。"
+    },
+    {
+      "brand": "OPPO",
+      "name": "Reno 13",
+      "reason": "分辨率/系统可查，但基础版 Build.MODEL 未在任何来源直接证实（仅见 Reno 13 F/A 5G 的 CPH2699），按规则不入 devices。"
+    },
+    {
+      "brand": "realme",
+      "name": "14 Pro",
+      "reason": "Build.MODEL 已确认为 RXM5055/RXM5056/RXM5057、出厂 Android 15，但分辨率与 ppi 本轮未核验，缺字段按规则不入 devices。"
+    }
+  ],
+  "corrections": []
+}

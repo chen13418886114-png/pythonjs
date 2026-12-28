@@ -1,0 +1,12 @@
+[
+  {
+    "label": "是",
+    "value": "Y",
+    "labelKey": "YES"
+  },
+  {
+    "label": "否",
+    "value": "N",
+    "labelKey": "NO"
+  }
+]

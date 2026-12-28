@@ -1,0 +1,1040 @@
+warning: in the working copy of 'src/renderer/src/pages/envs/constants.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/renderer/src/pages/envs/create/BatchCreateBrowser.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/renderer/src/pages/envs/create/BatchImportBrowser.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/renderer/src/pages/envs/create/index.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/renderer/src/pages/envs/edit/index.tsx', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/renderer/src/pages/envs/constants.ts b/src/renderer/src/pages/envs/constants.ts
+index b12128d3..06275e4c 100644
+--- a/src/renderer/src/pages/envs/constants.ts
++++ b/src/renderer/src/pages/envs/constants.ts
+@@ -710,8 +710,20 @@ export const languages = [
+   { value: 'zu', value1: 'zu', macable: true, label: '祖鲁语 - isiZulu' }
+ ]
+ 
+-export const resolutions = [
+-  '800x600',
++/**
++ * 桌面分辨率池 —— **按 OS 拆分**。
++ *
++ * 历史问题：Windows / macOS / Linux 共用一张 23 项池（`getResolutionOptionsForOS` 与
++ * `getRandomResolutionForOS` 对三个桌面平台返回同一份），于是 macOS 环境会抽到
++ * `1366x768` / `800x600` / `1536x864` 这类 PC 面板，Windows 环境会抽到
++ * `2880x1800` / `5120x2880`（MacBook 15" 与 iMac 5K 面板）这类 Mac 专有分辨率。
++ * 批量导入按「操作系统」列逐行生成指纹时，这一项直接暴露为「环境是 mac、指纹却是 win 的」。
++ *
++ * 另：原池里的 `1000x1080` 不是任何真实面板（疑似录入错误），已移除；
++ * 同时补上 2026 年最常见的 2160p / 带鱼屏档位。
++ */
++/** Windows / Linux 桌面（PC 显示器与笔记本的实际分辨率，16:9 / 16:10 / 21:9 为主） */
++export const windowsResolutions = [
+   '1024x768',
+   '1280x720',
+   '1280x800',
+@@ -719,23 +731,62 @@ export const resolutions = [
+   '1280x1024',
+   '1360x768',
+   '1366x768',
+-  '1400x900',
+-  '1400x1050',
+   '1440x900',
+   '1536x864',
+   '1600x900',
+   '1600x1200',
++  '1680x1050',
+   '1920x1080',
+-  '1000x1080',
+   '1920x1200',
+   '2048x1152',
+   '2304x1440',
+   '2560x1440',
+   '2560x1600',
++  '3440x1440',
++  '3840x2160',
++  '5120x1440'
++]
++
++/**
++ * macOS（Apple 面板的原生 / 默认缩放档 + 常见外接）
++ *
++ * 依据 Apple 官方规格：MacBook Air 13" 1440x900（M2 起 2560x1664 原生）、
++ * MacBook Pro 13" Retina 2560x1600、14"/16" 默认 1512x982 / 1728x1117、
++ * MacBook 12" 2304x1440、iMac 21.5" 4K 4096x2304、iMac 24" 4480x2520、
++ * iMac 27" 5K 与 Studio Display 5120x2880、Pro Display XDR 6016x3384。
++ */
++export const macosResolutions = [
++  '1280x800',
++  '1440x900',
++  '1512x982',
++  '1680x1050',
++  '1728x1117',
++  '1800x1169',
++  '1920x1200',
++  '2056x1329',
++  '2304x1440',
++  '2560x1440',
++  '2560x1600',
++  '2560x1664',
+   '2880x1800',
+-  '5120x2880'
++  '2880x1864',
++  '3024x1964',
++  '3456x2234',
++  '3840x2160',
++  '4096x2304',
++  '4480x2520',
++  '5120x2880',
++  '6016x3384'
+ ]
+ 
++/**
++ * 全部桌面分辨率的并集。
++ *
++ * ⚠️ 仅用于「OS 未知 / 多 OS 混合」的场景（如批量编辑混合环境时的下拉候选）。
++ * 需要给某个具体 OS 取随机值时请用 `getRandomResolutionForOS(os)`——它走按 OS 拆分的池。
++ */
++export const resolutions = [...new Set([...macosResolutions, ...windowsResolutions])]
++
+ export const fonts = [
+   'Tahoma',
+   'Noto Sans Runic',
+diff --git a/src/renderer/src/pages/envs/create/BatchCreateBrowser.tsx b/src/renderer/src/pages/envs/create/BatchCreateBrowser.tsx
+index c5e5df1b..18f9e2ee 100644
+--- a/src/renderer/src/pages/envs/create/BatchCreateBrowser.tsx
++++ b/src/renderer/src/pages/envs/create/BatchCreateBrowser.tsx
+@@ -37,7 +37,7 @@ import { createGroup, getGroupsData } from '@renderer/service/groups/api'
+ import { recordEnvironmentCreate } from '@renderer/service/team/api'
+ 
+ import { getCoreVersions } from '@renderer/service/api'
+-import { kernelToUA, resolutions, timezones, languages, type MobileDevice } from '../constants'
++import { kernelToUA, timezones, languages, type MobileDevice } from '../constants'
+ import { ANDROID_VERSION_OPTIONS, IOS_VERSION_OPTIONS } from '../versionOptions'
+ import { getOSDisplayLabel } from '../osVersionLabel.js'
+ import { cipherTls, deviceAndroid_iOS_v2 } from '../constants-heavy'
+@@ -54,7 +54,6 @@ import checkCircleCloseIcon from '@renderer/assets/icon/check-circle-close.svg'
+ import checkCircleErrorIcon from '@renderer/assets/icon/check-circle-error.svg'
+ import checkCircleLoadingIcon from '@renderer/assets/icon/CheckLoading.svg'
+ import {
+-  cpuOptions,
+   getCreateDeviceByOS,
+   generateRandomDeviceNameForOS,
+   generateRandomUserAgent,
+@@ -63,7 +62,6 @@ import {
+   getRandomResolutionForOS,
+   getResolutionOptionsForOS,
+   getGPUInfo,
+-  ramOptions,
+   randomFonts,
+   buildProxyConfig,
+   extractApiProxyForSubmit,
+@@ -364,6 +362,9 @@ const BatchCreateBrowser: React.FC = () => {
+ 
+   const defaultRandomDevice = getRandomDeviceByOS('Windows')
+ 
++  // 默认 cpu/ram 取**同一台**真实设备的配对配置（此前两者各自从选项池独立随机）
++  const defaultHardwareProfile = getReasonableHardwareProfile('Windows')
++
+   const defaultEnv: FormData = {
+     browserName: '',
+     os: 'Windows',
+@@ -386,7 +387,7 @@ const BatchCreateBrowser: React.FC = () => {
+     uiLanguageBaseIp: true,
+     resolution: {
+       mode: 'custom',
+-      value: resolutions[Math.floor(Math.random() * resolutions.length)]
++      value: getRandomResolutionForOS('Windows')
+     },
+     windowSize: { mode: 'default', value: { width: 1000, height: 1000 } },
+     fonts: { mode: 'default', value: '' },
+@@ -409,8 +410,8 @@ const BatchCreateBrowser: React.FC = () => {
+     speechVoices: { mode: 'random', value: true },
+     clientRects: { mode: 'random', value: true },
+     doNotTrack: { mode: 'enable', value: true },
+-    cpu: { mode: 'custom', value: cpuOptions[Math.floor(Math.random() * cpuOptions.length)] },
+-    ram: { mode: 'custom', value: ramOptions[Math.floor(Math.random() * ramOptions.length)] },
++    cpu: { mode: 'custom', value: defaultHardwareProfile.cpu },
++    ram: { mode: 'custom', value: defaultHardwareProfile.ram },
+     deviceMedia: { mode: 'random', value: true },
+     deviceName: { mode: 'custom', value: generateRandomDeviceNameForOS('Windows') },
+     macAddress: { mode: 'custom', value: generateRandomMacAddress() },
+@@ -1112,7 +1113,7 @@ const BatchCreateBrowser: React.FC = () => {
+       case 'fonts': {
+         newData.fonts = {
+           mode: 'custom',
+-          value: randomFonts()
++          value: randomFonts(undefined, newData.os)
+         }
+         break
+       }
+@@ -1279,20 +1280,27 @@ const BatchCreateBrowser: React.FC = () => {
+         }
+       }
+ 
+-      newData.cpu = {
++      // 设备名称默认按平台随机生成
++      const batchDeviceName = generateRandomDeviceNameForOS(newData.os, newData.mobileDevice)
++      newData.deviceName = {
+         mode: 'custom',
+-        value: cpuOptions[Math.floor(Math.random() * cpuOptions.length)]
++        value: batchDeviceName
+       }
+ 
+-      newData.ram = {
++      // cpu/ram 取同一台真实设备的配对配置（与上面生成的机型 / OS 对应）
++      const batchHardwareProfile = getReasonableHardwareProfile(
++        newData.os,
++        undefined,
++        batchDeviceName
++      )
++      newData.cpu = {
+         mode: 'custom',
+-        value: ramOptions[Math.floor(Math.random() * ramOptions.length)]
++        value: batchHardwareProfile.cpu
+       }
+ 
+-      // 设备名称默认按平台随机生成
+-      newData.deviceName = {
++      newData.ram = {
+         mode: 'custom',
+-        value: generateRandomDeviceNameForOS(newData.os, newData.mobileDevice)
++        value: batchHardwareProfile.ram
+       }
+ 
+       // 地理位置 - 设置为 custom 但 value 为空，在批量创建时会为每个环境随机生成
+@@ -1441,7 +1449,7 @@ const BatchCreateBrowser: React.FC = () => {
+     if (data.fonts && data.fonts.mode === 'custom' && data.fonts.value) {
+       result.fonts = data.fonts.value
+     } else {
+-      result.fonts = randomFonts()
++      result.fonts = randomFonts(undefined, data.os)
+     }
+ 
+     // 处理WebGL - 使用表单数据或随机生成
+@@ -1805,13 +1813,11 @@ const BatchCreateBrowser: React.FC = () => {
+         fingerprintData.seed = Math.floor(Math.random() * 10000)
+ 
+         // 为每个环境重新随机化指纹参数，避免所有环境指纹相同
+-        const envRandomDevice = getCreateDeviceByOS(os_fp)
++        const envRandomDevice = getCreateDeviceByOS(os_fp, selectedMobileDevice?.name)
+         fingerprintData.glVendor = envRandomDevice.glVendor
+         fingerprintData.glRender = envRandomDevice.glRender
+         fingerprintData.gpuVendor = envRandomDevice.gpuVendor
+         fingerprintData.gpuArch = envRandomDevice.gpuArch
+-        fingerprintData.cpu = cpuOptions[Math.floor(Math.random() * cpuOptions.length)]
+-        fingerprintData.ram = ramOptions[Math.floor(Math.random() * ramOptions.length)]
+         fingerprintData.resolution = getRandomResolutionForOS(os_fp, selectedMobileDevice)
+ 
+         // 如果是移动端，设置移动设备名称
+@@ -1823,6 +1829,15 @@ const BatchCreateBrowser: React.FC = () => {
+           fingerprintData.deviceName = generateRandomDeviceNameForOS(os_fp)
+         }
+ 
++        // cpu/ram 取同一台真实设备的配对配置（与上面确定的机型 / OS 对应）
++        const envHardwareProfile = getReasonableHardwareProfile(
++          os_fp,
++          undefined,
++          fingerprintData.deviceName
++        )
++        fingerprintData.cpu = envHardwareProfile.cpu
++        fingerprintData.ram = envHardwareProfile.ram
++
+         // 为每个环境重新随机化MAC地址，避免所有环境使用相同MAC
+         if (fingerprintData.macAddress !== '') {
+           fingerprintData.macAddress = generateRandomMacAddress()
+@@ -2336,6 +2351,10 @@ const BatchCreateBrowser: React.FC = () => {
+                   selectedMobileDevice
+                 )
+ 
++                // 切换系统时按新 OS 重算显卡/字体，避免残留上一个平台的值
++                const osDevice = getCreateDeviceByOS(osName, selectedMobileDevice?.name)
++                const osGpuInfo = getGPUInfo(osDevice.glRender, osDevice.glVendor)
++
+                 const newData = {
+                   ...formData,
+                   os: osName,
+@@ -2353,7 +2372,28 @@ const BatchCreateBrowser: React.FC = () => {
+                   resolution: {
+                     mode: 'custom' as const,
+                     value: getRandomResolutionForOS(osName, selectedMobileDevice)
+-                  }
++                  },
++                  fonts: {
++                    mode: 'custom' as const,
++                    value: randomFonts(undefined, osName)
++                  },
++                  webgl: {
++                    mode: 'custom' as const,
++                    value: {
++                      glVendor: osDevice.glVendor,
++                      glRender: osDevice.glRender
++                    }
++                  },
++                  webgpu:
++                    formData.webgpu?.mode === 'webgl'
++                      ? {
++                          mode: 'webgl' as const,
++                          value: {
++                            gpuVendor: osGpuInfo?.gpuVendor ?? '',
++                            gpuArch: osGpuInfo?.gpuArch ?? ''
++                          }
++                        }
++                      : formData.webgpu
+                 }
+                 const fallbackHardwareProfile = getReasonableHardwareProfile(osName)
+ 
+@@ -4373,7 +4413,7 @@ const BatchCreateBrowser: React.FC = () => {
+                                     form.setFieldsValue({
+                                       fonts: {
+                                         mode: 'custom',
+-                                        value: randomFonts()
++                                        value: randomFonts(undefined, form.getFieldValue('os'))
+                                       }
+                                     })
+                                   }
+@@ -4661,11 +4701,25 @@ const BatchCreateBrowser: React.FC = () => {
+                                 if (value === 'custom') {
+                                   const currentValue = form.getFieldValue(['cpu', 'value'])
+                                   if (!currentValue) {
++                                    // cpu / ram 取自同一次抽样，保持「同一台设备」的配对关系；
++                                    // 已填写的另一字段不覆盖（尊重用户自定义）
++                                    const hardwareProfile = getReasonableHardwareProfile(
++                                      formData.os
++                                    )
++                                    const ramValue = form.getFieldValue(['ram', 'value'])
+                                     form.setFieldsValue({
+                                       cpu: {
+                                         mode: 'custom',
+-                                        value: getReasonableHardwareProfile(formData.os).cpu
+-                                      }
++                                        value: hardwareProfile.cpu
++                                      },
++                                      ...(ramValue
++                                        ? {}
++                                        : {
++                                            ram: {
++                                              mode: 'custom',
++                                              value: hardwareProfile.ram
++                                            }
++                                          })
+                                     })
+                                   }
+                                 }
+@@ -4714,11 +4768,25 @@ const BatchCreateBrowser: React.FC = () => {
+                                 if (value === 'custom') {
+                                   const currentValue = form.getFieldValue(['ram', 'value'])
+                                   if (!currentValue) {
++                                    // cpu / ram 取自同一次抽样，保持「同一台设备」的配对关系；
++                                    // 已填写的另一字段不覆盖（尊重用户自定义）
++                                    const hardwareProfile = getReasonableHardwareProfile(
++                                      formData.os
++                                    )
++                                    const cpuValue = form.getFieldValue(['cpu', 'value'])
+                                     form.setFieldsValue({
+                                       ram: {
+                                         mode: 'custom',
+-                                        value: getReasonableHardwareProfile(formData.os).ram
+-                                      }
++                                        value: hardwareProfile.ram
++                                      },
++                                      ...(cpuValue
++                                        ? {}
++                                        : {
++                                            cpu: {
++                                              mode: 'custom',
++                                              value: hardwareProfile.cpu
++                                            }
++                                          })
+                                     })
+                                   }
+                                 }
+diff --git a/src/renderer/src/pages/envs/create/BatchImportBrowser.tsx b/src/renderer/src/pages/envs/create/BatchImportBrowser.tsx
+index b0668cb5..d63d9b27 100644
+--- a/src/renderer/src/pages/envs/create/BatchImportBrowser.tsx
++++ b/src/renderer/src/pages/envs/create/BatchImportBrowser.tsx
+@@ -28,13 +28,12 @@ import {
+   ProFormTextArea
+ } from '@ant-design/pro-components'
+ 
+-import { languages, resolutions, timezones, type MobileDevice } from '../constants'
++import { languages, timezones, type MobileDevice } from '../constants'
+ import { ANDROID_VERSION_OPTIONS, IOS_VERSION_OPTIONS } from '../versionOptions'
+ import { cipherTls, deviceAndroid_iOS_v2 } from '../constants-heavy'
+ import { BATCH_IMPORT_STYLES } from '../styles'
+ import { FormData, GroupItem, ImportDataRow, SubmitData } from '../types'
+ import {
+-  cpuOptions,
+   getCreateDeviceByOS,
+   generateRandomDeviceNameForOS,
+   generateRandomUserAgent,
+@@ -43,7 +42,6 @@ import {
+   getRandomMobileDeviceForOS,
+   getRandomResolutionForOS,
+   getResolutionOptionsForOS,
+-  ramOptions,
+   randomFonts,
+   getCpuOptionsForOS,
+   getRamOptionsForOS,
+@@ -956,8 +954,7 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+       }
+ 
+       const mappedRow: ImportDataRow = {
+-        环境名称:
+-          row['name'] || row['名称'] || row['id'] || row['acc_id'] || row['环境名称'] || '',
++        环境名称: row['name'] || row['名称'] || row['id'] || row['acc_id'] || row['环境名称'] || '',
+         操作系统: parsedUA.os,
+         系统版本: parsedUA.osVersion,
+         代理类型: proxyType,
+@@ -1244,6 +1241,9 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+   }, [currentUser?.currentTeamId, form])
+ 
+   // 初始表单数据
++  // 默认 cpu/ram 取**同一台**真实设备的配对配置（此前两者各自从选项池独立随机）
++  const defaultHardwareProfile = getReasonableHardwareProfile('Windows')
++
+   const initialFormData: FormData = {
+     browserName: '',
+     os: 'Windows',
+@@ -1265,10 +1265,10 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+     uiLanguageBaseIp: true,
+     resolution: {
+       mode: 'custom',
+-      value: resolutions[Math.floor(Math.random() * resolutions.length)]
++      value: getRandomResolutionForOS('Windows')
+     },
+     windowSize: { mode: 'default', value: { width: 1000, height: 1000 } },
+-    fonts: { mode: 'custom', value: randomFonts() },
++    fonts: { mode: 'custom', value: randomFonts(undefined, 'Windows') },
+     webgl: {
+       mode: 'custom',
+       value: {
+@@ -1288,8 +1288,8 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+     speechVoices: { mode: 'random', value: true },
+     clientRects: { mode: 'random', value: true },
+     doNotTrack: { mode: 'enable', value: true },
+-    cpu: { mode: 'custom', value: cpuOptions[Math.floor(Math.random() * cpuOptions.length)] },
+-    ram: { mode: 'custom', value: ramOptions[Math.floor(Math.random() * ramOptions.length)] },
++    cpu: { mode: 'custom', value: defaultHardwareProfile.cpu },
++    ram: { mode: 'custom', value: defaultHardwareProfile.ram },
+     deviceMedia: { mode: 'random', value: true },
+     deviceName: { mode: 'custom', value: generateRandomDeviceNameForOS('Windows') },
+     macAddress: { mode: 'custom', value: generateRandomMacAddress() },
+@@ -1593,7 +1593,7 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+       case 'fonts': {
+         newData.fonts = {
+           mode: 'custom',
+-          value: randomFonts()
++          value: randomFonts(undefined, newData.os)
+         }
+         break
+       }
+@@ -1728,7 +1728,8 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+       let updatedWebGPU = currentValues.webgpu
+ 
+       if (currentValues.webgl?.mode === 'custom') {
+-        const randomDevice = getCreateDeviceByOS(osName)
++        // 传机型，让 GPU 收窄到该机型真实 SoC 阵营
++        const randomDevice = getCreateDeviceByOS(osName, mobileDevice?.name)
+         updatedWebGL = {
+           mode: 'custom',
+           value: {
+@@ -1772,6 +1773,11 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+                 value: getRandomResolutionForOS(osName, mobileDevice)
+               }
+             : currentValues.resolution,
++        // 切换系统时按新 OS 重算字体，避免残留上一个平台的专有字体
++        fonts:
++          currentValues.os !== osName
++            ? { mode: 'custom' as const, value: randomFonts(undefined, osName) }
++            : currentValues.fonts,
+         userAgent: newUA,
+         webgl: updatedWebGL,
+         webgpu: updatedWebGPU
+@@ -1905,7 +1911,7 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+     if (data.fonts?.mode === 'custom') {
+       result.fonts = data.fonts.value
+     } else {
+-      result.fonts = randomFonts(data.seed)
++      result.fonts = randomFonts(data.seed, data.os)
+     }
+ 
+     // 处理WebGL
+@@ -2310,13 +2316,19 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+         }
+ 
+         fingerprintData.resolution = getRandomResolutionForOS(os_fp, selectedMobileDevice)
+-        fingerprintData.fonts = randomFonts()
++        fingerprintData.fonts = randomFonts(undefined, os_fp)
+         fingerprintData.seed = Math.floor(Math.random() * 10000)
+-        fingerprintData.cpu = cpuOptions[Math.floor(Math.random() * cpuOptions.length)]
+-        fingerprintData.ram = ramOptions[Math.floor(Math.random() * ramOptions.length)]
++        // cpu/ram 取同一台真实设备的配对配置（与上面确定的机型 / OS 对应）
++        const importHardwareProfile = getReasonableHardwareProfile(
++          os_fp,
++          undefined,
++          fingerprintData.deviceName
++        )
++        fingerprintData.cpu = importHardwareProfile.cpu
++        fingerprintData.ram = importHardwareProfile.ram
+ 
+         // 为每个环境重新随机化 WebGL 和 WebGPU
+-        const envRandomDevice = getCreateDeviceByOS(os_fp)
++        const envRandomDevice = getCreateDeviceByOS(os_fp, selectedMobileDevice?.name)
+         fingerprintData.glVendor = envRandomDevice.glVendor
+         fingerprintData.glRender = envRandomDevice.glRender
+         fingerprintData.gpuVendor = envRandomDevice.gpuVendor
+@@ -2762,6 +2774,10 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+                             selectedMobileDevice
+                           )
+ 
++                          // 切换系统时按新 OS 重算显卡/字体，避免残留上一个平台的值
++                          const osDevice = getCreateDeviceByOS(osName, selectedMobileDevice?.name)
++                          const osGpuInfo = getGPUInfo(osDevice.glRender, osDevice.glVendor)
++
+                           const newData = {
+                             ...formData,
+                             os: osName,
+@@ -2782,7 +2798,28 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+                             resolution: {
+                               mode: 'custom' as const,
+                               value: getRandomResolutionForOS(osName, selectedMobileDevice)
+-                            }
++                            },
++                            fonts: {
++                              mode: 'custom' as const,
++                              value: randomFonts(undefined, osName)
++                            },
++                            webgl: {
++                              mode: 'custom' as const,
++                              value: {
++                                glVendor: osDevice.glVendor,
++                                glRender: osDevice.glRender
++                              }
++                            },
++                            webgpu:
++                              formData.webgpu?.mode === 'webgl'
++                                ? {
++                                    mode: 'webgl' as const,
++                                    value: {
++                                      gpuVendor: osGpuInfo?.gpuVendor ?? '',
++                                      gpuArch: osGpuInfo?.gpuArch ?? ''
++                                    }
++                                  }
++                                : formData.webgpu
+                           }
+ 
+                           setFormData(newData)
+@@ -3758,7 +3795,7 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+                                   form.setFieldsValue({
+                                     fonts: {
+                                       mode: 'custom',
+-                                      value: randomFonts()
++                                      value: randomFonts(undefined, form.getFieldValue('os'))
+                                     }
+                                   })
+                                 }
+@@ -4068,11 +4105,23 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+                               if (value === 'custom') {
+                                 const currentValue = form.getFieldValue(['cpu', 'value'])
+                                 if (!currentValue) {
++                                  // cpu / ram 取自同一次抽样，保持「同一台设备」的配对关系；
++                                  // 已填写的另一字段不覆盖（尊重用户自定义）
++                                  const hardwareProfile = getReasonableHardwareProfile(formData.os)
++                                  const ramValue = form.getFieldValue(['ram', 'value'])
+                                   form.setFieldsValue({
+                                     cpu: {
+                                       mode: 'custom',
+-                                      value: getReasonableHardwareProfile(formData.os).cpu
+-                                    }
++                                      value: hardwareProfile.cpu
++                                    },
++                                    ...(ramValue
++                                      ? {}
++                                      : {
++                                          ram: {
++                                            mode: 'custom',
++                                            value: hardwareProfile.ram
++                                          }
++                                        })
+                                   })
+                                 }
+                               }
+@@ -4123,11 +4172,23 @@ const BatchImportBrowser: React.FC<BatchImportBrowserProps> = ({ onFormDataChang
+                               if (value === 'custom') {
+                                 const currentValue = form.getFieldValue(['ram', 'value'])
+                                 if (!currentValue) {
++                                  // cpu / ram 取自同一次抽样，保持「同一台设备」的配对关系；
++                                  // 已填写的另一字段不覆盖（尊重用户自定义）
++                                  const hardwareProfile = getReasonableHardwareProfile(formData.os)
++                                  const cpuValue = form.getFieldValue(['cpu', 'value'])
+                                   form.setFieldsValue({
+                                     ram: {
+                                       mode: 'custom',
+-                                      value: getReasonableHardwareProfile(formData.os).ram
+-                                    }
++                                      value: hardwareProfile.ram
++                                    },
++                                    ...(cpuValue
++                                      ? {}
++                                      : {
++                                          cpu: {
++                                            mode: 'custom',
++                                            value: hardwareProfile.cpu
++                                          }
++                                        })
+                                   })
+                                 }
+                               }
+diff --git a/src/renderer/src/pages/envs/create/index.tsx b/src/renderer/src/pages/envs/create/index.tsx
+index 653d742c..4f473e22 100644
+--- a/src/renderer/src/pages/envs/create/index.tsx
++++ b/src/renderer/src/pages/envs/create/index.tsx
+@@ -48,7 +48,7 @@ import {
+ import { recordEnvironmentCreate } from '@renderer/service/team/api'
+ 
+ import { getCoreVersions } from '@renderer/service/api'
+-import { languages, resolutions, timezones } from '../constants'
++import { languages, timezones } from '../constants'
+ import { ANDROID_VERSION_OPTIONS, IOS_VERSION_OPTIONS } from '../versionOptions'
+ import { cipherTls, deviceAndroid_iOS_v2 } from '../constants-heavy'
+ import {
+@@ -64,7 +64,6 @@ import {
+   SubmitData
+ } from '../types'
+ import {
+-  cpuOptions,
+   generateRandomDeviceNameForOS,
+   generateRandomUserAgent,
+   getCreateDeviceByOS,
+@@ -73,7 +72,7 @@ import {
+   getRandomDeviceByOS,
+   getRandomResolutionForOS,
+   getResolutionOptionsForOS,
+-  ramOptions,
++  getReasonableHardwareProfile,
+   randomFonts,
+   buildProxyConfig,
+   extractApiProxyForSubmit
+@@ -372,6 +371,9 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+     void initIPChecker()
+   }, [currentUser?.currentTeamId, form])
+ 
++  // 默认 cpu/ram 取**同一台**真实设备的配对配置（此前两者各自从选项池独立随机，会产出 4 核 64G 这类市面不存在的组合）
++  const defaultHardwareProfile = getReasonableHardwareProfile('Windows')
++
+   // 初始表单数据
+   const initialFormData: FormData = {
+     browserName: '',
+@@ -396,10 +398,10 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+     uiLanguageBaseIp: true,
+     resolution: {
+       mode: 'custom',
+-      value: resolutions[Math.floor(Math.random() * resolutions.length)]
++      value: getRandomResolutionForOS('Windows')
+     },
+     windowSize: { mode: 'default', value: { width: 1000, height: 1000 } },
+-    fonts: { mode: 'custom', value: randomFonts() },
++    fonts: { mode: 'custom', value: randomFonts(undefined, 'Windows') },
+     webgl: {
+       mode: 'custom',
+       value: {
+@@ -419,8 +421,8 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+     speechVoices: { mode: 'random', value: true },
+     clientRects: { mode: 'random', value: true },
+     doNotTrack: { mode: 'enable', value: true },
+-    cpu: { mode: 'custom', value: cpuOptions[Math.floor(Math.random() * cpuOptions.length)] },
+-    ram: { mode: 'custom', value: ramOptions[Math.floor(Math.random() * ramOptions.length)] },
++    cpu: { mode: 'custom', value: defaultHardwareProfile.cpu },
++    ram: { mode: 'custom', value: defaultHardwareProfile.ram },
+     deviceMedia: { mode: 'random', value: true },
+     deviceName: { mode: 'custom', value: generateRandomDeviceNameForOS('Windows') },
+     macAddress: { mode: 'custom', value: generateRandomMacAddress() },
+@@ -1106,7 +1108,7 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+       case 'fonts': {
+         newData.fonts = {
+           mode: 'custom',
+-          value: randomFonts()
++          value: randomFonts(undefined, newData.os)
+         }
+         break
+       }
+@@ -1191,11 +1193,22 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+     // 使用表单当前值而不是 state，避免覆盖用户未保存的修改
+     const currentValues = form.getFieldsValue(true) as FormData
+     const newSeed = Math.floor(Math.random() * 10000)
+-    const newRandomDevice = getCreateDeviceByOS(currentValues.os || 'Windows')
+     const nextMobileDevice =
+       currentValues.os === 'Android' || currentValues.os === 'iOS'
+         ? currentValues.mobileDevice || getRandomMobileDeviceForOS(currentValues.os)
+         : undefined
++    // GPU 需在机型确定之后抽样：Android 会按机型收窄到该机型真实 SoC 阵营的 GPU
++    const newRandomDevice = getCreateDeviceByOS(
++      currentValues.os || 'Windows',
++      nextMobileDevice?.name
++    )
++    const newDeviceName = generateRandomDeviceNameForOS(currentValues.os, nextMobileDevice)
++    // 重新随机时 cpu/ram 必须与新的机型 / OS 配对（取同一台真实设备的配置）
++    const newHardwareProfile = getReasonableHardwareProfile(
++      currentValues.os,
++      undefined,
++      newDeviceName
++    )
+ 
+     const newData: FormData = {
+       ...currentValues,
+@@ -1211,7 +1224,7 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+         mode: 'custom',
+         value: getRandomResolutionForOS(currentValues.os, nextMobileDevice)
+       },
+-      fonts: { mode: 'custom', value: randomFonts(newSeed) },
++      fonts: { mode: 'custom', value: randomFonts(newSeed, currentValues.os) },
+       webgl: {
+         mode: 'custom',
+         value: {
+@@ -1229,11 +1242,11 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+               }
+             }
+           : currentValues.webgpu || { mode: 'real', value: { gpuVendor: '', gpuArch: '' } },
+-      cpu: { mode: 'custom', value: cpuOptions[Math.floor(Math.random() * cpuOptions.length)] },
+-      ram: { mode: 'custom', value: ramOptions[Math.floor(Math.random() * ramOptions.length)] },
++      cpu: { mode: 'custom', value: newHardwareProfile.cpu },
++      ram: { mode: 'custom', value: newHardwareProfile.ram },
+       deviceName: {
+         mode: 'custom',
+-        value: generateRandomDeviceNameForOS(currentValues.os, nextMobileDevice)
++        value: newDeviceName
+       }
+     }
+ 
+@@ -1283,7 +1296,7 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+       let updatedWebGPU = currentValues.webgpu
+ 
+       if (currentValues.webgl?.mode === 'custom') {
+-        const randomDevice = getCreateDeviceByOS(osName)
++        const randomDevice = getCreateDeviceByOS(osName, mobileDevice?.name)
+         updatedWebGL = {
+           mode: 'custom',
+           value: {
+@@ -1327,6 +1340,11 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+                 value: getRandomResolutionForOS(osName, mobileDevice)
+               }
+             : currentValues.resolution,
++        // 切换系统时按新 OS 重算字体，避免残留上一个平台的专有字体
++        fonts:
++          currentValues.os !== osName
++            ? { mode: 'custom' as const, value: randomFonts(undefined, osName) }
++            : currentValues.fonts,
+         userAgent: newUA,
+         webgl: updatedWebGL,
+         webgpu: updatedWebGPU
+@@ -1568,7 +1586,7 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+     if (data.fonts?.mode === 'custom') {
+       result.fonts = data.fonts.value
+     } else {
+-      result.fonts = randomFonts(data.seed)
++      result.fonts = randomFonts(data.seed, data.os)
+     }
+ 
+     // 处理WebGL
+@@ -2577,6 +2595,11 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+                             selectedMobileDevice
+                           )
+ 
++                          // 切换系统时按新 OS 重算显卡/字体，避免残留上一个平台的值
++                          // （否则会出现 macOS 环境带 Windows Direct3D 显卡、Windows 专有字体）
++                          const osDevice = getCreateDeviceByOS(osName, selectedMobileDevice?.name)
++                          const osGpuInfo = getGPUInfo(osDevice.glRender, osDevice.glVendor)
++
+                           const newData = {
+                             ...formData,
+                             os: osName,
+@@ -2597,6 +2620,27 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+                               mode: 'custom' as const,
+                               value: getRandomResolutionForOS(osName, selectedMobileDevice)
+                             },
++                            fonts: {
++                              mode: 'custom' as const,
++                              value: randomFonts(undefined, osName)
++                            },
++                            webgl: {
++                              mode: 'custom' as const,
++                              value: {
++                                glVendor: osDevice.glVendor,
++                                glRender: osDevice.glRender
++                              }
++                            },
++                            webgpu:
++                              formData.webgpu?.mode === 'webgl'
++                                ? {
++                                    mode: 'webgl' as const,
++                                    value: {
++                                      gpuVendor: osGpuInfo?.gpuVendor ?? '',
++                                      gpuArch: osGpuInfo?.gpuArch ?? ''
++                                    }
++                                  }
++                                : formData.webgpu,
+                             userAgent: newUA
+                           }
+ 
+@@ -5075,7 +5119,7 @@ const CreateBrowser: React.FC<CreateBrowserProps> = ({ onFormDataChange, refresh
+                                   form.setFieldsValue({
+                                     fonts: {
+                                       mode: 'custom',
+-                                      value: randomFonts()
++                                      value: randomFonts(undefined, form.getFieldValue('os'))
+                                     }
+                                   })
+                                 }
+diff --git a/src/renderer/src/pages/envs/edit/index.tsx b/src/renderer/src/pages/envs/edit/index.tsx
+index e5b0e655..9f1f8b7c 100644
+--- a/src/renderer/src/pages/envs/edit/index.tsx
++++ b/src/renderer/src/pages/envs/edit/index.tsx
+@@ -56,12 +56,12 @@ import {
+   generateRandomUA,
+   kernelToUA,
+   languages,
+-  resolutions,
+   timezones,
+   type MobileDevice
+ } from '../constants'
+ import { cipherTls, deviceAndroid_iOS_v2, glDeviceCandidates } from '../constants-heavy'
+ import { ANDROID_VERSION_OPTIONS, IOS_VERSION_OPTIONS } from '../versionOptions'
++import { filterFontsForOS } from '@shared/font-os'
+ 
+ import {
+   buildProxyConfig,
+@@ -72,8 +72,11 @@ import {
+   getCreateDeviceByOS,
+   getRandomMobileDeviceForOS,
+   getRandomResolutionForOS,
++  getReasonableHardwareProfile,
+   getResolutionOptionsForOS,
+-  isPresetResolutionForOS
++  isPresetResolutionForOS,
++  // 与 create/Batch* 共用同一份「按 OS 过滤」实现（本文件内的同名局部函数为历史重复实现）
++  randomFonts as buildRandomFonts
+ } from '../utils'
+ import {
+   AccountItem,
+@@ -400,13 +403,15 @@ const EditBrowser: React.FC = () => {
+     return Math.floor(rand() * (b - a + 1)) + a
+   }
+ 
+-  const randomFonts = (): string => {
++  const randomFonts = (os?: string): string => {
++    // 随机生成的字体必须与目标 OS 对应；os 缺失/未知时退化为仅跨平台字体（fail-safe，不退回全池）
++    const pool = filterFontsForOS(fonts, os)
+     const randomFonts: string[] = []
+     const seed = Math.floor(Math.random() * 10000)
+     const rand = seedRandom(seed)
+     for (let i = seed % 23; i < 50; i++) {
+-      const rd = randint(rand, 0, fonts.length - 1)
+-      randomFonts.push(fonts[rd])
++      const rd = randint(rand, 0, pool.length - 1)
++      randomFonts.push(pool[rd])
+     }
+     return randomFonts.join(',')
+   }
+@@ -431,8 +436,10 @@ const EditBrowser: React.FC = () => {
+     return octets.join(':')
+   }
+ 
+-  const cpuOptions = useMemo(() => [4, 8, 10, 12, 16, 20, 24, 32], [])
+-  const ramOptions = useMemo(() => [4, 8, 16, 32, 64], [])
++  // 默认 cpu/ram 取**同一台**真实设备的配对配置（此前两者各自从选项池独立随机）
++
++  const defaultHardwareProfile = getReasonableHardwareProfile('Windows')
++
+   // 初始表单数据
+   const initialFormData: FormData = {
+     browserName: '',
+@@ -456,10 +463,10 @@ const EditBrowser: React.FC = () => {
+     uiLanguageBaseIp: true,
+     resolution: {
+       mode: 'custom',
+-      value: resolutions[Math.floor(Math.random() * resolutions.length)]
++      value: getRandomResolutionForOS('Windows')
+     },
+     windowSize: { mode: 'default', value: { width: 1000, height: 1000 } },
+-    fonts: { mode: 'custom', value: randomFonts() },
++    fonts: { mode: 'custom', value: randomFonts('Windows') },
+     webgl: {
+       mode: 'custom',
+       value: {
+@@ -479,8 +486,8 @@ const EditBrowser: React.FC = () => {
+     speechVoices: { mode: 'random', value: true },
+     clientRects: { mode: 'random', value: true },
+     doNotTrack: { mode: 'disable', value: false },
+-    cpu: { mode: 'custom', value: cpuOptions[Math.floor(Math.random() * cpuOptions.length)] },
+-    ram: { mode: 'custom', value: ramOptions[Math.floor(Math.random() * ramOptions.length)] },
++    cpu: { mode: 'custom', value: defaultHardwareProfile.cpu },
++    ram: { mode: 'custom', value: defaultHardwareProfile.ram },
+     deviceMedia: { mode: 'random', value: true },
+     deviceName: { mode: 'custom', value: generateRandomDeviceNameForOS('Windows') },
+     macAddress: { mode: 'custom', value: generateRandomMacAddress() },
+@@ -1269,7 +1276,7 @@ const EditBrowser: React.FC = () => {
+       case 'fonts': {
+         newData.fonts = {
+           mode: 'custom',
+-          value: randomFonts()
++          value: randomFonts(newData.os)
+         }
+         break
+       }
+@@ -1393,19 +1400,32 @@ const EditBrowser: React.FC = () => {
+     // 使用表单当前值而不是 state，避免覆盖用户未保存的修改
+     const currentValues = form.getFieldsValue(true) as FormData
+     const newSeed = Math.floor(Math.random() * 10000)
+-    const newRandomDevice = getCreateDeviceByOS(currentValues.os || 'Windows')
+     const nextMobileDevice =
+       currentValues.os === 'Android' || currentValues.os === 'iOS'
+         ? currentValues.mobileDevice || getRandomMobileDeviceForOS(currentValues.os)
+         : undefined
++    // GPU 需在机型确定之后抽样：Android 会按机型收窄到该机型真实 SoC 阵营的 GPU
++    const newRandomDevice = getCreateDeviceByOS(
++      currentValues.os || 'Windows',
++      nextMobileDevice?.name
++    )
+ 
++    const fontPool = filterFontsForOS(fonts, currentValues.os)
+     const newFontsArr: string[] = []
+     const rand = seedRandom(newSeed)
+     for (let i = newSeed % 23; i < 50; i++) {
+-      const rd = randint(rand, 0, fonts.length - 1)
+-      newFontsArr.push(fonts[rd])
++      const rd = randint(rand, 0, fontPool.length - 1)
++      newFontsArr.push(fontPool[rd])
+     }
+ 
++    const newDeviceName = generateRandomDeviceNameForOS(currentValues.os, nextMobileDevice)
++    // 重新随机时 cpu/ram 必须与新的机型 / OS 配对（取同一台真实设备的配置）
++    const newHardwareProfile = getReasonableHardwareProfile(
++      currentValues.os,
++      undefined,
++      newDeviceName
++    )
++
+     const newData: FormData = {
+       ...currentValues,
+       seed: newSeed,
+@@ -1446,18 +1466,18 @@ const EditBrowser: React.FC = () => {
+                 }
+               }
+             : currentValues.webgpu || { mode: 'real', value: { gpuVendor: '', gpuArch: '' } },
+-      cpu: { mode: 'custom', value: cpuOptions[Math.floor(Math.random() * cpuOptions.length)] },
+-      ram: { mode: 'custom', value: ramOptions[Math.floor(Math.random() * ramOptions.length)] },
++      cpu: { mode: 'custom', value: newHardwareProfile.cpu },
++      ram: { mode: 'custom', value: newHardwareProfile.ram },
+       deviceName: {
+         mode: 'custom',
+-        value: generateRandomDeviceNameForOS(currentValues.os, nextMobileDevice)
++        value: newDeviceName
+       },
+       macAddress: { mode: 'custom', value: generateRandomMacAddress() }
+     }
+ 
+     setFormData(newData)
+     form.setFieldsValue(newData)
+-  }, [cpuOptions, form, ramOptions])
++  }, [form])
+ 
+   // 单独处理MAC地址刷新
+   const handleRandomizeMacAddress = useCallback(() => {
+@@ -1501,7 +1521,7 @@ const EditBrowser: React.FC = () => {
+       let updatedWebGPU = currentValues.webgpu
+ 
+       if (currentValues.webgl?.mode === 'custom') {
+-        const randomDevice = getCreateDeviceByOS(osName)
++        const randomDevice = getCreateDeviceByOS(osName, mobileDevice?.name)
+         updatedWebGL = {
+           mode: 'custom',
+           value: {
+@@ -1555,6 +1575,12 @@ const EditBrowser: React.FC = () => {
+                 value: getRandomResolutionForOS(osName, mobileDevice)
+               }
+             : currentValues.resolution,
++        // 切换系统时按新 OS 重算字体，避免残留上一个平台的专有字体
++        // 用模块级 buildRandomFonts（而非组件内同名局部函数），避免 useCallback 依赖抖动
++        fonts:
++          currentValues.os !== osName
++            ? { mode: 'custom' as const, value: buildRandomFonts(undefined, osName) }
++            : currentValues.fonts,
+         userAgent: newUA,
+         webgl: updatedWebGL,
+         webgpu: updatedWebGPU
+@@ -1817,13 +1843,14 @@ const EditBrowser: React.FC = () => {
+     }
+ 
+     // 处理字体
++    const fontPool = filterFontsForOS(fonts, safeData.os)
+     if (safeData.fonts.mode === 'custom') {
+       const randomFonts: string[] = []
+       const seed = safeData.seed
+       const rand = seedRandom(seed)
+       for (let i = seed % 23; i < 50; i++) {
+-        const rd = randint(rand, 0, fonts.length - 1)
+-        randomFonts.push(fonts[rd])
++        const rd = randint(rand, 0, fontPool.length - 1)
++        randomFonts.push(fontPool[rd])
+       }
+ 
+       const isEmptyArray = Array.isArray(safeData.fonts.value) && safeData.fonts.value.length === 0
+@@ -1837,8 +1864,8 @@ const EditBrowser: React.FC = () => {
+       const seed = safeData.seed
+       const rand = seedRandom(seed)
+       for (let i = seed % 23; i < 50; i++) {
+-        const rd = randint(rand, 0, fonts.length - 1)
+-        randomFonts.push(fonts[rd])
++        const rd = randint(rand, 0, fontPool.length - 1)
++        randomFonts.push(fontPool[rd])
+       }
+       result.fonts = randomFonts.join(',')
+     }
+@@ -2736,6 +2763,10 @@ const EditBrowser: React.FC = () => {
+                                     selectedMobileDevice
+                                   )
+ 
++                                  // 切换系统时按新 OS 重算显卡/字体，避免残留上一个平台的值
++                                  const osDevice = getCreateDeviceByOS(osName, selectedMobileDevice?.name)
++                                  const osGpuInfo = getGPUInfo(osDevice.glRender, osDevice.glVendor)
++
+                                   const newData = {
+                                     ...formData,
+                                     os: osName,
+@@ -2756,7 +2787,28 @@ const EditBrowser: React.FC = () => {
+                                     resolution: {
+                                       mode: 'custom' as const,
+                                       value: getRandomResolutionForOS(osName, selectedMobileDevice)
+-                                    }
++                                    },
++                                    fonts: {
++                                      mode: 'custom' as const,
++                                      value: randomFonts(osName)
++                                    },
++                                    webgl: {
++                                      mode: 'custom' as const,
++                                      value: {
++                                        glVendor: osDevice.glVendor,
++                                        glRender: osDevice.glRender
++                                      }
++                                    },
++                                    webgpu:
++                                      formData.webgpu?.mode === 'webgl'
++                                        ? {
++                                            mode: 'webgl' as const,
++                                            value: {
++                                              gpuVendor: osGpuInfo?.gpuVendor ?? '',
++                                              gpuArch: osGpuInfo?.gpuArch ?? ''
++                                            }
++                                          }
++                                        : formData.webgpu
+                                   }
+ 
+                                   setFormData(newData)
+@@ -5184,7 +5236,7 @@ const EditBrowser: React.FC = () => {
+                                           form.setFieldsValue({
+                                             fonts: {
+                                               mode: 'custom',
+-                                              value: randomFonts()
++                                              value: randomFonts(form.getFieldValue('os'))
+                                             }
+                                           })
+                                         }

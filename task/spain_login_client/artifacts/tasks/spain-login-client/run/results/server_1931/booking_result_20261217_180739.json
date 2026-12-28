@@ -1,0 +1,14 @@
+{
+  "task_id": "server_1931",
+  "email": "alsu5552008@rambler.ru",
+  "center": "FUZHOU",
+  "visa_type": "Tourism",
+  "category": "PRIME_TIME",
+  "appointment_date": "2026-12-28",
+  "appointment_time": "12:30-12:40",
+  "proxy": "http://218.93.131.205:25687",
+  "order_no": "FOC-EQYDBUFUFS",
+  "amount": "111",
+  "qr_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1931\\payment_qr_20261217_180739.png",
+  "payment_state_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1931\\payment_state_20261217_180739.json"
+}

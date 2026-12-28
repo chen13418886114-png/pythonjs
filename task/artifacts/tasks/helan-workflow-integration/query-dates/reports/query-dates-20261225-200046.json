@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-25T20:00:46.865731+08:00",
+  "country": "荷兰",
+  "mode": "query-and-book",
+  "booking_disabled": false,
+  "dry_run": false,
+  "login_ttl_seconds": 1200.0,
+  "match_key": "center + type",
+  "fetch": {
+    "source": "POST /auto/auto/get1 bookStatue=6,2 country=荷兰",
+    "fetch_calls": 2,
+    "record_count": 3,
+    "stop_reason": "batch_endpoint_complete"
+  },
+  "task_group_count": 2,
+  "task_groups": [
+    {
+      "group": "深圳_shenzhen",
+      "group_key": "area:深圳_shenzhen",
+      "task_area": "深圳_shenzhen",
+      "execution_group": "荷兰",
+      "active": false,
+      "task_count": 2,
+      "results": [],
+      "triggered_results": [],
+      "skipped_reason": "task_area_inactive"
+    },
+    {
+      "group": "广州_guangzhou",
+      "group_key": "area:广州_guangzhou",
+      "task_area": "广州_guangzhou",
+      "execution_group": "荷兰",
+      "active": false,
+      "task_count": 1,
+      "results": [],
+      "triggered_results": [],
+      "skipped_reason": "task_area_inactive"
+    }
+  ]
+}

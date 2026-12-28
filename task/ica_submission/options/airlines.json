@@ -1,0 +1,490 @@
+[
+  {
+    "airlineName": "SICHUAN AIRLINES",
+    "iataCode": "3U"
+  },
+  {
+    "airlineName": "CEBU PACIFIC AIR",
+    "iataCode": "5J"
+  },
+  {
+    "airlineName": "ATLAS AIR",
+    "iataCode": "5Y"
+  },
+  {
+    "airlineName": "INDIGO",
+    "iataCode": "6E"
+  },
+  {
+    "airlineName": "JEJU AIR",
+    "iataCode": "7C"
+  },
+  {
+    "airlineName": "TRANSNUSA",
+    "iataCode": "8B"
+  },
+  {
+    "airlineName": "AERO DILI",
+    "iataCode": "8G"
+  },
+  {
+    "airlineName": "MYANMAR AIRWAYS INTERNATIONAL",
+    "iataCode": "8M"
+  },
+  {
+    "airlineName": "SPRING AIRLINES",
+    "iataCode": "9C"
+  },
+  {
+    "airlineName": "Sun PhuQuoc Airways",
+    "iataCode": "9G"
+  },
+  {
+    "airlineName": "AMERICAN AIRLINES",
+    "iataCode": "AA"
+  },
+  {
+    "airlineName": "AIR CANADA",
+    "iataCode": "AC"
+  },
+  {
+    "airlineName": "MANDARIN AIRLINES",
+    "iataCode": "AE"
+  },
+  {
+    "airlineName": "AIR FRANCE",
+    "iataCode": "AF"
+  },
+  {
+    "airlineName": "AIR INDIA",
+    "iataCode": "AI"
+  },
+  {
+    "airlineName": "AIRASIA BERHAD",
+    "iataCode": "AK"
+  },
+  {
+    "airlineName": "9 Air",
+    "iataCode": "AQ"
+  },
+  {
+    "airlineName": "ALASKA AIRLINES",
+    "iataCode": "AS"
+  },
+  {
+    "airlineName": "ROYAL AIR MAROC",
+    "iataCode": "AT"
+  },
+  {
+    "airlineName": "FINNAIR OYJ",
+    "iataCode": "AY"
+  },
+  {
+    "airlineName": "JETBLUE AIRWAYS",
+    "iataCode": "B6"
+  },
+  {
+    "airlineName": "BRITISH AIRWAYS",
+    "iataCode": "BA"
+  },
+  {
+    "airlineName": "BIMAN BANGLADESH AIRLINES",
+    "iataCode": "BG"
+  },
+  {
+    "airlineName": "ROYAL BRUNEI AIRLINES",
+    "iataCode": "BI"
+  },
+  {
+    "airlineName": "PACIFIC AIRLINES",
+    "iataCode": "BL"
+  },
+  {
+    "airlineName": "EVA AIRWAYS",
+    "iataCode": "BR"
+  },
+  {
+    "airlineName": "US-BANGLA AIRLINES",
+    "iataCode": "BS"
+  },
+  {
+    "airlineName": "AIR CHINA",
+    "iataCode": "CA"
+  },
+  {
+    "airlineName": "CHINA AIRLINES",
+    "iataCode": "CI"
+  },
+  {
+    "airlineName": "CATHAY PACIFIC",
+    "iataCode": "CX"
+  },
+  {
+    "airlineName": "CHINA SOUTHERN AIRLINES",
+    "iataCode": "CZ"
+  },
+  {
+    "airlineName": "AIRASIA X BERHAD",
+    "iataCode": "D7"
+  },
+  {
+    "airlineName": "CONDOR",
+    "iataCode": "DE"
+  },
+  {
+    "airlineName": "SCAT Airlines",
+    "iataCode": "DV"
+  },
+  {
+    "airlineName": "EMIRATES",
+    "iataCode": "EK"
+  },
+  {
+    "airlineName": "ETHIOPIAN AIRLINES",
+    "iataCode": "ET"
+  },
+  {
+    "airlineName": "ETIHAD AIRWAYS",
+    "iataCode": "EY"
+  },
+  {
+    "airlineName": "THAI AIRASIA",
+    "iataCode": "FD"
+  },
+  {
+    "airlineName": "ICELANDAIR",
+    "iataCode": "FI"
+  },
+  {
+    "airlineName": "FIJI AIRWAYS",
+    "iataCode": "FJ"
+  },
+  {
+    "airlineName": "SHANGHAI AIRLINES",
+    "iataCode": "FM"
+  },
+  {
+    "airlineName": "FIREFLY",
+    "iataCode": "FY"
+  },
+  {
+    "airlineName": "GARUDA INDONESIA",
+    "iataCode": "GA"
+  },
+  {
+    "airlineName": "GULF AIR",
+    "iataCode": "GF"
+  },
+  {
+    "airlineName": "LOONG AIR",
+    "iataCode": "GJ"
+  },
+  {
+    "airlineName": "TIANJIN AIRLINES",
+    "iataCode": "GS"
+  },
+  {
+    "airlineName": "HAWAIIAN AIRLINES",
+    "iataCode": "HA"
+  },
+  {
+    "airlineName": "JUNEYAO AIRLINES",
+    "iataCode": "HO"
+  },
+  {
+    "airlineName": "HAINAN AIRLINES",
+    "iataCode": "HU"
+  },
+  {
+    "airlineName": "IBERIA AIRLINES",
+    "iataCode": "IB"
+  },
+  {
+    "airlineName": "BATIK AIR",
+    "iataCode": "ID"
+  },
+  {
+    "airlineName": "PELITA AIR",
+    "iataCode": "IP"
+  },
+  {
+    "airlineName": "AIR INDIA EXPRESS",
+    "iataCode": "IX"
+  },
+  {
+    "airlineName": "Beijing Capital Airlines",
+    "iataCode": "JD"
+  },
+  {
+    "airlineName": "JD AIRLINES",
+    "iataCode": "JG"
+  },
+  {
+    "airlineName": "JAPAN AIRLINES",
+    "iataCode": "JL"
+  },
+  {
+    "airlineName": "JETSTAR AIRWAYS INTERNATIONAL",
+    "iataCode": "JQ"
+  },
+  {
+    "airlineName": "LION MENTARI AIRLINES",
+    "iataCode": "JT"
+  },
+  {
+    "airlineName": "AIR SERBIA",
+    "iataCode": "JU"
+  },
+  {
+    "airlineName": "STARLUX AIRLINES",
+    "iataCode": "JX"
+  },
+  {
+    "airlineName": "KALITTA AIR",
+    "iataCode": "K4"
+  },
+  {
+    "airlineName": "CAMBODIA ANGKOR AIR",
+    "iataCode": "K6"
+  },
+  {
+    "airlineName": "DRUKAIR",
+    "iataCode": "KB"
+  },
+  {
+    "airlineName": "KOREAN AIR",
+    "iataCode": "KE"
+  },
+  {
+    "airlineName": "KLM-ROYAL DUTCH AIRLINES",
+    "iataCode": "KL"
+  },
+  {
+    "airlineName": "KENYA AIRWAYS",
+    "iataCode": "KQ"
+  },
+  {
+    "airlineName": "CAMBODIA AIRWAYS",
+    "iataCode": "KR"
+  },
+  {
+    "airlineName": "KUWAIT AIRWAYS",
+    "iataCode": "KU"
+  },
+  {
+    "airlineName": "LATAM CHILE",
+    "iataCode": "LA"
+  },
+  {
+    "airlineName": "LUFTHANSA GERMAN AIRLINES",
+    "iataCode": "LH"
+  },
+  {
+    "airlineName": "LOT POLISH AIRLINES",
+    "iataCode": "LO"
+  },
+  {
+    "airlineName": "SWISS INTERNATIONAL AIR LINES",
+    "iataCode": "LX"
+  },
+  {
+    "airlineName": "XIAMEN AIRLINES",
+    "iataCode": "MF"
+  },
+  {
+    "airlineName": "MALAYSIA AIRLINES",
+    "iataCode": "MH"
+  },
+  {
+    "airlineName": "AIR MAURITIUS",
+    "iataCode": "MK"
+  },
+  {
+    "airlineName": "PEACH AVIATION",
+    "iataCode": "MM"
+  },
+  {
+    "airlineName": "CHINA EASTERN AIRLINES",
+    "iataCode": "MU"
+  },
+  {
+    "airlineName": "AirBorneo",
+    "iataCode": "MY"
+  },
+  {
+    "airlineName": "MY JET XPRESS AIRLINES",
+    "iataCode": "N7"
+  },
+  {
+    "airlineName": "ALL NIPPON AIRWAYS",
+    "iataCode": "NH"
+  },
+  {
+    "airlineName": "HEBEI AIRLINES",
+    "iataCode": "NS"
+  },
+  {
+    "airlineName": "AIR MACAU",
+    "iataCode": "NX"
+  },
+  {
+    "airlineName": "AIR NEW ZEALAND",
+    "iataCode": "NZ"
+  },
+  {
+    "airlineName": "BATIK AIR MALAYSIA",
+    "iataCode": "OD"
+  },
+  {
+    "airlineName": "MIAT MONGOLIAN AIRLINES",
+    "iataCode": "OM"
+  },
+  {
+    "airlineName": "CHONGQING AIRLINES",
+    "iataCode": "OQ"
+  },
+  {
+    "airlineName": "ASIANA AIRLINES",
+    "iataCode": "OZ"
+  },
+  {
+    "airlineName": "BANGKOK AIRWAYS",
+    "iataCode": "PG"
+  },
+  {
+    "airlineName": "WEST AIR",
+    "iataCode": "PN"
+  },
+  {
+    "airlineName": "PHILIPPINE AIRLINES",
+    "iataCode": "PR"
+  },
+  {
+    "airlineName": "AIR NIUGINI",
+    "iataCode": "PX"
+  },
+  {
+    "airlineName": "QANTAS AIRWAYS",
+    "iataCode": "QF"
+  },
+  {
+    "airlineName": "CITILINK",
+    "iataCode": "QG"
+  },
+  {
+    "airlineName": "QATAR AIRWAYS",
+    "iataCode": "QR"
+  },
+  {
+    "airlineName": "INDONESIA AIRASIA",
+    "iataCode": "QZ"
+  },
+  {
+    "airlineName": "ROYAL JORDANIAN",
+    "iataCode": "RJ"
+  },
+  {
+    "airlineName": "AIRCALIN",
+    "iataCode": "SB"
+  },
+  {
+    "airlineName": "SHANDONG AIRLINES",
+    "iataCode": "SC"
+  },
+  {
+    "airlineName": "SPICEJET",
+    "iataCode": "SG"
+  },
+  {
+    "airlineName": "THAI LION AIR",
+    "iataCode": "SL"
+  },
+  {
+    "airlineName": "SINGAPORE AIRLINES",
+    "iataCode": "SQ"
+  },
+  {
+    "airlineName": "SAUDIA",
+    "iataCode": "SV"
+  },
+  {
+    "airlineName": "THAI AIRWAYS",
+    "iataCode": "TG"
+  },
+  {
+    "airlineName": "TURKISH AIRLINES",
+    "iataCode": "TK"
+  },
+  {
+    "airlineName": "TAP PORTUGAL",
+    "iataCode": "TP"
+  },
+  {
+    "airlineName": "SCOOT",
+    "iataCode": "TR"
+  },
+  {
+    "airlineName": "Trinity Airways",
+    "iataCode": "TW"
+  },
+  {
+    "airlineName": "UNITED AIRLINES",
+    "iataCode": "UA"
+  },
+  {
+    "airlineName": "MYANMAR NATIONAL AIRLINES",
+    "iataCode": "UB"
+  },
+  {
+    "airlineName": "SRILANKAN AIRLINES",
+    "iataCode": "UL"
+  },
+  {
+    "airlineName": "URUMQI AIR",
+    "iataCode": "UQ"
+  },
+  {
+    "airlineName": "AIR EUROPA LINEAS AEREAS, S.A.",
+    "iataCode": "UX"
+  },
+  {
+    "airlineName": "VIRGIN AUSTRALIA",
+    "iataCode": "VA"
+  },
+  {
+    "airlineName": "VIETJET AIR",
+    "iataCode": "VJ"
+  },
+  {
+    "airlineName": "VIETNAM AIRLINES",
+    "iataCode": "VN"
+  },
+  {
+    "airlineName": "RWANDAIR",
+    "iataCode": "WB"
+  },
+  {
+    "airlineName": "WESTJET",
+    "iataCode": "WS"
+  },
+  {
+    "airlineName": "OMAN AIR",
+    "iataCode": "WY"
+  },
+  {
+    "airlineName": "YTO CARGO AIRLINES",
+    "iataCode": "YG"
+  },
+  {
+    "airlineName": "PHILIPPINES AIRASIA",
+    "iataCode": "Z2"
+  },
+  {
+    "airlineName": "ZIPAIR",
+    "iataCode": "ZG"
+  },
+  {
+    "airlineName": "SHENZHEN AIRLINES",
+    "iataCode": "ZH"
+  }
+]

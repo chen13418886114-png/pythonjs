@@ -1,0 +1,434 @@
+PASS src/main/server/__tests__/browser-update-device.test.ts
+PASS src/main/server/__tests__/constant.test.ts
+  ● Console
+
+    console.warn
+      未知的 Chrome 版本: 120，回退到 145
+
+    [0m [90m 481 |[39m   [32m'iPhone 12 Pro'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+     [90m 482 |[39m   [32m'iPhone 12'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 483 |[39m   [32m'iPhone 12 mini'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 484 |[39m   [32m'iPhone 11 Pro Max'[39m[33m:[39m [32m'17A577'[39m[33m,[39m
+     [90m 485 |[39m   [32m'iPhone 11 Pro'[39m[33m:[39m [32m'17A577'[39m[33m,[39m
+     [90m 486 |[39m   [32m'iPhone 11'[39m[33m:[39m [32m'17A577'[39m[33m,[39m[0m
+
+      at getChromeMinorVersion (src/main/server/constant.ts:483:13)
+      at generateRandomUA (src/main/server/constant.ts:529:19)
+      at Object.<anonymous> (src/main/server/__tests__/constant.test.ts:58:52)
+
+    console.warn
+      未知的 Chrome 版本: 120，回退到 145
+
+    [0m [90m 481 |[39m   [32m'iPhone 12 Pro'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+     [90m 482 |[39m   [32m'iPhone 12'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 483 |[39m   [32m'iPhone 12 mini'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 484 |[39m   [32m'iPhone 11 Pro Max'[39m[33m:[39m [32m'17A577'[39m[33m,[39m
+     [90m 485 |[39m   [32m'iPhone 11 Pro'[39m[33m:[39m [32m'17A577'[39m[33m,[39m
+     [90m 486 |[39m   [32m'iPhone 11'[39m[33m:[39m [32m'17A577'[39m[33m,[39m[0m
+
+      at getChromeMinorVersion (src/main/server/constant.ts:483:13)
+      at generateRandomUA (src/main/server/constant.ts:529:19)
+      at Object.<anonymous> (src/main/server/__tests__/constant.test.ts:64:52)
+
+    console.warn
+      未知的 Chrome 版本: 120，回退到 145
+
+    [0m [90m 481 |[39m   [32m'iPhone 12 Pro'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+     [90m 482 |[39m   [32m'iPhone 12'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+    [31m[1m>[22m[39m[90m 483 |[39m   [32m'iPhone 12 mini'[39m[33m:[39m [32m'18A373'[39m[33m,[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 484 |[39m   [32m'iPhone 11 Pro Max'[39m[33m:[39m [32m'17A577'[39m[33m,[39m
+     [90m 485 |[39m   [32m'iPhone 11 Pro'[39m[33m:[39m [32m'17A577'[39m[33m,[39m
+     [90m 486 |[39m   [32m'iPhone 11'[39m[33m:[39m [32m'17A577'[39m[33m,[39m[0m
+
+      at getChromeMinorVersion (src/main/server/constant.ts:483:13)
+      at generateAndroidUA (src/main/server/constant.ts:495:19)
+      at generateRandomUA (src/main/server/constant.ts:532:16)
+      at Object.<anonymous> (src/main/server/__tests__/constant.test.ts:64:52)
+
+FAIL src/main/server/__tests__/ua-mobile-device.test.ts
+  ● Console
+
+    console.error
+      21:32:04.049 > TypeError: Cannot read properties of undefined (reading 'getPath')
+          at getLogsPath (D:\ant\tgebrowser-client\src\main\utils\logger.ts:16:51)
+          at createLogger (D:\ant\tgebrowser-client\src\main\utils\logger.ts:55:26)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\proxy\proxy.ts:12:42)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\utils\utils.ts:25:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\utils\response.ts:5:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\routes\ua.ts:9:20)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\__tests__\ua-mobile-device.test.ts:12:30)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at jestAdapter (D:\ant\tgebrowser-client\node_modules\jest-circus\build\runner.js:95:13)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at runTestInternal (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 17 |[39m
+     [90m 18 |[39m [90m/**[39m
+    [31m[1m>[22m[39m[90m 19 |[39m [90m * 清理旧日志文件，只保留当天的日志[39m
+     [90m    |[39m                              [31m[1m^[22m[39m
+     [90m 20 |[39m [90m * @param logsPath - 日志目录路径[39m
+     [90m 21 |[39m [90m */[39m
+     [90m 22 |[39m [36mconst[39m cleanOldLogs [33m=[39m (logsPath[33m:[39m string)[33m:[39m [36mvoid[39m [33m=>[39m {[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at getLogsPath (src/main/utils/logger.ts:19:32)
+      at createLogger (src/main/utils/logger.ts:55:26)
+      at Object.<anonymous> (src/main/proxy/proxy.ts:12:42)
+      at Object.<anonymous> (src/main/utils/utils.ts:25:17)
+      at Object.<anonymous> (src/main/server/utils/response.ts:5:17)
+      at Object.<anonymous> (src/main/server/routes/ua.ts:9:20)
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:12:30)
+
+    console.error
+      21:32:04.106 > TypeError: Cannot read properties of undefined (reading 'isPackaged')
+          at createLogger (D:\ant\tgebrowser-client\src\main\utils\logger.ts:67:45)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\proxy\proxy.ts:12:42)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\utils\utils.ts:25:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\utils\response.ts:5:17)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\routes\ua.ts:9:20)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at Runtime.requireModuleOrMock (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:964:21)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\main\server\__tests__\ua-mobile-device.test.ts:12:30)
+          at Runtime._execModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:1268:24)
+          at Runtime._loadModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:944:12)
+          at Runtime.requireModule (D:\ant\tgebrowser-client\node_modules\jest-runtime\build\index.js:832:12)
+          at jestAdapter (D:\ant\tgebrowser-client\node_modules\jest-circus\build\runner.js:95:13)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at runTestInternal (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:275:16)
+          at runTest (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:343:7)
+          at Object.worker (D:\ant\tgebrowser-client\node_modules\jest-runner\build\testWorker.js:497:12)
+
+    [0m [90m 68 |[39m } [33m=>[39m {
+     [90m 69 |[39m   [36mif[39m ([33m![39mconfigured) {
+    [31m[1m>[22m[39m[90m 70 |[39m     [36mconst[39m logsPath [33m=[39m getLogsPath()
+     [90m    |[39m                                    [31m[1m^[22m[39m
+     [90m 71 |[39m     [36mif[39m ([33m![39mfs[33m.[39mexistsSync(logsPath)) {
+     [90m 72 |[39m       fs[33m.[39mmkdirSync(logsPath[33m,[39m { recursive[33m:[39m [36mtrue[39m })
+     [90m 73 |[39m     }[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at createLogger (src/main/utils/logger.ts:70:36)
+      at Object.<anonymous> (src/main/proxy/proxy.ts:12:42)
+      at Object.<anonymous> (src/main/utils/utils.ts:25:17)
+      at Object.<anonymous> (src/main/server/utils/response.ts:5:17)
+      at Object.<anonymous> (src/main/server/routes/ua.ts:9:20)
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:12:30)
+
+    console.error
+      2026-09-14 21:32:04.621 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 21:32:04.659 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 21:32:04.666 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 21:32:04.672 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:674:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.error
+      2026-09-14 21:32:04.685 (util) [getStore] Store 未初始化，这不应该发生
+
+    [0m [90m 102 |[39m
+     [90m 103 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mformat [33m=[39m [32m'{y}-{m}-{d} {h}:{i}:{s}.{ms} {text}'[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     log[33m.[39mtransports[33m.[39mconsole[33m.[39mlevel [33m=[39m logLevel
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 105 |[39m     configured [33m=[39m [36mtrue[39m
+     [90m 106 |[39m   }
+     [90m 107 |[39m[0m
+
+      at Function.writeFn (node_modules/electron-log/src/node/transports/console.js:60:7)
+      at transport (node_modules/electron-log/src/node/transports/console.js:66:15)
+      at Logger.processMessage (node_modules/electron-log/src/core/Logger.js:182:11)
+      at Logger.logData (node_modules/electron-log/src/core/Logger.js:136:12)
+      at Logger.<computed> [as error] (node_modules/electron-log/src/core/Logger.js:86:37)
+      at Object.error (src/main/utils/logger.ts:104:38)
+      at getStore (src/main/utils/utils.ts:736:16)
+      at getCurrentLang (src/main/server/utils/response.ts:20:44)
+      at translateMessage (src/main/server/utils/response.ts:134:18)
+      at success (src/main/server/utils/response.ts:148:31)
+      at src/main/server/routes/ua.ts:599:37
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at validateVersions (src/main/server/routes/ua.ts:518:5)
+      at Layer.handleRequest (node_modules/router/lib/layer.js:152:17)
+      at next (node_modules/router/lib/route.js:157:13)
+      at middleware (node_modules/express-validator/lib/middlewares/check.js:16:13)
+
+    console.log
+      [INFO] empty mobileDeviceId -> 400 {"success":false,"message":"mobileDeviceId 必须是不小于 0 的整数（设备 ID）"}
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:166:17)
+
+  ● UA mobileDeviceId pin › 固定 Android 设备：机型/分辨率/id 一致且可复现
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+    [0m [90m 55 |[39m [36mconst[39m [33mIOS_ID[39m [33m=[39m [35m0[39m [90m// iOS iPhone 17 Pro Max / 450x976（id 从 0 开始）[39m
+     [90m 56 |[39m [36mconst[39m [33mDUAL_OS_ID[39m [33m=[39m [35m100[39m [90m// Android: Google Pixel 4 / iOS: iPhone 17 Pro[39m
+    [31m[1m>[22m[39m[90m 57 |[39m
+     [90m    |[39m [31m[1m^[22m[39m
+     [90m 58 |[39m [36mconst[39m rawDevice [33m=[39m (id[33m:[39m number[33m,[39m os[33m:[39m number) [33m=>[39m
+     [90m 59 |[39m   deviceAndroid_iOS_v2[33m.[39mfind((d) [33m=>[39m d[33m.[39mid [33m===[39m id [33m&&[39m d[33m.[39mos [33m===[39m os)[33m![39m
+     [90m 60 |[39m[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:57:32)
+
+  ● UA mobileDeviceId pin › 同一 id 双平台：按 platform 取到不同设备（不串平台）
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+    [0m [90m 81 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m api([32m`/random?platform=ios&mobileDeviceId=${IOS_ID}`[39m)
+     [90m 82 |[39m     [36mconst[39m d [33m=[39m data(res)
+    [31m[1m>[22m[39m[90m 83 |[39m     expect(res[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 84 |[39m     expect(d[33m.[39mmobileDeviceId)[33m.[39mtoBe([33mIOS_ID[39m)
+     [90m 85 |[39m     expect(d[33m.[39mdeviceName)[33m.[39mtoBe(device[33m.[39mname)
+     [90m 86 |[39m     expect(d[33m.[39mua)[33m.[39mtoContain([32m'iPhone'[39m)[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:83:29)
+
+  ● UA mobileDeviceId pin › 平台不匹配 / 不存在 / 非法入参 → 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+    [0m [90m  98 |[39m     expect(data(resA)[33m.[39mdeviceName)[33m.[39mtoBe(android[33m.[39mname)
+     [90m  99 |[39m     expect(data(resI)[33m.[39mdeviceName)[33m.[39mtoBe(ios[33m.[39mname)
+    [31m[1m>[22m[39m[90m 100 |[39m     expect(data(resA)[33m.[39mplatform)[33m.[39mtoBe([32m'Android'[39m)
+     [90m     |[39m                                [31m[1m^[22m[39m
+     [90m 101 |[39m     expect(data(resI)[33m.[39mplatform)[33m.[39mtoBe([32m'iOS'[39m)
+     [90m 102 |[39m   })
+     [90m 103 |[39m[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:100:32)
+
+  ● UA mobileDeviceId pin › 指定设备 + 不匹配的版本参数：不崩，仍返回该设备
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+    [0m [90m 110 |[39m       [32m'platform=android&mobileDeviceId=-1'[39m[33m,[39m [90m// 负数[39m
+     [90m 111 |[39m       [32m'type=app&platform=ios&mobileDeviceId=0'[39m [90m// app 仅支持 Android[39m
+    [31m[1m>[22m[39m[90m 112 |[39m     ]
+     [90m     |[39m      [31m[1m^[22m[39m
+     [90m 113 |[39m     [36mfor[39m ([36mconst[39m qs [36mof[39m cases) {
+     [90m 114 |[39m       [36mconst[39m res [33m=[39m [36mawait[39m api([32m`/random?${qs}`[39m)
+     [90m 115 |[39m       expect(res[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:112:29)
+
+  ● UA mobileDeviceId pin › pin 设备池外的老机型：Android 版本落在该设备真实支持区间内
+
+    TypeError: Cannot read properties of undefined (reading 'name')
+
+    [0m [90m 117 |[39m       expect([36mtypeof[39m res[33m.[39mbody[33m.[39mmessage)[33m.[39mtoBe([32m'string'[39m)
+     [90m 118 |[39m     }
+    [31m[1m>[22m[39m[90m 119 |[39m   })
+     [90m     |[39m     [31m[1m^[22m[39m
+     [90m 120 |[39m
+     [90m 121 |[39m   test([32m'指定设备 + 不匹配的版本参数：不崩，仍返回该设备'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 122 |[39m     [36mconst[39m res [33m=[39m [36mawait[39m api([32m`/random?platform=ios&mobileDeviceId=${IOS_ID}&iosVersion=11`[39m)[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:119:64)
+
+  ● UA mobileDeviceId pin › /generate 批量：count=3 全部锁定同一设备并回显
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+    [0m [90m 128 |[39m     [36mconst[39m resA [33m=[39m [36mawait[39m api(
+     [90m 129 |[39m       [32m`/random?platform=android&mobileDeviceId=${ANDROID_ID}&androidVersion=10`[39m
+    [31m[1m>[22m[39m[90m 130 |[39m     )
+     [90m     |[39m      [31m[1m^[22m[39m
+     [90m 131 |[39m     expect(resA[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)
+     [90m 132 |[39m     expect(data(resA)[33m.[39mdeviceName)[33m.[39mtoBe(rawDevice([33mANDROID_ID[39m[33m,[39m [35m3[39m)[33m.[39mname)
+     [90m 133 |[39m     expect([33mString[39m(data(resA)[33m.[39mua))[33m.[39mtoContain([32m'Android '[39m)[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:130:28)
+
+  ● UA mobileDeviceId pin › 平台推断优先级：显式版本参数 > platform（platform=ios + androidVersion → 按 Android 取设备）
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+    [0m [90m 156 |[39m     [36mfor[39m ([36mconst[39m ua [36mof[39m d[33m.[39muserAgents) {
+     [90m 157 |[39m       expect(ua[33m.[39mmobileDeviceId)[33m.[39mtoBe([33mANDROID_ID[39m)
+    [31m[1m>[22m[39m[90m 158 |[39m       expect(ua[33m.[39mdeviceName)[33m.[39mtoBe(rawDevice([33mANDROID_ID[39m[33m,[39m [35m3[39m)[33m.[39mname)
+     [90m     |[39m                            [31m[1m^[22m[39m
+     [90m 159 |[39m     }
+     [90m 160 |[39m   })
+     [90m 161 |[39m[0m
+
+      at Object.<anonymous> (src/main/server/__tests__/ua-mobile-device.test.ts:158:28)
+
+PASS src/main/server/__tests__/ua-exclude-models.test.ts
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       7 failed, 57 passed, 64 total
+Snapshots:   0 total
+Time:        5.813 s, estimated 8 s
+Ran all test suites within paths "src/main/server/__tests__/constant.test.ts", "src/main/server/__tests__/ua-mobile-device.test.ts", "src/main/server/__tests__/ua-exclude-models.test.ts", "src/main/server/__tests__/browser-update-device.test.ts".

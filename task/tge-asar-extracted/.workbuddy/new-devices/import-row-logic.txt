@@ -1,0 +1,72 @@
+os=Android version=12.0.0 兼容池=1539 抽样 500 次
+os=Android version=15.0.0 兼容池=609 抽样 500 次
+os=Android version=16.0.0 兼容池=35 抽样 500 次
+os=iOS version=18.0.0 兼容池=19 抽样 500 次
+os=iOS version=26.0.0 兼容池=12 抽样 500 次
+
+>> 抽样命中不支持该版本的机型: 0/2500
+>> 反例样本: (无)
+== B3：系统版本列 → platformVersion ==
+Windows  列值=11         → 15.0.0    期望=15.0.0 OK
+Windows  列值=Windows 11 → 15.0.0    期望=15.0.0 OK
+Windows  列值=10         → 10.0.0    期望=10.0.0 OK
+macOS    列值=26         → 26.1      期望=26.1 OK
+macOS    列值=macOS 15   → 15.7.6    期望=15.7.6 OK
+macOS    列值=14         → 14.7.2    期望=14.7.2 OK
+macOS    列值=26.1       → 26.1      期望=26.1 OK
+Android  列值=15         → 15.0.0    期望=15.0.0 OK
+Android  列值=9          → 9.0.0     期望=9.0.0 OK
+iOS      列值=18         → 18.0.0    期望=18.0.0 OK
+iOS      列值=26         → 26.0.0    期望=26.0.0 OK
+Linux    列值=ALL        → 6.2.0     期望=6.2.0 OK
+Linux    列值=all        → 6.2.0     期望=6.2.0 OK
+
+== 默认版本（列留空）==
+Windows  → 15.0.0
+macOS    → 26.1
+Android  → 15.0.0
+iOS      → 26.0.0
+Linux    → 6.2.0
+
+== 校验用的允许值由同一份表派生 ==
+Windows  allowed=["10","11"] options=["10","11"]
+macOS    allowed=["10","11","12","13","14","15","26"] options=["10","11","12","13","14","15","26"]
+Android  allowed=["9","10","11","12","13","14","15","16"] options=["9","10","11","12","13","14","15","16"]
+iOS      allowed=["11","12","13","14","15","16","17","18","26"] options=["11","12","13","14","15","16","17","18","26"]
+Linux    allowed=["ALL"] options=["ALL"]
+
+== 显示标签（含历史值）==
+macOS    26.1      → macOS 26 期望=macOS 26 OK
+macOS    26.0.0    → macOS 26 期望=macOS 26 OK
+macOS    15.7.6    → macOS 15 期望=macOS 15 OK
+macOS    15.0.0    → macOS 15 期望=macOS 15 OK
+macOS    14.1.1    → macOS 14 期望=macOS 14 OK
+Windows  15.0.0    → Windows 11 期望=Windows 11 OK
+Windows  14.0.0    → Windows 11 期望=Windows 11 OK
+Windows  10.0.0    → Windows 10 期望=Windows 10 OK
+Linux    6.2.0     → Linux ALL 期望=Linux ALL OK
+Android  15.0.0    → Android 15 期望=Android 15 OK
+iOS      18.0.0    → iOS 18 期望=iOS 18 OK
+== B1：UA → 机型 ==
+
+UA(截断)=Mozilla/5.0 (Linux; Android 15; SM-S928B) AppleWebKit/537.36 (KHTML, like Geck
+  parse → os=Android major=15 model="SM-S928B"
+  池内 ua_model 完全相同的机型数=2；按 UA 找到=Samsung SM-S928B
+
+UA(截断)=Mozilla/5.0 (Linux; Android 10; Xiaomi MI 5) AppleWebKit/537.36 (KHTML, like G
+  parse → os=Android major=10 model="Xiaomi MI 5"
+  池内 ua_model 完全相同的机型数=0；按 UA 找到=Xiaomi MI 5
+
+UA(截断)=Mozilla/5.0 (Linux; U; Android 9; zh-CN; SM-G955F Build/PPR1.180610.011) Apple
+  parse → os=Android major=9 model="SM-G955F"
+  池内 ua_model 完全相同的机型数=1；按 UA 找到=Samsung SM-G955F
+
+UA(截断)=Mozilla/5.0 (Linux; Android 13; K) AppleWebKit/537.36 (KHTML, like Gecko) Chro
+  parse → os=Android major=13 model=""
+  池内 ua_model 完全相同的机型数=0；按 UA 找到=(未命中)
+
+UA(截断)=Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (K
+  parse → os=iOS major=18 model=""
+  池内 ua_model 完全相同的机型数=32；按 UA 找到=(未命中)
+
+>> Android 池 2087 台：按 ua_model 可反查=2087，指向别台(id 不同)=57

@@ -1,0 +1,95 @@
+# ===== Secrets / credentials / personal data (DO NOT COMMIT) =====
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.xlsx
+*.xls
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+account_config*
+token.*
+*token*.xlsx
+*cookie*
+*Cookies*
+*Login Data*
+*Web Data*
+*Local State*
+*passkey_enclave_state*
+*Trust Tokens*
+*.pdf
+
+# ===== Browser profiles / runtime state =====
+*profile*/
+*_profile*/
+**/Default/
+**/Network/
+**/Sessions/
+**/Safe Browsing Network/
+.browser-helper-profile/
+task-environments/
+.codex_transactions/
+verified-diff-*/
+verified-rollback-*/
+patch-*/
+rollback-test*/
+verify-scratch/
+*.json.state
+
+# ===== Backups / duplicate bulky trees (not source code) =====
+备份/
+# ===== Bundled browser binaries / runtime assets / logs =====
+firefox-151.0a1.en-US.win64/
+*.ja
+*.ttf
+*.gz
+*.log
+*.mmdb
+*.dat
+*.bin
+*.woff2
+*.metadb
+GrShaderCache/
+BrowserMetrics/
+*.pma
+
+# ===== Nested git repos / staging dirs (avoid embedded gitlinks & errors) =====
+cc/
+task/.skill-install-stage/
+task/_skill_stage_*/
+task/pupflare/
+task/pupflare-unixfox-src/
+
+# ===== IDE / Python / Node / caches =====
+.idea/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+
+# ===== Archives / large binaries =====
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.exe
+*.msi
+*.dll
+*.whl
+*.mp4
+*.avi
+*.mov

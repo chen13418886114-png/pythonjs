@@ -1,0 +1,102 @@
+{
+  "requestOn": null,
+  "submitDt": null,
+  "channel": "O",
+  "ipAddr": "192.168.10.107",
+  "lang": "zh",
+  "submission": {
+    "passType": null,
+    "particulars": {
+      "name": "SDAF GG",
+      "tdno": "EH2231321",
+      "tdExpDt": "",
+      "sex": "",
+      "dob": "19951111",
+      "emailAddr": "CHEN13418886224@163.COM",
+      "natcd": "CHN",
+      "contactNoCtry": "",
+      "contactNo": "",
+      "countryBirth": "",
+      "residenceCtry": "",
+      "residenceState": "",
+      "residenceCity": "",
+      "mid": null,
+      "idno": null,
+      "isAbtc": null,
+      "abtcNo": null,
+      "abtcExpiryDate": null
+    },
+    "trip": {
+      "deno": null,
+      "airTransportTyp": null,
+      "carrierCd": null,
+      "flightNo": null,
+      "carrierName": null,
+      "vehicleTyp": null,
+      "vehicleNo": null,
+      "vesselTyp": null,
+      "vesselName": null,
+      "cruiseName": null,
+      "accoTyp": "H",
+      "hotelCd": "S0564",
+      "hotelNameOth": null,
+      "accoOth": null,
+      "addrHouseNo": null,
+      "addrFloorNo": null,
+      "addrUnitNo": null,
+      "addrBldg": null,
+      "addrStreet": null,
+      "addrPostalCd": null,
+      "localVaccinationStatus": null,
+      "overseasVaccinationStatus": null,
+      "pdtStatus": null,
+      "qrPayload": null,
+      "remarks": null,
+      "trvlPurposeOth": null,
+      "id": "0",
+      "edaOn": "",
+      "eddOn": "",
+      "lastCity": null,
+      "nextCity": null,
+      "transportTyp": "A",
+      "questions": [
+        {
+          "qnId": "1",
+          "qnTyp": "S",
+          "ans": "N"
+        },
+        {
+          "qnId": "8",
+          "qnTyp": "S",
+          "ans": "N"
+        },
+        {
+          "qnId": "9",
+          "qnTyp": "S",
+          "ans": "N"
+        },
+        {
+          "qnId": "10",
+          "qnTyp": "S",
+          "ans": "N/A"
+        },
+        {
+          "qnId": "4",
+          "qnTyp": "S",
+          "ans": "9999-99999-99999"
+        },
+        {
+          "qnId": "5",
+          "qnTyp": "S",
+          "ans": "NOT VACCINATED."
+        },
+        {
+          "qnId": "6",
+          "qnTyp": "S",
+          "ans": "N/A"
+        }
+      ],
+      "trvlPurposeCd": "HSL"
+    }
+  }
+}

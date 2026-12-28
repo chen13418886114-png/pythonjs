@@ -1,0 +1,818 @@
+[
+  {
+    "value": "AFG",
+    "label": "AFGHAN"
+  },
+  {
+    "value": "ALB",
+    "label": "ALBANIAN"
+  },
+  {
+    "value": "DZA",
+    "label": "ALGERIAN"
+  },
+  {
+    "value": "AND",
+    "label": "ANDORRAN"
+  },
+  {
+    "value": "AGO",
+    "label": "ANGOLAN"
+  },
+  {
+    "value": "ATG",
+    "label": "ANTIGUAN & BARBUDAN"
+  },
+  {
+    "value": "ARG",
+    "label": "ARGENTINIAN"
+  },
+  {
+    "value": "ARM",
+    "label": "ARMENIAN"
+  },
+  {
+    "value": "AUS",
+    "label": "AUSTRALIAN"
+  },
+  {
+    "value": "AUT",
+    "label": "AUSTRIAN"
+  },
+  {
+    "value": "AZE",
+    "label": "AZERBAIJANI"
+  },
+  {
+    "value": "BHS",
+    "label": "BAHAMIAN"
+  },
+  {
+    "value": "BHR",
+    "label": "BAHRAINI"
+  },
+  {
+    "value": "BGD",
+    "label": "BANGLADESHI"
+  },
+  {
+    "value": "BRB",
+    "label": "BARBADOS"
+  },
+  {
+    "value": "BLR",
+    "label": "BELARUSSIAN"
+  },
+  {
+    "value": "BEL",
+    "label": "BELGIAN"
+  },
+  {
+    "value": "BLZ",
+    "label": "BELIZEAN"
+  },
+  {
+    "value": "BEN",
+    "label": "BENINESE"
+  },
+  {
+    "value": "BTN",
+    "label": "BHUTANESE"
+  },
+  {
+    "value": "BOL",
+    "label": "BOLIVIAN"
+  },
+  {
+    "value": "BIH",
+    "label": "BOSNIAN & HERZEGOVINIAN"
+  },
+  {
+    "value": "BWA",
+    "label": "BOTSWANA"
+  },
+  {
+    "value": "BRA",
+    "label": "BRAZILIAN"
+  },
+  {
+    "value": "GBR",
+    "label": "BRITISH"
+  },
+  {
+    "value": "GBN",
+    "label": "BRITISH NATIONAL OVERSEAS"
+  },
+  {
+    "value": "GBO",
+    "label": "BRITISH OVERSEAS CITIZEN"
+  },
+  {
+    "value": "GBD",
+    "label": "BRITISH OVERSEAS TERRITORIES CITIZ"
+  },
+  {
+    "value": "GBP",
+    "label": "BRITISH PROTECTED PERSON"
+  },
+  {
+    "value": "GBS",
+    "label": "BRITISH SUBJECT"
+  },
+  {
+    "value": "BRN",
+    "label": "BRUNEIAN"
+  },
+  {
+    "value": "BGR",
+    "label": "BULGARIAN"
+  },
+  {
+    "value": "BFA",
+    "label": "BURKINABE"
+  },
+  {
+    "value": "BDI",
+    "label": "BURUNDIAN"
+  },
+  {
+    "value": "CPV",
+    "label": "CABO VERDEAN"
+  },
+  {
+    "value": "KHM",
+    "label": "CAMBODIAN"
+  },
+  {
+    "value": "CMR",
+    "label": "CAMEROONIAN"
+  },
+  {
+    "value": "CAN",
+    "label": "CANADIAN"
+  },
+  {
+    "value": "CAF",
+    "label": "CENTRAL AFRICAN REPUBLIC"
+  },
+  {
+    "value": "TCD",
+    "label": "CHADIAN"
+  },
+  {
+    "value": "CHL",
+    "label": "CHILEAN"
+  },
+  {
+    "value": "CHN",
+    "label": "CHINESE"
+  },
+  {
+    "value": "COL",
+    "label": "COLOMBIAN"
+  },
+  {
+    "value": "COM",
+    "label": "COMORAN"
+  },
+  {
+    "value": "COG",
+    "label": "CONGOLESE"
+  },
+  {
+    "value": "CRI",
+    "label": "COSTA RICAN"
+  },
+  {
+    "value": "HRV",
+    "label": "CROATIAN"
+  },
+  {
+    "value": "CUB",
+    "label": "CUBAN"
+  },
+  {
+    "value": "CYP",
+    "label": "CYPRIOT"
+  },
+  {
+    "value": "CZE",
+    "label": "CZECH"
+  },
+  {
+    "value": "DNK",
+    "label": "DANISH"
+  },
+  {
+    "value": "PRK",
+    "label": "DEMOCRATIC PEOPLE'S REPUBLIC KOREAN"
+  },
+  {
+    "value": "COD",
+    "label": "DEMOCRATIC REPUBLIC OF THE CONGO"
+  },
+  {
+    "value": "DJI",
+    "label": "DJIBOUTIAN"
+  },
+  {
+    "value": "DMA",
+    "label": "DOMINICAN"
+  },
+  {
+    "value": "DOM",
+    "label": "DOMINICAN (REPUBLIC)"
+  },
+  {
+    "value": "ECU",
+    "label": "ECUADORIAN"
+  },
+  {
+    "value": "EGY",
+    "label": "EGYPTIAN"
+  },
+  {
+    "value": "GNQ",
+    "label": "EQUATORIAL GUINEA"
+  },
+  {
+    "value": "ERI",
+    "label": "ERITREAN"
+  },
+  {
+    "value": "EST",
+    "label": "ESTONIAN"
+  },
+  {
+    "value": "ETH",
+    "label": "ETHIOPIAN"
+  },
+  {
+    "value": "FJI",
+    "label": "FIJIAN"
+  },
+  {
+    "value": "PHL",
+    "label": "FILIPINO"
+  },
+  {
+    "value": "FIN",
+    "label": "FINNISH"
+  },
+  {
+    "value": "FRA",
+    "label": "FRENCH"
+  },
+  {
+    "value": "GAB",
+    "label": "GABON"
+  },
+  {
+    "value": "GMB",
+    "label": "GAMBIAN"
+  },
+  {
+    "value": "GEO",
+    "label": "GEORGIAN"
+  },
+  {
+    "value": "D",
+    "label": "GERMAN"
+  },
+  {
+    "value": "GHA",
+    "label": "GHANAIAN"
+  },
+  {
+    "value": "GRC",
+    "label": "GREEK"
+  },
+  {
+    "value": "GRD",
+    "label": "GRENADIAN"
+  },
+  {
+    "value": "GTM",
+    "label": "GUATEMALAN"
+  },
+  {
+    "value": "GIN",
+    "label": "GUINEAN"
+  },
+  {
+    "value": "GNB",
+    "label": "GUINEAN (BISSAU)"
+  },
+  {
+    "value": "GUY",
+    "label": "GUYANESE"
+  },
+  {
+    "value": "HTI",
+    "label": "HAITIAN"
+  },
+  {
+    "value": "HND",
+    "label": "HONDURAN"
+  },
+  {
+    "value": "HUN",
+    "label": "HUNGARIAN"
+  },
+  {
+    "value": "ISL",
+    "label": "ICELANDER"
+  },
+  {
+    "value": "IND",
+    "label": "INDIAN"
+  },
+  {
+    "value": "IDN",
+    "label": "INDONESIAN"
+  },
+  {
+    "value": "IRN",
+    "label": "IRANIAN"
+  },
+  {
+    "value": "IRQ",
+    "label": "IRAQI"
+  },
+  {
+    "value": "IRL",
+    "label": "IRISH"
+  },
+  {
+    "value": "ISR",
+    "label": "ISRAELI"
+  },
+  {
+    "value": "ITA",
+    "label": "ITALIAN"
+  },
+  {
+    "value": "CIV",
+    "label": "IVOIRIAN"
+  },
+  {
+    "value": "JAM",
+    "label": "JAMAICAN"
+  },
+  {
+    "value": "JPN",
+    "label": "JAPANESE"
+  },
+  {
+    "value": "JOR",
+    "label": "JORDANIAN"
+  },
+  {
+    "value": "KAZ",
+    "label": "KAZAKHSTANI"
+  },
+  {
+    "value": "KEN",
+    "label": "KENYAN"
+  },
+  {
+    "value": "KIR",
+    "label": "KIRIBATI"
+  },
+  {
+    "value": "KNA",
+    "label": "KITTIAN & NEVISIAN"
+  },
+  {
+    "value": "KOR",
+    "label": "KOREAN, SOUTH"
+  },
+  {
+    "value": "RKS",
+    "label": "KOSOVAR"
+  },
+  {
+    "value": "KWT",
+    "label": "KUWAITI"
+  },
+  {
+    "value": "KGZ",
+    "label": "KYRGYZSTAN"
+  },
+  {
+    "value": "LAO",
+    "label": "LAOTIAN"
+  },
+  {
+    "value": "LVA",
+    "label": "LATVIAN"
+  },
+  {
+    "value": "LBN",
+    "label": "LEBANESE"
+  },
+  {
+    "value": "LSO",
+    "label": "LESOTHO"
+  },
+  {
+    "value": "LBR",
+    "label": "LIBERIAN"
+  },
+  {
+    "value": "LBY",
+    "label": "LIBYAN"
+  },
+  {
+    "value": "LIE",
+    "label": "LIECHTENSTEINER"
+  },
+  {
+    "value": "LTU",
+    "label": "LITHUANIAN"
+  },
+  {
+    "value": "LUX",
+    "label": "LUXEMBOURGER"
+  },
+  {
+    "value": "MKD",
+    "label": "MACEDONIAN"
+  },
+  {
+    "value": "MDG",
+    "label": "MADAGASY"
+  },
+  {
+    "value": "MWI",
+    "label": "MALAWIAN"
+  },
+  {
+    "value": "MYS",
+    "label": "MALAYSIAN"
+  },
+  {
+    "value": "MDV",
+    "label": "MALDIVIAN"
+  },
+  {
+    "value": "MLI",
+    "label": "MALIAN"
+  },
+  {
+    "value": "MLT",
+    "label": "MALTESE"
+  },
+  {
+    "value": "MHL",
+    "label": "MARSHALLESE"
+  },
+  {
+    "value": "MRT",
+    "label": "MAURITANEAN"
+  },
+  {
+    "value": "MUS",
+    "label": "MAURITIAN"
+  },
+  {
+    "value": "MEX",
+    "label": "MEXICAN"
+  },
+  {
+    "value": "FSM",
+    "label": "MICRONESIAN"
+  },
+  {
+    "value": "MDA",
+    "label": "MOLDAVIAN"
+  },
+  {
+    "value": "MCO",
+    "label": "MONACAN"
+  },
+  {
+    "value": "MNG",
+    "label": "MONGOLIAN"
+  },
+  {
+    "value": "MNE",
+    "label": "MONTENEGRIN"
+  },
+  {
+    "value": "MAR",
+    "label": "MOROCCAN"
+  },
+  {
+    "value": "MOZ",
+    "label": "MOZAMBICAN"
+  },
+  {
+    "value": "MMR",
+    "label": "MYANMAR"
+  },
+  {
+    "value": "NAM",
+    "label": "NAMIBIAN"
+  },
+  {
+    "value": "NRU",
+    "label": "NAURUAN"
+  },
+  {
+    "value": "NPL",
+    "label": "NEPALESE"
+  },
+  {
+    "value": "NLD",
+    "label": "NETHERLANDS"
+  },
+  {
+    "value": "NZL",
+    "label": "NEW ZEALANDER"
+  },
+  {
+    "value": "VUT",
+    "label": "NI-VANUATU"
+  },
+  {
+    "value": "NIC",
+    "label": "NICARAGUAN"
+  },
+  {
+    "value": "NER",
+    "label": "NIGER"
+  },
+  {
+    "value": "NGA",
+    "label": "NIGERIAN"
+  },
+  {
+    "value": "NOR",
+    "label": "NORWEGIAN"
+  },
+  {
+    "value": "OMN",
+    "label": "OMANI"
+  },
+  {
+    "value": "XXX",
+    "label": "OTHERS"
+  },
+  {
+    "value": "PAK",
+    "label": "PAKISTANI"
+  },
+  {
+    "value": "PLW",
+    "label": "PALAUAN"
+  },
+  {
+    "value": "PSE",
+    "label": "PALESTINIAN"
+  },
+  {
+    "value": "PAN",
+    "label": "PANAMANIAN"
+  },
+  {
+    "value": "PNG",
+    "label": "PAPUA NEW GUINEAN"
+  },
+  {
+    "value": "PRY",
+    "label": "PARAGUAYAN"
+  },
+  {
+    "value": "PER",
+    "label": "PERUVIAN"
+  },
+  {
+    "value": "POL",
+    "label": "POLISH"
+  },
+  {
+    "value": "PRT",
+    "label": "PORTUGUESE"
+  },
+  {
+    "value": "QAT",
+    "label": "QATARI"
+  },
+  {
+    "value": "XXC",
+    "label": "REFUGEE (OTHER THAN XXB)"
+  },
+  {
+    "value": "XXB",
+    "label": "REFUGEE (XXB)"
+  },
+  {
+    "value": "ROU",
+    "label": "ROMANIAN"
+  },
+  {
+    "value": "RUS",
+    "label": "RUSSIAN"
+  },
+  {
+    "value": "RWA",
+    "label": "RWANDAN"
+  },
+  {
+    "value": "SLV",
+    "label": "SALVADORAN"
+  },
+  {
+    "value": "SMR",
+    "label": "SAMMARINESE"
+  },
+  {
+    "value": "WSM",
+    "label": "SAMOAN"
+  },
+  {
+    "value": "STP",
+    "label": "SAO TOMEAN"
+  },
+  {
+    "value": "SAU",
+    "label": "SAUDI ARABIAN"
+  },
+  {
+    "value": "SEN",
+    "label": "SENEGALESE"
+  },
+  {
+    "value": "SRB",
+    "label": "SERBIAN"
+  },
+  {
+    "value": "SYC",
+    "label": "SEYCHELLOIS"
+  },
+  {
+    "value": "SLE",
+    "label": "SIERRA LEONE"
+  },
+  {
+    "value": "SVK",
+    "label": "SLOVAK"
+  },
+  {
+    "value": "SVN",
+    "label": "SLOVENIAN"
+  },
+  {
+    "value": "SLB",
+    "label": "SOLOMON ISLANDER"
+  },
+  {
+    "value": "SOM",
+    "label": "SOMALI"
+  },
+  {
+    "value": "ZAF",
+    "label": "SOUTH AFRICAN"
+  },
+  {
+    "value": "ESP",
+    "label": "SPANISH"
+  },
+  {
+    "value": "LKA",
+    "label": "SRI LANKAN"
+  },
+  {
+    "value": "LCA",
+    "label": "ST. LUCIA"
+  },
+  {
+    "value": "VCT",
+    "label": "ST. VINCENTIAN"
+  },
+  {
+    "value": "XXA",
+    "label": "STATELESS"
+  },
+  {
+    "value": "SDN",
+    "label": "SUDANESE"
+  },
+  {
+    "value": "SUR",
+    "label": "SURINAMER"
+  },
+  {
+    "value": "SWZ",
+    "label": "SWAZI"
+  },
+  {
+    "value": "SWE",
+    "label": "SWEDISH"
+  },
+  {
+    "value": "CHE",
+    "label": "SWISS"
+  },
+  {
+    "value": "SYR",
+    "label": "SYRIAN"
+  },
+  {
+    "value": "TWN",
+    "label": "TAIWANESE"
+  },
+  {
+    "value": "TJK",
+    "label": "TAJIKISTANI"
+  },
+  {
+    "value": "TZA",
+    "label": "TANZANIAN"
+  },
+  {
+    "value": "THA",
+    "label": "THAI"
+  },
+  {
+    "value": "TLS",
+    "label": "TIMORESE"
+  },
+  {
+    "value": "TGO",
+    "label": "TOGOLESE"
+  },
+  {
+    "value": "TON",
+    "label": "TONGAN"
+  },
+  {
+    "value": "TTO",
+    "label": "TRINIDADIAN & TOBAGONIAN"
+  },
+  {
+    "value": "TUN",
+    "label": "TUNISIAN"
+  },
+  {
+    "value": "TUR",
+    "label": "TURK"
+  },
+  {
+    "value": "TKM",
+    "label": "TURKMEN"
+  },
+  {
+    "value": "TUV",
+    "label": "TUVALU"
+  },
+  {
+    "value": "UGA",
+    "label": "UGANDAN"
+  },
+  {
+    "value": "UKR",
+    "label": "UKRAINIAN"
+  },
+  {
+    "value": "ARE",
+    "label": "UNITED ARAB EMIRATES"
+  },
+  {
+    "value": "USA",
+    "label": "UNITED STATES"
+  },
+  {
+    "value": "URY",
+    "label": "URUGUAYAN"
+  },
+  {
+    "value": "UZB",
+    "label": "UZBEKISTAN"
+  },
+  {
+    "value": "VAT",
+    "label": "VATICAN CITY STATE (HOLY SEE)"
+  },
+  {
+    "value": "VEN",
+    "label": "VENEZUELAN"
+  },
+  {
+    "value": "VNM",
+    "label": "VIETNAMESE"
+  },
+  {
+    "value": "YEM",
+    "label": "YEMENI"
+  },
+  {
+    "value": "ZMB",
+    "label": "ZAMBIAN"
+  },
+  {
+    "value": "ZIM",
+    "label": "ZIMBABWEAN"
+  }
+]

@@ -1,0 +1,1890 @@
+[
+  {
+    "hotelCode": "S0564",
+    "hotelName": "21 CARPENTER"
+  },
+  {
+    "hotelCode": "S0611",
+    "hotelName": "338 INN @ CLARKE QUAY"
+  },
+  {
+    "hotelCode": "S0341",
+    "hotelName": "7 WONDERS HOSTEL"
+  },
+  {
+    "hotelCode": "S0418",
+    "hotelName": "7 WONDERS HOSTEL @ UPPER DICKSON"
+  },
+  {
+    "hotelCode": "S0586",
+    "hotelName": "A HOTEL BUGIS"
+  },
+  {
+    "hotelCode": "S0604",
+    "hotelName": "A HOTEL CHINATOWN"
+  },
+  {
+    "hotelCode": "S0585",
+    "hotelName": "A HOTEL DESKER"
+  },
+  {
+    "hotelCode": "S0583",
+    "hotelName": "A HOTEL DICKSON"
+  },
+  {
+    "hotelCode": "S0624",
+    "hotelName": "A HOTEL FARRER PARK"
+  },
+  {
+    "hotelCode": "S0588",
+    "hotelName": "A HOTEL JOO CHIAT"
+  },
+  {
+    "hotelCode": "S0093",
+    "hotelName": "ABC HOSTEL"
+  },
+  {
+    "hotelCode": "L0066",
+    "hotelName": "ALOFT SINGAPORE NOVENA"
+  },
+  {
+    "hotelCode": "S0498",
+    "hotelName": "AM HOTEL"
+  },
+  {
+    "hotelCode": "M0004",
+    "hotelName": "AMARA SANCTUARY SENTOSA"
+  },
+  {
+    "hotelCode": "L0036",
+    "hotelName": "AMARA SINGAPORE"
+  },
+  {
+    "hotelCode": "S0277",
+    "hotelName": "AMOY HOTEL"
+  },
+  {
+    "hotelCode": "S0014",
+    "hotelName": "AMRISE HOTEL"
+  },
+  {
+    "hotelCode": "S0623",
+    "hotelName": "AMRISE HOTEL GEYLANG"
+  },
+  {
+    "hotelCode": "S0565",
+    "hotelName": "AMRISE HOTEL KITCHENER"
+  },
+  {
+    "hotelCode": "L0086",
+    "hotelName": "ANDAZ SINGAPORE"
+  },
+  {
+    "hotelCode": "S0620",
+    "hotelName": "ANN SIANG HOUSE BY THE UNLIMITED COLLECTION"
+  },
+  {
+    "hotelCode": "S0547",
+    "hotelName": "AQ @ Westerhout"
+  },
+  {
+    "hotelCode": "S0545",
+    "hotelName": "AQUEEN Hotel - Balestier"
+  },
+  {
+    "hotelCode": "M0101",
+    "hotelName": "AQUEEN HOTEL - PAYA LEBAR"
+  },
+  {
+    "hotelCode": "M0108",
+    "hotelName": "AQUEEN HOTEL – LAVENDER"
+  },
+  {
+    "hotelCode": "S0558",
+    "hotelName": "AQUEEN PRESTIGE HOTEL - JALAN BESAR"
+  },
+  {
+    "hotelCode": "M0115",
+    "hotelName": "AQUEEN PRESTIGE HOTEL - LAVENDER"
+  },
+  {
+    "hotelCode": "S0598",
+    "hotelName": "ARANDA COUNTRY CLUB"
+  },
+  {
+    "hotelCode": "S0333",
+    "hotelName": "ARCADIA HOTEL"
+  },
+  {
+    "hotelCode": "S0551",
+    "hotelName": "Arena Esports Hotel @ Orchard"
+  },
+  {
+    "hotelCode": "S0194",
+    "hotelName": "ARIANNA HOTEL"
+  },
+  {
+    "hotelCode": "S0307",
+    "hotelName": "ARK HOSTEL"
+  },
+  {
+    "hotelCode": "M0070",
+    "hotelName": "ARTON HOTEL"
+  },
+  {
+    "hotelCode": "M0112",
+    "hotelName": "ARTYZEN SINGAPORE"
+  },
+  {
+    "hotelCode": "M0082",
+    "hotelName": "ASCOTT ORCHARD SINGAPORE"
+  },
+  {
+    "hotelCode": "M0106",
+    "hotelName": "ASCOTT ORCHARD SINGAPORE"
+  },
+  {
+    "hotelCode": "M0042",
+    "hotelName": "ASCOTT SINGAPORE RAFFLES PLACE"
+  },
+  {
+    "hotelCode": "S0039",
+    "hotelName": "ASIA STAR HOTEL"
+  },
+  {
+    "hotelCode": "S0018",
+    "hotelName": "ASPHODEL INN"
+  },
+  {
+    "hotelCode": "S0515",
+    "hotelName": "ATLANTIS @ 531"
+  },
+  {
+    "hotelCode": "S0632",
+    "hotelName": "AURA HOTEL MACKENZIE"
+  },
+  {
+    "hotelCode": "S0631",
+    "hotelName": "AURA HOTEL PURVIS"
+  },
+  {
+    "hotelCode": "S0643",
+    "hotelName": "AURA OPERA HOUSE CHINATOWN"
+  },
+  {
+    "hotelCode": "S0625",
+    "hotelName": "AURUM ROYAL"
+  },
+  {
+    "hotelCode": "S0246",
+    "hotelName": "BEARY BEST! HOSTEL"
+  },
+  {
+    "hotelCode": "S0449",
+    "hotelName": "BEARY BEST! HOSTEL KAMPONG GLAM"
+  },
+  {
+    "hotelCode": "S0541",
+    "hotelName": "BEARY BEST! HOSTEL LAVENDER"
+  },
+  {
+    "hotelCode": "S0616",
+    "hotelName": "BEAT. 1932 HOSTEL"
+  },
+  {
+    "hotelCode": "S0321",
+    "hotelName": "BEAT. ARTS HOSTEL @ CHINATOWN"
+  },
+  {
+    "hotelCode": "S0326",
+    "hotelName": "BEAT. SPORTS HOSTEL"
+  },
+  {
+    "hotelCode": "S0226",
+    "hotelName": "BETEL BOX BACKPACKERS HOSTEL"
+  },
+  {
+    "hotelCode": "S0517",
+    "hotelName": "BEVERLY HOTELS ELEMENTS"
+  },
+  {
+    "hotelCode": "S0251",
+    "hotelName": "BLANC INN"
+  },
+  {
+    "hotelCode": "S0244",
+    "hotelName": "BLISS HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "S0516",
+    "hotelName": "BLUEWATERS PODS 38 HONG KONG ST"
+  },
+  {
+    "hotelCode": "S0061",
+    "hotelName": "BRIGHT STAR HOTEL"
+  },
+  {
+    "hotelCode": "S0007",
+    "hotelName": "BROADWAY HOTEL"
+  },
+  {
+    "hotelCode": "S0364",
+    "hotelName": "BUDGETONE HOTEL"
+  },
+  {
+    "hotelCode": "S0638",
+    "hotelName": "BUGIS SOCIAL"
+  },
+  {
+    "hotelCode": "S0390",
+    "hotelName": "BUTTERNUTTREE HOTEL"
+  },
+  {
+    "hotelCode": "S0008",
+    "hotelName": "CAMERON HOTEL"
+  },
+  {
+    "hotelCode": "S0594",
+    "hotelName": "CAMPBELL INN"
+  },
+  {
+    "hotelCode": "M0047",
+    "hotelName": "CAPELLA HOTEL, SINGAPORE"
+  },
+  {
+    "hotelCode": "L0090",
+    "hotelName": "CAPRI BY FRASER CHINA SQUARE, SINGAPORE"
+  },
+  {
+    "hotelCode": "S0424",
+    "hotelName": "CAPSULEPOD@ALJUNIED"
+  },
+  {
+    "hotelCode": "L0068",
+    "hotelName": "CARLTON CITY HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "L0040",
+    "hotelName": "CARLTON HOTEL"
+  },
+  {
+    "hotelCode": "M0063",
+    "hotelName": "CHANGI COVE"
+  },
+  {
+    "hotelCode": "S0613",
+    "hotelName": "CHECK-INN @LITTLE INDIA"
+  },
+  {
+    "hotelCode": "S0423",
+    "hotelName": "CIRCULAR HOUSE"
+  },
+  {
+    "hotelCode": "M0105",
+    "hotelName": "CITADINES CONNECT ROCHESTER SINGAPORE"
+  },
+  {
+    "hotelCode": "L0093",
+    "hotelName": "CITADINES ROCHOR SINGAPORE"
+  },
+  {
+    "hotelCode": "M0116",
+    "hotelName": "CITADINES SCIENCE PARK SINGAPORE"
+  },
+  {
+    "hotelCode": "S0257",
+    "hotelName": "CITY BACKPACKERS"
+  },
+  {
+    "hotelCode": "S0045",
+    "hotelName": "CLASSIQUE HOTEL"
+  },
+  {
+    "hotelCode": "S0574",
+    "hotelName": "CLAUDE HOTEL"
+  },
+  {
+    "hotelCode": "S0640",
+    "hotelName": "Code Hostel Kampong Glam"
+  },
+  {
+    "hotelCode": "S0601",
+    "hotelName": "COLIWOO HOTEL KAMPONG GLAM"
+  },
+  {
+    "hotelCode": "S0627",
+    "hotelName": "COLIWOO HOTEL PASIR PANJANG"
+  },
+  {
+    "hotelCode": "L0111",
+    "hotelName": "Coliwoo Resort Changi"
+  },
+  {
+    "hotelCode": "S0465",
+    "hotelName": "COLLER BOUTIQUE HOSTEL"
+  },
+  {
+    "hotelCode": "S0580",
+    "hotelName": "COLLER CHINATOWN"
+  },
+  {
+    "hotelCode": "M0110",
+    "hotelName": "COMO METROPOLITAN SINGAPORE"
+  },
+  {
+    "hotelCode": "L0022",
+    "hotelName": "CONCORDE HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "L0047",
+    "hotelName": "CONRAD SINGAPORE MARINA BAY"
+  },
+  {
+    "hotelCode": "L0021",
+    "hotelName": "CONRAD SINGAPORE ORCHARD"
+  },
+  {
+    "hotelCode": "L0015",
+    "hotelName": "COPTHORNE KING'S HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "M0084",
+    "hotelName": "COURTYARD BY MARRIOTT SINGAPORE NOVENA"
+  },
+  {
+    "hotelCode": "M0049",
+    "hotelName": "CROCKFORDS TOWER"
+  },
+  {
+    "hotelCode": "L0010",
+    "hotelName": "CROWNE PLAZA CHANGI AIRPORT"
+  },
+  {
+    "hotelCode": "S0384",
+    "hotelName": "CUBE @ KAMPONG GLAM"
+  },
+  {
+    "hotelCode": "S0347",
+    "hotelName": "CUBE @ SMITH STREET"
+  },
+  {
+    "hotelCode": "S0035",
+    "hotelName": "CUBE FAMILY BOUTIQUE CAPSULE HOTEL @ CHINATOWN"
+  },
+  {
+    "hotelCode": "S0587",
+    "hotelName": "CUBE SOCIAL BOUTIQUE CAPSULE HOTEL"
+  },
+  {
+    "hotelCode": "S0442",
+    "hotelName": "D'HOTEL"
+  },
+  {
+    "hotelCode": "S0582",
+    "hotelName": "D'NOVA HOTEL ASTER"
+  },
+  {
+    "hotelCode": "L0108",
+    "hotelName": "D'RESORT @ DOWNTOWN EAST"
+  },
+  {
+    "hotelCode": "M0097",
+    "hotelName": "DAO BY DORSETT AMTD SINGAPORE"
+  },
+  {
+    "hotelCode": "S0005",
+    "hotelName": "DARLENE HOTEL (GEYLANG)"
+  },
+  {
+    "hotelCode": "S0548",
+    "hotelName": "Dash Living Rochor"
+  },
+  {
+    "hotelCode": "L0052",
+    "hotelName": "DAYS INN BY WYNDHAM SINGAPORE NOVENA"
+  },
+  {
+    "hotelCode": "S0116",
+    "hotelName": "DIAMOND HOTEL"
+  },
+  {
+    "hotelCode": "L0063",
+    "hotelName": "DORSETT CHANGI CITY SINGAPORE"
+  },
+  {
+    "hotelCode": "M0065",
+    "hotelName": "DORSETT SINGAPORE"
+  },
+  {
+    "hotelCode": "S0535",
+    "hotelName": "DREAM CHASER"
+  },
+  {
+    "hotelCode": "S0581",
+    "hotelName": "DREAM LODGE @ FARRER PARK"
+  },
+  {
+    "hotelCode": "S0642",
+    "hotelName": "Dreamloft Hotel"
+  },
+  {
+    "hotelCode": "S0538",
+    "hotelName": "DUKE HOSTEL"
+  },
+  {
+    "hotelCode": "M0098",
+    "hotelName": "DUSIT THANI LAGUNA SINGAPORE"
+  },
+  {
+    "hotelCode": "S0270",
+    "hotelName": "DUXTON RESERVE SINGAPORE, AUTOGRAPH COLLECTION"
+  },
+  {
+    "hotelCode": "M0059",
+    "hotelName": "EQUARIUS HOTEL"
+  },
+  {
+    "hotelCode": "S0208",
+    "hotelName": "EQUARIUS VILLAS"
+  },
+  {
+    "hotelCode": "L0029",
+    "hotelName": "FAIRMONT, SINGAPORE"
+  },
+  {
+    "hotelCode": "S0362",
+    "hotelName": "FIVE/6 HOTEL SPLENDOUR"
+  },
+  {
+    "hotelCode": "S0057",
+    "hotelName": "FOUR CHAIN VIEW HOTEL"
+  },
+  {
+    "hotelCode": "L0073",
+    "hotelName": "Four Points By Sheraton Singapore Jurong"
+  },
+  {
+    "hotelCode": "L0032",
+    "hotelName": "FOUR POINTS BY SHERATON SINGAPORE, RIVERVIEW"
+  },
+  {
+    "hotelCode": "M0017",
+    "hotelName": "FOUR SEASONS HOTEL"
+  },
+  {
+    "hotelCode": "S0089",
+    "hotelName": "FRAGRANCE HOTEL - BALESTIER"
+  },
+  {
+    "hotelCode": "S0098",
+    "hotelName": "FRAGRANCE HOTEL - CLASSIC"
+  },
+  {
+    "hotelCode": "S0036",
+    "hotelName": "FRAGRANCE HOTEL - KOVAN"
+  },
+  {
+    "hotelCode": "S0143",
+    "hotelName": "FRAGRANCE HOTEL - LAVENDER"
+  },
+  {
+    "hotelCode": "S0001",
+    "hotelName": "FRAGRANCE HOTEL - OASIS"
+  },
+  {
+    "hotelCode": "S0150",
+    "hotelName": "FRAGRANCE HOTEL - OCEAN VIEW"
+  },
+  {
+    "hotelCode": "S0128",
+    "hotelName": "FRAGRANCE HOTEL - ROSE"
+  },
+  {
+    "hotelCode": "S0065",
+    "hotelName": "FRAGRANCE HOTEL - VIVA"
+  },
+  {
+    "hotelCode": "L0104",
+    "hotelName": "FRASERS HOUSE, A LUXURY COLLECTION HOTEL, SINGAPORE"
+  },
+  {
+    "hotelCode": "L0027",
+    "hotelName": "FURAMA CITY CENTRE SINGAPORE"
+  },
+  {
+    "hotelCode": "L0001",
+    "hotelName": "FURAMA RIVERFRONT SINGAPORE"
+  },
+  {
+    "hotelCode": "S0576",
+    "hotelName": "FUTURA BOUTIQUE HOSTEL"
+  },
+  {
+    "hotelCode": "S0589",
+    "hotelName": "GALAXY PODS CHINATOWN"
+  },
+  {
+    "hotelCode": "S0250",
+    "hotelName": "GAP YEAR HOSTEL"
+  },
+  {
+    "hotelCode": "S0523",
+    "hotelName": "GARDEN POD @ GARDENS BY THE BAY"
+  },
+  {
+    "hotelCode": "S0635",
+    "hotelName": "GATHER HOUSE ON 65 SOUTH BRIDGE ROAD"
+  },
+  {
+    "hotelCode": "S0608",
+    "hotelName": "Glamping in the Wild Mandai Wildlife Reserve"
+  },
+  {
+    "hotelCode": "S0124",
+    "hotelName": "GOLDEN STAR HOTEL"
+  },
+  {
+    "hotelCode": "M0006",
+    "hotelName": "GOODWOOD PARK HOTEL"
+  },
+  {
+    "hotelCode": "M0118",
+    "hotelName": "GOSTAY HOTEL"
+  },
+  {
+    "hotelCode": "L0051",
+    "hotelName": "GRAND COPTHORNE WATERFRONT HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "L0004",
+    "hotelName": "GRAND HYATT SINGAPORE"
+  },
+  {
+    "hotelCode": "L0006",
+    "hotelName": "GRAND MERCURE ROXY HOTEL"
+  },
+  {
+    "hotelCode": "L0048",
+    "hotelName": "GRAND PARK CITY HALL"
+  },
+  {
+    "hotelCode": "S0187",
+    "hotelName": "GREEN KIWI BACKPACKER HOSTEL"
+  },
+  {
+    "hotelCode": "S0455",
+    "hotelName": "GREENDILI BACKPACKERS HOSTEL"
+  },
+  {
+    "hotelCode": "S0590",
+    "hotelName": "GUSTI BED & BREAKFAST SINGAPORE"
+  },
+  {
+    "hotelCode": "S0641",
+    "hotelName": "H GUANLI"
+  },
+  {
+    "hotelCode": "S0491",
+    "hotelName": "HAISING HOTEL"
+  },
+  {
+    "hotelCode": "S0125",
+    "hotelName": "HARBOUR VILLE HOTEL"
+  },
+  {
+    "hotelCode": "S0486",
+    "hotelName": "HERITAGE COLLECTION ON ARAB"
+  },
+  {
+    "hotelCode": "S0483",
+    "hotelName": "HERITAGE COLLECTION ON BOAT QUAY QUAYSIDE WING"
+  },
+  {
+    "hotelCode": "S0457",
+    "hotelName": "HERITAGE COLLECTION ON CHINATOWN"
+  },
+  {
+    "hotelCode": "S0454",
+    "hotelName": "HERITAGE COLLECTION ON CLARKE QUAY"
+  },
+  {
+    "hotelCode": "S0626",
+    "hotelName": "HERITAGE COLLECTION ON KG"
+  },
+  {
+    "hotelCode": "S0543",
+    "hotelName": "HERITAGE COLLECTION ON PAGODA"
+  },
+  {
+    "hotelCode": "S0448",
+    "hotelName": "HERITAGE COLLECTION ON SEAH"
+  },
+  {
+    "hotelCode": "S0595",
+    "hotelName": "HERITAGE COLLECTION ON VICTORIA"
+  },
+  {
+    "hotelCode": "L0072",
+    "hotelName": "HILTON GARDEN INN SINGAPORE SERANGOON"
+  },
+  {
+    "hotelCode": "L0005",
+    "hotelName": "HILTON SINGAPORE ORCHARD"
+  },
+  {
+    "hotelCode": "S0606",
+    "hotelName": "Hmlet Essentials Clarke Quay"
+  },
+  {
+    "hotelCode": "S0578",
+    "hotelName": "Hmlet Essentials Kallang"
+  },
+  {
+    "hotelCode": "S0579",
+    "hotelName": "Hmlet Essentials Novena"
+  },
+  {
+    "hotelCode": "M0109",
+    "hotelName": "HOLIDAY INN EXPRESS & SUITES SINGAPORE NOVENA"
+  },
+  {
+    "hotelCode": "L0070",
+    "hotelName": "HOLIDAY INN EXPRESS SINGAPORE CLARKE QUAY"
+  },
+  {
+    "hotelCode": "L0079",
+    "hotelName": "HOLIDAY INN EXPRESS SINGAPORE KATONG"
+  },
+  {
+    "hotelCode": "M0067",
+    "hotelName": "HOLIDAY INN EXPRESS SINGAPORE ORCHARD ROAD"
+  },
+  {
+    "hotelCode": "M0093",
+    "hotelName": "HOLIDAY INN EXPRESS SINGAPORE SERANGOON"
+  },
+  {
+    "hotelCode": "L0023",
+    "hotelName": "HOLIDAY INN SINGAPORE ATRIUM"
+  },
+  {
+    "hotelCode": "L0084",
+    "hotelName": "HOLIDAY INN SINGAPORE LITTLE INDIA"
+  },
+  {
+    "hotelCode": "L0030",
+    "hotelName": "HOLIDAY INN SINGAPORE ORCHARD CITY CENTRE"
+  },
+  {
+    "hotelCode": "S0607",
+    "hotelName": "HOLLANDSE CLUB"
+  },
+  {
+    "hotelCode": "S0622",
+    "hotelName": "HOMIX HOTEL"
+  },
+  {
+    "hotelCode": "S0135",
+    "hotelName": "HOOVER HOTEL"
+  },
+  {
+    "hotelCode": "M0056",
+    "hotelName": "HOTEL 1900"
+  },
+  {
+    "hotelCode": "S0081",
+    "hotelName": "HOTEL 81 - BALESTIER"
+  },
+  {
+    "hotelCode": "S0020",
+    "hotelName": "HOTEL 81 - BUGIS"
+  },
+  {
+    "hotelCode": "S0140",
+    "hotelName": "HOTEL 81 - CHANGI"
+  },
+  {
+    "hotelCode": "S0113",
+    "hotelName": "HOTEL 81 - CHERRY"
+  },
+  {
+    "hotelCode": "S0087",
+    "hotelName": "HOTEL 81 - CHINATOWN"
+  },
+  {
+    "hotelCode": "S0086",
+    "hotelName": "HOTEL 81 - COSY"
+  },
+  {
+    "hotelCode": "M0043",
+    "hotelName": "HOTEL 81 - DICKSON"
+  },
+  {
+    "hotelCode": "M0013",
+    "hotelName": "HOTEL 81 - ELEGANCE"
+  },
+  {
+    "hotelCode": "S0126",
+    "hotelName": "HOTEL 81 - FUJI"
+  },
+  {
+    "hotelCode": "S0063",
+    "hotelName": "HOTEL 81 - GEYLANG"
+  },
+  {
+    "hotelCode": "S0112",
+    "hotelName": "HOTEL 81 - GOLD"
+  },
+  {
+    "hotelCode": "S0152",
+    "hotelName": "HOTEL 81 - HERITAGE"
+  },
+  {
+    "hotelCode": "M0021",
+    "hotelName": "HOTEL 81 - HOLLYWOOD"
+  },
+  {
+    "hotelCode": "S0016",
+    "hotelName": "HOTEL 81 - JOY"
+  },
+  {
+    "hotelCode": "S0034",
+    "hotelName": "HOTEL 81 - KOVAN"
+  },
+  {
+    "hotelCode": "S0074",
+    "hotelName": "HOTEL 81 - LAVENDER"
+  },
+  {
+    "hotelCode": "S0129",
+    "hotelName": "HOTEL 81 - LUCKY"
+  },
+  {
+    "hotelCode": "M0032",
+    "hotelName": "HOTEL 81 - ORCHID"
+  },
+  {
+    "hotelCode": "S0169",
+    "hotelName": "HOTEL 81 - OSAKA"
+  },
+  {
+    "hotelCode": "M0035",
+    "hotelName": "HOTEL 81 - PALACE"
+  },
+  {
+    "hotelCode": "M0020",
+    "hotelName": "HOTEL 81 - PRINCESS"
+  },
+  {
+    "hotelCode": "S0022",
+    "hotelName": "HOTEL 81 - ROCHOR"
+  },
+  {
+    "hotelCode": "S0148",
+    "hotelName": "HOTEL 81 - SELEGIE"
+  },
+  {
+    "hotelCode": "S0017",
+    "hotelName": "HOTEL 81 - SPRING"
+  },
+  {
+    "hotelCode": "M0014",
+    "hotelName": "HOTEL 81 - STAR"
+  },
+  {
+    "hotelCode": "M0037",
+    "hotelName": "HOTEL 81 - TRISTAR"
+  },
+  {
+    "hotelCode": "S0144",
+    "hotelName": "HOTEL 81 - VIOLET"
+  },
+  {
+    "hotelCode": "S0006",
+    "hotelName": "HOTEL BENCOOLEN"
+  },
+  {
+    "hotelCode": "S0314",
+    "hotelName": "HOTEL BENCOOLEN @ HONG KONG STREET"
+  },
+  {
+    "hotelCode": "L0077",
+    "hotelName": "HOTEL BOSS"
+  },
+  {
+    "hotelCode": "S0542",
+    "hotelName": "HOTEL BY WASSIES"
+  },
+  {
+    "hotelCode": "S0463",
+    "hotelName": "HOTEL CALMO BUGIS"
+  },
+  {
+    "hotelCode": "S0617",
+    "hotelName": "HOTEL CALMO HAMILTON"
+  },
+  {
+    "hotelCode": "L0075",
+    "hotelName": "HOTEL CHANCELLOR @ ORCHARD"
+  },
+  {
+    "hotelCode": "S0400",
+    "hotelName": "HOTEL CLASSIC"
+  },
+  {
+    "hotelCode": "S0344",
+    "hotelName": "HOTEL CLOVER 7 HONGKONG STREET"
+  },
+  {
+    "hotelCode": "S0477",
+    "hotelName": "HOTEL CLOVER 769 NORTH BRIDGE ROAD"
+  },
+  {
+    "hotelCode": "S0290",
+    "hotelName": "HOTEL CLOVER THE ARTS"
+  },
+  {
+    "hotelCode": "S0629",
+    "hotelName": "HOTEL COMPASS"
+  },
+  {
+    "hotelCode": "S0159",
+    "hotelName": "HOTEL CONFORTO"
+  },
+  {
+    "hotelCode": "S0513",
+    "hotelName": "HOTEL DUKE"
+  },
+  {
+    "hotelCode": "M0113",
+    "hotelName": "HOTEL FABER PARK SINGAPORE - HANDWRITTEN COLLECTION"
+  },
+  {
+    "hotelCode": "S0120",
+    "hotelName": "HOTEL FUJI"
+  },
+  {
+    "hotelCode": "M0075",
+    "hotelName": "HOTEL GRAND CENTRAL"
+  },
+  {
+    "hotelCode": "M0028",
+    "hotelName": "HOTEL GRAND PACIFIC"
+  },
+  {
+    "hotelCode": "M0080",
+    "hotelName": "HOTEL INDIGO SINGAPORE KATONG"
+  },
+  {
+    "hotelCode": "L0071",
+    "hotelName": "HOTEL JEN ORCHARDGATEWAY SINGAPORE"
+  },
+  {
+    "hotelCode": "L0044",
+    "hotelName": "HOTEL JEN TANGLIN SINGAPORE"
+  },
+  {
+    "hotelCode": "S0532",
+    "hotelName": "HOTEL JJH"
+  },
+  {
+    "hotelCode": "L0087",
+    "hotelName": "HOTEL MI BENCOOLEN"
+  },
+  {
+    "hotelCode": "L0102",
+    "hotelName": "HOTEL MI ROCHOR"
+  },
+  {
+    "hotelCode": "L0054",
+    "hotelName": "HOTEL MICHAEL"
+  },
+  {
+    "hotelCode": "S0356",
+    "hotelName": "HOTEL MONO"
+  },
+  {
+    "hotelCode": "S0295",
+    "hotelName": "HOTEL NUVE"
+  },
+  {
+    "hotelCode": "S0350",
+    "hotelName": "HOTEL NUVE HERITAGE"
+  },
+  {
+    "hotelCode": "S0489",
+    "hotelName": "HOTEL NUVE STELLAR"
+  },
+  {
+    "hotelCode": "S0376",
+    "hotelName": "HOTEL NUVE URBANE"
+  },
+  {
+    "hotelCode": "L0056",
+    "hotelName": "HOTEL ORA"
+  },
+  {
+    "hotelCode": "S0584",
+    "hotelName": "HOTEL PODS"
+  },
+  {
+    "hotelCode": "L0009",
+    "hotelName": "HOTEL ROYAL"
+  },
+  {
+    "hotelCode": "M0029",
+    "hotelName": "HOTEL ROYAL @ QUEENS"
+  },
+  {
+    "hotelCode": "S0070",
+    "hotelName": "HOTEL SAKURA BY VENUE"
+  },
+  {
+    "hotelCode": "S0425",
+    "hotelName": "HOTEL SOLOHA"
+  },
+  {
+    "hotelCode": "S0099",
+    "hotelName": "HOTEL SUPREME"
+  },
+  {
+    "hotelCode": "L0081",
+    "hotelName": "HOTEL TRAVELTINE"
+  },
+  {
+    "hotelCode": "L0109",
+    "hotelName": "HOTEL WATERLOO SINGAPORE – HANDWRITTEN COLLECTION"
+  },
+  {
+    "hotelCode": "S0319",
+    "hotelName": "HOTEL YAN"
+  },
+  {
+    "hotelCode": "S0030",
+    "hotelName": "HUP HOE HOTEL"
+  },
+  {
+    "hotelCode": "S0171",
+    "hotelName": "IBIS BUDGET SINGAPORE BUGIS"
+  },
+  {
+    "hotelCode": "M0057",
+    "hotelName": "IBIS BUDGET SINGAPORE CLARKE QUAY"
+  },
+  {
+    "hotelCode": "S0530",
+    "hotelName": "IBIS BUDGET SINGAPORE GOLD"
+  },
+  {
+    "hotelCode": "S0032",
+    "hotelName": "IBIS BUDGET SINGAPORE IMPERIAL"
+  },
+  {
+    "hotelCode": "S0108",
+    "hotelName": "IBIS BUDGET SINGAPORE JOO CHIAT"
+  },
+  {
+    "hotelCode": "S0158",
+    "hotelName": "IBIS BUDGET SINGAPORE MOUNT FABER"
+  },
+  {
+    "hotelCode": "S0375",
+    "hotelName": "IBIS BUDGET SINGAPORE SELEGIE"
+  },
+  {
+    "hotelCode": "S0147",
+    "hotelName": "IBIS BUDGET SINGAPORE WEST COAST"
+  },
+  {
+    "hotelCode": "M0054",
+    "hotelName": "IBIS SINGAPORE NOVENA"
+  },
+  {
+    "hotelCode": "L0013",
+    "hotelName": "IBIS SINGAPORE ON BENCOOLEN"
+  },
+  {
+    "hotelCode": "M0052",
+    "hotelName": "IBIS STYLES SINGAPORE ALBERT"
+  },
+  {
+    "hotelCode": "M0077",
+    "hotelName": "IBIS STYLES SINGAPORE ON MACPHERSON"
+  },
+  {
+    "hotelCode": "S0637",
+    "hotelName": "iNN at Temple St by Q Loft"
+  },
+  {
+    "hotelCode": "M0085",
+    "hotelName": "INTERCONTINENTAL SINGAPORE ROBERTSON QUAY"
+  },
+  {
+    "hotelCode": "S0553",
+    "hotelName": "INTERNATIONAL SERVICE APARTMENTS HOTEL"
+  },
+  {
+    "hotelCode": "S0554",
+    "hotelName": "ISA HOTEL"
+  },
+  {
+    "hotelCode": "S0280",
+    "hotelName": "J8 HOTEL"
+  },
+  {
+    "hotelCode": "S0062",
+    "hotelName": "JADE HOTEL"
+  },
+  {
+    "hotelCode": "S0175",
+    "hotelName": "JAYLEEN 1918 HOTEL"
+  },
+  {
+    "hotelCode": "S0324",
+    "hotelName": "JAYLEEN CLARKE QUAY HOTEL"
+  },
+  {
+    "hotelCode": "S0413",
+    "hotelName": "JH HOTEL"
+  },
+  {
+    "hotelCode": "S0429",
+    "hotelName": "JI HOTEL ORCHARD SINGAPORE"
+  },
+  {
+    "hotelCode": "S0079",
+    "hotelName": "JIN DONG HOTEL"
+  },
+  {
+    "hotelCode": "S0531",
+    "hotelName": "JIN DONG HOTEL"
+  },
+  {
+    "hotelCode": "L0076",
+    "hotelName": "JW MARRIOTT HOTEL SINGAPORE SOUTH BEACH"
+  },
+  {
+    "hotelCode": "S0514",
+    "hotelName": "JXIN HOTEL"
+  },
+  {
+    "hotelCode": "S0549",
+    "hotelName": "Jyu Capsule Hotel"
+  },
+  {
+    "hotelCode": "S0416",
+    "hotelName": "K HOTEL"
+  },
+  {
+    "hotelCode": "S0412",
+    "hotelName": "K HOTEL 12"
+  },
+  {
+    "hotelCode": "S0411",
+    "hotelName": "K HOTEL 14"
+  },
+  {
+    "hotelCode": "S0474",
+    "hotelName": "K HOTEL 1515"
+  },
+  {
+    "hotelCode": "S0446",
+    "hotelName": "K SPACE INN 569"
+  },
+  {
+    "hotelCode": "S0470",
+    "hotelName": "K SPACE INN OWEN"
+  },
+  {
+    "hotelCode": "S0399",
+    "hotelName": "K2 GUESTHOUSE"
+  },
+  {
+    "hotelCode": "S0562",
+    "hotelName": "KAM LENG HOTEL"
+  },
+  {
+    "hotelCode": "S0618",
+    "hotelName": "KESA HOUSE BY THE UNLIMITED COLLECTION"
+  },
+  {
+    "hotelCode": "S0166",
+    "hotelName": "KIM TIAN (STAR) HOTEL"
+  },
+  {
+    "hotelCode": "S0090",
+    "hotelName": "KIM TIAN HOTEL"
+  },
+  {
+    "hotelCode": "S0241",
+    "hotelName": "KIM TIAN HOTEL (HAN)"
+  },
+  {
+    "hotelCode": "S0473",
+    "hotelName": "KINN CAPSULE"
+  },
+  {
+    "hotelCode": "S0560",
+    "hotelName": "KINN STUDIOS"
+  },
+  {
+    "hotelCode": "S0597",
+    "hotelName": "KIP INN"
+  },
+  {
+    "hotelCode": "S0552",
+    "hotelName": "Kranji Sanctuary Resort Pte Ltd"
+  },
+  {
+    "hotelCode": "S0103",
+    "hotelName": "LA MODE (SOPHIA)"
+  },
+  {
+    "hotelCode": "S0363",
+    "hotelName": "LABRADOR VILLA"
+  },
+  {
+    "hotelCode": "S0041",
+    "hotelName": "LAI MING HOTEL"
+  },
+  {
+    "hotelCode": "S0031",
+    "hotelName": "LAI MING HOTEL COSMOLAND"
+  },
+  {
+    "hotelCode": "S0360",
+    "hotelName": "LEX HOTEL (LORONG 8)"
+  },
+  {
+    "hotelCode": "M0040",
+    "hotelName": "LINK HOTEL"
+  },
+  {
+    "hotelCode": "S0044",
+    "hotelName": "LLOYD'S INN"
+  },
+  {
+    "hotelCode": "S0221",
+    "hotelName": "LODGE 41"
+  },
+  {
+    "hotelCode": "S0534",
+    "hotelName": "LODGE 41"
+  },
+  {
+    "hotelCode": "S0628",
+    "hotelName": "LUMA 41"
+  },
+  {
+    "hotelCode": "L0103",
+    "hotelName": "LYF BUGIS SINGAPORE"
+  },
+  {
+    "hotelCode": "L0092",
+    "hotelName": "LYF FUNAN SINGAPORE"
+  },
+  {
+    "hotelCode": "L0031",
+    "hotelName": "M HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "M0079",
+    "hotelName": "M SOCIAL SINGAPORE"
+  },
+  {
+    "hotelCode": "S0600",
+    "hotelName": "MACPHERSON HOTEL"
+  },
+  {
+    "hotelCode": "M0123",
+    "hotelName": "MAMA SHELTER SINGAPORE"
+  },
+  {
+    "hotelCode": "L0107",
+    "hotelName": "MANDAI RAINFOREST RESORT BY BANYAN TREE"
+  },
+  {
+    "hotelCode": "L0038",
+    "hotelName": "MANDARIN ORIENTAL, SINGAPORE"
+  },
+  {
+    "hotelCode": "L0059",
+    "hotelName": "MARINA BAY SANDS SINGAPORE"
+  },
+  {
+    "hotelCode": "M0089",
+    "hotelName": "MAXWELL RESERVE SINGAPORE, AUTOGRAPH COLLECTION"
+  },
+  {
+    "hotelCode": "S0340",
+    "hotelName": "MEADOWS HOSTEL"
+  },
+  {
+    "hotelCode": "L0105",
+    "hotelName": "MERCURE ICON SINGAPORE CITY CENTRE"
+  },
+  {
+    "hotelCode": "L0080",
+    "hotelName": "MERCURE SINGAPORE BUGIS"
+  },
+  {
+    "hotelCode": "L0088",
+    "hotelName": "MERCURE SINGAPORE ON STEVENS"
+  },
+  {
+    "hotelCode": "M0072",
+    "hotelName": "MERCURE SINGAPORE TYRWHITT"
+  },
+  {
+    "hotelCode": "S0317",
+    "hotelName": "MERITON HOTEL"
+  },
+  {
+    "hotelCode": "S0599",
+    "hotelName": "METRO Y HOTEL"
+  },
+  {
+    "hotelCode": "S0615",
+    "hotelName": "METT SINGAPORE"
+  },
+  {
+    "hotelCode": "S0071",
+    "hotelName": "MIN WAH HOTEL"
+  },
+  {
+    "hotelCode": "S0183",
+    "hotelName": "MKS BACKPACKERS' HOSTEL"
+  },
+  {
+    "hotelCode": "L0074",
+    "hotelName": "MOMENTUS HOTEL ALEXANDRA"
+  },
+  {
+    "hotelCode": "L0099",
+    "hotelName": "MONDRIAN SINGAPORE DUXTON"
+  },
+  {
+    "hotelCode": "S0225",
+    "hotelName": "MONI GALLERY HOSTEL"
+  },
+  {
+    "hotelCode": "S0456",
+    "hotelName": "NAUMI"
+  },
+  {
+    "hotelCode": "S0603",
+    "hotelName": "NEST HOTEL"
+  },
+  {
+    "hotelCode": "S0591",
+    "hotelName": "NEW CAPE INN"
+  },
+  {
+    "hotelCode": "S0024",
+    "hotelName": "NEW CATHAY HOTEL (GEYLANG)"
+  },
+  {
+    "hotelCode": "S0105",
+    "hotelName": "NEW ORCHID HOTEL"
+  },
+  {
+    "hotelCode": "S0161",
+    "hotelName": "NOSTALGIA HOTEL"
+  },
+  {
+    "hotelCode": "L0106",
+    "hotelName": "NOVOTEL SINGAPORE ON KITCHENER"
+  },
+  {
+    "hotelCode": "M0086",
+    "hotelName": "NOVOTEL SINGAPORE ON STEVENS"
+  },
+  {
+    "hotelCode": "L0110",
+    "hotelName": "Novotel Singapore Robertson Quay"
+  },
+  {
+    "hotelCode": "M0087",
+    "hotelName": "OAKWOOD BENCOOLEN SINGAPORE"
+  },
+  {
+    "hotelCode": "M0122",
+    "hotelName": "OAKWOOD PREMIER RAFFLES PLACE SINGAPORE"
+  },
+  {
+    "hotelCode": "L0078",
+    "hotelName": "OASIA HOTEL DOWNTOWN, SINGAPORE"
+  },
+  {
+    "hotelCode": "L0060",
+    "hotelName": "OASIA HOTEL NOVENA, SINGAPORE"
+  },
+  {
+    "hotelCode": "M0100",
+    "hotelName": "OASIA RESORT SENTOSA"
+  },
+  {
+    "hotelCode": "M0073",
+    "hotelName": "ONE FARRER HOTEL"
+  },
+  {
+    "hotelCode": "S0253",
+    "hotelName": "ONE15 MARINA CLUB"
+  },
+  {
+    "hotelCode": "L0016",
+    "hotelName": "ORCHARD HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "L0028",
+    "hotelName": "ORCHARD RENDEZVOUS HOTEL, SINGAPORE"
+  },
+  {
+    "hotelCode": "S0602",
+    "hotelName": "ORCHID COUNTRY CLUB"
+  },
+  {
+    "hotelCode": "M0125",
+    "hotelName": "Orchid Hotel"
+  },
+  {
+    "hotelCode": "OTH",
+    "hotelName": "OTHERS"
+  },
+  {
+    "hotelCode": "M0107",
+    "hotelName": "Owen House by Hmlet"
+  },
+  {
+    "hotelCode": "M0015",
+    "hotelName": "OXFORD HOTEL"
+  },
+  {
+    "hotelCode": "M0066",
+    "hotelName": "PAN PACIFIC SERVICED SUITES BEACH ROAD"
+  },
+  {
+    "hotelCode": "L0098",
+    "hotelName": "PARADOX SINGAPORE MERCHANT COURT AT CLARKE QUAY"
+  },
+  {
+    "hotelCode": "L0082",
+    "hotelName": "PARK AVENUE ROCHESTER"
+  },
+  {
+    "hotelCode": "M0051",
+    "hotelName": "PARK REGIS BY PRINCE SINGAPORE"
+  },
+  {
+    "hotelCode": "S0121",
+    "hotelName": "PARK VIEW HOTEL"
+  },
+  {
+    "hotelCode": "L0094",
+    "hotelName": "PARKROYAL COLLECTION MARINA BAY, SINGAPORE"
+  },
+  {
+    "hotelCode": "L0065",
+    "hotelName": "PARKROYAL COLLECTION PICKERING, SINGAPORE"
+  },
+  {
+    "hotelCode": "L0014",
+    "hotelName": "PARKROYAL ON BEACH ROAD, SINGAPORE"
+  },
+  {
+    "hotelCode": "S0636",
+    "hotelName": "Peace Hotel"
+  },
+  {
+    "hotelCode": "S0163",
+    "hotelName": "PENTA HOTEL"
+  },
+  {
+    "hotelCode": "S0475",
+    "hotelName": "PHILIP HOSTEL @ BEACH ROAD"
+  },
+  {
+    "hotelCode": "S0497",
+    "hotelName": "PHILIP HOTEL"
+  },
+  {
+    "hotelCode": "L0101",
+    "hotelName": "PULLMAN SINGAPORE HILL STREET"
+  },
+  {
+    "hotelCode": "L0097",
+    "hotelName": "PULLMAN SINGAPORE ORCHARD"
+  },
+  {
+    "hotelCode": "S0415",
+    "hotelName": "Q LOFT HOTELS@BEDOK"
+  },
+  {
+    "hotelCode": "M0071",
+    "hotelName": "QT SINGAPORE"
+  },
+  {
+    "hotelCode": "M0005",
+    "hotelName": "RAFFLES HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "S0592",
+    "hotelName": "RAFFLES SENTOSA SINGAPORE"
+  },
+  {
+    "hotelCode": "M0090",
+    "hotelName": "RELC INTERNATIONAL HOTEL"
+  },
+  {
+    "hotelCode": "M0008",
+    "hotelName": "RENDEZVOUS HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "S0511",
+    "hotelName": "REPUBLIC OF SINGAPORE YACHT CLUB"
+  },
+  {
+    "hotelCode": "S0430",
+    "hotelName": "REST BUGIS HOTEL"
+  },
+  {
+    "hotelCode": "S0408",
+    "hotelName": "REST CHINATOWN HOTEL"
+  },
+  {
+    "hotelCode": "S0634",
+    "hotelName": "REST ROCHOR HOTEL"
+  },
+  {
+    "hotelCode": "S0301",
+    "hotelName": "RIVER CITY INN"
+  },
+  {
+    "hotelCode": "S0332",
+    "hotelName": "RM HOTEL"
+  },
+  {
+    "hotelCode": "M0016",
+    "hotelName": "ROBERTSON QUAY HOTEL"
+  },
+  {
+    "hotelCode": "S0050",
+    "hotelName": "ROYAL INDIA HOTEL"
+  },
+  {
+    "hotelCode": "L0003",
+    "hotelName": "ROYAL PLAZA ON SCOTTS"
+  },
+  {
+    "hotelCode": "S0506",
+    "hotelName": "RUCKSACK INN TEMPLE STREET"
+  },
+  {
+    "hotelCode": "S0485",
+    "hotelName": "RUCKSACK INN TYRWHITT"
+  },
+  {
+    "hotelCode": "S0279",
+    "hotelName": "SANDPIPER HOTEL"
+  },
+  {
+    "hotelCode": "S0206",
+    "hotelName": "SANTA GRAND HOTEL EAST COAST"
+  },
+  {
+    "hotelCode": "S0013",
+    "hotelName": "SENG WAH HOTEL"
+  },
+  {
+    "hotelCode": "L0042",
+    "hotelName": "SHANGRI-LA RASA SENTOSA, SINGAPORE"
+  },
+  {
+    "hotelCode": "L0011",
+    "hotelName": "SHANGRI-LA SINGAPORE"
+  },
+  {
+    "hotelCode": "L0034",
+    "hotelName": "SHERATON TOWERS SINGAPORE HOTEL"
+  },
+  {
+    "hotelCode": "M0039",
+    "hotelName": "SILOSO BEACH RESORT"
+  },
+  {
+    "hotelCode": "L0019",
+    "hotelName": "SINGAPORE MARRIOTT TANG PLAZA HOTEL"
+  },
+  {
+    "hotelCode": "S0407",
+    "hotelName": "SINGAPORE OSS BACKPACKERS HOSTEL PTE LTD"
+  },
+  {
+    "hotelCode": "S0409",
+    "hotelName": "SNOOZE INN @ DUNLOP STREET"
+  },
+  {
+    "hotelCode": "S0520",
+    "hotelName": "SOCIAL ON MAYO"
+  },
+  {
+    "hotelCode": "S0596",
+    "hotelName": "SOCIAL ON OUTRAM"
+  },
+  {
+    "hotelCode": "M0083",
+    "hotelName": "SOFITEL SINGAPORE CITY CENTRE"
+  },
+  {
+    "hotelCode": "M0069",
+    "hotelName": "SOFITEL SINGAPORE SENTOSA"
+  },
+  {
+    "hotelCode": "S0091",
+    "hotelName": "SOUTH EAST ASIA HOTEL"
+  },
+  {
+    "hotelCode": "S0230",
+    "hotelName": "SPACEPOD@LAVENDER"
+  },
+  {
+    "hotelCode": "S0451",
+    "hotelName": "ST SIGNATURE BUGIS BEACH"
+  },
+  {
+    "hotelCode": "S0561",
+    "hotelName": "ST SIGNATURE BUGIS MIDDLE"
+  },
+  {
+    "hotelCode": "S0445",
+    "hotelName": "ST SIGNATURE CHINATOWN"
+  },
+  {
+    "hotelCode": "S0452",
+    "hotelName": "ST SIGNATURE JALAN BESAR"
+  },
+  {
+    "hotelCode": "S0464",
+    "hotelName": "ST SIGNATURE TANJONG PAGAR"
+  },
+  {
+    "hotelCode": "M0002",
+    "hotelName": "ST. REGIS HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "S0612",
+    "hotelName": "STORIES JOO CHIAT, A HOTEL BY COVE"
+  },
+  {
+    "hotelCode": "S0633",
+    "hotelName": "STRAITS HERITAGE HOSTEL"
+  },
+  {
+    "hotelCode": "M0024",
+    "hotelName": "STRAND HOTEL"
+  },
+  {
+    "hotelCode": "L0057",
+    "hotelName": "STUDIO M HOTEL"
+  },
+  {
+    "hotelCode": "S0078",
+    "hotelName": "SUMMER VIEW HOTEL"
+  },
+  {
+    "hotelCode": "S0609",
+    "hotelName": "SWISS CLUB GUESTHOUSE"
+  },
+  {
+    "hotelCode": "L0035",
+    "hotelName": "SWISSOTEL THE STAMFORD, SINGAPORE"
+  },
+  {
+    "hotelCode": "S0067",
+    "hotelName": "TAI HOE HOTEL"
+  },
+  {
+    "hotelCode": "S0069",
+    "hotelName": "THE AMAZING INN"
+  },
+  {
+    "hotelCode": "S0526",
+    "hotelName": "THE ASSEMBLY PLACE, A CO-LIVING HOSTEL @ PERAK"
+  },
+  {
+    "hotelCode": "S0537",
+    "hotelName": "THE ASSEMBLY PLACE, A CO-LIVING HOTEL @ VEERASAMY"
+  },
+  {
+    "hotelCode": "S0439",
+    "hotelName": "THE BARRACKS HOTEL SENTOSA"
+  },
+  {
+    "hotelCode": "S0563",
+    "hotelName": "THE BUS COLLECTIVE"
+  },
+  {
+    "hotelCode": "M0104",
+    "hotelName": "THE CAPITOL KEMPINSKI HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "L0095",
+    "hotelName": "THE CLAN HOTEL"
+  },
+  {
+    "hotelCode": "S0173",
+    "hotelName": "THE FULLERTON BAY HOTEL"
+  },
+  {
+    "hotelCode": "L0007",
+    "hotelName": "THE FULLERTON HOTEL"
+  },
+  {
+    "hotelCode": "S0462",
+    "hotelName": "THE HIVE SINGAPORE HOSTEL"
+  },
+  {
+    "hotelCode": "S0478",
+    "hotelName": "THE HIVE@BUGIS"
+  },
+  {
+    "hotelCode": "M0121",
+    "hotelName": "THE LAURUS, A LUXURY COLLECTION RESORT"
+  },
+  {
+    "hotelCode": "S0372",
+    "hotelName": "THE NOBLE HOTEL"
+  },
+  {
+    "hotelCode": "M0092",
+    "hotelName": "THE OUTPOST HOTEL SENTOSA"
+  },
+  {
+    "hotelCode": "L0039",
+    "hotelName": "THE PAN PACIFIC HOTEL SINGAPORE"
+  },
+  {
+    "hotelCode": "S0269",
+    "hotelName": "THE POD"
+  },
+  {
+    "hotelCode": "S0377",
+    "hotelName": "THE QUAY HOTEL"
+  },
+  {
+    "hotelCode": "S0630",
+    "hotelName": "THE QUAY HOTEL BUGIS"
+  },
+  {
+    "hotelCode": "S0605",
+    "hotelName": "THE QUAY HOTEL LITTLE INDIA"
+  },
+  {
+    "hotelCode": "S0450",
+    "hotelName": "THE QUAY HOTEL WEST COAST"
+  },
+  {
+    "hotelCode": "M0046",
+    "hotelName": "THE QUINCY HOTEL"
+  },
+  {
+    "hotelCode": "L0046",
+    "hotelName": "THE RITZ-CARLTON, MILLENIA SINGAPORE"
+  },
+  {
+    "hotelCode": "S0571",
+    "hotelName": "THE ROOM @ BUGIS"
+  },
+  {
+    "hotelCode": "S0283",
+    "hotelName": "THE ROOM CAPSULE HOTEL"
+  },
+  {
+    "hotelCode": "M0061",
+    "hotelName": "THE SEACARE HOTEL"
+  },
+  {
+    "hotelCode": "S0528",
+    "hotelName": "THE SERANGOON HOUSE, SINGAPORE, A TRIBUTE PORTFOLIO HOTEL"
+  },
+  {
+    "hotelCode": "M0111",
+    "hotelName": "THE SINGAPORE EDITION"
+  },
+  {
+    "hotelCode": "S0570",
+    "hotelName": "THE SNOOZE HOTEL @ BUGIS"
+  },
+  {
+    "hotelCode": "S0492",
+    "hotelName": "THE SNOOZE HOTEL @ MARINE PARADE"
+  },
+  {
+    "hotelCode": "S0287",
+    "hotelName": "THE SOUTHBRIDGE HOTEL"
+  },
+  {
+    "hotelCode": "M0117",
+    "hotelName": "THE STANDARD, SINGAPORE"
+  },
+  {
+    "hotelCode": "S0196",
+    "hotelName": "THE SULTAN"
+  },
+  {
+    "hotelCode": "S0318",
+    "hotelName": "THE VAGABOND CLUB"
+  },
+  {
+    "hotelCode": "S0621",
+    "hotelName": "THE WAREHOUSE HOTEL"
+  },
+  {
+    "hotelCode": "L0069",
+    "hotelName": "THE WESTIN SINGAPORE"
+  },
+  {
+    "hotelCode": "S0610",
+    "hotelName": "TRAIN POD @ ONE-NORTH"
+  },
+  {
+    "hotelCode": "S0232",
+    "hotelName": "TRAVELLER@SG"
+  },
+  {
+    "hotelCode": "L0091",
+    "hotelName": "TRAVELODGE HARBOURFRONT SINGAPORE"
+  },
+  {
+    "hotelCode": "S0249",
+    "hotelName": "URBAN HOSTEL"
+  },
+  {
+    "hotelCode": "M0068",
+    "hotelName": "V HOTEL BENCOOLEN"
+  },
+  {
+    "hotelCode": "L0061",
+    "hotelName": "V HOTEL LAVENDER"
+  },
+  {
+    "hotelCode": "M0045",
+    "hotelName": "VALUE HOTEL - BALESTIER"
+  },
+  {
+    "hotelCode": "S0155",
+    "hotelName": "VALUE HOTEL - NICE"
+  },
+  {
+    "hotelCode": "M0124",
+    "hotelName": "VAREL SINGAPORE, A TRIBUTE PORTFOLIO HOTEL"
+  },
+  {
+    "hotelCode": "S0247",
+    "hotelName": "VENUE HOTEL"
+  },
+  {
+    "hotelCode": "S0023",
+    "hotelName": "VENUE HOTEL THE LILY"
+  },
+  {
+    "hotelCode": "M0010",
+    "hotelName": "VIBE HOTEL SINGAPORE ORCHARD"
+  },
+  {
+    "hotelCode": "S0357",
+    "hotelName": "VICTORIA HOTEL"
+  },
+  {
+    "hotelCode": "M0011",
+    "hotelName": "VILLAGE HOTEL ALBERT COURT"
+  },
+  {
+    "hotelCode": "L0041",
+    "hotelName": "VILLAGE HOTEL BUGIS"
+  },
+  {
+    "hotelCode": "L0050",
+    "hotelName": "VILLAGE HOTEL CHANGI"
+  },
+  {
+    "hotelCode": "M0060",
+    "hotelName": "VILLAGE HOTEL KATONG"
+  },
+  {
+    "hotelCode": "L0089",
+    "hotelName": "VILLAGE HOTEL SENTOSA"
+  },
+  {
+    "hotelCode": "S0109",
+    "hotelName": "VIP HOTEL"
+  },
+  {
+    "hotelCode": "L0002",
+    "hotelName": "VOCO ORCHARD SINGAPORE"
+  },
+  {
+    "hotelCode": "M0062",
+    "hotelName": "W SINGAPORE SENTOSA COVE HOTEL"
+  },
+  {
+    "hotelCode": "S0619",
+    "hotelName": "WANDERLUST HOTEL BY THE UNLIMITED COLLECTION"
+  },
+  {
+    "hotelCode": "S0540",
+    "hotelName": "WEAVE SUITES MIDTOWN"
+  },
+  {
+    "hotelCode": "S0435",
+    "hotelName": "WINK @ MCCALLUM STREET"
+  },
+  {
+    "hotelCode": "S0199",
+    "hotelName": "WINK @ MOSQUE STREET"
+  },
+  {
+    "hotelCode": "S0539",
+    "hotelName": "WINK @ UPPER CROSS STREET"
+  },
+  {
+    "hotelCode": "S0639",
+    "hotelName": "Wink Jalan Besar"
+  },
+  {
+    "hotelCode": "L0008",
+    "hotelName": "WYNDHAM SINGAPORE HOTEL"
+  },
+  {
+    "hotelCode": "S0367",
+    "hotelName": "XY HOTEL BUGIS BY ASANDA HOTELS AND RESORTS"
+  },
+  {
+    "hotelCode": "S0114",
+    "hotelName": "YEW LIAN HOTEL"
+  },
+  {
+    "hotelCode": "M0120",
+    "hotelName": "YMCA@ONE ORCHARD"
+  },
+  {
+    "hotelCode": "L0012",
+    "hotelName": "YORK HOTEL"
+  },
+  {
+    "hotelCode": "L0085",
+    "hotelName": "YOTEL SINGAPORE ORCHARD ROAD"
+  },
+  {
+    "hotelCode": "M0094",
+    "hotelName": "YOTELAIR SINGAPORE CHANGI AIRPORT"
+  },
+  {
+    "hotelCode": "M0119",
+    "hotelName": "YWCA FORT CANNING"
+  },
+  {
+    "hotelCode": "S0614",
+    "hotelName": "Z HOTEL"
+  }
+]

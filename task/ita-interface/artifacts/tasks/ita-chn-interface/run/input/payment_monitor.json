@@ -1,0 +1,15 @@
+{
+  "email": "chen13418886444@163.com",
+  "password_dpapi": "AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAkxH8pCy0GUeqdhkHOz4b5wAAAAAOAAAASQBUAEEAQwBIAE4AAAAQZgAAAAEAACAAAADyy4s/kakRxmUCEuouryJ3X9vR1oCB+bxNpZExpGoZnwAAAAAOgAAAAAIAACAAAABLQ5W3rOpGWol2zrOJDLMwP0T3LpcaUbcJaukKvgS6HyAAAAApwnKN5goiUrrjtaueU2tqJLSsyAwJbtltyj/+RuZz9UAAAABwK+sp8r+quZo1V1rsg8zSbSvpBYMgyQogcKWVGqN8Zav6BkbZzMnSjMkfBv2nVwqeLWqwG5SVTwbxVyTHEu2H",
+  "schedule_hours_china": [
+    8,
+    11,
+    14,
+    17,
+    20
+  ],
+  "query_count_per_login": 10,
+  "query_interval_seconds": 60,
+  "stop_round_when_payment_found": true,
+  "wechat_webhook_url": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=5247a09d-0215-471c-a634-235159689e2f"
+}

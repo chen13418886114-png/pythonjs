@@ -1,0 +1,13 @@
+------WebKitFormBoundarypouZVuXHnDD9CRTU
+Content-Disposition: form-data; name="_1_code"
+
+333333
+------WebKitFormBoundarypouZVuXHnDD9CRTU
+Content-Disposition: form-data; name="_1_captchaToken"
+
+
+------WebKitFormBoundarypouZVuXHnDD9CRTU
+Content-Disposition: form-data; name="0"
+
+["cnSZX2nl",null,"demo002@easy-good.com",{"status":"IDLE","body":{"errors":{"formErrors":[],"fieldErrors":{}}}},"$K1"]
+------WebKitFormBoundarypouZVuXHnDD9CRTU--

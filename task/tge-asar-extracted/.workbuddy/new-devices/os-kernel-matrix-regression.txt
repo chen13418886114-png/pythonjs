@@ -1,0 +1,62 @@
+================================================================
+全矩阵回归：不同 OS × 不同内核 × 各种场景（多次回归）
+================================================================
+
+范围：OS(5) × 内核(14) × 系统版本(每 OS 2~9) × 场景(随机/部分自定义/自定义UA/导入UA)
+"内核" = 浏览器引擎主版本（UA 里的 Chrome/xxx 或 iOS 的 CriOS/xxx），
+ALLOWED_KERNELS = 131,133,135,137,139,141,143,145,146,147,148,149,150,151
+
+----------------------------------------------------------------
+一、测试用例与覆盖
+----------------------------------------------------------------
+[纯函数穷举网格 os-kernel-grid]（无 HTTP，直接调 create 路径真实纯函数）
+  - 桌面 Windows/macOS/Linux × 14 内核 = 42 组合：UA 内核==请求内核 & 平台 token 正确
+  - 移动 Android(8 版本)/iOS(9 版本) × 14 内核 = 238 组合：UA 内核落地 & 机型×版本兼容 238/238
+  - GPU 池按 OS 隔离：每 OS 非空；Windows/macOS 专用 vendor 互不泄漏
+  → 3/3 通过
+
+[端到端全矩阵 os-kernel-e2e]（真实 POST /api/browser/create）
+  S1 随机：5 OS × 14 内核 × 4 次 = 280 组合
+        fp.kernel==请求内核 & UA 内核落地 & os 同源 & 无跨 OS GPU 泄漏
+  S2 移动版本矩阵：Android(8)×iOS(9)×14 内核
+        fp.platformVersion 收敛到请求版本 & UA 内核落地
+  S3 部分自定义：5 OS 自定义 resolution/cpu/ram → 原样保留，未传字段随机填充
+  S4 自定义桌面 UA：macOS Safari UA 保留，GPU 仍 macOS 池
+  S5 导入 UA（移动）：Android Xiaomi MI5→版本≤10 / iOS UA 18→落库 18，机型与版本收敛
+  → 5/5 通过
+
+----------------------------------------------------------------
+二、矩阵扑出的 2 个真实 bug（已修复）
+----------------------------------------------------------------
+Bug-1 [S3] 移动 OS 自定义分辨率被吞
+  根因：applyMobileDeviceFingerprint 无条件 fingerprint.resolution = mobileDevice.resolution，
+        覆盖用户自定义分辨率（落库 320x622 而非请求的 2222x1111）。
+  修复：仅当用户未自定义分辨率时才用机型屏参回填（hasOwnFingerprintValue 守卫）。
+  文件：src/main/server/routes/browser.ts（applyMobileDeviceFingerprint）
+
+Bug-2 [S5] 自定义 UA 推导的版本被机型收敛抬回（隐藏 flaky）
+  根因：UA 说 iOS 18 时，机型收敛逻辑以「随机抽到的 v26 机型 iPhone17 不支持 18」为由，
+        把平台版本推回 26.0.0，破坏 A2「UA 以准」。R5 因随机机型不同偶发通过，是隐藏 flaky。
+  修复：引入 versionFromUA 标志——版本来自自定义 UA 时，机型改为重新抽样以匹配 UA 版本
+        （UA 以准，机型服从版本）；无自定义 UA 时仍按机型收敛版本（旧语义）。
+  文件：src/main/server/routes/browser.ts（UA 一致性防御 + 机型/版本收敛块）
+
+----------------------------------------------------------------
+三、多次回归结果
+----------------------------------------------------------------
+  - os-kernel-grid：3/3（轮次 1）
+  - os-kernel-e2e：5/5（轮次 1 修复前 3/5 → 修复后 5/5，已连跑 2 轮均 5/5）
+  - regression-partial-customization（原套件）：6/6（确认修复未破坏旧用例）
+  - 全量 node 套件：389/390（唯一失败 release-preflight-guard = 缺签名 exe evsign-client-cli-win_v1.0.1.exe，working tree 已删，既有）
+  - 全量 web 套件：143/144（唯一失败 deploymentConfig.test.ts，源码未改动，既有）
+  → 本轮改动零新增失败
+
+----------------------------------------------------------------
+四、交付物
+----------------------------------------------------------------
+  .workbuddy/scripts/os-kernel-grid.probe.test.ts      纯函数穷举网格
+  .workbuddy/scripts/jest.os-kernel-grid.config.js
+  .workbuddy/scripts/os-kernel-e2e.probe.test.ts      端到端全矩阵
+  .workbuddy/scripts/jest.os-kernel-e2e.config.js
+  .workbuddy/new-devices/os-kernel-grid.txt           网格证据
+  .workbuddy/new-devices/os-kernel-e2e.txt            E2E 证据

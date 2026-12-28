@@ -1,0 +1,192 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.node.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+  console.log
+    === 池规模 ===
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    Android 全池（renderer 用的池）: 2087
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    iOS 全池（renderer 用的池）: 32
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    Android modern 池（main 侧 androidRandomPool，canEmit>=10）: 2027
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    === Android：renderer 池 vs main 兼容池 ===
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    major | main兼容池 | renderer全池中"不支持该版本"的台数/占比
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+        9 |       880 | 1147/2087 = 55.0%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       10 |      1330 | 757/2087 = 36.3%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       11 |      1511 | 576/2087 = 27.6%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       12 |      1539 | 548/2087 = 26.3%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       13 |      1446 | 641/2087 = 30.7%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       14 |      1057 | 1030/2087 = 49.4%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       15 |       609 | 1478/2087 = 70.8%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       16 |        35 | 2052/2087 = 98.3%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    === Android：典型老机型的支持区间（用点查询逐版探测）===
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    [在池中] Xiaomi MI 5 → 支持 Android 9-15
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    [在池中] Xiaomi MI 6 → 支持 Android 9-15
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    [在池中] Redmi Note 4 → 支持 Android 9-15
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    [在池中] Redmi Note 7 → 支持 Android 9-11
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    [在池中] Samsung Galaxy S9+ → 支持 Android 9-15
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    === iOS：renderer 池 vs main 兼容池 ===
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    major | main兼容池 | renderer全池中"不支持该版本"的台数/占比
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       15 |        15 | 17/32 = 53.1%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       16 |        16 | 16/32 = 50.0%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       17 |        14 | 18/32 = 56.3%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       18 |        19 | 13/32 = 40.6%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+       26 |        12 | 20/32 = 62.5%
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    === iOS 26：真实支持 iOS 26 的机型名单（main 兼容池）===
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    iPhone 17 Pro Max, iPhone 17 Pro, iPhone 17 Plus, iPhone 17, iPhone 16 Pro Max, iPhone 16 Pro, iPhone 16 Plus, iPhone 16, iPhone 16e, iPhone 15 Pro Max, iPhone 15 Pro, iPhone 15
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    === iOS：不支持 iOS 26 但仍在 renderer 池中的机型（会配出 iOS 26 + 老机）===
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+  console.log
+    iPhone 14 Pro Max, iPhone 14 Pro, iPhone 14, iPhone SE 2, iPhone 13 Pro, iPhone 13, iPhone 13 mini, iPhone 12 Pro Max, iPhone 12 Pro, iPhone 12, iPhone 12 mini, iPhone 11 Pro, iPhone XS, iPhone X, iPhone 8 Plus, iPhone 8, iPhone 7 Plus, iPhone 7, iPhone 6 Plus, iPhone 6
+
+      at w (.workbuddy/scripts/mobile-version-pool.probe.test.ts:24:13)
+
+PASS .workbuddy/scripts/mobile-version-pool.probe.test.ts
+  mobile device ↔ platform version compatibility
+    √ 量化 renderer 池与 main 兼容池的差异 (278 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.951 s
+Ran all test suites matching mobile-version-pool.

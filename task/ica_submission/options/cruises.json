@@ -1,0 +1,1166 @@
+[
+  {
+    "cruiseCode": "B1",
+    "cruiseName": "ADONIA"
+  },
+  {
+    "cruiseCode": "1X",
+    "cruiseName": "ADORA MEDITERRANEA"
+  },
+  {
+    "cruiseCode": "A1",
+    "cruiseName": "AEGEAN ODYSSEY"
+  },
+  {
+    "cruiseCode": "3D",
+    "cruiseName": "AEGEAN PARADISE"
+  },
+  {
+    "cruiseCode": "5G",
+    "cruiseName": "AIDAAURA"
+  },
+  {
+    "cruiseCode": "5M",
+    "cruiseName": "AIDABELLA"
+  },
+  {
+    "cruiseCode": "5F",
+    "cruiseName": "AIDACARA"
+  },
+  {
+    "cruiseCode": "5H",
+    "cruiseName": "AIDADIVA"
+  },
+  {
+    "cruiseCode": "F5",
+    "cruiseName": "AIDAPERLA"
+  },
+  {
+    "cruiseCode": "5K",
+    "cruiseName": "AIDASOL"
+  },
+  {
+    "cruiseCode": "6X",
+    "cruiseName": "AIDASTELLA"
+  },
+  {
+    "cruiseCode": "5N",
+    "cruiseName": "AIDAVITA"
+  },
+  {
+    "cruiseCode": "8A",
+    "cruiseName": "ALBATROS"
+  },
+  {
+    "cruiseCode": "8B",
+    "cruiseName": "AMADEA"
+  },
+  {
+    "cruiseCode": "6R",
+    "cruiseName": "AMBIENCE"
+  },
+  {
+    "cruiseCode": "J1",
+    "cruiseName": "AMERA"
+  },
+  {
+    "cruiseCode": "8C",
+    "cruiseName": "AMSTERDAM"
+  },
+  {
+    "cruiseCode": "4A",
+    "cruiseName": "AMUSEMENT WORLD"
+  },
+  {
+    "cruiseCode": "5Y",
+    "cruiseName": "ANTHEM OF THE SEAS"
+  },
+  {
+    "cruiseCode": "3H",
+    "cruiseName": "APRIL"
+  },
+  {
+    "cruiseCode": "4B",
+    "cruiseName": "ARCADIA"
+  },
+  {
+    "cruiseCode": "4C",
+    "cruiseName": "ARION"
+  },
+  {
+    "cruiseCode": "8D",
+    "cruiseName": "ARTANIA"
+  },
+  {
+    "cruiseCode": "4D",
+    "cruiseName": "ASIA STAR"
+  },
+  {
+    "cruiseCode": "8E",
+    "cruiseName": "ASTOR"
+  },
+  {
+    "cruiseCode": "4E",
+    "cruiseName": "ASUKA II"
+  },
+  {
+    "cruiseCode": "2N",
+    "cruiseName": "ASUKA III"
+  },
+  {
+    "cruiseCode": "4F",
+    "cruiseName": "ATHENA"
+  },
+  {
+    "cruiseCode": "8G",
+    "cruiseName": "AURORA"
+  },
+  {
+    "cruiseCode": "9F",
+    "cruiseName": "AZAMARA JOURNEY"
+  },
+  {
+    "cruiseCode": "6J",
+    "cruiseName": "AZAMARA ONWARD"
+  },
+  {
+    "cruiseCode": "9H",
+    "cruiseName": "AZAMARA PURSUIT"
+  },
+  {
+    "cruiseCode": "4G",
+    "cruiseName": "AZAMARA QUEST"
+  },
+  {
+    "cruiseCode": "4H",
+    "cruiseName": "BALMORAL"
+  },
+  {
+    "cruiseCode": "3M",
+    "cruiseName": "BELLE AMIE"
+  },
+  {
+    "cruiseCode": "1K",
+    "cruiseName": "BLACK WATCH"
+  },
+  {
+    "cruiseCode": "M1",
+    "cruiseName": "BLUE DREAM MELODY"
+  },
+  {
+    "cruiseCode": "6P",
+    "cruiseName": "BOLETTE"
+  },
+  {
+    "cruiseCode": "6H",
+    "cruiseName": "BOREALIS"
+  },
+  {
+    "cruiseCode": "1T",
+    "cruiseName": "BOUDICCA"
+  },
+  {
+    "cruiseCode": "6W",
+    "cruiseName": "BRILLIANT LADY"
+  },
+  {
+    "cruiseCode": "D5",
+    "cruiseName": "CALEDONIAN SKY"
+  },
+  {
+    "cruiseCode": "N1",
+    "cruiseName": "CARNIVAL ENCOUNTER"
+  },
+  {
+    "cruiseCode": "9I",
+    "cruiseName": "CARNIVAL LUMINOSA"
+  },
+  {
+    "cruiseCode": "5X",
+    "cruiseName": "CARNIVAL PANORAMA"
+  },
+  {
+    "cruiseCode": "Z9",
+    "cruiseName": "CARNIVAL SPIRIT"
+  },
+  {
+    "cruiseCode": "G9",
+    "cruiseName": "CARNIVAL SPLENDOR"
+  },
+  {
+    "cruiseCode": "F9",
+    "cruiseName": "CARTOON NETWORK WAVE"
+  },
+  {
+    "cruiseCode": "1M",
+    "cruiseName": "CELEBRITY CENTURY"
+  },
+  {
+    "cruiseCode": "1P",
+    "cruiseName": "CELEBRITY CONSTELLATION"
+  },
+  {
+    "cruiseCode": "J2",
+    "cruiseName": "CELEBRITY ECLIPSE"
+  },
+  {
+    "cruiseCode": "5U",
+    "cruiseName": "CELEBRITY EDGE"
+  },
+  {
+    "cruiseCode": "1E",
+    "cruiseName": "CELEBRITY MILLENNIUM"
+  },
+  {
+    "cruiseCode": "1D",
+    "cruiseName": "CELEBRITY SOLSTICE"
+  },
+  {
+    "cruiseCode": "1A",
+    "cruiseName": "CLIPPER ODYSSEY"
+  },
+  {
+    "cruiseCode": "8H",
+    "cruiseName": "COLUMBUS"
+  },
+  {
+    "cruiseCode": "E9",
+    "cruiseName": "COLUMBUS 2"
+  },
+  {
+    "cruiseCode": "3N",
+    "cruiseName": "CORAL"
+  },
+  {
+    "cruiseCode": "1Y",
+    "cruiseName": "CORAL ADVENTURER"
+  },
+  {
+    "cruiseCode": "C1",
+    "cruiseName": "CORAL DISCOVERER"
+  },
+  {
+    "cruiseCode": "5O",
+    "cruiseName": "CORAL GEOGRAPHER"
+  },
+  {
+    "cruiseCode": "5W",
+    "cruiseName": "CORAL PRINCESS"
+  },
+  {
+    "cruiseCode": "L1",
+    "cruiseName": "CORDELIA EMPRESS"
+  },
+  {
+    "cruiseCode": "8I",
+    "cruiseName": "COSTA ALLEGRA"
+  },
+  {
+    "cruiseCode": "C3",
+    "cruiseName": "COSTA ATLANTICA"
+  },
+  {
+    "cruiseCode": "4I",
+    "cruiseName": "COSTA CLASSICA"
+  },
+  {
+    "cruiseCode": "2C",
+    "cruiseName": "COSTA DELIZIOSA"
+  },
+  {
+    "cruiseCode": "5P",
+    "cruiseName": "COSTA FIRENZE"
+  },
+  {
+    "cruiseCode": "2H",
+    "cruiseName": "COSTA FORTUNA"
+  },
+  {
+    "cruiseCode": "C6",
+    "cruiseName": "COSTA LUMINOSA"
+  },
+  {
+    "cruiseCode": "8J",
+    "cruiseName": "COSTA MARINA"
+  },
+  {
+    "cruiseCode": "K1",
+    "cruiseName": "COSTA MEDITERRANEA"
+  },
+  {
+    "cruiseCode": "E5",
+    "cruiseName": "COSTA NEOCLASSICA"
+  },
+  {
+    "cruiseCode": "C2",
+    "cruiseName": "COSTA NEOROMANTICA"
+  },
+  {
+    "cruiseCode": "4J",
+    "cruiseName": "COSTA ROMANTICA"
+  },
+  {
+    "cruiseCode": "2G",
+    "cruiseName": "COSTA SERENA"
+  },
+  {
+    "cruiseCode": "2I",
+    "cruiseName": "COSTA VENEZIA"
+  },
+  {
+    "cruiseCode": "2D",
+    "cruiseName": "COSTA VICTORIA"
+  },
+  {
+    "cruiseCode": "2W",
+    "cruiseName": "CROWN PRINCESS"
+  },
+  {
+    "cruiseCode": "2A",
+    "cruiseName": "CRYSTAL SERENITY"
+  },
+  {
+    "cruiseCode": "8K",
+    "cruiseName": "CRYSTAL SYMPHONY"
+  },
+  {
+    "cruiseCode": "8M",
+    "cruiseName": "DEUTSCHLAND"
+  },
+  {
+    "cruiseCode": "9C",
+    "cruiseName": "DIAMOND PRINCESS"
+  },
+  {
+    "cruiseCode": "2X",
+    "cruiseName": "DISCOVERY PRINCESS"
+  },
+  {
+    "cruiseCode": "2Z",
+    "cruiseName": "DISNEY ADVENTURE"
+  },
+  {
+    "cruiseCode": "3X",
+    "cruiseName": "EMERALD AZZURRA"
+  },
+  {
+    "cruiseCode": "D6",
+    "cruiseName": "EMERALD PRINCESS"
+  },
+  {
+    "cruiseCode": "K2",
+    "cruiseName": "ENCHANTED PRINCESS"
+  },
+  {
+    "cruiseCode": "8O",
+    "cruiseName": "EUROPA"
+  },
+  {
+    "cruiseCode": "4O",
+    "cruiseName": "EUROPA 2"
+  },
+  {
+    "cruiseCode": "8N",
+    "cruiseName": "EXPLORER"
+  },
+  {
+    "cruiseCode": "9N",
+    "cruiseName": "EXPLORER DREAM"
+  },
+  {
+    "cruiseCode": "C8",
+    "cruiseName": "EXPLORER OF THE SEAS"
+  },
+  {
+    "cruiseCode": "3O",
+    "cruiseName": "FALKOR"
+  },
+  {
+    "cruiseCode": "8P",
+    "cruiseName": "FUNCHAL"
+  },
+  {
+    "cruiseCode": "3E",
+    "cruiseName": "GENTING DREAM"
+  },
+  {
+    "cruiseCode": "3K",
+    "cruiseName": "GINGA MARU"
+  },
+  {
+    "cruiseCode": "K3",
+    "cruiseName": "GLOBAL DREAM"
+  },
+  {
+    "cruiseCode": "5Q",
+    "cruiseName": "GOLDEN PRINCESS"
+  },
+  {
+    "cruiseCode": "8F",
+    "cruiseName": "GRAND PRINCESS"
+  },
+  {
+    "cruiseCode": "S1",
+    "cruiseName": "Greg Mortimer"
+  },
+  {
+    "cruiseCode": "1L",
+    "cruiseName": "HAI XUN"
+  },
+  {
+    "cruiseCode": "3P",
+    "cruiseName": "HAKUHO MARU"
+  },
+  {
+    "cruiseCode": "3B",
+    "cruiseName": "HAMBURG"
+  },
+  {
+    "cruiseCode": "3Q",
+    "cruiseName": "HANBADA"
+  },
+  {
+    "cruiseCode": "B5",
+    "cruiseName": "HARMONY 1"
+  },
+  {
+    "cruiseCode": "6V",
+    "cruiseName": "HERITAGE ADVENTURER"
+  },
+  {
+    "cruiseCode": "Z6",
+    "cruiseName": "INSIGNIA"
+  },
+  {
+    "cruiseCode": "J3",
+    "cruiseName": "ISLAND PRINCESS"
+  },
+  {
+    "cruiseCode": "2R",
+    "cruiseName": "ISLAND SKY"
+  },
+  {
+    "cruiseCode": "3I",
+    "cruiseName": "ITS CARABINIERE"
+  },
+  {
+    "cruiseCode": "8Q",
+    "cruiseName": "KOJIMA"
+  },
+  {
+    "cruiseCode": "1C",
+    "cruiseName": "L'AUSTRAL"
+  },
+  {
+    "cruiseCode": "4P",
+    "cruiseName": "LA BELLE DES OCEANS"
+  },
+  {
+    "cruiseCode": "6N",
+    "cruiseName": "LE JACQUES CARTIER"
+  },
+  {
+    "cruiseCode": "1V",
+    "cruiseName": "LE LAPEROUSE"
+  },
+  {
+    "cruiseCode": "2M",
+    "cruiseName": "LE PAUL GAUGUIN"
+  },
+  {
+    "cruiseCode": "Z3",
+    "cruiseName": "LE SOLEAL"
+  },
+  {
+    "cruiseCode": "9D",
+    "cruiseName": "LEGEND OF THE SEAS"
+  },
+  {
+    "cruiseCode": "8R",
+    "cruiseName": "LEISURE WORLD"
+  },
+  {
+    "cruiseCode": "A8",
+    "cruiseName": "LOGOS HOPE"
+  },
+  {
+    "cruiseCode": "4N",
+    "cruiseName": "LONG JIE"
+  },
+  {
+    "cruiseCode": "8S",
+    "cruiseName": "LUCKY STAR"
+  },
+  {
+    "cruiseCode": "1W",
+    "cruiseName": "MAASDAM"
+  },
+  {
+    "cruiseCode": "F3",
+    "cruiseName": "MAGELLAN"
+  },
+  {
+    "cruiseCode": "F7",
+    "cruiseName": "MAJESTIC PRINCESS"
+  },
+  {
+    "cruiseCode": "8T",
+    "cruiseName": "MARCO POLO"
+  },
+  {
+    "cruiseCode": "E7",
+    "cruiseName": "MARELLA DISCOVERY"
+  },
+  {
+    "cruiseCode": "4K",
+    "cruiseName": "MARELLA DISCOVERY 2"
+  },
+  {
+    "cruiseCode": "D9",
+    "cruiseName": "MARINER OF THE SEAS"
+  },
+  {
+    "cruiseCode": "8U",
+    "cruiseName": "MAXIM GORKIY"
+  },
+  {
+    "cruiseCode": "D1",
+    "cruiseName": "MEIN SCHIFF 1"
+  },
+  {
+    "cruiseCode": "H1",
+    "cruiseName": "MEIN SCHIFF 3"
+  },
+  {
+    "cruiseCode": "5Z",
+    "cruiseName": "MEIN SCHIFF 4"
+  },
+  {
+    "cruiseCode": "H2",
+    "cruiseName": "MEIN SCHIFF 5"
+  },
+  {
+    "cruiseCode": "E3",
+    "cruiseName": "MEIN SCHIFF 6"
+  },
+  {
+    "cruiseCode": "G3",
+    "cruiseName": "MEIN SCHIFF 7"
+  },
+  {
+    "cruiseCode": "6B",
+    "cruiseName": "MINERVA"
+  },
+  {
+    "cruiseCode": "B4",
+    "cruiseName": "MIRAI"
+  },
+  {
+    "cruiseCode": "2O",
+    "cruiseName": "MITSUI OCEAN FUJI"
+  },
+  {
+    "cruiseCode": "8Y",
+    "cruiseName": "MS SEVEN SEAS VOYAGER"
+  },
+  {
+    "cruiseCode": "G5",
+    "cruiseName": "MSC BELLISSIMA"
+  },
+  {
+    "cruiseCode": "D3",
+    "cruiseName": "MSC LIRICA"
+  },
+  {
+    "cruiseCode": "H3",
+    "cruiseName": "MSC MAGNIFICA"
+  },
+  {
+    "cruiseCode": "Z5",
+    "cruiseName": "MSC ORCHESTRA"
+  },
+  {
+    "cruiseCode": "J5",
+    "cruiseName": "MSC POESIA"
+  },
+  {
+    "cruiseCode": "3G",
+    "cruiseName": "MSC SPLENDIDA"
+  },
+  {
+    "cruiseCode": "9A",
+    "cruiseName": "NATIONAL GEOGRAPHIC ORION"
+  },
+  {
+    "cruiseCode": "8Z",
+    "cruiseName": "NAUTICA"
+  },
+  {
+    "cruiseCode": "5V",
+    "cruiseName": "NAVIGATOR OF THE SEAS"
+  },
+  {
+    "cruiseCode": "7A",
+    "cruiseName": "NIPPON MARU"
+  },
+  {
+    "cruiseCode": "J4",
+    "cruiseName": "NOORDAM"
+  },
+  {
+    "cruiseCode": "9K",
+    "cruiseName": "NORWEGIAN DAWN"
+  },
+  {
+    "cruiseCode": "J6",
+    "cruiseName": "NORWEGIAN JADE"
+  },
+  {
+    "cruiseCode": "H4",
+    "cruiseName": "NORWEGIAN JEWEL"
+  },
+  {
+    "cruiseCode": "F6",
+    "cruiseName": "NORWEGIAN JOY"
+  },
+  {
+    "cruiseCode": "1O",
+    "cruiseName": "NORWEGIAN SKY"
+  },
+  {
+    "cruiseCode": "E4",
+    "cruiseName": "NORWEGIAN SPIRIT"
+  },
+  {
+    "cruiseCode": "A4",
+    "cruiseName": "NORWEGIAN STAR"
+  },
+  {
+    "cruiseCode": "6C",
+    "cruiseName": "NORWEGIAN SUN"
+  },
+  {
+    "cruiseCode": "88",
+    "cruiseName": "NOT APPLICABLE (BY SEA, LAND)"
+  },
+  {
+    "cruiseCode": "B8",
+    "cruiseName": "OCEAN DIAMOND"
+  },
+  {
+    "cruiseCode": "D2",
+    "cruiseName": "OCEAN DREAM"
+  },
+  {
+    "cruiseCode": "C5",
+    "cruiseName": "OCEAN GRAND"
+  },
+  {
+    "cruiseCode": "3Z",
+    "cruiseName": "OCEAN ODYSSEY"
+  },
+  {
+    "cruiseCode": "2B",
+    "cruiseName": "OCEAN PRINCESS"
+  },
+  {
+    "cruiseCode": "H5",
+    "cruiseName": "OCEAN VICTORY"
+  },
+  {
+    "cruiseCode": "3L",
+    "cruiseName": "OCTOPUS"
+  },
+  {
+    "cruiseCode": "I9",
+    "cruiseName": "ODYSSEY"
+  },
+  {
+    "cruiseCode": "7C",
+    "cruiseName": "ORANGE MELODY"
+  },
+  {
+    "cruiseCode": "7D",
+    "cruiseName": "ORIANA"
+  },
+  {
+    "cruiseCode": "B9",
+    "cruiseName": "ORIENTAL DRAGON"
+  },
+  {
+    "cruiseCode": "G7",
+    "cruiseName": "ORION"
+  },
+  {
+    "cruiseCode": "2E",
+    "cruiseName": "ORION II"
+  },
+  {
+    "cruiseCode": "32",
+    "cruiseName": "OTHER CRUISES"
+  },
+  {
+    "cruiseCode": "34",
+    "cruiseName": "OTHERS"
+  },
+  {
+    "cruiseCode": "D8",
+    "cruiseName": "OVATION OF THE SEAS"
+  },
+  {
+    "cruiseCode": "K4",
+    "cruiseName": "PACIFIC ADVENTURE"
+  },
+  {
+    "cruiseCode": "A5",
+    "cruiseName": "PACIFIC ARIA"
+  },
+  {
+    "cruiseCode": "1R",
+    "cruiseName": "PACIFIC DAWN"
+  },
+  {
+    "cruiseCode": "D4",
+    "cruiseName": "PACIFIC EDEN"
+  },
+  {
+    "cruiseCode": "6T",
+    "cruiseName": "PACIFIC ENCOUNTER"
+  },
+  {
+    "cruiseCode": "2K",
+    "cruiseName": "PACIFIC EXPLORER"
+  },
+  {
+    "cruiseCode": "Z7",
+    "cruiseName": "PACIFIC JEWEL"
+  },
+  {
+    "cruiseCode": "F4",
+    "cruiseName": "PACIFIC PEARL"
+  },
+  {
+    "cruiseCode": "7E",
+    "cruiseName": "PACIFIC PRINCESS"
+  },
+  {
+    "cruiseCode": "7F",
+    "cruiseName": "PACIFIC VENUS"
+  },
+  {
+    "cruiseCode": "5R",
+    "cruiseName": "PACIFIC WORLD"
+  },
+  {
+    "cruiseCode": "3R",
+    "cruiseName": "PALLADA"
+  },
+  {
+    "cruiseCode": "B3",
+    "cruiseName": "PAUL GAUGUIN"
+  },
+  {
+    "cruiseCode": "G8",
+    "cruiseName": "PEACE BOAT"
+  },
+  {
+    "cruiseCode": "2V",
+    "cruiseName": "PIANO LAND"
+  },
+  {
+    "cruiseCode": "B2",
+    "cruiseName": "PRINCESS ANASTASIA"
+  },
+  {
+    "cruiseCode": "6A",
+    "cruiseName": "PRINCESS DAPHNE"
+  },
+  {
+    "cruiseCode": "4R",
+    "cruiseName": "PV AURORA"
+  },
+  {
+    "cruiseCode": "Z8",
+    "cruiseName": "QUANTUM OF THE SEAS"
+  },
+  {
+    "cruiseCode": "6D",
+    "cruiseName": "QUEEN ANNE"
+  },
+  {
+    "cruiseCode": "H7",
+    "cruiseName": "QUEEN ELIZABETH"
+  },
+  {
+    "cruiseCode": "4S",
+    "cruiseName": "QUEEN MARY 2"
+  },
+  {
+    "cruiseCode": "4T",
+    "cruiseName": "QUEEN VICTORIA"
+  },
+  {
+    "cruiseCode": "J7",
+    "cruiseName": "RADIANCE OF THE SEAS"
+  },
+  {
+    "cruiseCode": "J8",
+    "cruiseName": "REGAL PRINCESS"
+  },
+  {
+    "cruiseCode": "J9",
+    "cruiseName": "REGATTA"
+  },
+  {
+    "cruiseCode": "5T",
+    "cruiseName": "RESILIENT LADY"
+  },
+  {
+    "cruiseCode": "6S",
+    "cruiseName": "RESORTS WORLD ONE"
+  },
+  {
+    "cruiseCode": "1J",
+    "cruiseName": "RHAPSODY OF THE SEAS"
+  },
+  {
+    "cruiseCode": "2Q",
+    "cruiseName": "RITZ-CARLTON LUMINARA"
+  },
+  {
+    "cruiseCode": "6G",
+    "cruiseName": "RIVIERA"
+  },
+  {
+    "cruiseCode": "3S",
+    "cruiseName": "ROKS MUNMU THE GREAT"
+  },
+  {
+    "cruiseCode": "4U",
+    "cruiseName": "ROTTERDAM"
+  },
+  {
+    "cruiseCode": "K5",
+    "cruiseName": "ROYAL PRINCESS"
+  },
+  {
+    "cruiseCode": "4V",
+    "cruiseName": "ROYALE STAR"
+  },
+  {
+    "cruiseCode": "3T",
+    "cruiseName": "SAE NU RI"
+  },
+  {
+    "cruiseCode": "7I",
+    "cruiseName": "SAGA ROSE"
+  },
+  {
+    "cruiseCode": "7J",
+    "cruiseName": "SAGA RUBY"
+  },
+  {
+    "cruiseCode": "B6",
+    "cruiseName": "SANTA CRUISE"
+  },
+  {
+    "cruiseCode": "2J",
+    "cruiseName": "SAPPHIRE"
+  },
+  {
+    "cruiseCode": "7K",
+    "cruiseName": "SAPPHIRE PRINCESS"
+  },
+  {
+    "cruiseCode": "6Q",
+    "cruiseName": "SCENIC ECLIPSE 2"
+  },
+  {
+    "cruiseCode": "H8",
+    "cruiseName": "SEA CLOUD"
+  },
+  {
+    "cruiseCode": "H9",
+    "cruiseName": "SEA CLOUD II"
+  },
+  {
+    "cruiseCode": "C4",
+    "cruiseName": "SEA PRINCESS"
+  },
+  {
+    "cruiseCode": "1Q",
+    "cruiseName": "SEABOURN ENCORE"
+  },
+  {
+    "cruiseCode": "1G",
+    "cruiseName": "SEABOURN ODYSSEY"
+  },
+  {
+    "cruiseCode": "1S",
+    "cruiseName": "SEABOURN OVATION"
+  },
+  {
+    "cruiseCode": "1H",
+    "cruiseName": "SEABOURN QUEST"
+  },
+  {
+    "cruiseCode": "1N",
+    "cruiseName": "SEABOURN SOJOURN"
+  },
+  {
+    "cruiseCode": "H6",
+    "cruiseName": "SEADREAM I"
+  },
+  {
+    "cruiseCode": "A2",
+    "cruiseName": "SEADREAM II"
+  },
+  {
+    "cruiseCode": "5S",
+    "cruiseName": "SERENADE OF THE SEAS"
+  },
+  {
+    "cruiseCode": "G4",
+    "cruiseName": "SEVEN SEAS EXPLORER"
+  },
+  {
+    "cruiseCode": "7M",
+    "cruiseName": "SEVEN SEAS MARINER"
+  },
+  {
+    "cruiseCode": "F1",
+    "cruiseName": "SEVEN SEAS NAVIGATOR"
+  },
+  {
+    "cruiseCode": "4X",
+    "cruiseName": "SEVEN SEAS VOYAGER"
+  },
+  {
+    "cruiseCode": "7N",
+    "cruiseName": "SILVER CLOUD"
+  },
+  {
+    "cruiseCode": "6O",
+    "cruiseName": "SILVER DAWN"
+  },
+  {
+    "cruiseCode": "D7",
+    "cruiseName": "SILVER DISCOVERER"
+  },
+  {
+    "cruiseCode": "3W",
+    "cruiseName": "SILVER EXPLORER"
+  },
+  {
+    "cruiseCode": "3Y",
+    "cruiseName": "SILVER MOON"
+  },
+  {
+    "cruiseCode": "G2",
+    "cruiseName": "SILVER MUSE"
+  },
+  {
+    "cruiseCode": "6L",
+    "cruiseName": "SILVER NOVA"
+  },
+  {
+    "cruiseCode": "7O",
+    "cruiseName": "SILVER SHADOW"
+  },
+  {
+    "cruiseCode": "7Z",
+    "cruiseName": "SILVER SPIRIT"
+  },
+  {
+    "cruiseCode": "7P",
+    "cruiseName": "SILVER WHISPER"
+  },
+  {
+    "cruiseCode": "A3",
+    "cruiseName": "SILVER WIND"
+  },
+  {
+    "cruiseCode": "5C",
+    "cruiseName": "SIRENA"
+  },
+  {
+    "cruiseCode": "4Y",
+    "cruiseName": "SONNE"
+  },
+  {
+    "cruiseCode": "G1",
+    "cruiseName": "SPECTRUM OF THE SEAS"
+  },
+  {
+    "cruiseCode": "7Q",
+    "cruiseName": "SPIRIT OF ADVENTURE"
+  },
+  {
+    "cruiseCode": "4Z",
+    "cruiseName": "SS VOYAGER"
+  },
+  {
+    "cruiseCode": "A6",
+    "cruiseName": "STAR BREEZE"
+  },
+  {
+    "cruiseCode": "5A",
+    "cruiseName": "STAR CLIPPER"
+  },
+  {
+    "cruiseCode": "7R",
+    "cruiseName": "STAR FLYER"
+  },
+  {
+    "cruiseCode": "F8",
+    "cruiseName": "STAR LEGEND"
+  },
+  {
+    "cruiseCode": "Z4",
+    "cruiseName": "STAR PRIDE"
+  },
+  {
+    "cruiseCode": "K6",
+    "cruiseName": "STAR PRINCESS"
+  },
+  {
+    "cruiseCode": "2T",
+    "cruiseName": "STAR SEEKER"
+  },
+  {
+    "cruiseCode": "9L",
+    "cruiseName": "STAR VOYAGER"
+  },
+  {
+    "cruiseCode": "7S",
+    "cruiseName": "STATENDAM"
+  },
+  {
+    "cruiseCode": "5B",
+    "cruiseName": "SUN PRINCESS"
+  },
+  {
+    "cruiseCode": "7Y",
+    "cruiseName": "SUPERSTAR AQUARIUS"
+  },
+  {
+    "cruiseCode": "7T",
+    "cruiseName": "SUPERSTAR GEMINI"
+  },
+  {
+    "cruiseCode": "7X",
+    "cruiseName": "SUPERSTAR LIBRA"
+  },
+  {
+    "cruiseCode": "7U",
+    "cruiseName": "SUPERSTAR VIRGO"
+  },
+  {
+    "cruiseCode": "3J",
+    "cruiseName": "SURI"
+  },
+  {
+    "cruiseCode": "C9",
+    "cruiseName": "THE TAIPAN"
+  },
+  {
+    "cruiseCode": "7W",
+    "cruiseName": "THE WORLD"
+  },
+  {
+    "cruiseCode": "3C",
+    "cruiseName": "TRIPLE SEVEN"
+  },
+  {
+    "cruiseCode": "1Z",
+    "cruiseName": "TS NIPPON MARU"
+  },
+  {
+    "cruiseCode": "E6",
+    "cruiseName": "VASCO DA GAMA"
+  },
+  {
+    "cruiseCode": "6Y",
+    "cruiseName": "VICTORIA MAJESTIC"
+  },
+  {
+    "cruiseCode": "5L",
+    "cruiseName": "VIKING MARS"
+  },
+  {
+    "cruiseCode": "6I",
+    "cruiseName": "VIKING NEPTUNE"
+  },
+  {
+    "cruiseCode": "E2",
+    "cruiseName": "VIKING ORION"
+  },
+  {
+    "cruiseCode": "2S",
+    "cruiseName": "VIKING SEA"
+  },
+  {
+    "cruiseCode": "6U",
+    "cruiseName": "VIKING SKY"
+  },
+  {
+    "cruiseCode": "E1",
+    "cruiseName": "VIKING SUN"
+  },
+  {
+    "cruiseCode": "6M",
+    "cruiseName": "VIKING VENUS"
+  },
+  {
+    "cruiseCode": "3V",
+    "cruiseName": "VISTA"
+  },
+  {
+    "cruiseCode": "5E",
+    "cruiseName": "VOLENDAM"
+  },
+  {
+    "cruiseCode": "F2",
+    "cruiseName": "VOYAGER"
+  },
+  {
+    "cruiseCode": "2F",
+    "cruiseName": "VOYAGER OF THE SEAS"
+  },
+  {
+    "cruiseCode": "1U",
+    "cruiseName": "WESTERDAM"
+  },
+  {
+    "cruiseCode": "G6",
+    "cruiseName": "WIND SPIRIT"
+  },
+  {
+    "cruiseCode": "K7",
+    "cruiseName": "WONDER OF THE SEAS"
+  },
+  {
+    "cruiseCode": "3F",
+    "cruiseName": "WORLD DREAM"
+  },
+  {
+    "cruiseCode": "Z1",
+    "cruiseName": "YOKOSUKA"
+  },
+  {
+    "cruiseCode": "5I",
+    "cruiseName": "ZAANDAM"
+  },
+  {
+    "cruiseCode": "6F",
+    "cruiseName": "ZENITH"
+  },
+  {
+    "cruiseCode": "2L",
+    "cruiseName": "ZHAO SHANG YI DUN"
+  },
+  {
+    "cruiseCode": "2U",
+    "cruiseName": "ZUIDERDAM"
+  }
+]

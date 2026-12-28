@@ -1,0 +1,123 @@
+================================================================================
+xlsx 导入链路「OS↔指纹同源」修复 + 全量回归报告
+================================================================================
+日期: 2026-09-15
+目标: 修掉最初报的 bug ——「win 电脑的模板导入后把操作系统改成 mac，指纹细节仍是 win 的」
+
+--------------------------------------------------------------------------------
+1. 根因（修改前，已实测复现）
+--------------------------------------------------------------------------------
+- 导入是 **update-by-ID overlay** 流程（`env.service.ts::importAndUpdateEnvsFromExcel`）：
+  把 xlsx 的 `操作系统 / 系统版本 / User-Agent` 覆盖到**现有 env 的 fingerprint 深拷贝**上，
+  然后 merge + save。
+- `headerFieldMap` 只映射这 3 个指纹字段（xlsx 导出模板也只含这 3 个，
+  见 `env.service.ts:1276-1291`），**全程不调用 buildFingerprint**。
+- 后果：把 os 从 Windows 改成 macOS 后，GPU / 分辨率 / 窗口 / 设备名 / 字体 / cpu / ram
+  仍是 Windows 的取值 → 指纹自相矛盾。
+
+实测（修复前）：现有 win 指纹 + 导入行 `操作系统=macOS` + `系统版本=14` + Mac UA
+    落库 os=macOS ✅，但 glVendor=Intel Inc. ❌ gpuVendor=Intel ❌ resolution=1920x1080 ❌
+    判定 IMPORT_OS_CONSISTENT=false
+
+--------------------------------------------------------------------------------
+2. 改动
+--------------------------------------------------------------------------------
+(1) 新增共享模块 `src/main/server/fingerprint.ts`
+    - 把 `buildFingerprint` 及其纯函数簇从 `routes/browser.ts` **逐字迁出**并导出：
+      buildFingerprint / getDefaultGpuDeviceByOS / hasOwnFingerprintValue /
+      applyMobileDeviceFingerprint / mobileDeviceNameOf / findMobileDevice /
+      resolvePlatformVersion / getPlatformVersionMap / generateRandomFonts /
+      generateRandomMacAddress / generateDeviceNameForOS / getDefaultDevicePixelRatio /
+      DESKTOP_RESOLUTIONS / seededRandom
+    - 只依赖 `constant` / `utils/helpers` / `shared/hardware-profile`，
+      **不依赖 express / electron / 主入口 index**，因此可被 private 服务层安全引用，无循环依赖。
+    - 目的：让「创建」与「导入」两条链路共用**同一份** OS 派生实现（消除重复逻辑与漂移）。
+
+(2) `src/main/server/routes/browser.ts`
+    - 删除已迁出的本地定义，改为 `import { ... } from '../fingerprint'`。
+    - 清理因此不再使用的导入（randint / seedRandom / glDeviceCandidates /
+      getRandomDeviceByOS / getFontsForOS / getHardwareProfileForDevice）。
+    - 行为不变（10k 抽样套件 os-fingerprint-sweep-10000 通过）。
+
+(3) `src/main/private/services/env.service.ts`（核心修复）
+    - 在 overlay 循环之后新增：**仅当导入行指定了与现有不同的 os 时**，按新 OS 重派生：
+        a. 解析 platformVersion / kernel / seed（优先取导入值，否则沿用旧值）；
+        b. 移动端按版本选机型（有 mobileDeviceId 则 findMobileDevice，否则 getRandomDevice）；
+        c. UA：导入指定则**原样保留**，否则按新 OS 重新生成；
+        d. **清掉旧 OS 的残留字段**：glVendor / glRender / gpuVendor / gpuArch /
+           resolution / windowWidth / windowHeight / devicePixelRatio /
+           mobileDeviceName / mobileDeviceId / deviceName / cpu / ram / fonts；
+        e. 调 `applyMobileDeviceFingerprint` + `buildFingerprint` 重新派生，并以
+           **扩展合并**（`{...fpAfterOverlay, ...built}`）落库 —— 保留 buildFingerprint
+           未覆盖的自定义 key，派生值覆盖 OS 敏感字段。
+    - 同 os 导入：整个分支跳过 → 指纹原样不动（不破坏既有自定义）。
+
+(4) `src/main/server/__tests__/hardware-callpath-guard.test.ts`（防回退守卫随迁）
+    - 守卫意图不变（硬件取值走 hardware-profile、字体过滤走 filterFontsForOS），
+      但断言目标从 browser.ts 改为新的唯一实现 `server/fingerprint.ts`；
+      并新增「两个调用方都从共享模块引入」+「browser.ts 不得再有本地字体实现」的断言。
+
+--------------------------------------------------------------------------------
+3. 验证
+--------------------------------------------------------------------------------
+A. 导入场景矩阵探针（`.workbuddy/scripts/import-overlay.probe.test.ts`，6/6 PASS）
+   判定口径无歧义：GPU 四元组必须**属于目标 OS 的 GPU 池**（getGpuPoolForOS）；
+   deviceName 必须命中目标 OS 前缀；fonts 每个 token 必须 ∈ getFontsForOS(新 OS)；
+   window ≤ resolution；同 OS 导入必须**原样不动**。
+
+   场景                                 落库结果
+   S1 win→macOS（原始 bug）             os=macOS  GPU∈macOS池  deviceName=Mac-mini-*  res=1920x1080  win=1320x742
+   S2 macOS→Windows（反向）             os=Windows GPU∈Windows池 deviceName=LAPTOP-*   res=1536x864   win=1087x611
+   S3 Windows→Android（桌面→移动）       os=Android GPU∈Android池 mobileDeviceName=Tecno LF7 res=360x736 win=360x736(全屏)
+   S4 Android→macOS（移动→桌面）         os=macOS  GPU∈macOS池  mobileDeviceName 已清空 ✅  res=1440x900 win=942x589
+   S5 Windows→Windows（同 OS）          指纹 GPU/res/deviceName/fonts/cpu/ram **全部原样不动** ✅
+   S6 win→macOS + 自定义 UA             自定义 UA 原样保留 ✅，GPU 仍按 macOS 派生
+   => IMPORT_MATRIX_PASSED=true
+
+B. 类型检查（真实配置，非 solution 空跑）
+   tsc -p tsconfig.node.json --composite false  → 0 error
+   tsc -p tsconfig.web.json  --composite false  → 0 error
+   （注：`tsc -p tsconfig.json` 是 solution 配置，会 1s 空跑通过，不能用它判断。）
+
+C. 全量回归
+   node 套件: 26 passed / 1 failed suite, 388 passed / 2 failed test
+              —— 2 个失败均为**既有** release-preflight-guard（签名 exe / sign_win.js 钩子，
+                 build/scripts/* 在本轮之前已被删除，与指纹改动无关）
+   web  套件: 13 passed / 1 failed suite, 143 passed / 1 failed test
+              —— 1 个失败为**既有** deploymentConfig
+   => 零新增失败。
+
+D. 全字段多样性探针（`.workbuddy/scripts/fingerprint-diversity.probe.test.ts`，PASS，S=80/OS）
+   桌面分辨率/窗口缺陷已随本轮修复消失（修复前 vs 修复后，distinct）：
+     Windows  resolution 1 → 7      windowWidth 1 → 73   windowHeight 1 → 65
+     macOS    resolution 1 → 7      windowWidth 1 → 70   windowHeight 1 → 67
+     Linux    resolution 1 → 7      windowWidth 1 → 66   windowHeight 1 → 61
+   其它关键字段（修复后）：fonts 79-80、deviceName 25-80、userAgent 77-80、seed 79-80、
+     macAddress 80/80 唯一、kernel 14、glRender 1(iOS)/23(Linux)/25(macOS)/58(Android)/77(Windows)、
+     移动机型 25(Android 75)/移动分辨率 11-58。
+   => 一致性修复未损害任何维度的多样性。
+
+   关于下限口径的一处修正：初版对 `glRender` 用 ceil(S*0.3)=24 作下限，
+   但 Linux 的 glRender 宇宙只有 **25** 个（实测 gpu-data.json），S=80 次均匀抽样的
+   期望覆盖 = 25·(1-(1-1/25)^80) ≈ 24.0 → 实际常抽到 23，属**采样噪声**（并非回归）。
+   已改为统计口径下限：`max(2, min(N, ceil(S*0.3), floor(N·(1-(1-1/N)^S)·0.6)))`。
+
+--------------------------------------------------------------------------------
+4. 未处理 / 观察项
+--------------------------------------------------------------------------------
+- 桌面 `devicePixelRatio` 仍为按 OS 的常量（macOS=2、Windows/Linux=1），
+  不随屏幕分辨率变化。属既有设计，未在本轮改动范围内；如需按分辨率档位派生可另行处理。
+- 「代理 / 账号 / 启动页 / Cookie / 备注」等业务字段不会被本修复触碰（overlay 逻辑不变）。
+
+--------------------------------------------------------------------------------
+5. 涉及文件
+--------------------------------------------------------------------------------
+新增   src/main/server/fingerprint.ts
+修改   src/main/server/routes/browser.ts
+修改   src/main/private/services/env.service.ts
+修改   src/main/server/__tests__/hardware-callpath-guard.test.ts
+探针   .workbuddy/scripts/import-overlay.probe.test.ts（重写为 6 场景矩阵）
+探针   .workbuddy/scripts/fingerprint-diversity.probe.test.ts（glRender 下限改统计口径）
+证据   .workbuddy/new-devices/import-overlay-fixed.json
+证据   .workbuddy/new-devices/fingerprint-diversity.txt
+================================================================================

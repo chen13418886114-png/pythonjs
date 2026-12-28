@@ -1,0 +1,23 @@
+{
+  "深圳奥地利旅游": {
+    "earliestDate": "01/07/2027 00:00:00",
+    "updatedAt": "2026-12-26 20:09:03",
+    "country": "奥地利",
+    "center": "深圳_shenzhen",
+    "visaType": "旅游"
+  },
+  "广州奥地利旅游": {
+    "earliestDate": "01/13/2027 00:00:00",
+    "updatedAt": "2026-12-27 23:59:56",
+    "country": "奥地利",
+    "center": "广州_guangzhou",
+    "visaType": "旅游"
+  },
+  "香港单次日本旅游": {
+    "earliestDate": "01/13/2027 00:00:00",
+    "updatedAt": "2026-12-28 15:01:08",
+    "country": "日本",
+    "center": "香港单次",
+    "visaType": "旅游"
+  }
+}

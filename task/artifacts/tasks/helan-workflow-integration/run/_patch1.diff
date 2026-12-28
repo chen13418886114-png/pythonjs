@@ -1,0 +1,30 @@
+*** Begin Patch
+*** Update File: D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.modified.py
+@@
+-        while True:
++        server = NlBookingServer()
++        while True:
+             try:
+                 flageSuccess = True
+-                url = 'http://47.113.118.10/auto/auto/get'
+-                data = {
+-                    "bookStatue": '2',
+-                    'country': '荷兰',
+-                }
+-
+-                # 发送POST请求
+-                headers = {
+-                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'}
+-                response = requests.post(url, data=data, headers=headers)
+-
+-                # 检查响应
+-                logger.info(response.text)
+-                data_dict = json.loads(response.text)
++                data_dict = server.fetch_pending()
++                if not data_dict:
++                    logger.info('no pending NL task with bookStatue=2')
++                    time.sleep(60)
++                    continue
++                logger.info(json.dumps(data_dict, ensure_ascii=False, default=str))
+                 visaType = data_dict['type']
+*** End Patch

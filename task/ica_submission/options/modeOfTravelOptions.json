@@ -1,0 +1,20 @@
+[
+  {
+    "label": "空",
+    "value": "A",
+    "icon": "fa-plane",
+    "labelKey": "AIR"
+  },
+  {
+    "label": "陆",
+    "value": "L",
+    "icon": "fa-car",
+    "labelKey": "LAND"
+  },
+  {
+    "label": "海",
+    "value": "S",
+    "icon": "fa-ship",
+    "labelKey": "SEA"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "env_id": 20728360,
+  "profile_id": null,
+  "updated_at": 1797256070.883651,
+  "browser_name": "vfs-5cb788ee63f1ee58dfd72f710925c176-38914de3",
+  "proxy": {
+    "protocol": "http",
+    "host": "218.93.131.164",
+    "port": 40969
+  },
+  "visa_url": "https://visa.vfsglobal.com/chn/zh/fin/login",
+  "created_at": 1797255107.8357022,
+  "debug_port": 19210,
+  "driver": "C:\\Users\\27137\\AppData\\Roaming\\TgeBrowser\\chrome-bin\\huanjing_146_20260714\\chromedriver.exe"
+}

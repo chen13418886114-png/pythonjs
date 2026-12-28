@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-23T07:52:04.318Z",
+  "status": "not-required",
+  "provider": "",
+  "mode": "manual",
+  "searchRounds": 0,
+  "triggerSignals": [
+    "protocol"
+  ],
+  "sourceTypesPreferred": [
+    "official-docs",
+    "github",
+    "issue",
+    "public-analysis"
+  ],
+  "sourceTypesUsed": [],
+  "confidence": 0,
+  "lastDecisionSummary": "本任务交付的是现场 HTTP/Next.js Server Action 协议证据目录；未启用与目标无关的媒体保护或签名深挖搜索。",
+  "lastAppliedAt": "",
+  "policy": {
+    "policyPath": "",
+    "policyVersion": "",
+    "lastEvaluatedAt": "",
+    "mode": "auto",
+    "decision": "not-evaluated",
+    "reasons": [],
+    "searchabilityScore": 0,
+    "metrics": {}
+  },
+  "queries": [],
+  "queryStats": [],
+  "featureBundle": {
+    "hosts": [],
+    "urlPathHints": [],
+    "keywords": [],
+    "functionNames": [],
+    "routeTracks": [],
+    "topicHints": []
+  },
+  "results": [],
+  "resultDigest": [],
+  "adoptedFindings": [],
+  "rejectedFindings": [],
+  "openQuestions": [],
+  "candidateEntrypoints": [],
+  "probeDrafts": [],
+  "reconciliation": {
+    "generatedAt": "",
+    "summary": {
+      "merge": 0,
+      "review": 0,
+      "reject": 0
+    },
+    "suggestions": []
+  },
+  "notes": []
+}

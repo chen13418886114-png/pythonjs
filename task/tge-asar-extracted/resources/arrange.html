@@ -1,0 +1,757 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        font-family: 'PingFang SC', sans-serif;
+      }
+
+      .card {
+        min-width: 180px;
+        padding: 10px;
+        color: #1f2937;
+        font-size: 13px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn {
+        margin-top: 8px;
+        margin-right: 6px;
+        padding: 4px 8px;
+        background: #e0f2fe;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: #bae6fd;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div
+      style="
+        box-shadow: 0px 6px 21px 8px rgba(87, 98, 114, 0.07);
+        overflow: hidden;
+        border-radius: 2px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        display: flex;
+        width: 100%;
+        height: 100%;
+      "
+    >
+      <div
+        style="
+          align-self: stretch;
+          padding-left: 16px;
+          padding-right: 16px;
+          overflow: hidden;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+          display: flex;
+        "
+      >
+        <div
+          style="
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 8px solid white;
+          "
+        ></div>
+      </div>
+      <div
+        style="
+          align-self: stretch;
+          padding: 8px;
+          background: white;
+          overflow: hidden;
+          border-radius: 8px;
+          outline: 1px #e4e9f2 solid;
+          outline-offset: -1px;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: flex-start;
+          gap: 8px;
+          display: flex;
+        "
+      >
+        <div
+          style="
+            align-self: stretch;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 4px;
+            display: flex;
+          "
+        >
+          <div
+            style="
+              width: 70px;
+              text-align: center;
+              color: #8f9bb3;
+              font-size: 12px;
+              font-family: PingFang SC;
+              font-weight: 400;
+              line-height: 24px;
+              word-wrap: break-word;
+            "
+          >
+            显示器选择
+          </div>
+          <select
+            id="display-selector"
+            style="
+              align-self: stretch;
+              min-height: 32px;
+              padding: 6px 32px 6px 12px;
+              background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+              border: 1px solid #d9dfe7;
+              border-radius: 6px;
+              font-size: 12px;
+              font-family:
+                'PingFang SC',
+                -apple-system,
+                BlinkMacSystemFont,
+                'Segoe UI',
+                Roboto,
+                sans-serif;
+              font-weight: 500;
+              color: #2c3e50;
+              letter-spacing: 0.3px;
+              box-shadow:
+                0 2px 4px rgba(0, 0, 0, 0.04),
+                0 1px 2px rgba(0, 0, 0, 0.06);
+              appearance: none;
+              -webkit-appearance: none;
+              -moz-appearance: none;
+              background-image: url(&quot;data:image/svg+xml;utf8,<svg fill='%236b7280' height='16' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>&quot;);
+              background-repeat: no-repeat;
+              background-position: right 10px center;
+              background-size: 16px;
+              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+              cursor: pointer;
+            "
+            onmouseover="this.style.borderColor='#4f46e5'; this.style.boxShadow='0 0 0 3px rgba(79, 70, 229, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05)'; "
+            onmouseout="this.style.borderColor='#d9dfe7'; this.style.boxShadow='0 2px 4px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06)'; "
+            onfocus="this.style.borderColor='#4f46e5'; this.style.boxShadow='0 0 0 3px rgba(79, 70, 229, 0.15), 0 4px 8px rgba(0, 0, 0, 0.08)';  this.style.outline='none';"
+            onblur="this.style.borderColor='#d9dfe7'; this.style.boxShadow='0 2px 4px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06)'; "
+            disabled
+          >
+            <option value="">🖥️ 正在检测显示器...</option>
+          </select>
+
+          <div
+            style="
+              width: 70px;
+              text-align: center;
+              color: #8f9bb3;
+              font-size: 12px;
+              font-family: PingFang SC;
+              font-weight: 400;
+              line-height: 24px;
+              word-wrap: break-word;
+            "
+          >
+            排列方式
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#f0f4ff';  this.style.boxShadow='0 2px 8px rgba(79, 70, 229, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="arrangeWindows()"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4.84674 0.799805H1.81174C1.45174 0.799805 1.16174 1.0898 1.16174 1.4498V4.4848C1.16174 4.8448 1.45174 5.1348 1.81174 5.1348H4.84674C5.20674 5.1348 5.49674 4.8448 5.49674 4.4848V1.4498C5.49674 1.0898 5.20174 0.799805 4.84674 0.799805ZM10.9117 0.799805H7.87674C7.51674 0.799805 7.22674 1.0898 7.22674 1.4498V4.4848C7.22674 4.8448 7.51674 5.1348 7.87674 5.1348H10.9117C11.2717 5.1348 11.5617 4.8448 11.5617 4.4848V1.4498C11.5617 1.0898 11.2717 0.799805 10.9117 0.799805ZM4.84674 6.8648H1.81174C1.45174 6.8648 1.16174 7.1548 1.16174 7.5148V10.5498C1.16174 10.9098 1.45174 11.1998 1.81174 11.1998H4.84674C5.20674 11.1998 5.49674 10.9098 5.49674 10.5498V7.5148C5.49674 7.1548 5.20174 6.8648 4.84674 6.8648ZM10.9117 6.8648H7.87674C7.51674 6.8648 7.22674 7.1548 7.22674 7.5148V10.5498C7.22674 10.9098 7.51674 11.1998 7.87674 11.1998H10.9117C11.2717 11.1998 11.5617 10.9098 11.5617 10.5498V7.5148C11.5617 7.1548 11.2717 6.8648 10.9117 6.8648Z"
+                  fill="#2E3A59"
+                />
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              平铺
+            </div>
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#f0f4ff';  this.style.boxShadow='0 2px 8px rgba(79, 70, 229, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="stackWindows()"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g clip-path="url(#clip0_4609_28432)">
+                  <path
+                    d="M11.9126 6.6522L6.72148 9.03415C6.65675 9.06004 6.59202 9.08593 6.51435 9.08593C6.43668 9.08593 6.37195 9.07299 6.30723 9.03415L1.10318 6.6522C0.909001 6.56158 0.766602 6.35446 0.766602 6.10849C0.766602 5.78486 1.01256 5.51301 1.31031 5.51301C1.38798 5.51301 1.45271 5.52595 1.51743 5.56479L6.50141 7.84318L11.4854 5.56479C11.5501 5.5389 11.6148 5.51301 11.6925 5.51301C11.9902 5.51301 12.2362 5.78486 12.2362 6.10849C12.2492 6.35446 12.1068 6.56158 11.9126 6.6522ZM11.9126 4.07607L6.72148 6.45802C6.65675 6.48391 6.59202 6.5098 6.51435 6.5098C6.43668 6.5098 6.37195 6.49686 6.30723 6.45802L1.10318 4.07607C0.909001 3.98545 0.766602 3.77833 0.766602 3.53236C0.766602 3.2864 0.909001 3.06633 1.10318 2.98866L6.29428 0.619653C6.35901 0.593762 6.42373 0.567871 6.50141 0.567871C6.57908 0.567871 6.64381 0.580817 6.70853 0.619653L11.9126 2.97571C12.1068 3.06633 12.2492 3.27346 12.2492 3.51942C12.2492 3.77833 12.1068 3.98545 11.9126 4.07607ZM1.31031 8.08914C1.38798 8.08914 1.45271 8.10208 1.51743 8.14092L6.51435 10.4193L11.4983 8.14092C11.5631 8.11503 11.6278 8.08914 11.7055 8.08914C12.0032 8.08914 12.2492 8.36099 12.2492 8.68463C12.2492 8.93059 12.1068 9.15066 11.9126 9.22833L6.72148 11.5973C6.65675 11.6232 6.59202 11.6491 6.51435 11.6491C6.43668 11.6491 6.37195 11.6362 6.30723 11.5973L1.10318 9.22833C0.909001 9.13771 0.766602 8.93059 0.766602 8.68463C0.766602 8.34805 1.01256 8.08914 1.31031 8.08914Z"
+                    fill="#2E3A59"
+                  />
+                </g>
+                <defs>
+                  <clipPath id="clip0_4609_28432">
+                    <rect width="12" height="12" fill="white" transform="translate(0.361694)" />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              堆叠
+            </div>
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#f0f4ff';  this.style.boxShadow='0 2px 8px rgba(79, 70, 229, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="openCustomizeWindow()"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg
+                width="13"
+                height="12"
+                viewBox="0 0 13 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1.02832 0.666667H5.62832V5.26667H1.02832V0.666667ZM1.02832 6.73333H5.62832V11.3333H1.02832V6.73333ZM6.32165 2.82867L9.14965 0L11.9783 2.82867L9.14965 5.65667L6.32165 2.82867ZM7.09499 6.73333H11.695V11.3333H7.09499V6.73333Z"
+                  fill="#2E3A59"
+                />
+              </svg>
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              自定义排列
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            align-self: stretch;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            gap: 4px;
+            display: flex;
+          "
+        >
+          <div
+            style="
+              width: 70px;
+              text-align: center;
+              color: #8f9bb3;
+              font-size: 12px;
+              font-family: PingFang SC;
+              font-weight: 400;
+              line-height: 24px;
+              word-wrap: break-word;
+            "
+          >
+            窗口调整
+          </div>
+          <div
+            style="
+              align-self: stretch;
+              height: 28px;
+              padding-left: 12px;
+              padding-right: 12px;
+              background: var(--Primary-1, white);
+              box-shadow: 0px 1px 0px rgba(255, 255, 255, 0.05) inset;
+              overflow: hidden;
+              border-radius: 4px;
+              justify-content: flex-start;
+              align-items: center;
+              gap: 10px;
+              display: inline-flex;
+              cursor: pointer;
+              transition: all 0.2s ease;
+            "
+            onmouseover="this.style.background='#f0f4ff';  this.style.boxShadow='0 2px 8px rgba(79, 70, 229, 0.15)';"
+            onmouseout="this.style.background='white';  this.style.boxShadow='0px 1px 0px rgba(255, 255, 255, 0.05) inset';"
+            onclick="uniformSize()"
+          >
+            <div
+              style="
+                width: 12px;
+                height: 12px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <img
+                src="../../public/icon/SyncUnified.svg"
+                alt=""
+                style="width: 100%; height: 100%; object-fit: contain"
+              />
+            </div>
+            <div
+              style="
+                text-align: center;
+                color: #151a30;
+                font-size: 14px;
+                font-family: PingFang SC;
+                font-weight: 400;
+                line-height: 24px;
+                word-wrap: break-word;
+              "
+            >
+              统一大小
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 检查是否在 Electron 环境中并且有 api 可用
+      if (typeof window !== 'undefined' && window.api) {
+        console.log('✅ api 可用')
+      } else {
+        console.error('❌ api 不可用，请检查 preload 配置')
+      }
+      let currentDisplays = []
+      let selectedDisplayId = null
+
+      function sendAction(mode) {
+        if (window.api) {
+          console.log('发送行动:', mode)
+          // 这个方法需要在主进程中实现
+        } else {
+          console.error('api 不可用')
+        }
+      }
+
+      async function loadDisplays() {
+        console.log('🔧 [DEBUG] 开始加载显示器信息...')
+        console.log('🔧 [DEBUG] api 是否可用:', !!window.api)
+        console.log('🔧 [DEBUG] getDisplays 是否可用:', typeof window.api?.getDisplays)
+
+        try {
+          // 添加超时机制
+          const timeoutPromise = new Promise((_, reject) => {
+            setTimeout(() => reject(new Error('获取显示器信息超时')), 5000)
+          })
+
+          const displayPromise = window.api.getDisplays()
+          const result = await Promise.race([displayPromise, timeoutPromise])
+
+          console.log('🔧 [DEBUG] 获取显示器结果 - 完整对象:', JSON.stringify(result, null, 2))
+          console.log('🔧 [DEBUG] result.success:', result.success)
+          console.log('🔧 [DEBUG] result.displays:', result.displays)
+          console.log(
+            '🔧 [DEBUG] displays.length:',
+            result.displays ? result.displays.length : 'undefined'
+          )
+
+          if (result && result.success && result.displays && result.displays.length > 0) {
+            currentDisplays = result.displays
+            console.log(`🖥️  [DEBUG] 找到 ${currentDisplays.length} 个显示器:`, currentDisplays)
+
+            renderDisplaySelector()
+
+            // 获取当前选择的显示器
+            let currentSelectedDisplayId = null
+            try {
+              // 获取当前选择的显示器 - 使用会话记忆功能
+              currentSelectedDisplayId = await window.api.getCurrentSelectedDisplay()
+              console.log('🔧 [DEBUG] 当前选择的显示器ID:', currentSelectedDisplayId)
+            } catch (getSelectedError) {
+              console.warn('⚠️  [DEBUG] 获取当前选择显示器失败:', getSelectedError)
+            }
+
+            let displayToSelect = null
+
+            // 🔧 会话记忆逻辑：仅在当前会话中使用已选择的显示器
+            if (
+              currentSelectedDisplayId &&
+              currentDisplays.some((d) => String(d.id) === String(currentSelectedDisplayId))
+            ) {
+              displayToSelect = currentSelectedDisplayId
+              console.log('✅ [DEBUG] 使用会话中已选择的显示器:', displayToSelect)
+            } else {
+              // 🔧 默认选择逻辑：app启动时或没有会话记忆时，优先选择主显示器
+              const primaryDisplay = currentDisplays.find((d) => d.isPrimary)
+              if (primaryDisplay) {
+                displayToSelect = String(primaryDisplay.id)
+                console.log('🖥️  [DEBUG] 使用主显示器（会话开始/重置）:', displayToSelect)
+              } else if (currentDisplays.length > 0) {
+                // 如果没有主显示器，选择第一个
+                displayToSelect = String(currentDisplays[0].id)
+                console.log('🖥️  [DEBUG] 未找到主显示器，选择第一个:', displayToSelect)
+              }
+            }
+
+            if (displayToSelect) {
+              console.log('🔧 [DEBUG] 准备选择显示器:', displayToSelect)
+              await selectDisplay(displayToSelect)
+            } else {
+              console.warn('⚠️  [DEBUG] 没有可选择的显示器')
+              setDisplaySelectorError('没有可用的显示器')
+            }
+          } else {
+            console.error('❌ [DEBUG] 获取显示器失败或没有显示器:', result)
+            // 添加降级方案：创建一个默认显示器
+            console.log('🔧 [DEBUG] 尝试降级方案：创建默认显示器')
+            createFallbackDisplay()
+          }
+        } catch (error) {
+          console.error('❌ [DEBUG] 加载显示器异常:', error)
+          console.error('❌ [DEBUG] 错误堆栈:', error.stack)
+          // 降级方案
+          createFallbackDisplay()
+        }
+      }
+
+      // 🔧 新增：降级方案 - 创建默认显示器
+      function createFallbackDisplay() {
+        console.log('🔧 [DEBUG] 执行降级方案：创建默认显示器')
+
+        currentDisplays = [
+          {
+            id: 0,
+            label: '默认显示器 (1920×1080)',
+            bounds: { x: 0, y: 0, width: 1920, height: 1080 },
+            workArea: { x: 0, y: 0, width: 1920, height: 1080 },
+            scaleFactor: 1.0,
+            isPrimary: true,
+            internal: false
+          }
+        ]
+
+        renderDisplaySelector()
+        // 🔧 降级方案也使用会话记忆逻辑，默认选择主显示器（这里是默认显示器）
+        selectDisplay('0')
+      }
+
+      function setDisplaySelectorError(msg) {
+        const selector = document.getElementById('display-selector')
+        selector.innerHTML = ''
+        const opt = document.createElement('option')
+        opt.value = ''
+        opt.textContent = `⚠️ ${msg}`
+        opt.style.cssText = `
+        padding: 6px 8px;
+        color: #e74c3c;
+        background-color: #fdf2f2;
+        font-style: italic;
+      `
+        selector.appendChild(opt)
+      }
+
+      // 渲染 select
+      function renderDisplaySelector() {
+        const selector = document.getElementById('display-selector')
+        selector.innerHTML = ''
+
+        console.log('🔧 渲染显示器选择器，显示器数量:', currentDisplays.length)
+
+        if (currentDisplays.length === 0) {
+          const opt = document.createElement('option')
+          opt.value = ''
+          opt.textContent = '❌ 没有找到显示器'
+          opt.style.cssText = `
+          padding: 6px 8px;
+          color: #6b7280;
+          background-color: #f9fafb;
+          font-style: italic;
+        `
+          selector.appendChild(opt)
+          selector.disabled = true
+          return
+        }
+
+        // 启用选择器
+        selector.disabled = false
+
+        currentDisplays.forEach((display) => {
+          const opt = document.createElement('option')
+          opt.value = String(display.id)
+
+          // 🔧 改进显示文本格式
+          let displayText = ''
+          let displayIcon = ''
+
+          if (currentDisplays.length === 1) {
+            // 单显示器时简化显示
+            displayIcon = '🖥️'
+            displayText = `${displayIcon} 显示器 (${display.bounds.width}×${display.bounds.height})`
+          } else {
+            // 多显示器时显示完整信息
+            displayIcon = display.isPrimary ? '⭐' : '🖥️'
+            const displayName = display.label.replace(/显示器 \d+ /, '') // 简化显示器名称
+            displayText = `${displayIcon} ${displayName}`
+          }
+
+          opt.textContent = displayText
+          opt.title = `${display.isPrimary ? '主显示器 - ' : ''}分辨率: ${display.bounds.width}×${display.bounds.height}, 缩放: ${display.scaleFactor}x`
+
+          // 添加option样式
+          opt.style.cssText = `
+          padding: 6px 8px;
+          color: #2c3e50;
+          background-color: #ffffff;
+        `
+          selector.appendChild(opt)
+
+          console.log('🖥️  添加显示器选项:', {
+            id: display.id,
+            text: displayText,
+            isPrimary: display.isPrimary
+          })
+        })
+
+        selector.onchange = () => {
+          console.log('🔧 用户选择显示器:', selector.value)
+          selectDisplay(selector.value)
+        }
+      }
+
+      // 选择显示器
+      async function selectDisplay(displayId) {
+        try {
+          console.log('🔧 设置显示器:', displayId)
+
+          if (!displayId) {
+            console.warn('⚠️  无效的显示器ID')
+            return
+          }
+
+          selectedDisplayId = String(displayId)
+
+          // 更新下拉选择框的值
+          const selector = document.getElementById('display-selector')
+          selector.value = selectedDisplayId
+
+          // 设置到主进程
+          const result = await window.api.setSyncPanelDisplay(selectedDisplayId)
+          console.log('✅ 显示器设置结果:', result)
+
+          // 查找并显示选择的显示器信息
+          const selectedDisplay = currentDisplays.find((d) => String(d.id) === selectedDisplayId)
+          if (selectedDisplay) {
+            console.log(
+              `🖥️  当前显示器: ${selectedDisplay.label} (${selectedDisplay.bounds.width}×${selectedDisplay.bounds.height})`
+            )
+          }
+        } catch (error) {
+          console.error('❌ 设置显示器失败:', error)
+          // 可以在这里添加用户友好的错误提示
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('🎯 arrange.html DOM 已加载完成')
+        loadDisplays()
+      })
+
+      // 添加窗口加载日志
+      window.addEventListener('load', () => {
+        console.log('🎯 arrange.html 窗口已完全加载')
+      })
+
+      function arrangeWindows() {
+        console.log('Arranging windows in tile mode')
+        // 调用平铺排列
+        if (window.api && window.api.windowArrange) {
+          window.api
+            .windowArrange()
+            .then((result) => {
+              console.log('Windows arranged:', result)
+              // 关闭当前popover
+              window.api.hideSortpopover()
+            })
+            .catch((error) => {
+              console.error('Failed to arrange windows:', error)
+            })
+        } else {
+          console.error('windowArrange method not available')
+        }
+      }
+
+      function stackWindows() {
+        console.log('Stacking windows')
+        // 调用堆叠排列
+        if (window.api && window.api.windowStack) {
+          window.api
+            .windowStack()
+            .then((result) => {
+              console.log('Windows stacked:', result)
+              // 关闭当前popover
+              window.api.hideSortpopover()
+            })
+            .catch((error) => {
+              console.error('Failed to stack windows:', error)
+            })
+        } else {
+          console.error('windowStack method not available')
+        }
+      }
+
+      function openCustomizeWindow() {
+        console.log('Opening customize window')
+        // 发送消息到主进程打开customize窗口
+        if (window.api && window.api.openCustomize) {
+          window.api
+            .openCustomize()
+            .then(() => {
+              console.log('Customize window opened')
+              // 打开customize窗口后关闭当前popover
+              window.api.hideSortpopover()
+            })
+            .catch((error) => {
+              console.error('Failed to open customize window:', error)
+            })
+        } else {
+          console.error('openCustomize method not available')
+        }
+      }
+
+      function uniformSize() {
+        console.log('Uniform sizing windows')
+        // 调用统一大小功能
+        if (window.api && window.api.windowUniformSize) {
+          window.api
+            .windowUniformSize()
+            .then((result) => {
+              console.log('Windows uniform sized:', result)
+              // 关闭当前popover
+              window.api.hideSortpopover()
+            })
+            .catch((error) => {
+              console.error('Failed to uniform size windows:', error)
+            })
+        } else {
+          console.error('windowUniformSize method not available')
+        }
+      }
+    </script>
+  </body>
+</html>

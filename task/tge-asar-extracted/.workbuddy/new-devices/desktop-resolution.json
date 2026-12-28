@@ -1,0 +1,148 @@
+{
+  "S": 30,
+  "perOS": {
+    "Windows": {
+      "samples": {},
+      "resolution": {
+        "distinct": 1,
+        "values": [
+          "1000x1000"
+        ]
+      },
+      "windowWidth": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "windowHeight": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "devicePixelRatio": {
+        "distinct": 1,
+        "values": [
+          "1"
+        ]
+      }
+    },
+    "macOS": {
+      "samples": {},
+      "resolution": {
+        "distinct": 1,
+        "values": [
+          "1000x1000"
+        ]
+      },
+      "windowWidth": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "windowHeight": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "devicePixelRatio": {
+        "distinct": 1,
+        "values": [
+          "2"
+        ]
+      }
+    },
+    "Linux": {
+      "samples": {},
+      "resolution": {
+        "distinct": 1,
+        "values": [
+          "1000x1000"
+        ]
+      },
+      "windowWidth": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "windowHeight": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "devicePixelRatio": {
+        "distinct": 1,
+        "values": [
+          "1"
+        ]
+      }
+    },
+    "Android": {
+      "samples": {},
+      "resolution": {
+        "distinct": 21,
+        "values": [
+          "460x1008",
+          "420x933",
+          "360x718",
+          "360x592",
+          "360x713"
+        ]
+      },
+      "windowWidth": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "windowHeight": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "devicePixelRatio": {
+        "distinct": 1,
+        "values": [
+          "2.6"
+        ]
+      }
+    },
+    "iOS": {
+      "samples": {},
+      "resolution": {
+        "distinct": 8,
+        "values": [
+          "390x844",
+          "375x812",
+          "393x852",
+          "428x926",
+          "375x667"
+        ]
+      },
+      "windowWidth": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "windowHeight": {
+        "distinct": 1,
+        "values": [
+          "1000"
+        ]
+      },
+      "devicePixelRatio": {
+        "distinct": 1,
+        "values": [
+          "3"
+        ]
+      }
+    }
+  }
+}

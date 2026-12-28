@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "taskId": "usvisa-query-booking-protocol",
+  "generatedAt": "2026-12-09T14:16:46.550Z",
+  "insights": [
+    {
+      "id": "INSIGHT-001",
+      "discoveredAt": "2026-12-09T09:12:11.807Z",
+      "text": "已实现 applicationData.phone 流程选择：缺省/1=首次预约，2=改约；ProtocolApiClient 与 BrowserApiClient 自动切换成员查询路由和 isReschedule，并暴露对应最终 submit_route。",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-002",
+      "discoveredAt": "2026-12-09T13:32:16.315Z",
+      "text": "已改为账号级生命周期隔离：每个任务启动独立 Mihomo 子实例（独立 mixed-port/controller/PID/节点）并持久化 TgeBrowser env_id；20 分钟内复用，CF 再现时用原浏览器与原代理刷新，仅过期或终止性挑战时销毁并轮换。",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-003",
+      "discoveredAt": "2026-12-09T13:39:41.251Z",
+      "text": "多账号代理增加硬租约：活跃账号节点从候选中排除，并检测出口 IP 冲突；冲突分配被拒绝并轮换其他节点。",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-004",
+      "discoveredAt": "2026-12-09T14:16:46.549Z",
+      "text": "调度器已改为账号轮询：查询间隔=300秒/任务数；共享同中心+B1/B2可用日期匹配所有任务；匹配账号进入5分钟暂停表并异步预约；成功后 POST /us/us/edit 写 bookStatue=1、bookStatueOpear=2。",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "",
+      "ref": ""
+    }
+  ]
+}

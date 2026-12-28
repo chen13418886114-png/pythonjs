@@ -1,0 +1,497 @@
+{
+  "taskId": "gettoken-env-rebuild",
+  "phase": "Close",
+  "protectionTier": "T4",
+  "runtime": {
+    "browser": "Chrome 143",
+    "bundleSystem": "webpackChunkLIFT",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": true,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "chrome-devtools",
+    "pinnedMcpSource": "user-request",
+    "pinnedMcpLockedAt": "2026-11-25T03:40:10.263Z"
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "closeout-completed",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [],
+    "activeEntrypoints": [],
+    "executionStatus": "completed",
+    "nextEntrypointId": "",
+    "nextExecutableAction": "",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-03T08:22:05.248Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+      "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\gettoken-env-rebuild",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\gettoken-env-rebuild",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": false,
+      "statusOnlyReplyForbidden": false,
+      "promiseOnlyReplyForbidden": false,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前可以根据 execution.status 与 pauseCategory 判断是否继续、修路由或等待用户。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    },
+    "stateFreshnessStatus": "fresh",
+    "lastFreshnessCheckAt": "2026-11-25T04:27:49.083Z"
+  },
+  "externalRefs": {
+    "searchStatus": "completed",
+    "searchProvider": "web-search",
+    "searchMode": "auto",
+    "searchRounds": 2,
+    "triggerSignals": [
+      "signature"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [
+      "official-docs"
+    ],
+    "lastQueries": [
+      "Cloudflare Turnstile server-side validation tokens single use expire",
+      "Cloudflare cf_clearance challenge passage cookie"
+    ],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [
+      {
+        "title": "Turnstile server-side validation",
+        "url": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+        "type": "official-docs"
+      },
+      {
+        "title": "Cloudflare challenge passage",
+        "url": "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/challenge-passage/",
+        "type": "official-docs"
+      }
+    ],
+    "decisions": [
+      "Keep Turnstile and cf_clearance outside the local environment runtime; expose clearly marked fixture values only."
+    ],
+    "resultDigest": [
+      "Turnstile tokens use server-side Siteverify validation and challenge lifecycle semantics.",
+      "cf_clearance is challenge-passage session state rather than a deterministic browser-side algorithm output."
+    ],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 0.95,
+    "lastDecisionSummary": "Official documentation supports modeling browser dependencies separately from live challenge credentials.",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "not-evaluated",
+      "reasons": [],
+      "searchabilityScore": 0,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "",
+    "notes": [],
+    "lastSearchRound": 3
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "env",
+      "fingerprint",
+      "anti-debug",
+      "challenge-orchestration",
+      "signature",
+      "frame",
+      "source-map",
+      "storage"
+    ],
+    "selectedExtensions": [
+      "env.json",
+      "fingerprint.json",
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "frame.json",
+      "source-map.json",
+      "storage.json"
+    ],
+    "activatedTopics": [
+      "env",
+      "fingerprint",
+      "anti-debug",
+      "challenge-orchestration",
+      "signature",
+      "frame",
+      "source-map",
+      "storage"
+    ],
+    "activatedExtensions": [
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "fingerprint.json",
+      "signature.json",
+      "env.json",
+      "frame.json",
+      "source-map.json",
+      "storage.json",
+      "env.json",
+      "fingerprint.json",
+      "anti-debug.json",
+      "challenge-orchestration.json",
+      "signature.json",
+      "frame.json",
+      "source-map.json",
+      "storage.json"
+    ],
+    "explicitTopics": [],
+    "explicitExtensions": []
+  },
+  "targetContext": {
+    "objective": "???? Python ????? Node ???????????????? generate(input) ????? getTokenInfo ????????",
+    "targetActionDescription": "load local extracted closure in a traced vm context",
+    "targetUrlPatterns": [
+      "https://visa.vfsglobal.com/chn/zh/deu/login"
+    ],
+    "targetKeywords": [],
+    "targetFunctionNames": [
+      "getTokenInfo",
+      "generate"
+    ],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "passed",
+    "lastVerifiedAt": "2026-11-25T04:30:57.407Z",
+    "notes": [
+      "formal one-shot validation passed",
+      "warning: report.md narrative 建议用中文；line 36: Node fixture ???? | Python bridge ???? | ??? fixture ?????? | line 71: acceptancePath: Node fixture - Python bridge - tuple-shape check | line 80: provisional Chrome DevTools baseline: VFS uses webpackChunkLIFT with 4.9 MB and vendor bundle; clientsource appears on l | english-dominant narrative: englishWords=393, hanChars=387"
+    ]
+  },
+  "taskContract": {
+    "objective": "?? Node ????Python ????? fixture ????????",
+    "nonNegotiables": [
+      "????? Angular bundle",
+      "??????",
+      "?? token/cf/proxy/clientsource ????"
+    ],
+    "deliverableTier": "local-reproduction",
+    "completionCriteria": [
+      "Node fixture ????",
+      "Python bridge ????",
+      "??? fixture ??????"
+    ],
+    "disallowedFallbacks": [],
+    "intermediateStatesNotDelivery": [
+      "A browser baseline without a runnable local runtime is not delivery.",
+      "A Node fixture without Python bridge verification is not delivery.",
+      "Synthetic tuple shape alone is not a live Cloudflare session result."
+    ],
+    "status": "active",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Observe",
+    "taskMode": "本地复现 / Port",
+    "fallbackMode": "",
+    "primaryTopic": "env",
+    "secondaryTopics": [
+      "fingerprint",
+      "anti-debug"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "",
+    "experimentClass": "",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "",
+    "lastHighValueEvidence": "",
+    "nextUpgradeGate": "",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "legacy-untrusted",
+      "primaryEntrypoint": "unset",
+      "taskMode": "explicit",
+      "fallbackMode": "unset",
+      "primaryTopic": "explicit",
+      "secondaryTopics": "explicit",
+      "microRoute": "unset",
+      "experimentClass": "unset",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 3,
+    "progressionRounds": 3,
+    "progressClueBaseline": 5,
+    "searchProgressBaseline": 2,
+    "solverSignatureBaseline": "5ca49095a0018ecf0eb3bb0a06fb633307694723"
+  },
+  "acceptanceModel": {
+    "claimLevel": "delivered",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "Node fixture -> Python bridge -> tuple-shape check",
+    "validators": [
+      "generic-contract"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": true,
+    "acceptanceGapDefined": true,
+    "claimLevelHistory": [
+      {
+        "from": "provisional",
+        "to": "route-ready",
+        "reason": "Chrome baseline and request boundary captured"
+      },
+      {
+        "from": "route-ready",
+        "to": "acceptance-ready",
+        "reason": "Node and Python fixture verification passed"
+      },
+      {
+        "from": "acceptance-ready",
+        "to": "delivered",
+        "reason": "verify-once and task-close gates passed"
+      }
+    ]
+  },
+  "firstDivergence": {
+    "status": "recorded",
+    "location": "Storage method receiver through Proxy",
+    "notes": [
+      "Bind proxied methods to the original target object."
+    ]
+  },
+  "successCriteria": [
+    {
+      "name": "node-python-local-environment",
+      "status": "passed",
+      "hit": true,
+      "evidence": "run/verify-env.py and run/verify-once.mjs"
+    }
+  ],
+  "deliveryRequirements": {
+    "localReproductionRequested": true,
+    "apiCallExampleRequired": false,
+    "reportDepth": "standard",
+    "runCommand": "node run/local-repro-example.js",
+    "sampleInput": "{\"user\":\"local@example.test\",\"countryCode\":\"deu\"}",
+    "outputSummary": "?????????????? trace????? getTokenInfo ?????? fixture?"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+    "workspaceRoot": "D:\\pythonPj\\task",
+    "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\gettoken-env-rebuild"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-11-25T02:09:33.753Z",
+  "target": {},
+  "antiDebug": {
+    "version": 1,
+    "present": false,
+    "triggerStage": "unknown",
+    "injectionStrategy": "unknown",
+    "patterns": [],
+    "bypassStatus": "not-started",
+    "unresolved": [],
+    "artifacts": [
+      "run/anti-debug-preload.js",
+      "run/anti-debug-runtime.js",
+      "run/anti-debug-snippets.js"
+    ]
+  },
+  "challengeOrchestration": {
+    "version": 1,
+    "present": false,
+    "routeStatus": "not-started",
+    "challengeType": "unknown",
+    "tokenCarrierStatus": "not-started",
+    "decisionPoints": [],
+    "artifacts": [
+      "run/challenge-route-notes.md",
+      "run/challenge-state-machine.json"
+    ]
+  },
+  "fingerprint": {
+    "version": 2,
+    "present": false,
+    "profileStatus": "captured",
+    "probeOrderStatus": "observed",
+    "networkBindingStatus": "separated-from-local-runtime",
+    "automationLeakStatus": "webdriver-false",
+    "overrideStrategy": "minimal-observed-properties",
+    "vectors": [
+      "navigator",
+      "screen",
+      "location",
+      "storage",
+      "timezone-locale"
+    ],
+    "networkFields": [],
+    "detectorFamilies": [],
+    "automationMarkers": [],
+    "executionContexts": [],
+    "patchScope": [],
+    "artifacts": [
+      "run/fingerprint-profile.json",
+      "run/fingerprint-notes.md",
+      "run/fingerprint-inspector-template.js"
+    ]
+  },
+  "signatureAnalysis": {
+    "version": 1,
+    "present": false,
+    "algorithmFamily": "unknown",
+    "inputBoundaryStatus": "not-started",
+    "canonicalizationStatus": "not-started",
+    "determinismMode": "unknown",
+    "randomnessSource": "unknown",
+    "clockSource": "unknown",
+    "stateDependencyStatus": "unknown",
+    "carrierCoverageStatus": "not-started",
+    "runtimeSyncStatus": "not-started",
+    "requestAcceptanceStatus": "not-started",
+    "signFields": [],
+    "artifacts": [
+      "run/signature-input-map.md",
+      "run/signature-fixtures.json"
+    ]
+  },
+  "envConformance": {
+    "version": 1,
+    "present": true,
+    "driftSurface": "browser-global-shape",
+    "evidenceSource": "chrome-devtools-baseline-and-local-fixture",
+    "presenceClassificationStatus": "captured",
+    "presentSymbols": [
+      "window",
+      "navigator",
+      "screen",
+      "location",
+      "document",
+      "crypto",
+      "performance"
+    ],
+    "absentSymbols": [
+      "process",
+      "Buffer",
+      "require",
+      "module",
+      "exports",
+      "define"
+    ],
+    "pendingSymbols": [],
+    "minimalPatchUnit": "observed-property-set",
+    "patchStatus": "verified-local",
+    "descriptorStatus": "basic-shape-verified",
+    "schedulerStatus": "node-timers",
+    "typedArrayStatus": "native-vm",
+    "cryptoStatus": "node-webcrypto",
+    "storageStatus": "memory-storage-verified",
+    "fingerprintStatus": "baseline-modeled",
+    "artifacts": [
+      "run/pure-env-runtime.cjs",
+      "run/env-fixture.js",
+      "run/fingerprint-profile.json",
+      "run/verify-env.py"
+    ]
+  },
+  "frames": {
+    "version": 1,
+    "present": false,
+    "frameTreeStatus": "not-started",
+    "targetFrame": "",
+    "artifact": "run/frame-notes.md",
+    "artifacts": [
+      "run/frame-notes.md"
+    ]
+  },
+  "sourceMap": {
+    "version": 1,
+    "present": false,
+    "mapStatus": "not-started",
+    "artifact": "run/source-map-notes.md",
+    "artifacts": [
+      "run/source-map-notes.md",
+      "run/source-map-recover-template.js"
+    ]
+  },
+  "storageAnalysis": {
+    "version": 1,
+    "present": false,
+    "snapshotStatus": "not-started",
+    "artifacts": [
+      "run/storage-snapshot.json",
+      "run/storage-notes.md"
+    ]
+  }
+}

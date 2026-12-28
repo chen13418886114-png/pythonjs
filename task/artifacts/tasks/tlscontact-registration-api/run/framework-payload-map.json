@@ -1,0 +1,15 @@
+{
+  "runtimeKind": "Next.js App Router",
+  "loaderFamily": "Turbopack",
+  "payloadMode": "React Server Actions over multipart/form-data with RSC responses",
+  "payloadArtifacts": [
+    "run/registration-actions.js",
+    "run/req-41-request.txt",
+    "run/req-41-response.txt",
+    "run/req-42-request.txt",
+    "run/req-42-response.txt",
+    "run/req-45-request.txt"
+  ],
+  "hydrationRoots": ["registration client component"],
+  "actions": ["sendRegistrationOtp", "otpRegistration"]
+}

@@ -1,0 +1,8 @@
+{
+  "status_code": 200,
+  "url": "https://spain.blscn.cn/CHN/NewCaptcha/LoginCaptcha?data=test",
+  "response_cookies": {},
+  "session_cookies": {},
+  "redirects": [],
+  "looks_like_captcha": true
+}

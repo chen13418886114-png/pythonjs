@@ -1,0 +1,24 @@
+﻿total records      = 1992
+android records    = 1960
+unique id          = 1960
+unique name        = 1960
+unique resolution  = 464
+unique ua_model    = 1901
+ua_model null cnt  = 0
+
+name -> >1 resolution : 0
+name -> >1 id         : 0
+
+ua_model -> >1 resolution : 29
+    K ['375x718', '376x835', '384x786', '390x702', '392x737', '392x759', '393x830', '400x870', '412x892', '412x915', '428x856', '480x1013', '540x1170']
+    moto e(7 ['320x643', '346x702', '376x765']
+    moto g(10 ['376x766', '411x841']
+    moto g(50 ['346x696', '360x592']
+    moto g(6 ['320x592', '360x592']
+    moto g(7 ['360x592', '360x672', '360x685']
+ua_model -> >1 id     : 31
+
+id=29 record: [{'name': '8849 TANK2', 'resolution': '360x783', 'ua_model': 'TANK2', 'ua_resolution': '1080*2350', 'platform': 'Linux armv8l', 'os': 3, 'id': 29}]
+id=29 name resolutions: {'360x783'}
+
+os distribution = {4: 32, 3: 1960}

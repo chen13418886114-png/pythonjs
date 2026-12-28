@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "taskId": "fr-result-full-protocol",
+  "generatedAt": "2026-12-05T03:35:35.973Z",
+  "insights": [
+    {
+      "id": "INSIGHT-001",
+      "discoveredAt": "2026-12-05T03:01:46.531Z",
+      "text": "User screenshot confirms repeated outputs are France-Visas groups with application status 'To be completed' and no FRA reference. Root cause: current protocol create_application only completes Step 1 Verify/Next, then immediately searches for an FRA regex without implementing Steps 2-6 and final submission. FRA is assigned only after completing the full application. Stopped the persistent worker to prevent more incomplete drafts.",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-002",
+      "discoveredAt": "2026-12-05T03:29:05.213Z",
+      "text": "France-Visas FRA generation requires PrimeFaces AJAX Next followed by modal control formStep1:btnValiderModal, then GET accueil.xhtml and read the newly added FRA reference. Worker now defaults to FRA-only and returns before TLS initialization after server fraN update.",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-003",
+      "discoveredAt": "2026-12-05T03:35:35.969Z",
+      "text": "France-Visas may resume an edited draft at step2.xhtml even after returning to accueil. create_application now normalizes non-home pages, selects the first draft without an FRA reference, and GETs step1.xhtml within the selected draft context before filling.",
+      "claimLevel": "provisional",
+      "sourceEntrypoint": "",
+      "ref": ""
+    }
+  ]
+}

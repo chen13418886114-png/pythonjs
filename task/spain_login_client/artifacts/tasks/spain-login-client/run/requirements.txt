@@ -1,0 +1,5 @@
+requests>=2.31
+beautifulsoup4>=4.12
+ddddocr>=1.5
+imap-tools>=1.7
+zmail>=0.2

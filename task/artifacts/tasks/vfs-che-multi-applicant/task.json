@@ -1,0 +1,329 @@
+{
+  "taskId": "vfs-che-multi-applicant",
+  "phase": "Observe",
+  "protectionTier": "T2",
+  "runtime": {
+    "browser": "unknown",
+    "bundleSystem": "unknown",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": false,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "chrome-devtools",
+    "pinnedMcpSource": "cli",
+    "pinnedMcpLockedAt": "2026-12-03T23:42:31.303Z"
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "initialized",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [
+      "A"
+    ],
+    "activeEntrypoints": [
+      "EP-001"
+    ],
+    "executionStatus": "ready-to-continue",
+    "nextEntrypointId": "EP-001",
+    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-03T23:46:15.724Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse",
+      "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\vfs-che-multi-applicant",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\vfs-che-multi-applicant",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": true,
+      "statusOnlyReplyForbidden": true,
+      "promiseOnlyReplyForbidden": true,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前禁止只做状态汇报；必须先执行 nextExecutableAction，再汇报新的证据或结果。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    }
+  },
+  "externalRefs": {
+    "searchStatus": "not-started",
+    "searchProvider": "",
+    "searchMode": "auto",
+    "searchRounds": 0,
+    "triggerSignals": [
+      "protocol",
+      "signature"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [],
+    "lastQueries": [],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [],
+    "decisions": [],
+    "resultDigest": [],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 0,
+    "lastDecisionSummary": "",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "not-evaluated",
+      "reasons": [],
+      "searchabilityScore": 0,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "",
+    "notes": [],
+    "lastSearchRound": 0
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "anti-debug",
+      "instrumentation-hooking",
+      "protocol",
+      "signature"
+    ],
+    "selectedExtensions": [
+      "anti-debug.json",
+      "instrumentation-hooking.json",
+      "protocol.json",
+      "signature.json"
+    ],
+    "activatedTopics": [
+      "anti-debug",
+      "instrumentation-hooking",
+      "protocol",
+      "signature"
+    ],
+    "activatedExtensions": [
+      "anti-debug.json",
+      "instrumentation-hooking.json",
+      "protocol.json",
+      "signature.json",
+      "anti-debug.json",
+      "instrumentation-hooking.json",
+      "protocol.json",
+      "signature.json"
+    ],
+    "explicitTopics": [],
+    "explicitExtensions": []
+  },
+  "targetContext": {
+    "objective": "",
+    "targetActionDescription": "replace-with-real-trigger-action",
+    "targetUrlPatterns": [],
+    "targetKeywords": [],
+    "targetFunctionNames": [],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "not-started",
+    "lastVerifiedAt": "",
+    "notes": []
+  },
+  "taskContract": {
+    "objective": "",
+    "nonNegotiables": [],
+    "deliverableTier": "generic-acceptance",
+    "completionCriteria": [],
+    "disallowedFallbacks": [],
+    "intermediateStatesNotDelivery": [],
+    "status": "draft",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Observe",
+    "taskMode": "pending-mode-selection",
+    "fallbackMode": "",
+    "primaryTopic": "pending-topic-selection",
+    "secondaryTopics": [],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "",
+    "experimentClass": "",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "",
+    "lastHighValueEvidence": "",
+    "nextUpgradeGate": "",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "legacy-untrusted",
+      "primaryEntrypoint": "unset",
+      "taskMode": "derived",
+      "fallbackMode": "unset",
+      "primaryTopic": "derived",
+      "secondaryTopics": "unset",
+      "microRoute": "unset",
+      "experimentClass": "unset",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 1,
+    "progressionRounds": 1,
+    "progressClueBaseline": 1,
+    "searchProgressBaseline": 0,
+    "solverSignatureBaseline": ""
+  },
+  "acceptanceModel": {
+    "claimLevel": "provisional",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "",
+    "validators": [
+      "generic-contract"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": false,
+    "acceptanceGapDefined": false,
+    "claimLevelHistory": []
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [],
+  "deliveryRequirements": {
+    "localReproductionRequested": false,
+    "apiCallExampleRequired": false,
+    "reportDepth": "standard"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse",
+    "workspaceRoot": "D:\\pythonPj\\task",
+    "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\vfs-che-multi-applicant"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-12-03T23:42:31.305Z",
+  "target": {},
+  "antiDebug": {
+    "version": 1,
+    "present": true,
+    "triggerStage": "unknown",
+    "injectionStrategy": "unknown",
+    "patterns": [],
+    "bypassStatus": "not-started",
+    "unresolved": [],
+    "artifacts": [
+      "run/anti-debug-preload.js",
+      "run/anti-debug-runtime.js",
+      "run/anti-debug-snippets.js"
+    ]
+  },
+  "instrumentationHooking": {
+    "version": 1,
+    "present": true,
+    "coverageStatus": "not-started",
+    "injectionStage": "unknown",
+    "safetyStatus": "not-started",
+    "hookSurfaces": [],
+    "artifacts": [
+      "run/preload.js",
+      "run/runtime-hooks.js",
+      "run/hook-events.jsonl",
+      "run/hook-safety-notes.md"
+    ]
+  },
+  "protocol": {
+    "version": 1,
+    "present": true,
+    "transport": "unknown",
+    "schemaStatus": "not-started",
+    "channelKinds": [],
+    "streamModelStatus": "not-started",
+    "sampleKinds": [],
+    "artifacts": [
+      "run/protocol-notes.md",
+      "run/websocket-frame-notes.md"
+    ]
+  },
+  "signatureAnalysis": {
+    "version": 1,
+    "present": true,
+    "algorithmFamily": "unknown",
+    "inputBoundaryStatus": "not-started",
+    "canonicalizationStatus": "not-started",
+    "determinismMode": "unknown",
+    "randomnessSource": "unknown",
+    "clockSource": "unknown",
+    "stateDependencyStatus": "unknown",
+    "carrierCoverageStatus": "not-started",
+    "runtimeSyncStatus": "not-started",
+    "requestAcceptanceStatus": "not-started",
+    "signFields": [],
+    "artifacts": [
+      "run/signature-input-map.md",
+      "run/signature-fixtures.json"
+    ]
+  }
+}

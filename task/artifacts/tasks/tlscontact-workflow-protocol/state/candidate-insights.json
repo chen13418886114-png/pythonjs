@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "taskId": "tlscontact-workflow-protocol",
+  "generatedAt": "2026-12-23T06:42:32.139Z",
+  "insights": [
+    {
+      "id": "INSIGHT-001",
+      "discoveredAt": "2026-12-23T04:52:04.375Z",
+      "text": "After boundary reqid=281, reqid=282 called submitDraftApplicationAndGetFormStructure (7f692b...) with action field 0=[applicationId,currentApplicantId,]. Reqid=283 then called addNewApplicant (7f5b282...) with 0=[applicationId,false,,] and the same 21 current-form fields. HTTP 200/x-action-revalidated updated component state to applicantCount=2, maxMembers=50; new draft applicantId=914600, type=short_stay, subType=visa_type_unselected; current route/applicant stayed 914593 and UI changed to Continue to Applicant 2. Recording correction: prior task-note invocation used unsupported kind=finding and exited 1; this entry uses supported kind=insight.",
+      "claimLevel": "validated",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-002",
+      "discoveredAt": "2026-12-23T04:59:02.178Z",
+      "text": "After reqid=283, reqid=284 invoked submitApplicant action 7fd706... on applicant 914593 with action field 0=[applicationId,issuer,applicantId,{status:IDLE},] and 22 form fields. HTTP 200 returned x-action-redirect to /edit/914600; applicant 914593 became isDraft=false with no validation errors. Applicant 914600 uses the same submitDraftApplicationAndGetFormStructure action 7f692b..., serialization [applicationId,914600,], and _1_ field naming. Conditional nationality=cn added f_pers_province on later dynamic requests, confirming per-applicant schema reuse.",
+      "claimLevel": "validated",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-003",
+      "discoveredAt": "2026-12-23T05:05:22.590Z",
+      "text": "After boundary reqid=300, reqid=301 performed the usual dynamic draft save on applicant 914600. Reqid=302 invoked submitApplicant 7fd706... with 0=[applicationId,issuer,914600,{status:IDLE},], 22 form fields, HTTP 200, and x-action-redirect to /workflow/applicants-information/{issuer}/{applicationId}, proving the final-review redirect branch. On the redirected route, reqid=303 invoked server action 005980... identified from loaded source as logout/AutoLogout with body []; it expired auth/analytics cookies and rendered the 401 session-invalid page. Final applicant submission preceded and is distinct from the automatic logout.",
+      "claimLevel": "validated",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-004",
+      "discoveredAt": "2026-12-23T05:15:55.375Z",
+      "text": "After review confirmation, the live browser entered /workflow/partner-services/{issuer}/{applicationId} and showed Travel insurance. The current valid default is radio value already-insured (not interested). Three product radio enum values and displayed prices were recorded in WORKFLOW_PROTOCOL.md. Direct startSubmission request was no longer retained after navigation, so only its source-derived action ID plus live route transition are documented.",
+      "claimLevel": "validated",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    },
+    {
+      "id": "INSIGHT-005",
+      "discoveredAt": "2026-12-23T05:31:17.423Z",
+      "text": "Live verified submitPartnerServices no-purchase branch: Next-Action 7fc38f9aa6f2bcdd399603e592c0f5f4cedb5b0bac, field _1_travelInsuranceQuotationId=already-insured, serialization [applicationId,issuer,{status:IDLE},], then appointment-booking route. Appointment source exposes bookAppointment 7f2955712080d5db8653125d998687703f3d558053, hidden field appointment-slot with day_time_labels encoding, appointmentProcess=APPOINTMENT; current page has 17 enabled slots and no selection yet.",
+      "claimLevel": "validated",
+      "sourceEntrypoint": "",
+      "ref": "run/WORKFLOW_PROTOCOL.md"
+    },
+    {
+      "id": "INSIGHT-006",
+      "discoveredAt": "2026-12-23T06:42:32.138Z",
+      "text": "Live bookAppointment POST captured: Next-Action 7f2955712080d5db8653125d998687703f3d558053; fields _1_appointment-slot=2027-01-11_11:00_, empty _1_captchaToken, serialization [applicationId,issuer,APPOINTMENT,{status:IDLE},]. HTTP 200 then order-summary route displayed the same appointment. Payment page action is proceedWithPayment 7f8a41d363bf2c027287f98709fcfba6f1efe3f7dd; sole live gateway is paymentGatewayId=2, code pay_later, offline and auto-selected.",
+      "claimLevel": "validated",
+      "sourceEntrypoint": "",
+      "ref": "run/WORKFLOW_PROTOCOL.md"
+    }
+  ]
+}

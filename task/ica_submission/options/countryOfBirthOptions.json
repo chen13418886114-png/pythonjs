@@ -1,0 +1,830 @@
+[
+  {
+    "value": "AS",
+    "label": "AMERICAN SAMOA"
+  },
+  {
+    "value": "CK",
+    "label": "COOK ISLANDS"
+  },
+  {
+    "value": "GU",
+    "label": "GUAM"
+  },
+  {
+    "value": "HS",
+    "label": "HONG KONG SAR"
+  },
+  {
+    "value": "MF",
+    "label": "MACAO SAR"
+  },
+  {
+    "value": "MP",
+    "label": "NORTHERN MARIANA ISLANDS"
+  },
+  {
+    "value": "NU",
+    "label": "NIUE"
+  },
+  {
+    "value": "PR",
+    "label": "PUERTO RICO"
+  },
+  {
+    "value": "SS",
+    "label": "SOUTH SUDAN"
+  },
+  {
+    "value": "VI",
+    "label": "UNITED STATES VIRGIN ISLANDS"
+  },
+  {
+    "value": "AF",
+    "label": "AFGHANISTAN"
+  },
+  {
+    "value": "AL",
+    "label": "ALBANIA"
+  },
+  {
+    "value": "DZ",
+    "label": "ALGERIA"
+  },
+  {
+    "value": "AD",
+    "label": "ANDORRA"
+  },
+  {
+    "value": "AO",
+    "label": "ANGOLA"
+  },
+  {
+    "value": "AG",
+    "label": "ANTIGUA AND BARBUDA"
+  },
+  {
+    "value": "AR",
+    "label": "ARGENTINA"
+  },
+  {
+    "value": "AM",
+    "label": "ARMENIA"
+  },
+  {
+    "value": "AU",
+    "label": "AUSTRALIA"
+  },
+  {
+    "value": "AT",
+    "label": "AUSTRIA"
+  },
+  {
+    "value": "AZ",
+    "label": "AZERBAIJAN"
+  },
+  {
+    "value": "BS",
+    "label": "BAHAMAS"
+  },
+  {
+    "value": "BH",
+    "label": "BAHRAIN"
+  },
+  {
+    "value": "BD",
+    "label": "BANGLADESH"
+  },
+  {
+    "value": "BB",
+    "label": "BARBADOS"
+  },
+  {
+    "value": "BL",
+    "label": "BELARUS"
+  },
+  {
+    "value": "BE",
+    "label": "BELGIUM"
+  },
+  {
+    "value": "BZ",
+    "label": "BELIZE"
+  },
+  {
+    "value": "BJ",
+    "label": "BENIN"
+  },
+  {
+    "value": "BT",
+    "label": "BHUTAN"
+  },
+  {
+    "value": "BO",
+    "label": "BOLIVIA"
+  },
+  {
+    "value": "BA",
+    "label": "BOSNIA-HERZEGOVINA"
+  },
+  {
+    "value": "BW",
+    "label": "BOTSWANA"
+  },
+  {
+    "value": "BR",
+    "label": "BRAZIL"
+  },
+  {
+    "value": "GB",
+    "label": "UNITED KINGDOM"
+  },
+  {
+    "value": "BN",
+    "label": "BRUNEI DARUSSALAM"
+  },
+  {
+    "value": "BG",
+    "label": "BULGARIA"
+  },
+  {
+    "value": "BF",
+    "label": "BURKINA FASO"
+  },
+  {
+    "value": "BI",
+    "label": "BURUNDI"
+  },
+  {
+    "value": "CV",
+    "label": "CABO VERDE"
+  },
+  {
+    "value": "KA",
+    "label": "CAMBODIA"
+  },
+  {
+    "value": "CM",
+    "label": "CAMEROON"
+  },
+  {
+    "value": "CA",
+    "label": "CANADA"
+  },
+  {
+    "value": "CF",
+    "label": "CENTRAL AFRICAN REPUBLIC"
+  },
+  {
+    "value": "TD",
+    "label": "CHAD"
+  },
+  {
+    "value": "CL",
+    "label": "CHILE"
+  },
+  {
+    "value": "CN",
+    "label": "CHINA"
+  },
+  {
+    "value": "CO",
+    "label": "COLOMBIA"
+  },
+  {
+    "value": "KM",
+    "label": "COMOROS"
+  },
+  {
+    "value": "CG",
+    "label": "CONGO"
+  },
+  {
+    "value": "CR",
+    "label": "COSTA RICA"
+  },
+  {
+    "value": "CB",
+    "label": "CROATIA"
+  },
+  {
+    "value": "CU",
+    "label": "CUBA"
+  },
+  {
+    "value": "CY",
+    "label": "CYPRUS"
+  },
+  {
+    "value": "CZ",
+    "label": "CZECH REPUBLIC"
+  },
+  {
+    "value": "DK",
+    "label": "DENMARK"
+  },
+  {
+    "value": "KP",
+    "label": "DEMOCRATIC PEOPLE'S REPUBLIC OF KOREA"
+  },
+  {
+    "value": "ZR",
+    "label": "DEMOCRATIC REPUBLIC OF CONGO"
+  },
+  {
+    "value": "DJ",
+    "label": "DJIBOUTI"
+  },
+  {
+    "value": "DM",
+    "label": "DOMINICA"
+  },
+  {
+    "value": "DO",
+    "label": "DOMINICAN REPUBLIC"
+  },
+  {
+    "value": "EC",
+    "label": "ECUADOR"
+  },
+  {
+    "value": "EG",
+    "label": "EGYPT"
+  },
+  {
+    "value": "GQ",
+    "label": "EQUATORIAL GUINEA"
+  },
+  {
+    "value": "ER",
+    "label": "ERITREA"
+  },
+  {
+    "value": "EN",
+    "label": "ESTONIA"
+  },
+  {
+    "value": "ET",
+    "label": "ETHIOPIA"
+  },
+  {
+    "value": "FJ",
+    "label": "FIJI"
+  },
+  {
+    "value": "PH",
+    "label": "PHILIPPINES"
+  },
+  {
+    "value": "FI",
+    "label": "FINLAND"
+  },
+  {
+    "value": "FR",
+    "label": "FRANCE"
+  },
+  {
+    "value": "GA",
+    "label": "GABON"
+  },
+  {
+    "value": "GM",
+    "label": "GAMBIA"
+  },
+  {
+    "value": "GO",
+    "label": "GEORGIA"
+  },
+  {
+    "value": "DG",
+    "label": "GERMANY"
+  },
+  {
+    "value": "GH",
+    "label": "GHANA"
+  },
+  {
+    "value": "GR",
+    "label": "GREECE"
+  },
+  {
+    "value": "GD",
+    "label": "GRENADA"
+  },
+  {
+    "value": "GT",
+    "label": "GUATEMALA"
+  },
+  {
+    "value": "GN",
+    "label": "GUINEA"
+  },
+  {
+    "value": "GW",
+    "label": "GUINEA-BISSAU"
+  },
+  {
+    "value": "GY",
+    "label": "GUYANA"
+  },
+  {
+    "value": "HT",
+    "label": "HAITI"
+  },
+  {
+    "value": "HN",
+    "label": "HONDURAS"
+  },
+  {
+    "value": "HU",
+    "label": "HUNGARY"
+  },
+  {
+    "value": "IS",
+    "label": "ICELAND"
+  },
+  {
+    "value": "IN",
+    "label": "INDIA"
+  },
+  {
+    "value": "ID",
+    "label": "INDONESIA"
+  },
+  {
+    "value": "IR",
+    "label": "IRAN"
+  },
+  {
+    "value": "IQ",
+    "label": "IRAQ"
+  },
+  {
+    "value": "IE",
+    "label": "IRELAND"
+  },
+  {
+    "value": "IL",
+    "label": "ISRAEL"
+  },
+  {
+    "value": "IT",
+    "label": "ITALY"
+  },
+  {
+    "value": "CI",
+    "label": "COTE D'IVOIRE"
+  },
+  {
+    "value": "JM",
+    "label": "JAMAICA"
+  },
+  {
+    "value": "JP",
+    "label": "JAPAN"
+  },
+  {
+    "value": "JO",
+    "label": "JORDAN"
+  },
+  {
+    "value": "KZ",
+    "label": "KAZAKHSTAN"
+  },
+  {
+    "value": "KE",
+    "label": "KENYA"
+  },
+  {
+    "value": "KI",
+    "label": "KIRIBATI"
+  },
+  {
+    "value": "KN",
+    "label": "SAINT KITTS AND NEVIS"
+  },
+  {
+    "value": "KR",
+    "label": "REPUBLIC OF KOREA"
+  },
+  {
+    "value": "KV",
+    "label": "KOSOVO"
+  },
+  {
+    "value": "KW",
+    "label": "KUWAIT"
+  },
+  {
+    "value": "KS",
+    "label": "KYRGYZSTAN"
+  },
+  {
+    "value": "LA",
+    "label": "LAOS"
+  },
+  {
+    "value": "LV",
+    "label": "LATVIA"
+  },
+  {
+    "value": "LB",
+    "label": "LEBANON"
+  },
+  {
+    "value": "LS",
+    "label": "LESOTHO"
+  },
+  {
+    "value": "LR",
+    "label": "LIBERIA"
+  },
+  {
+    "value": "LY",
+    "label": "LIBYA"
+  },
+  {
+    "value": "LI",
+    "label": "LIECHTENSTEIN"
+  },
+  {
+    "value": "LH",
+    "label": "LITHUANIA"
+  },
+  {
+    "value": "LU",
+    "label": "LUXEMBOURG"
+  },
+  {
+    "value": "NM",
+    "label": "NORTH MACEDONIA"
+  },
+  {
+    "value": "MG",
+    "label": "MADAGASCAR"
+  },
+  {
+    "value": "MW",
+    "label": "MALAWI"
+  },
+  {
+    "value": "MY",
+    "label": "MALAYSIA"
+  },
+  {
+    "value": "MV",
+    "label": "MALDIVES"
+  },
+  {
+    "value": "ML",
+    "label": "MALI"
+  },
+  {
+    "value": "MT",
+    "label": "MALTA"
+  },
+  {
+    "value": "MH",
+    "label": "MARSHALL ISLANDS"
+  },
+  {
+    "value": "MR",
+    "label": "MAURITANIA"
+  },
+  {
+    "value": "MU",
+    "label": "MAURITIUS"
+  },
+  {
+    "value": "MX",
+    "label": "MEXICO"
+  },
+  {
+    "value": "FS",
+    "label": "FEDERATED STATES OF MICRONESIA"
+  },
+  {
+    "value": "MD",
+    "label": "MOLDOVA"
+  },
+  {
+    "value": "MC",
+    "label": "MONACO"
+  },
+  {
+    "value": "MN",
+    "label": "MONGOLIA"
+  },
+  {
+    "value": "MJ",
+    "label": "MONTENEGRO"
+  },
+  {
+    "value": "MA",
+    "label": "MOROCCO"
+  },
+  {
+    "value": "MZ",
+    "label": "MOZAMBIQUE"
+  },
+  {
+    "value": "BU",
+    "label": "MYANMAR"
+  },
+  {
+    "value": "NA",
+    "label": "NAMIBIA"
+  },
+  {
+    "value": "NR",
+    "label": "NAURU"
+  },
+  {
+    "value": "NP",
+    "label": "NEPAL"
+  },
+  {
+    "value": "NL",
+    "label": "NETHERLANDS"
+  },
+  {
+    "value": "NZ",
+    "label": "NEW ZEALAND"
+  },
+  {
+    "value": "VU",
+    "label": "VANUATU"
+  },
+  {
+    "value": "NI",
+    "label": "NICARAGUA"
+  },
+  {
+    "value": "NE",
+    "label": "NIGER"
+  },
+  {
+    "value": "NG",
+    "label": "NIGERIA"
+  },
+  {
+    "value": "NO",
+    "label": "NORWAY"
+  },
+  {
+    "value": "OM",
+    "label": "OMAN"
+  },
+  {
+    "value": "UN",
+    "label": "OTHERS"
+  },
+  {
+    "value": "PK",
+    "label": "PAKISTAN"
+  },
+  {
+    "value": "PW",
+    "label": "PALAU"
+  },
+  {
+    "value": "PB",
+    "label": "PALESTINIAN TERRITORIES"
+  },
+  {
+    "value": "PA",
+    "label": "PANAMA"
+  },
+  {
+    "value": "PG",
+    "label": "PAPUA NEW GUINEA"
+  },
+  {
+    "value": "PY",
+    "label": "PARAGUAY"
+  },
+  {
+    "value": "PE",
+    "label": "PERU"
+  },
+  {
+    "value": "PL",
+    "label": "POLAND"
+  },
+  {
+    "value": "PT",
+    "label": "PORTUGAL"
+  },
+  {
+    "value": "QA",
+    "label": "QATAR"
+  },
+  {
+    "value": "RO",
+    "label": "ROMANIA"
+  },
+  {
+    "value": "RF",
+    "label": "RUSSIA"
+  },
+  {
+    "value": "RW",
+    "label": "RWANDA"
+  },
+  {
+    "value": "SV",
+    "label": "EL SALVADOR"
+  },
+  {
+    "value": "SM",
+    "label": "SAN MARINO"
+  },
+  {
+    "value": "WM",
+    "label": "SAMOA"
+  },
+  {
+    "value": "ST",
+    "label": "SAO TOME & PRINCIPE"
+  },
+  {
+    "value": "SA",
+    "label": "SAUDI ARABIA"
+  },
+  {
+    "value": "SN",
+    "label": "SENEGAL"
+  },
+  {
+    "value": "RS",
+    "label": "SERBIA"
+  },
+  {
+    "value": "SC",
+    "label": "SEYCHELLES"
+  },
+  {
+    "value": "SL",
+    "label": "SIERRA LEONE"
+  },
+  {
+    "value": "SG",
+    "label": "SINGAPORE"
+  },
+  {
+    "value": "SK",
+    "label": "SLOVAKIA"
+  },
+  {
+    "value": "SI",
+    "label": "SLOVENIA"
+  },
+  {
+    "value": "SB",
+    "label": "SOLOMON ISLANDS"
+  },
+  {
+    "value": "SO",
+    "label": "SOMALIA"
+  },
+  {
+    "value": "ZA",
+    "label": "SOUTH AFRICA"
+  },
+  {
+    "value": "ES",
+    "label": "SPAIN"
+  },
+  {
+    "value": "LK",
+    "label": "SRI LANKA"
+  },
+  {
+    "value": "LC",
+    "label": "SAINT LUCIA"
+  },
+  {
+    "value": "VC",
+    "label": "SAINT VINCENT AND THE GRENADINES"
+  },
+  {
+    "value": "SD",
+    "label": "SUDAN"
+  },
+  {
+    "value": "SR",
+    "label": "SURINAME"
+  },
+  {
+    "value": "EW",
+    "label": "ESWATINI"
+  },
+  {
+    "value": "SE",
+    "label": "SWEDEN"
+  },
+  {
+    "value": "CH",
+    "label": "SWITZERLAND"
+  },
+  {
+    "value": "SY",
+    "label": "SYRIA"
+  },
+  {
+    "value": "TW",
+    "label": "TAIWAN"
+  },
+  {
+    "value": "TI",
+    "label": "TAJIKISTAN"
+  },
+  {
+    "value": "TZ",
+    "label": "TANZANIA"
+  },
+  {
+    "value": "TH",
+    "label": "THAILAND"
+  },
+  {
+    "value": "TP",
+    "label": "TIMOR-LESTE"
+  },
+  {
+    "value": "TG",
+    "label": "TOGO"
+  },
+  {
+    "value": "TO",
+    "label": "TONGA"
+  },
+  {
+    "value": "TT",
+    "label": "TRINIDAD & TOBAGO"
+  },
+  {
+    "value": "TN",
+    "label": "TUNISIA"
+  },
+  {
+    "value": "TR",
+    "label": "TÜRKIYE"
+  },
+  {
+    "value": "TM",
+    "label": "TURKMENISTAN"
+  },
+  {
+    "value": "TV",
+    "label": "TUVALU"
+  },
+  {
+    "value": "UG",
+    "label": "UGANDA"
+  },
+  {
+    "value": "UR",
+    "label": "UKRAINE"
+  },
+  {
+    "value": "AE",
+    "label": "UNITED ARAB EMIRATES"
+  },
+  {
+    "value": "US",
+    "label": "UNITED STATES"
+  },
+  {
+    "value": "UY",
+    "label": "URUGUAY"
+  },
+  {
+    "value": "UZ",
+    "label": "UZBEKISTAN"
+  },
+  {
+    "value": "VA",
+    "label": "VATICAN CITY STATE"
+  },
+  {
+    "value": "VE",
+    "label": "VENEZUELA"
+  },
+  {
+    "value": "VN",
+    "label": "VIETNAM"
+  },
+  {
+    "value": "YM",
+    "label": "YEMEN"
+  },
+  {
+    "value": "ZM",
+    "label": "ZAMBIA"
+  },
+  {
+    "value": "ZW",
+    "label": "ZIMBABWE"
+  }
+]

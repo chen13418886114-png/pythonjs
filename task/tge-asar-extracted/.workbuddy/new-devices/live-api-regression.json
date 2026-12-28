@@ -1,0 +1,304 @@
+{
+  "base": "http://127.0.0.1:50326",
+  "results": [
+    {
+      "id": "R1.Windows.gpu",
+      "desc": "Windows GPU 四元组 ∈ OS 池",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R1.Windows.resolution",
+      "desc": "Windows resolution ∈ 池且多样(distinct>1)",
+      "ok": true,
+      "info": "res=['1536x864', '2560x1440', '1920x1080', '2560x1440']"
+    },
+    {
+      "id": "R1.Windows.window",
+      "desc": "Windows 窗口≤屏幕(不再是1000x1000写死)",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R1.Windows.dpr",
+      "desc": "Windows devicePixelRatio 合理",
+      "ok": true,
+      "info": "{1}"
+    },
+    {
+      "id": "R1.macOS.gpu",
+      "desc": "macOS GPU 四元组 ∈ OS 池",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R1.macOS.resolution",
+      "desc": "macOS resolution ∈ 池且多样(distinct>1)",
+      "ok": true,
+      "info": "res=['1920x1080', '2560x1440', '1920x1080', '2560x1440']"
+    },
+    {
+      "id": "R1.macOS.window",
+      "desc": "macOS 窗口≤屏幕(不再是1000x1000写死)",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R1.macOS.dpr",
+      "desc": "macOS devicePixelRatio 合理",
+      "ok": true,
+      "info": "{2}"
+    },
+    {
+      "id": "R1.Linux.gpu",
+      "desc": "Linux GPU 四元组 ∈ OS 池",
+      "ok": false,
+      "info": "Apple Inc. | Apple GPU"
+    },
+    {
+      "id": "R1.Linux.resolution",
+      "desc": "Linux resolution ∈ 池且多样(distinct>1)",
+      "ok": true,
+      "info": "res=['1920x1080', '1440x900', '2560x1440', '1536x864']"
+    },
+    {
+      "id": "R1.Linux.window",
+      "desc": "Linux 窗口≤屏幕(不再是1000x1000写死)",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R1.Linux.dpr",
+      "desc": "Linux devicePixelRatio 合理",
+      "ok": true,
+      "info": "{1}"
+    },
+    {
+      "id": "R2.Android.ua",
+      "desc": "Android UA 形态正确",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R2.Android.window",
+      "desc": "Android 移动窗口=分辨率",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R2.Android.device",
+      "desc": "Android 机型字段存在",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R2.iOS.ua",
+      "desc": "iOS UA 形态正确",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R2.iOS.window",
+      "desc": "iOS 移动窗口=分辨率",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R2.iOS.device",
+      "desc": "iOS 机型字段存在",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R3.ua",
+      "desc": "自定义 UA 原样保留",
+      "ok": true,
+      "info": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "id": "R3.ram",
+      "desc": "自定义 ram=48 保留",
+      "ok": true,
+      "info": "48"
+    },
+    {
+      "id": "R3.gpu",
+      "desc": "未传 GPU 仍按 macOS 派生",
+      "ok": true,
+      "info": "Apple"
+    },
+    {
+      "id": "R3.and-res",
+      "desc": "Android 自定义分辨率保留",
+      "ok": true,
+      "info": "1600x2560"
+    },
+    {
+      "id": "R3.and-win",
+      "desc": "自定义分辨率下移动窗口=分辨率",
+      "ok": true,
+      "info": "1600x2560"
+    },
+    {
+      "id": "R4.update-call",
+      "desc": "update 自定义 UA 调用成功",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R4.ua-kept",
+      "desc": "update 后自定义 UA 保留",
+      "ok": true,
+      "info": "Mozilla/5.0 (Linux; Android 12; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "id": "R4.version-kept",
+      "desc": "update 不改 platformVersion(既有语义,保持14)",
+      "ok": false,
+      "info": "13.0.0"
+    },
+    {
+      "id": "R6.gen-android",
+      "desc": "ua/generate android excludeModels",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R6.gen-count",
+      "desc": "返回 5 条",
+      "ok": true,
+      "info": "n=5"
+    },
+    {
+      "id": "R6.gen-android-ua",
+      "desc": "全部为 Android UA",
+      "ok": true,
+      "info": "['Mozilla/5.0 (Linux; Android 10; CPH1825 Build/10.0.1.983(EX34V375P17); wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/101.0.4951.236 Mobile Safari/537.36 XWEB/1011751 MMWEBSDK/20250201 MMWEBID/1998 MicroMessenger/8.0.67.2174(0x2800434c) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64', 'Mozilla/5.0 (Linux; Android 11; TECNO KG6k Build/TE635-BD4k-S-233814V925; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/102.0.5005.111 Mobile Safari/537.36 XWEB/1029772 MMWEBSDK/20231201 MMWEBID/2056 MicroMessenger/8.0.65.7937(0x28004161) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64']"
+    },
+    {
+      "id": "R6.gen-ios",
+      "desc": "ua/generate ios",
+      "ok": true,
+      "info": ""
+    },
+    {
+      "id": "R7.devices-android",
+      "desc": "mobile-devices Android 列表非空",
+      "ok": true,
+      "info": "2087"
+    },
+    {
+      "id": "R7.devices-ios",
+      "desc": "mobile-devices iOS 列表非空",
+      "ok": true,
+      "info": "32"
+    }
+  ],
+  "cleanup": [
+    {
+      "envId": 19398681,
+      "name": "PROBE-R1-Windows-0",
+      "ok": true
+    },
+    {
+      "envId": 19398682,
+      "name": "PROBE-R1-Windows-1",
+      "ok": true
+    },
+    {
+      "envId": 19398683,
+      "name": "PROBE-R1-Windows-2",
+      "ok": true
+    },
+    {
+      "envId": 19398684,
+      "name": "PROBE-R1-Windows-3",
+      "ok": true
+    },
+    {
+      "envId": 19398685,
+      "name": "PROBE-R1-macOS-0",
+      "ok": true
+    },
+    {
+      "envId": 19398686,
+      "name": "PROBE-R1-macOS-1",
+      "ok": true
+    },
+    {
+      "envId": 19398687,
+      "name": "PROBE-R1-macOS-2",
+      "ok": true
+    },
+    {
+      "envId": 19398688,
+      "name": "PROBE-R1-macOS-3",
+      "ok": true
+    },
+    {
+      "envId": 19398689,
+      "name": "PROBE-R1-Linux-0",
+      "ok": true
+    },
+    {
+      "envId": 19398690,
+      "name": "PROBE-R1-Linux-1",
+      "ok": true
+    },
+    {
+      "envId": 19398691,
+      "name": "PROBE-R1-Linux-2",
+      "ok": true
+    },
+    {
+      "envId": 19398692,
+      "name": "PROBE-R1-Linux-3",
+      "ok": true
+    },
+    {
+      "envId": 19398693,
+      "name": "PROBE-R2-Android-0",
+      "ok": true
+    },
+    {
+      "envId": 19398694,
+      "name": "PROBE-R2-Android-1",
+      "ok": true
+    },
+    {
+      "envId": 19398695,
+      "name": "PROBE-R2-Android-2",
+      "ok": true
+    },
+    {
+      "envId": 19398696,
+      "name": "PROBE-R2-iOS-0",
+      "ok": true
+    },
+    {
+      "envId": 19398697,
+      "name": "PROBE-R2-iOS-1",
+      "ok": true
+    },
+    {
+      "envId": 19398698,
+      "name": "PROBE-R2-iOS-2",
+      "ok": true
+    },
+    {
+      "envId": 19398699,
+      "name": "PROBE-R3-custom",
+      "ok": true
+    },
+    {
+      "envId": 19398700,
+      "name": "PROBE-R3-and-custom-res",
+      "ok": true
+    },
+    {
+      "envId": 19398701,
+      "name": "PROBE-R4-update-ua",
+      "ok": true
+    }
+  ]
+}

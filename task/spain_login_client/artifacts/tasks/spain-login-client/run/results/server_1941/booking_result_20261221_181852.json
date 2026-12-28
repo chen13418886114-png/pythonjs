@@ -1,0 +1,14 @@
+{
+  "task_id": "server_1941",
+  "email": "kuzina24@rambler.ru",
+  "center": "GUANGZHOU",
+  "visa_type": "Business/Professional Training",
+  "category": "PRIME_TIME",
+  "appointment_date": "2027-01-28",
+  "appointment_time": "12:10-12:20",
+  "proxy": "http://218.93.131.179:38850",
+  "order_no": "CAN-EPVDMM9JQR",
+  "amount": "111",
+  "qr_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1941\\payment_qr_20261221_181852.png",
+  "payment_state_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1941\\payment_state_20261221_181852.json"
+}

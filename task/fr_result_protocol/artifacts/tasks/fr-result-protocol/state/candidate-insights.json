@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "taskId": "fr-result-protocol",
+  "generatedAt": "2026-12-05T00:14:34.828Z",
+  "insights": [
+    {
+      "id": "INSIGHT-001",
+      "discoveredAt": "2026-12-05T00:14:34.827Z",
+      "text": "最小输入边界对比确认迁移入口为任务记录到 TLSContactHTTP 会话：字段映射、登录、Group ID、slot、booking、payment 全部已有协议边界，旧 Playwright DOM 流程不再是主入口。",
+      "claimLevel": "route-ready",
+      "sourceEntrypoint": "EP-001",
+      "ref": ""
+    }
+  ]
+}

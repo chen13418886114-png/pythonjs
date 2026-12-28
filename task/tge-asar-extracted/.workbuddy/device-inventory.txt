@@ -1,0 +1,1561 @@
+=== Android 品牌分布（全部 1960 条）===
+Samsung          594
+vivo             177
+OPPO             147
+Redmi            132
+Motorola         122
+realme           116
+Infinix          100
+Tecno            92
+ONEPLUS          72
+Xiaomi           60
+LGE              39
+POCO             39
+itel             26
+Google           21
+BLU              18
+iQOO             18
+LAVA             13
+Lenovo           13
+Alcatel          12
+Nokia            9
+UMIDIGI          9
+Symphony         8
+T-Mobile         8
+Hisense          7
+LT               7
+Sony             7
+ASUS             6
+Blackview        6
+WIKO             6
+Benco            5
+OnePlus          5
+Cricket          4
+OUKITEL          4
+Walton           4
+DIALN            3
+KDDI             3
+Blackshark       2
+CAT              2
+Coolpad          2
+Cubot            2
+Hyundai          2
+Kyocera          2
+Micromax         2
+nubia            2
+ONN              2
+RAVOZ            2
+SkyDevices       2
+Ulefone          2
+Vsmart           2
+Whoop            2
+ZUUM             2
+8849             1
+Digicel          1
+DOOGEE           1
+Evertek          1
+GIONEE           1
+HTC              1
+Jio              1
+Maxwest          1
+Mi               1
+Nothing          1
+Orbic            1
+Safaricom        1
+SG               1
+SKY              1
+SSmooth          1
+Sylvania         1
+VGOTEL           1
+Vortex           1
+
+=== physical/viewport 宽度比分布 ===
+  3.0: 751
+  2.0: 331
+  2.25: 171
+  2.76: 108
+  3.38: 86
+  1.75: 77
+  2.63: 73
+  1.88: 51
+  1.5: 42
+  2.81: 27
+  3.13: 18
+  1.33: 14
+
+=== 重点品牌条目明细 ===
+
+--- Xiaomi (60) ---
+  id=1865  name=Xiaomi 10                              ua_model=Mi 10              res=393x851    ua_res=1080*2340
+  id=1866  name=Xiaomi 2107113SG                       ua_model=2107113SG          res=360x592    ua_res=1080*1776
+  id=1867  name=Xiaomi 2107113SI                       ua_model=2107113SI          res=392x794    ua_res=1080*2186
+  id=1868  name=Xiaomi 21081111RG                      ua_model=21081111RG         res=360x592    ua_res=1080*1776
+  id=1869  name=Xiaomi 21091116I                       ua_model=21091116I          res=392x796    ua_res=1080*2190
+  id=1870  name=Xiaomi 21091116UI                      ua_model=21091116UI         res=360x592    ua_res=1080*1776
+  id=1871  name=Xiaomi 2109119DG                       ua_model=2109119DG          res=360x592    ua_res=1080*1776
+  id=1872  name=Xiaomi 2109119DI                       ua_model=2109119DI          res=392x787    ua_res=1080*2166
+  id=1873  name=Xiaomi 2203129G                        ua_model=2203129G           res=360x592    ua_res=1080*1776
+  id=1874  name=Xiaomi 22071212AG                      ua_model=22071212AG         res=406x827    ua_res=1220*2482
+  id=1875  name=Xiaomi 22081212G                       ua_model=22081212G          res=406x827    ua_res=1220*2482
+  id=1876  name=Xiaomi 22081212UG                      ua_model=22081212UG         res=360x592    ua_res=1080*1776
+  id=1877  name=Xiaomi 2210129SG                       ua_model=2210129SG          res=392x787    ua_res=1080*2166
+  id=1878  name=Xiaomi 2306EPN60G                      ua_model=2306EPN60G         res=406x827    ua_res=1220*2482
+  id=1879  name=Xiaomi 23078PND5G                      ua_model=23078PND5G         res=406x822    ua_res=1220*2466
+  id=1880  name=Xiaomi 9                               ua_model=MI 9               res=393x851    ua_res=1080*2340
+  id=1881  name=Xiaomi coral                           ua_model=coral              res=360x592    ua_res=1080*1776
+  id=1882  name=Xiaomi M2007J17G                       ua_model=M2007J17G          res=360x592    ua_res=1080*1776
+  id=1883  name=Xiaomi M2007J17I                       ua_model=M2007J17I          res=399x797    ua_res=1080*2152
+  id=1884  name=Xiaomi M2007J3SG                       ua_model=M2007J3SG          res=360x592    ua_res=1080*1776
+  id=1885  name=Xiaomi M2007J3SP                       ua_model=M2007J3SP          res=392x792    ua_res=1080*2180
+  id=1886  name=Xiaomi M2007J3SY                       ua_model=M2007J3SY          res=360x592    ua_res=1080*1776
+  id=1887  name=Xiaomi M2011K2G                        ua_model=M2011K2G           res=360x592    ua_res=1080*1776
+  id=1888  name=Xiaomi M2012K11G                       ua_model=M2012K11G          res=392x796    ua_res=1080*2190
+  id=1889  name=Xiaomi M2101K9AG                       ua_model=M2101K9AG          res=360x592    ua_res=1080*1776
+  id=1890  name=Xiaomi M2101K9AI                       ua_model=M2101K9AI          res=392x818    ua_res=1080*2252
+  id=1891  name=Xiaomi M2101K9G                        ua_model=M2101K9G           res=360x592    ua_res=1080*1776
+  id=1892  name=Xiaomi M2101K9R                        ua_model=M2101K9R           res=392x787    ua_res=1080*2166
+  id=1893  name=Xiaomi M2102K1G                        ua_model=M2102K1G           res=411x859    ua_res=1440*3007
+  id=1894  name=Xiaomi Mi 10 Pro                       ua_model=Mi 10 Pro          res=360x726    ua_res=1080*2179
+  id=1895  name=Xiaomi MI 5                            ua_model=MI 5               res=360x592    ua_res=1080*1776
+  id=1896  name=Xiaomi MI 6                            ua_model=MI 6               res=360x640    ua_res=1080*1920
+  id=1897  name=Xiaomi MI 8                            ua_model=MI 8               res=360x592    ua_res=1080*1776
+  id=1898  name=Xiaomi MI 8 Lite                       ua_model=MI 8 Lite          res=360x592    ua_res=1080*1776
+  id=1899  name=Xiaomi Mi 9 Lite                       ua_model=Mi 9 Lite          res=360x592    ua_res=1080*1776
+  id=1900  name=Xiaomi Mi 9T                           ua_model=Mi 9T              res=360x592    ua_res=1080*1776
+  id=1901  name=Xiaomi Mi 9T Pro                       ua_model=Mi 9T Pro          res=360x592    ua_res=1080*1776
+  id=1902  name=Xiaomi Mi A1                           ua_model=Mi A1              res=360x592    ua_res=1080*1776
+  id=1903  name=Xiaomi Mi A2                           ua_model=Mi A2              res=320x592    ua_res=1080*1998
+  id=1904  name=Xiaomi Mi A2 Lite                      ua_model=Mi A2 Lite         res=320x600    ua_res=1080*2025
+  id=1905  name=Xiaomi Mi A3                           ua_model=Mi A3              res=320x621    ua_res=720*1399
+  id=1906  name=Xiaomi MI CC 9e                        ua_model=MI CC 9e           res=360x705    ua_res=720*1411
+  id=1907  name=Xiaomi MI MAX 3                        ua_model=MI MAX 3           res=392x738    ua_res=1080*2030
+  id=1908  name=Xiaomi Mi MIX 2                        ua_model=Mi MIX 2           res=392x738    ua_res=1080*2030
+  id=1909  name=Xiaomi Mi MIX 2S                       ua_model=Mi MIX 2S          res=392x738    ua_res=1080*2030
+  id=1910  name=Xiaomi Mi Note 10                      ua_model=Mi Note 10         res=374x742    ua_res=1080*2138
+  id=1911  name=Xiaomi Mi Note 10 Lite                 ua_model=Mi Note 10 Lite    res=360x592    ua_res=1080*1776
+  id=1912  name=Xiaomi POCO F1                         ua_model=POCO F1            res=392x737    ua_res=1080*2027
+  id=1913  name=Xiaomi POCOPHONE F1                    ua_model=POCOPHONE F1       res=392x737    ua_res=1080*2027
+  id=1914  name=Xiaomi redroid12_arm64                 ua_model=redroid12_arm64    res=360x705    ua_res=720*1411
+  id=1934  name=Xiaomi 16 Ultra                        ua_model=2501FPN8DC         res=460x1008   ua_res=1440*3200
+  id=1935  name=Xiaomi 16 Pro                          ua_model=2501FPN6DC         res=440x960    ua_res=1440*3120
+  id=1936  name=Xiaomi 16                              ua_model=2501DPN8DC         res=420x912    ua_res=1320*2856
+  id=1937  name=Xiaomi MIX Fold 5                      ua_model=2501FPN8DC         res=460x1008   ua_res=1380*3024
+  id=1938  name=Xiaomi MIX Flip 2                      ua_model=2501FPN8DC         res=420x912    ua_res=1260*2748
+  id=1939  name=Xiaomi 15 Pro                          ua_model=24129PN74C         res=440x960    ua_res=1440*3120
+  id=1940  name=Xiaomi 15                              ua_model=24129PN74G         res=420x912    ua_res=1320*2856
+  id=1941  name=Xiaomi 14 Ultra                        ua_model=2402FPN6DC         res=460x1008   ua_res=1440*3200
+  id=1942  name=Xiaomi 14 Pro                          ua_model=23116PN5BC         res=440x960    ua_res=1440*3120
+  id=1943  name=Xiaomi 14                              ua_model=23127PN0CC         res=420x912    ua_res=1320*2856
+
+--- Redmi (132) ---
+  id=844   name=Redmi 21061119AG                       ua_model=21061119AG         res=360x720    ua_res=1080*2156
+  id=845   name=Redmi 21091116AI                       ua_model=21091116AI         res=392x790    ua_res=1080*2174
+  id=846   name=Redmi 21091116C                        ua_model=21091116C          res=392x827    ua_res=1080*2276
+  id=847   name=Redmi 21091116UG                       ua_model=21091116UG         res=392x796    ua_res=1080*2190
+  id=848   name=Redmi 21121119SC                       ua_model=21121119SC         res=392x819    ua_res=1080*2253
+  id=849   name=Redmi 21121119SG                       ua_model=21121119SG         res=392x788    ua_res=1080*2167
+  id=850   name=Redmi 22011119UY                       ua_model=22011119UY         res=392x788    ua_res=1080*2167
+  id=851   name=Redmi 2201116SG                        ua_model=2201116SG          res=360x592    ua_res=1080*1776
+  id=852   name=Redmi 2201116SI                        ua_model=2201116SI          res=392x824    ua_res=1080*2266
+  id=853   name=Redmi 2201116TG                        ua_model=2201116TG          res=392x791    ua_res=1080*2177
+  id=854   name=Redmi 2201116TI                        ua_model=2201116TI          res=392x792    ua_res=1080*2180
+  id=855   name=Redmi 2201117SG                        ua_model=2201117SG          res=374x753    ua_res=1080*2171
+  id=856   name=Redmi 2201117SI                        ua_model=2201117SI          res=392x822    ua_res=1080*2263
+  id=857   name=Redmi 2201117SL                        ua_model=2201117SL          res=392x822    ua_res=1080*2263
+  id=858   name=Redmi 2201117SY                        ua_model=2201117SY          res=392x791    ua_res=1080*2177
+  id=859   name=Redmi 2201117TG                        ua_model=2201117TG          res=360x592    ua_res=1080*1776
+  id=860   name=Redmi 2201117TI                        ua_model=2201117TI          res=392x791    ua_res=1080*2177
+  id=861   name=Redmi 2201117TL                        ua_model=2201117TL          res=392x791    ua_res=1080*2177
+  id=862   name=Redmi 2201117TY                        ua_model=2201117TY          res=392x822    ua_res=1080*2263
+  id=863   name=Redmi 220233L2G                        ua_model=220233L2G          res=360x724    ua_res=720*1449
+  id=864   name=Redmi 220233L2I                        ua_model=220233L2I          res=360x724    ua_res=720*1449
+  id=865   name=Redmi 22031116BG                       ua_model=22031116BG         res=392x789    ua_res=1080*2171
+  id=866   name=Redmi 220333QAG                        ua_model=220333QAG          res=360x752    ua_res=720*1505
+  id=867   name=Redmi 220333QBI                        ua_model=220333QBI          res=360x753    ua_res=720*1507
+  id=868   name=Redmi 220333QL                         ua_model=220333QL           res=350x731    ua_res=720*1504
+  id=869   name=Redmi 220333QNY                        ua_model=220333QNY          res=360x784    ua_res=720*1569
+  id=870   name=Redmi 22041219G                        ua_model=22041219G          res=392x832    ua_res=1080*2288
+  id=871   name=Redmi 22071219AI                       ua_model=22071219AI         res=392x832    ua_res=1080*2288
+  id=872   name=Redmi 220733SFG                        ua_model=220733SFG          res=360x759    ua_res=720*1518
+  id=873   name=Redmi 220733SL                         ua_model=220733SL           res=423x892    ua_res=720*1518
+  id=874   name=Redmi 22081283G                        ua_model=22081283G          res=685x1126   ua_res=1200*1972
+  id=875   name=Redmi 2209116AG                        ua_model=2209116AG          res=374x753    ua_res=1080*2171
+  id=876   name=Redmi 22101316G                        ua_model=22101316G          res=392x791    ua_res=1080*2176
+  id=877   name=Redmi 22101316I                        ua_model=22101316I          res=392x791    ua_res=1080*2176
+  id=878   name=Redmi 22101316UG                       ua_model=22101316UG         res=392x791    ua_res=1080*2176
+  id=879   name=Redmi 22111317G                        ua_model=22111317G          res=392x838    ua_res=1080*2306
+  id=880   name=Redmi 22111317I                        ua_model=22111317I          res=490x1000   ua_res=1080*2202
+  id=881   name=Redmi 22120RN86G                       ua_model=22120RN86G         res=360x753    ua_res=720*1507
+  id=882   name=Redmi 22120RN86I                       ua_model=22120RN86I         res=360x753    ua_res=720*1507
+  id=883   name=Redmi 2212ARNC4L                       ua_model=2212ARNC4L         res=360x753    ua_res=720*1507
+  id=884   name=Redmi 23021RAA2Y                       ua_model=23021RAA2Y         res=392x791    ua_res=1080*2176
+  id=885   name=Redmi 23021RAAEG                       ua_model=23021RAAEG         res=360x592    ua_res=1080*1776
+  id=886   name=Redmi 23026RN54G                       ua_model=23026RN54G         res=360x730    ua_res=720*1460
+  id=887   name=Redmi 23027RAD4I                       ua_model=23027RAD4I         res=392x822    ua_res=1080*2262
+  id=888   name=Redmi 23028RA60L                       ua_model=23028RA60L         res=392x791    ua_res=1080*2176
+  id=889   name=Redmi 23028RN4DG                       ua_model=23028RN4DG         res=360x730    ua_res=720*1460
+  id=890   name=Redmi 23028RNCAG                       ua_model=23028RNCAG         res=320x643    ua_res=720*1448
+  id=891   name=Redmi 2303CRA44A                       ua_model=2303CRA44A         res=392x791    ua_res=1080*2177
+  id=892   name=Redmi 2303ERA42L                       ua_model=2303ERA42L         res=374x753    ua_res=1080*2171
+  id=893   name=Redmi 23053RN02I                       ua_model=23053RN02I         res=392x798    ua_res=1080*2196
+  id=894   name=Redmi 23053RN02L                       ua_model=23053RN02L         res=374x770    ua_res=1080*2220
+  id=895   name=Redmi 23053RN02Y                       ua_model=23053RN02Y         res=392x809    ua_res=1080*2226
+  id=896   name=Redmi 23073RPBFG                       ua_model=23073RPBFG         res=685x1081   ua_res=1200*1892
+  id=897   name=Redmi 23076RA4BC                       ua_model=23076RA4BC         res=392x809    ua_res=1080*2226
+  id=898   name=Redmi 23076RN4BI                       ua_model=23076RN4BI         res=392x798    ua_res=1080*2196
+  id=899   name=Redmi 23076RN8DY                       ua_model=23076RN8DY         res=392x856    ua_res=1080*2356
+  id=900   name=Redmi 23077RABDC                       ua_model=23077RABDC         res=392x840    ua_res=1080*2312
+  id=901   name=Redmi 23090RA98G                       ua_model=23090RA98G         res=406x822    ua_res=1220*2466
+  id=902   name=Redmi 23090RA98I                       ua_model=23090RA98I         res=406x869    ua_res=1220*2608
+  id=903   name=Redmi 23100RN82L                       ua_model=23100RN82L         res=360x719    ua_res=720*1438
+  id=904   name=Redmi 23106RN0DA                       ua_model=23106RN0DA         res=320x633    ua_res=720*1426
+  id=905   name=Redmi 23108RN04Y                       ua_model=23108RN04Y         res=360x719    ua_res=720*1438
+  id=906   name=Redmi 23117RA68G                       ua_model=23117RA68G         res=392x780    ua_res=1080*2146
+  id=907   name=Redmi 2311DRN14I                       ua_model=2311DRN14I         res=360x719    ua_res=720*1438
+  id=908   name=Redmi 23124RA7EO                       ua_model=23124RA7EO         res=392x822    ua_res=1080*2262
+  id=909   name=Redmi 23129RA5FL                       ua_model=23129RA5FL         res=392x791    ua_res=1080*2176
+  id=910   name=Redmi 23129RAA4G                       ua_model=23129RAA4G         res=392x791    ua_res=1080*2176
+  id=911   name=Redmi 23129RN51X                       ua_model=23129RN51X         res=320x655    ua_res=720*1474
+  id=912   name=Redmi 2312CRNCCL                       ua_model=2312CRNCCL         res=423x882    ua_res=720*1500
+  id=913   name=Redmi 2312DRA50C                       ua_model=2312DRA50C         res=406x853    ua_res=1220*2560
+  id=914   name=Redmi 2312DRA50G                       ua_model=2312DRA50G         res=406x822    ua_res=1220*2466
+  id=915   name=Redmi 2312DRA50I                       ua_model=2312DRA50I         res=406x869    ua_res=1220*2608
+  id=916   name=Redmi 2312DRAABG                       ua_model=2312DRAABG         res=392x822    ua_res=1080*2262
+  id=917   name=Redmi 2312DRAABI                       ua_model=2312DRAABI         res=392x791    ua_res=1080*2176
+  id=918   name=Redmi 5                                ua_model=Redmi 5            res=360x672    ua_res=720*1344
+  id=919   name=Redmi 5A                               ua_model=Redmi 5A           res=360x640    ua_res=720*1280
+  id=920   name=Redmi 6                                ua_model=Redmi 6            res=342x637    ua_res=720*1339
+  id=921   name=Redmi 6A                               ua_model=Redmi 6A           res=320x592    ua_res=720*1332
+  id=922   name=Redmi 6 Pro                            ua_model=Redmi 6 Pro        res=392x738    ua_res=1080*2031
+  id=923   name=Redmi 7                                ua_model=Redmi 7            res=360x760    ua_res=720*1520
+  id=924   name=Redmi 7A                               ua_model=Redmi 7A           res=360x672    ua_res=720*1344
+  id=925   name=Redmi 8                                ua_model=Redmi 8            res=360x760    ua_res=720*1520
+  id=926   name=Redmi 8A                               ua_model=Redmi 8A           res=342x649    ua_res=720*1364
+  id=927   name=Redmi Go                               ua_model=Redmi Go           res=320x568    ua_res=720*1280
+  id=928   name=Redmi K20                              ua_model=Redmi K20          res=392x803    ua_res=1080*2210
+  id=929   name=Redmi K20 Pro                          ua_model=Redmi K20 Pro      res=360x592    ua_res=1080*1776
+  id=930   name=Redmi M2003J15SC                       ua_model=M2003J15SC         res=360x592    ua_res=1080*1776
+  id=931   name=Redmi M2004J19C                        ua_model=M2004J19C          res=360x592    ua_res=1080*1776
+  id=932   name=Redmi M2006C3LG                        ua_model=M2006C3LG          res=342x687    ua_res=720*1444
+  id=933   name=Redmi M2006C3LI                        ua_model=M2006C3LI          res=360x724    ua_res=720*1449
+  id=934   name=Redmi M2006C3LII                       ua_model=M2006C3LII         res=360x724    ua_res=720*1449
+  id=935   name=Redmi M2006C3MG                        ua_model=M2006C3MG          res=342x687    ua_res=720*1444
+  id=936   name=Redmi M2006C3MII                       ua_model=M2006C3MII         res=360x724    ua_res=720*1448
+  id=937   name=Redmi M2006C3MNG                       ua_model=M2006C3MNG         res=360x724    ua_res=720*1449
+  id=938   name=Redmi M2010J19SG                       ua_model=M2010J19SG         res=360x592    ua_res=1080*1776
+  id=939   name=Redmi M2010J19SI                       ua_model=M2010J19SI         res=490x969    ua_res=1080*2132
+  id=940   name=Redmi M2010J19SY                       ua_model=M2010J19SY         res=392x775    ua_res=1080*2132
+  id=941   name=Redmi M2012K10C                        ua_model=M2012K10C          res=392x794    ua_res=1080*2186
+  id=942   name=Redmi M2101K6G                         ua_model=M2101K6G           res=360x592    ua_res=1080*1776
+  id=943   name=Redmi M2101K6I                         ua_model=M2101K6I           res=392x791    ua_res=1080*2177
+  id=944   name=Redmi M2101K6P                         ua_model=M2101K6P           res=392x791    ua_res=1080*2177
+  id=945   name=Redmi M2101K7AG                        ua_model=M2101K7AG          res=392x791    ua_res=1080*2177
+  id=946   name=Redmi M2101K7BG                        ua_model=M2101K7BG          res=392x791    ua_res=1080*2177
+  id=947   name=Redmi M2101K7BI                        ua_model=M2101K7BI          res=392x780    ua_res=1080*2147
+  id=948   name=Redmi M2101K7BL                        ua_model=M2101K7BL          res=360x592    ua_res=1080*1776
+  id=949   name=Redmi M2101K7BNY                       ua_model=M2101K7BNY         res=360x592    ua_res=1080*1776
+  id=950   name=Redmi M2103K19C                        ua_model=M2103K19C          res=392x788    ua_res=1080*2167
+  id=951   name=Redmi M2103K19G                        ua_model=M2103K19G          res=360x592    ua_res=1080*1776
+  id=952   name=Redmi M2103K19I                        ua_model=M2103K19I          res=392x788    ua_res=1080*2167
+  id=953   name=Redmi Note 10 Lite                     ua_model=Redmi Note 10 Lite res=392x819    ua_res=1080*2254
+  id=954   name=Redmi Note 4                           ua_model=Redmi Note 4       res=360x640    ua_res=1080*1920
+  id=955   name=Redmi Note 5                           ua_model=Redmi Note 5       res=360x592    ua_res=1080*1776
+  id=956   name=Redmi Note 5 Pro                       ua_model=Redmi Note 5 Pro   res=360x592    ua_res=1080*1776
+  id=957   name=Redmi Note 7                           ua_model=Redmi Note 7       res=360x592    ua_res=1080*1776
+  id=958   name=Redmi Note 7 Pro                       ua_model=Redmi Note 7 Pro   res=360x592    ua_res=1080*1776
+  id=959   name=Redmi Note 7S                          ua_model=Redmi Note 7S      res=392x764    ua_res=1080*2101
+  id=960   name=Redmi Note 8                           ua_model=Redmi Note 8       res=360x592    ua_res=1080*1776
+  id=961   name=Redmi Note 8 Pro                       ua_model=Redmi Note 8 Pro   res=392x776    ua_res=1080*2134
+  id=962   name=Redmi Note 8T                          ua_model=Redmi Note 8T      res=360x592    ua_res=1080*1776
+  id=963   name=Redmi Note 9 Pro                       ua_model=Redmi Note 9 Pro   res=392x777    ua_res=1080*2138
+  id=964   name=Redmi S2                               ua_model=Redmi S2           res=360x672    ua_res=720*1344
+  id=965   name=Redmi XIG02                            ua_model=XIG02              res=392x788    ua_res=1080*2167
+  id=966   name=Redmi Y2                               ua_model=Redmi Y2           res=360x672    ua_res=720*1344
+  id=967   name=Redmi Y3                               ua_model=Redmi Y3           res=360x684    ua_res=720*1368
+  id=1944  name=Redmi K90 Pro                          ua_model=2501DPN6DC         res=440x960    ua_res=1440*3120
+  id=1945  name=Redmi K90                              ua_model=2501DPN8DC         res=420x912    ua_res=1320*2856
+  id=1946  name=Redmi Note 15 Pro+                     ua_model=2412DPN8DC         res=420x912    ua_res=1260*2748
+  id=1947  name=Redmi Note 15 Pro                      ua_model=2501DPN8DC         res=410x874    ua_res=1236*2652
+  id=1948  name=Redmi K80 Pro                          ua_model=24127RK2DC         res=440x960    ua_res=1440*3120
+  id=1949  name=Redmi K80                              ua_model=24129RK7DC         res=420x912    ua_res=1320*2856
+  id=1950  name=Redmi Note 14 Pro+                     ua_model=24129PN74C         res=420x912    ua_res=1260*2748
+  id=1951  name=Redmi Note 14 Pro                      ua_model=24090RA29C         res=410x874    ua_res=1236*2652
+
+--- vivo (177) ---
+  id=1679  name=vivo 1716                              ua_model=vivo 1716          res=360x678    ua_res=720*1356
+  id=1680  name=vivo 1718                              ua_model=vivo 1718          res=360x678    ua_res=720*1356
+  id=1681  name=vivo 1723                              ua_model=vivo 1723          res=360x733    ua_res=1080*2201
+  id=1682  name=vivo 1724                              ua_model=vivo 1724          res=360x678    ua_res=720*1356
+  id=1683  name=vivo 1726                              ua_model=vivo 1726          res=360x718    ua_res=720*1436
+  id=1684  name=vivo 1727                              ua_model=vivo 1727          res=360x592    ua_res=1080*1776
+  id=1685  name=vivo 1802                              ua_model=vivo 1802          res=360x718    ua_res=720*1436
+  id=1686  name=vivo 1803                              ua_model=vivo 1803          res=360x718    ua_res=720*1436
+  id=1687  name=vivo 1804                              ua_model=vivo 1804          res=360x713    ua_res=1080*2141
+  id=1688  name=vivo 1806                              ua_model=vivo 1806          res=360x693    ua_res=1080*2081
+  id=1689  name=vivo 1808                              ua_model=vivo 1808          res=360x718    ua_res=720*1436
+  id=1690  name=vivo 1812                              ua_model=vivo 1812          res=360x718    ua_res=720*1436
+  id=1691  name=vivo 1816                              ua_model=vivo 1816          res=360x718    ua_res=720*1436
+  id=1692  name=vivo 1818                              ua_model=vivo 1818          res=360x738    ua_res=1080*2214
+  id=1693  name=vivo 1819                              ua_model=vivo 1819          res=360x738    ua_res=1080*2214
+  id=1694  name=vivo 1823                              ua_model=vivo 1823          res=360x718    ua_res=720*1436
+  id=1695  name=vivo 1851                              ua_model=vivo 1851          res=360x691    ua_res=1080*2075
+  id=1696  name=vivo 1901                              ua_model=vivo 1901          res=360x703    ua_res=720*1406
+  id=1697  name=vivo 1902                              ua_model=vivo 1902          res=360x703    ua_res=720*1407
+  id=1698  name=vivo 1902_19                           ua_model=vivo 1902_19       res=360x745    ua_res=720*1491
+  id=1699  name=vivo 1904                              ua_model=vivo 1904          res=320x620    ua_res=720*1395
+  id=1700  name=vivo 1906                              ua_model=vivo 1906          res=323x627    ua_res=720*1397
+  id=1701  name=vivo 1907                              ua_model=vivo 1907          res=360x592    ua_res=1080*1776
+  id=1702  name=vivo 1907_19                           ua_model=vivo 1907_19       res=360x713    ua_res=1080*2141
+  id=1703  name=vivo 1908                              ua_model=vivo 1908          res=360x718    ua_res=720*1436
+  id=1704  name=vivo 1909                              ua_model=vivo 1909          res=360x732    ua_res=1080*2198
+  id=1705  name=vivo 1910                              ua_model=vivo 1910          res=360x732    ua_res=1080*2198
+  id=1706  name=vivo 1915                              ua_model=vivo 1915          res=360x592    ua_res=1080*1776
+  id=1707  name=vivo 1916                              ua_model=vivo 1916          res=360x592    ua_res=1080*1776
+  id=1708  name=vivo 1917                              ua_model=vivo 1917          res=449x902    ua_res=1080*2166
+  id=1709  name=vivo 1918                              ua_model=vivo 1918          res=360x706    ua_res=1080*2118
+  id=1710  name=vivo 1919                              ua_model=vivo 1919          res=360x728    ua_res=1080*2184
+  id=1711  name=vivo 1920                              ua_model=vivo 1920          res=360x592    ua_res=1080*1776
+  id=1712  name=vivo 1920_20                           ua_model=vivo 1920_20       res=360x713    ua_res=1080*2141
+  id=1713  name=vivo 1921                              ua_model=vivo 1921          res=360x752    ua_res=1080*2256
+  id=1714  name=vivo 1929                              ua_model=vivo 1929          res=360x689    ua_res=720*1379
+  id=1715  name=vivo 1933                              ua_model=vivo 1933          res=399x799    ua_res=1080*2163
+  id=1716  name=vivo 1935                              ua_model=vivo 1935          res=360x592    ua_res=1080*1776
+  id=1717  name=vivo 1938                              ua_model=vivo 1938          res=360x705    ua_res=720*1411
+  id=1718  name=vivo 1940                              ua_model=vivo 1940          res=360x592    ua_res=1080*1776
+  id=1719  name=vivo 1951                              ua_model=vivo 1951          res=360x706    ua_res=1080*2118
+  id=1720  name=vivo 2004                              ua_model=vivo 2004          res=360x759    ua_res=1080*2278
+  id=1721  name=vivo 2005                              ua_model=vivo 2005          res=360x717    ua_res=1080*2152
+  id=1722  name=vivo 2007                              ua_model=vivo 2007          res=360x703    ua_res=720*1406
+  id=1723  name=vivo 2015                              ua_model=vivo 2015          res=360x689    ua_res=720*1379
+  id=1724  name=vivo 2015_21                           ua_model=vivo 2015_21       res=360x689    ua_res=720*1379
+  id=1725  name=vivo 2018                              ua_model=vivo 2018          res=436x912    ua_res=1080*2259
+  id=1726  name=vivo 2019                              ua_model=vivo 2019          res=360x706    ua_res=720*1412
+  id=1727  name=vivo Pixel3                            ua_model=K                  res=384x786    ua_res=720*1475
+  id=1728  name=vivo V15                               ua_model=vivo V15           res=360x738    ua_res=1080*2214
+  id=1729  name=vivo V1818CT                           ua_model=V1818CT            res=360x718    ua_res=720*1436
+  id=1730  name=vivo V1831A                            ua_model=V1831A             res=360x738    ua_res=1080*2214
+  id=1731  name=vivo V1901A                            ua_model=V1901A             res=360x745    ua_res=720*1491
+  id=1732  name=vivo V1928A                            ua_model=V1928A             res=360x703    ua_res=720*1407
+  id=1733  name=vivo V2022                             ua_model=V2022              res=360x592    ua_res=1080*1776
+  id=1734  name=vivo V2023                             ua_model=V2023              res=392x802    ua_res=1080*2208
+  id=1735  name=vivo V2024                             ua_model=V2024              res=360x713    ua_res=1080*2141
+  id=1736  name=vivo V2025                             ua_model=V2025              res=360x592    ua_res=1080*1776
+  id=1737  name=vivo V2026                             ua_model=V2026              res=320x648    ua_res=720*1459
+  id=1738  name=vivo V2026_21                          ua_model=V2026_21           res=384x786    ua_res=720*1475
+  id=1739  name=vivo V2027                             ua_model=V2027              res=360x735    ua_res=720*1470
+  id=1740  name=vivo V2028                             ua_model=V2028              res=384x786    ua_res=720*1475
+  id=1741  name=vivo V2029                             ua_model=V2029              res=360x735    ua_res=720*1470
+  id=1742  name=vivo V2030                             ua_model=V2030              res=360x592    ua_res=1080*1776
+  id=1743  name=vivo V2031                             ua_model=V2031              res=360x592    ua_res=1080*1776
+  id=1744  name=vivo V2031_21                          ua_model=V2031_21           res=392x809    ua_res=1080*2225
+  id=1745  name=vivo V2033                             ua_model=V2033              res=384x786    ua_res=720*1475
+  id=1746  name=vivo V2035                             ua_model=V2035              res=360x592    ua_res=1080*1776
+  id=1747  name=vivo V2036                             ua_model=V2036              res=360x592    ua_res=1080*1776
+  id=1748  name=vivo V2037                             ua_model=V2037              res=320x648    ua_res=720*1459
+  id=1749  name=vivo V2038                             ua_model=V2038              res=384x786    ua_res=720*1475
+  id=1750  name=vivo V2039                             ua_model=V2039              res=384x786    ua_res=720*1475
+  id=1751  name=vivo V2040                             ua_model=V2040              res=360x592    ua_res=1080*1776
+  id=1752  name=vivo V2041                             ua_model=V2041              res=360x592    ua_res=1080*1776
+  id=1753  name=vivo V2043                             ua_model=V2043              res=320x648    ua_res=720*1459
+  id=1754  name=vivo V2043_21                          ua_model=V2043_21           res=360x735    ua_res=720*1470
+  id=1755  name=vivo V2045                             ua_model=V2045              res=360x592    ua_res=1080*1776
+  id=1756  name=vivo V2046                             ua_model=V2046              res=392x788    ua_res=1080*2167
+  id=1757  name=vivo V2050                             ua_model=V2050              res=360x592    ua_res=1080*1776
+  id=1758  name=vivo V2052                             ua_model=V2052              res=384x828    ua_res=720*1554
+  id=1759  name=vivo V2054                             ua_model=V2054              res=384x812    ua_res=720*1524
+  id=1760  name=vivo V2055                             ua_model=V2055              res=360x592    ua_res=1080*1776
+  id=1761  name=vivo V2057                             ua_model=V2057              res=327x667    ua_res=1080*2202
+  id=1762  name=vivo V2058                             ua_model=V2058              res=360x592    ua_res=1080*1776
+  id=1763  name=vivo V2059                             ua_model=V2059              res=360x592    ua_res=1080*1776
+  id=1764  name=vivo V2060                             ua_model=V2060              res=357x732    ua_res=1080*2215
+  id=1765  name=vivo V2061                             ua_model=V2061              res=392x802    ua_res=1080*2208
+  id=1766  name=vivo V2065                             ua_model=V2065              res=384x786    ua_res=720*1475
+  id=1767  name=vivo V2066                             ua_model=V2066              res=392x818    ua_res=1080*2250
+  id=1768  name=vivo V2068                             ua_model=V2068              res=384x786    ua_res=720*1475
+  id=1769  name=vivo V2069                             ua_model=V2069              res=384x786    ua_res=720*1475
+  id=1770  name=vivo V2070                             ua_model=V2070              res=384x828    ua_res=720*1554
+  id=1771  name=vivo V2101                             ua_model=V2101              res=384x828    ua_res=720*1554
+  id=1772  name=vivo V2102                             ua_model=V2102              res=384x786    ua_res=720*1475
+  id=1773  name=vivo V2105                             ua_model=V2105              res=360x592    ua_res=1080*1776
+  id=1774  name=vivo V2108                             ua_model=V2108              res=392x802    ua_res=1080*2208
+  id=1775  name=vivo V2109                             ua_model=V2109              res=384x786    ua_res=720*1475
+  id=1776  name=vivo V2110                             ua_model=V2110              res=320x648    ua_res=720*1459
+  id=1777  name=vivo V2111                             ua_model=V2111              res=384x773    ua_res=720*1450
+  id=1778  name=vivo V2115                             ua_model=V2115              res=392x802    ua_res=1080*2208
+  id=1779  name=vivo V2116                             ua_model=V2116              res=360x592    ua_res=1080*1776
+  id=1780  name=vivo V2117                             ua_model=V2117              res=327x662    ua_res=1080*2185
+  id=1781  name=vivo V2118                             ua_model=V2118              res=384x786    ua_res=720*1475
+  id=1782  name=vivo V2120                             ua_model=V2120              res=360x735    ua_res=720*1470
+  id=1783  name=vivo V2124                             ua_model=V2124              res=360x592    ua_res=1080*1776
+  id=1784  name=vivo V2125                             ua_model=V2125              res=384x786    ua_res=720*1475
+  id=1785  name=vivo V2126                             ua_model=V2126              res=360x592    ua_res=1080*1776
+  id=1786  name=vivo V2127                             ua_model=V2127              res=392x809    ua_res=1080*2226
+  id=1787  name=vivo V2129                             ua_model=V2129              res=384x786    ua_res=720*1475
+  id=1788  name=vivo V2130                             ua_model=V2130              res=360x592    ua_res=1080*1776
+  id=1789  name=vivo V2131                             ua_model=V2131              res=349x711    ua_res=720*1467
+  id=1790  name=vivo V2132                             ua_model=V2132              res=360x592    ua_res=1080*1776
+  id=1791  name=vivo V2134                             ua_model=V2134              res=384x786    ua_res=720*1475
+  id=1792  name=vivo V2135                             ua_model=V2135              res=290x577    ua_res=720*1430
+  id=1793  name=vivo V2139                             ua_model=V2139              res=384x786    ua_res=720*1475
+  id=1794  name=vivo V2140                             ua_model=V2140              res=426x874    ua_res=720*1475
+  id=1795  name=vivo V2141                             ua_model=V2141              res=360x592    ua_res=1080*1776
+  id=1796  name=vivo V2142                             ua_model=V2142              res=360x592    ua_res=1080*1776
+  id=1797  name=vivo V2143                             ua_model=V2143              res=360x592    ua_res=1080*1776
+  id=1798  name=vivo V2144                             ua_model=V2144              res=360x592    ua_res=1080*1776
+  id=1799  name=vivo V2145                             ua_model=V2145              res=392x817    ua_res=1080*2247
+  id=1800  name=vivo V2146                             ua_model=V2146              res=290x595    ua_res=720*1475
+  id=1801  name=vivo V2147                             ua_model=V2147              res=384x786    ua_res=720*1475
+  id=1802  name=vivo V2149                             ua_model=V2149              res=384x786    ua_res=720*1475
+  id=1803  name=vivo V2151                             ua_model=V2151              res=392x800    ua_res=1080*2200
+  id=1804  name=vivo V2152                             ua_model=V2152              res=349x711    ua_res=720*1467
+  id=1805  name=vivo V2153                             ua_model=V2153              res=357x726    ua_res=1080*2197
+  id=1806  name=vivo V2158                             ua_model=V2158              res=360x592    ua_res=1080*1776
+  id=1807  name=vivo V2166                             ua_model=V2166              res=384x812    ua_res=720*1524
+  id=1808  name=vivo V2168                             ua_model=V2168              res=357x726    ua_res=1080*2197
+  id=1809  name=vivo V2201                             ua_model=V2201              res=357x723    ua_res=1080*2189
+  id=1810  name=vivo V2202                             ua_model=V2202              res=360x592    ua_res=1080*1776
+  id=1811  name=vivo V2203                             ua_model=V2203              res=384x786    ua_res=720*1475
+  id=1812  name=vivo V2204                             ua_model=V2204              res=426x874    ua_res=720*1475
+  id=1813  name=vivo V2205                             ua_model=V2205              res=360x592    ua_res=1080*1776
+  id=1814  name=vivo V2206                             ua_model=V2206              res=320x654    ua_res=720*1473
+  id=1815  name=vivo V2207                             ua_model=V2207              res=320x654    ua_res=720*1473
+  id=1816  name=vivo V2214                             ua_model=V2214              res=426x874    ua_res=720*1475
+  id=1817  name=vivo V2217                             ua_model=V2217              res=426x875    ua_res=720*1477
+  id=1818  name=vivo V2219                             ua_model=V2219              res=411x856    ua_res=1080*2248
+  id=1819  name=vivo V2221                             ua_model=V2221              res=426x874    ua_res=720*1475
+  id=1820  name=vivo V2222                             ua_model=V2222              res=327x660    ua_res=1080*2181
+  id=1821  name=vivo V2225                             ua_model=V2225              res=327x667    ua_res=1080*2203
+  id=1822  name=vivo V2228                             ua_model=V2228              res=392x800    ua_res=1080*2200
+  id=1823  name=vivo V2230                             ua_model=V2230              res=392x798    ua_res=1080*2197
+  id=1824  name=vivo V2231                             ua_model=V2231              res=327x658    ua_res=1080*2174
+  id=1825  name=vivo V2234                             ua_model=V2234              res=384x787    ua_res=720*1477
+  id=1826  name=vivo V2236                             ua_model=V2236              res=384x787    ua_res=720*1477
+  id=1827  name=vivo V2237                             ua_model=V2237              res=392x800    ua_res=1080*2202
+  id=1828  name=vivo V2238                             ua_model=V2238              res=349x718    ua_res=720*1481
+  id=1829  name=vivo V2239                             ua_model=V2239              res=392x801    ua_res=1080*2204
+  id=1830  name=vivo V2240                             ua_model=V2240              res=357x724    ua_res=1080*2193
+  id=1831  name=vivo V2246                             ua_model=V2246              res=357x722    ua_res=1080*2186
+  id=1832  name=vivo V2247                             ua_model=V2247              res=384x812    ua_res=720*1524
+  id=1833  name=vivo V2249                             ua_model=V2249              res=360x592    ua_res=1080*1776
+  id=1834  name=vivo V2250                             ua_model=V2250              res=360x592    ua_res=1080*1776
+  id=1835  name=vivo V2252                             ua_model=V2252              res=320x649    ua_res=720*1461
+  id=1836  name=vivo V2253                             ua_model=V2253              res=327x667    ua_res=1080*2203
+  id=1837  name=vivo V2254                             ua_model=V2254              res=320x649    ua_res=720*1461
+  id=1838  name=vivo V2303                             ua_model=V2303              res=357x722    ua_res=1080*2186
+  id=1839  name=vivo V2310                             ua_model=V2310              res=320x654    ua_res=720*1473
+  id=1840  name=vivo V2311                             ua_model=V2311              res=392x802    ua_res=1080*2206
+  id=1841  name=vivo V2312                             ua_model=V2312              res=327x667    ua_res=1080*2203
+  id=1842  name=vivo Y11                               ua_model=vivo Y11           res=360x702    ua_res=720*1404
+  id=1843  name=vivo Y17                               ua_model=VIVO Y17           res=360x703    ua_res=720*1407
+  id=1844  name=vivo Y19                               ua_model=vivo Y19           res=360x752    ua_res=1080*2256
+  id=1845  name=vivo Y83                               ua_model=vivo Y83           res=360x718    ua_res=720*1436
+  id=1846  name=vivo Y85                               ua_model=vivo Y85           res=360x691    ua_res=1080*2075
+  id=1847  name=vivo Y85A                              ua_model=vivo Y85A          res=360x718    ua_res=1080*2154
+  id=1848  name=vivo Y93                               ua_model=vivo Y93           res=360x718    ua_res=720*1436
+  id=1849  name=vivo Y95                               ua_model=vivo Y95           res=360x592    ua_res=1080*1776
+  id=1959  name=vivo X300 Pro                          ua_model=V2406A             res=460x1008   ua_res=1440*3120
+  id=1960  name=vivo X300                              ua_model=V2408A             res=440x960    ua_res=1320*2856
+  id=1961  name=vivo S21 Pro                           ua_model=V2382A             res=420x912    ua_res=1260*2748
+  id=1962  name=vivo S21                               ua_model=V2380A             res=410x874    ua_res=1236*2652
+  id=1963  name=vivo X200 Pro                          ua_model=V2405A             res=460x1008   ua_res=1440*3120
+  id=1964  name=vivo X200                              ua_model=V2405A             res=440x960    ua_res=1320*2856
+
+--- iQOO (18) ---
+  id=222   name=iQOO I2011                             ua_model=I2011              res=392x809    ua_res=1080*2226
+  id=223   name=iQOO I2012                             ua_model=I2012              res=360x592    ua_res=1080*1776
+  id=224   name=iQOO I2018                             ua_model=I2018              res=399x813    ua_res=1080*2196
+  id=225   name=iQOO I2019                             ua_model=I2019              res=392x818    ua_res=1080*2252
+  id=226   name=iQOO I2126                             ua_model=I2126              res=392x842    ua_res=1080*2316
+  id=227   name=iQOO I2127                             ua_model=I2127              res=392x851    ua_res=1080*2342
+  id=228   name=iQOO I2202                             ua_model=I2202              res=392x818    ua_res=1080*2252
+  id=229   name=iQOO I2203                             ua_model=I2203              res=392x845    ua_res=1080*2324
+  id=230   name=iQOO I2208                             ua_model=I2208              res=392x809    ua_res=1080*2226
+  id=231   name=iQOO I2214                             ua_model=I2214              res=392x841    ua_res=1080*2313
+  id=232   name=iQOO I2217                             ua_model=I2217              res=436x910    ua_res=1080*2254
+  id=233   name=iQOO I2301                             ua_model=I2301              res=392x817    ua_res=1080*2247
+  id=234   name=iQOO I2304                             ua_model=I2304              res=420x869    ua_res=1260*2608
+  id=1979  name=iQOO 14                                ua_model=V2416A             res=460x1008   ua_res=1440*3120
+  id=1980  name=iQOO 14 Pro                            ua_model=V2417A             res=460x1008   ua_res=1440*3120
+  id=1981  name=iQOO Neo 10 Pro                        ua_model=V2416A             res=440x960    ua_res=1320*2856
+  id=1982  name=iQOO 13                                ua_model=V2407A             res=460x1008   ua_res=1440*3120
+  id=1983  name=iQOO 12                                ua_model=V2324A             res=460x1008   ua_res=1440*3120
+
+--- OPPO (147) ---
+  id=551   name=OPPO CPH1803                           ua_model=CPH1803            res=360x712    ua_res=720*1424
+  id=552   name=OPPO CPH1805                           ua_model=CPH1805            res=360x712    ua_res=720*1424
+  id=553   name=OPPO CPH1809                           ua_model=CPH1809            res=360x712    ua_res=720*1424
+  id=554   name=OPPO CPH1819                           ua_model=CPH1819            res=360x592    ua_res=1080*1776
+  id=555   name=OPPO CPH1821                           ua_model=CPH1821            res=360x689    ua_res=1080*2068
+  id=556   name=OPPO CPH1823                           ua_model=CPH1823            res=360x592    ua_res=1080*1776
+  id=557   name=OPPO CPH1825                           ua_model=CPH1825            res=360x732    ua_res=1080*2196
+  id=558   name=OPPO CPH1835                           ua_model=CPH1835            res=360x592    ua_res=1080*1776
+  id=559   name=OPPO CPH1859                           ua_model=CPH1859            res=360x592    ua_res=1080*1776
+  id=560   name=OPPO CPH1881                           ua_model=CPH1881            res=360x753    ua_res=1080*2260
+  id=561   name=OPPO CPH1893                           ua_model=CPH1893            res=360x710    ua_res=1080*2132
+  id=562   name=OPPO CPH1907                           ua_model=CPH1907            res=360x756    ua_res=1080*2268
+  id=563   name=OPPO CPH1909                           ua_model=CPH1909            res=360x712    ua_res=720*1424
+  id=564   name=OPPO CPH1911                           ua_model=CPH1911            res=360x592    ua_res=1080*1776
+  id=565   name=OPPO CPH1917                           ua_model=CPH1917            res=360x736    ua_res=1080*2208
+  id=566   name=OPPO CPH1919                           ua_model=CPH1919            res=360x780    ua_res=1080*2340
+  id=567   name=OPPO CPH1931                           ua_model=CPH1931            res=320x642    ua_res=720*1445
+  id=568   name=OPPO CPH1933                           ua_model=CPH1933            res=320x642    ua_res=720*1445
+  id=569   name=OPPO CPH1937                           ua_model=CPH1937            res=320x642    ua_res=720*1445
+  id=570   name=OPPO CPH1938                           ua_model=CPH1938            res=360x710    ua_res=1080*2132
+  id=571   name=OPPO CPH1941                           ua_model=CPH1941            res=360x728    ua_res=720*1456
+  id=572   name=OPPO CPH1943                           ua_model=CPH1943            res=360x728    ua_res=720*1456
+  id=573   name=OPPO CPH1945                           ua_model=CPH1945            res=320x649    ua_res=1080*2191
+  id=574   name=OPPO CPH1951                           ua_model=CPH1951            res=360x736    ua_res=1080*2208
+  id=575   name=OPPO CPH1955                           ua_model=CPH1955            res=360x780    ua_res=1080*2340
+  id=576   name=OPPO CPH1969                           ua_model=CPH1969            res=360x592    ua_res=1080*1776
+  id=577   name=OPPO CPH1979                           ua_model=CPH1979            res=360x710    ua_res=1080*2132
+  id=578   name=OPPO CPH1989                           ua_model=CPH1989            res=360x592    ua_res=1080*1776
+  id=579   name=OPPO CPH2001                           ua_model=CPH2001            res=360x592    ua_res=1080*1776
+  id=580   name=OPPO CPH2015                           ua_model=CPH2015            res=320x642    ua_res=720*1445
+  id=581   name=OPPO CPH2021                           ua_model=CPH2021            res=423x914    ua_res=1080*2331
+  id=582   name=OPPO CPH2025                           ua_model=CPH2025            res=320x632    ua_res=1440*2846
+  id=583   name=OPPO CPH2035                           ua_model=CPH2035            res=360x719    ua_res=1080*2158
+  id=584   name=OPPO CPH2043                           ua_model=CPH2043            res=360x732    ua_res=1080*2198
+  id=585   name=OPPO CPH2059                           ua_model=CPH2059            res=360x592    ua_res=1080*1776
+  id=586   name=OPPO CPH2061                           ua_model=CPH2061            res=320x634    ua_res=1080*2141
+  id=587   name=OPPO CPH2067                           ua_model=CPH2067            res=360x719    ua_res=1080*2158
+  id=588   name=OPPO CPH2069                           ua_model=CPH2069            res=423x854    ua_res=1080*2178
+  id=589   name=OPPO CPH2077                           ua_model=CPH2077            res=360x688    ua_res=720*1376
+  id=590   name=OPPO CPH2083                           ua_model=CPH2083            res=320x606    ua_res=720*1365
+  id=591   name=OPPO CPH2089                           ua_model=CPH2089            res=320x635    ua_res=1080*2144
+  id=592   name=OPPO CPH2095                           ua_model=CPH2095            res=360x592    ua_res=1080*1776
+  id=593   name=OPPO CPH2099                           ua_model=CPH2099            res=360x592    ua_res=1080*1776
+  id=594   name=OPPO CPH2109                           ua_model=CPH2109            res=320x635    ua_res=1080*2144
+  id=595   name=OPPO CPH2113                           ua_model=CPH2113            res=360x592    ua_res=1080*1776
+  id=596   name=OPPO CPH2119                           ua_model=CPH2119            res=360x592    ua_res=1080*1776
+  id=597   name=OPPO CPH2121                           ua_model=CPH2121            res=360x719    ua_res=1080*2158
+  id=598   name=OPPO CPH2123                           ua_model=CPH2123            res=360x719    ua_res=1080*2158
+  id=599   name=OPPO CPH2127                           ua_model=CPH2127            res=320x635    ua_res=720*1429
+  id=600   name=OPPO CPH2131                           ua_model=CPH2131            res=360x748    ua_res=720*1496
+  id=601   name=OPPO CPH2135                           ua_model=CPH2135            res=360x720    ua_res=720*1440
+  id=602   name=OPPO CPH2137                           ua_model=CPH2137            res=360x720    ua_res=720*1440
+  id=603   name=OPPO CPH2139                           ua_model=CPH2139            res=320x635    ua_res=720*1429
+  id=604   name=OPPO CPH2145                           ua_model=CPH2145            res=360x717    ua_res=1080*2153
+  id=605   name=OPPO CPH2159                           ua_model=CPH2159            res=360x592    ua_res=1080*1776
+  id=606   name=OPPO CPH2161                           ua_model=CPH2161            res=360x719    ua_res=1080*2158
+  id=607   name=OPPO CPH2179                           ua_model=CPH2179            res=320x642    ua_res=720*1445
+  id=608   name=OPPO CPH2185                           ua_model=CPH2185            res=320x642    ua_res=720*1445
+  id=609   name=OPPO CPH2195                           ua_model=CPH2195            res=360x719    ua_res=1080*2158
+  id=610   name=OPPO CPH2197                           ua_model=CPH2197            res=360x592    ua_res=1080*1776
+  id=611   name=OPPO CPH2201                           ua_model=CPH2201            res=360x720    ua_res=1080*2161
+  id=612   name=OPPO CPH2203                           ua_model=CPH2203            res=360x592    ua_res=1080*1776
+  id=613   name=OPPO CPH2205                           ua_model=CPH2205            res=320x634    ua_res=1080*2141
+  id=614   name=OPPO CPH2207                           ua_model=CPH2207            res=360x748    ua_res=1080*2245
+  id=615   name=OPPO CPH2209                           ua_model=CPH2209            res=360x719    ua_res=1080*2158
+  id=616   name=OPPO CPH2211                           ua_model=CPH2211            res=360x592    ua_res=1080*1776
+  id=617   name=OPPO CPH2213                           ua_model=CPH2213            res=360x592    ua_res=1080*1776
+  id=618   name=OPPO CPH2217                           ua_model=CPH2217            res=320x634    ua_res=1080*2141
+  id=619   name=OPPO CPH2219                           ua_model=CPH2219            res=360x592    ua_res=1080*1776
+  id=620   name=OPPO CPH2223                           ua_model=CPH2223            res=360x592    ua_res=1080*1776
+  id=621   name=OPPO CPH2235                           ua_model=CPH2235            res=360x592    ua_res=1080*1776
+  id=622   name=OPPO CPH2237                           ua_model=CPH2237            res=360x592    ua_res=1080*1776
+  id=623   name=OPPO CPH2239                           ua_model=CPH2239            res=360x355    ua_res=720*710
+  id=624   name=OPPO CPH2247                           ua_model=CPH2247            res=360x720    ua_res=1080*2161
+  id=625   name=OPPO CPH2249                           ua_model=CPH2249            res=360x720    ua_res=1080*2161
+  id=626   name=OPPO CPH2251                           ua_model=CPH2251            res=360x592    ua_res=1080*1776
+  id=627   name=OPPO CPH2263                           ua_model=CPH2263            res=360x719    ua_res=1080*2158
+  id=628   name=OPPO CPH2269                           ua_model=CPH2269            res=320x642    ua_res=720*1445
+  id=629   name=OPPO CPH2271                           ua_model=CPH2271            res=320x642    ua_res=720*1445
+  id=630   name=OPPO CPH2273                           ua_model=CPH2273            res=360x728    ua_res=720*1456
+  id=631   name=OPPO CPH2285                           ua_model=CPH2285            res=360x592    ua_res=1080*1776
+  id=632   name=OPPO CPH2293                           ua_model=CPH2293            res=360x592    ua_res=1080*1776
+  id=633   name=OPPO CPH2321                           ua_model=CPH2321            res=360x724    ua_res=720*1448
+  id=634   name=OPPO CPH2325                           ua_model=CPH2325            res=320x635    ua_res=720*1429
+  id=635   name=OPPO CPH2333                           ua_model=CPH2333            res=360x592    ua_res=1080*1776
+  id=636   name=OPPO CPH2337                           ua_model=CPH2337            res=360x730    ua_res=720*1460
+  id=637   name=OPPO CPH2339                           ua_model=CPH2339            res=360x730    ua_res=720*1460
+  id=638   name=OPPO CPH2341                           ua_model=CPH2341            res=360x716    ua_res=1080*2150
+  id=639   name=OPPO CPH2343                           ua_model=CPH2343            res=360x592    ua_res=1080*1776
+  id=640   name=OPPO CPH2349                           ua_model=CPH2349            res=320x642    ua_res=720*1445
+  id=641   name=OPPO CPH2357                           ua_model=CPH2357            res=360x768    ua_res=1080*2305
+  id=642   name=OPPO CPH2359                           ua_model=CPH2359            res=360x592    ua_res=1080*1776
+  id=643   name=OPPO CPH2363                           ua_model=CPH2363            res=360x592    ua_res=1080*1776
+  id=644   name=OPPO CPH2365                           ua_model=CPH2365            res=360x592    ua_res=1080*1776
+  id=645   name=OPPO CPH2371                           ua_model=CPH2371            res=360x592    ua_res=1080*1776
+  id=646   name=OPPO CPH2373                           ua_model=CPH2373            res=360x592    ua_res=1080*1776
+  id=647   name=OPPO CPH2375                           ua_model=CPH2375            res=320x636    ua_res=720*1431
+  id=648   name=OPPO CPH2385                           ua_model=CPH2385            res=320x629    ua_res=720*1417
+  id=649   name=OPPO CPH2387                           ua_model=CPH2387            res=320x644    ua_res=720*1449
+  id=650   name=OPPO CPH2407                           ua_model=CPH2407            res=360x730    ua_res=720*1460
+  id=651   name=OPPO CPH2421                           ua_model=CPH2421            res=320x642    ua_res=720*1445
+  id=652   name=OPPO CPH2455                           ua_model=CPH2455            res=320x634    ua_res=1080*2141
+  id=653   name=OPPO CPH2457                           ua_model=CPH2457            res=360x719    ua_res=1080*2158
+  id=654   name=OPPO CPH2461                           ua_model=CPH2461            res=360x592    ua_res=1080*1776
+  id=655   name=OPPO CPH2471                           ua_model=CPH2471            res=320x644    ua_res=720*1449
+  id=656   name=OPPO CPH2473                           ua_model=CPH2473            res=320x644    ua_res=720*1449
+  id=657   name=OPPO CPH2477                           ua_model=CPH2477            res=320x644    ua_res=720*1449
+  id=658   name=OPPO CPH2481                           ua_model=CPH2481            res=320x635    ua_res=1080*2144
+  id=659   name=OPPO CPH2483                           ua_model=CPH2483            res=320x644    ua_res=720*1449
+  id=660   name=OPPO CPH2495                           ua_model=CPH2495            res=320x644    ua_res=720*1449
+  id=661   name=OPPO CPH2505                           ua_model=CPH2505            res=320x638    ua_res=1080*2156
+  id=662   name=OPPO CPH2519                           ua_model=CPH2519            res=360x808    ua_res=1080*2424
+  id=663   name=OPPO CPH2521                           ua_model=CPH2521            res=416x894    ua_res=1240*2662
+  id=664   name=OPPO CPH2525                           ua_model=CPH2525            res=360x724    ua_res=1080*2173
+  id=665   name=OPPO CPH2527                           ua_model=CPH2527            res=320x635    ua_res=1080*2144
+  id=666   name=OPPO CPH2529                           ua_model=CPH2529            res=320x635    ua_res=1080*2144
+  id=667   name=OPPO CPH2531                           ua_model=CPH2531            res=320x638    ua_res=1080*2156
+  id=668   name=OPPO CPH2553                           ua_model=CPH2553            res=320x635    ua_res=1080*2144
+  id=669   name=OPPO CPH2557                           ua_model=CPH2557            res=320x635    ua_res=1080*2144
+  id=670   name=OPPO CPH2565                           ua_model=CPH2565            res=320x635    ua_res=1080*2144
+  id=671   name=OPPO CPH2577                           ua_model=CPH2577            res=320x635    ua_res=1080*2144
+  id=672   name=OPPO CPH2579                           ua_model=CPH2579            res=320x644    ua_res=720*1449
+  id=673   name=OPPO CPH2591                           ua_model=CPH2591            res=320x644    ua_res=720*1449
+  id=674   name=OPPO CPH2599                           ua_model=CPH2599            res=320x638    ua_res=1080*2156
+  id=675   name=OPPO CPH2603                           ua_model=CPH2603            res=320x638    ua_res=1080*2156
+  id=676   name=OPPO CPH2607                           ua_model=CPH2607            res=360x719    ua_res=1080*2158
+  id=677   name=OPPO CPH2617                           ua_model=CPH2617            res=320x644    ua_res=720*1449
+  id=678   name=OPPO Infinix X6525B                    ua_model=Infinix X6525B     res=360x592    ua_res=1080*1776
+  id=679   name=OPPO K10                               ua_model=K10                res=360x592    ua_res=1080*1776
+  id=680   name=OPPO OPG02                             ua_model=OPG02              res=360x719    ua_res=1080*2158
+  id=681   name=OPPO PADM00                            ua_model=PADM00             res=360x712    ua_res=1080*2136
+  id=682   name=OPPO PBBM30                            ua_model=PBBM30             res=360x712    ua_res=720*1424
+  id=683   name=OPPO PDBM00                            ua_model=PDBM00             res=360x728    ua_res=720*1456
+  id=684   name=OPPO PDVM00                            ua_model=PDVM00             res=360x764    ua_res=720*1528
+  id=685   name=OPPO PFUM10                            ua_model=PFUM10             res=360x716    ua_res=1080*2150
+  id=686   name=OPPO PHQ110                            ua_model=PHQ110             res=360x724    ua_res=1080*2173
+  id=687   name=OPPO RMX1801                           ua_model=RMX1801            res=360x710    ua_res=1080*2132
+  id=688   name=OPPO RMX1805                           ua_model=RMX1805            res=320x604    ua_res=720*1359
+  id=689   name=OPPO RMX1807                           ua_model=RMX1807            res=360x754    ua_res=1080*2264
+  id=690   name=OPPO RMX1811                           ua_model=RMX1811            res=360x685    ua_res=720*1371
+  id=1952  name=OPPO Find X9 Pro                       ua_model=PHZ210             res=460x1008   ua_res=1440*3120
+  id=1953  name=OPPO Find X9                           ua_model=PKB210             res=440x960    ua_res=1320*2856
+  id=1954  name=OPPO Reno 13 Pro                       ua_model=PJZ210             res=420x912    ua_res=1260*2748
+  id=1955  name=OPPO Reno 13                           ua_model=PJW210             res=410x874    ua_res=1236*2652
+  id=1956  name=OPPO A5 Pro                            ua_model=PJY210             res=400x854    ua_res=1200*2562
+  id=1957  name=OPPO Find X8 Pro                       ua_model=PHZ110             res=460x1008   ua_res=1440*3120
+  id=1958  name=OPPO Find X8                           ua_model=PKB110             res=440x960    ua_res=1320*2856
+
+--- OnePlus (5) ---
+  id=1965  name=OnePlus 13T                            ua_model=CPH2651            res=440x960    ua_res=1440*3120
+  id=1966  name=OnePlus Ace 5 Pro                      ua_model=PJZ210             res=440x960    ua_res=1320*2856
+  id=1967  name=OnePlus Nord 5                         ua_model=CPH2621            res=420x912    ua_res=1260*2748
+  id=1968  name=OnePlus 13                             ua_model=CPH2649            res=460x1008   ua_res=1440*3120
+  id=1969  name=OnePlus 12                             ua_model=CPH2583            res=460x1008   ua_res=1440*3120
+
+--- POCO (39) ---
+  id=696   name=POCO 21061110AG                        ua_model=21061110AG         res=360x592    ua_res=1080*1776
+  id=697   name=POCO 21091116AG                        ua_model=21091116AG         res=374x752    ua_res=1080*2168
+  id=698   name=POCO 2201116PG                         ua_model=2201116PG          res=360x592    ua_res=1080*1776
+  id=699   name=POCO 2201116PI                         ua_model=2201116PI          res=392x840    ua_res=1080*2310
+  id=700   name=POCO 2201117PG                         ua_model=2201117PG          res=374x753    ua_res=1080*2171
+  id=701   name=POCO 2201117PI                         ua_model=2201117PI          res=392x791    ua_res=1080*2177
+  id=702   name=POCO 22021211RG                        ua_model=22021211RG         res=392x796    ua_res=1080*2190
+  id=703   name=POCO 220333QPG                         ua_model=220333QPG          res=360x752    ua_res=720*1505
+  id=704   name=POCO 22041216G                         ua_model=22041216G          res=392x842    ua_res=1080*2316
+  id=705   name=POCO 2207117BPG                        ua_model=2207117BPG         res=374x753    ua_res=1080*2171
+  id=706   name=POCO 22071219CG                        ua_model=22071219CG         res=392x832    ua_res=1080*2288
+  id=707   name=POCO 22071219CI                        ua_model=22071219CI         res=392x832    ua_res=1080*2288
+  id=708   name=POCO 22101320G                         ua_model=22101320G          res=392x791    ua_res=1080*2176
+  id=709   name=POCO 22111317PG                        ua_model=22111317PG         res=392x838    ua_res=1080*2306
+  id=710   name=POCO 22127PC95I                        ua_model=22127PC95I         res=360x753    ua_res=720*1507
+  id=711   name=POCO 23049PCD8G                        ua_model=23049PCD8G         res=392x791    ua_res=1080*2176
+  id=712   name=POCO 23049PCD8I                        ua_model=23049PCD8I         res=392x822    ua_res=1080*2262
+  id=713   name=POCO 23076PC4BI                        ua_model=23076PC4BI         res=392x809    ua_res=1080*2226
+  id=714   name=POCO 2310FPCA4G                        ua_model=2310FPCA4G         res=360x719    ua_res=720*1438
+  id=715   name=POCO 2311DRK48G                        ua_model=2311DRK48G         res=406x822    ua_res=1220*2468
+  id=716   name=POCO 2311DRK48I                        ua_model=2311DRK48I         res=406x854    ua_res=1220*2562
+  id=717   name=POCO 23122PCD1G                        ua_model=23122PCD1G         res=406x822    ua_res=1220*2466
+  id=718   name=POCO 23122PCD1I                        ua_model=23122PCD1I         res=508x1070   ua_res=1220*2570
+  id=719   name=POCO 2312FPCA6G                        ua_model=2312FPCA6G         res=392x791    ua_res=1080*2176
+  id=720   name=POCO M2004J19PI                        ua_model=M2004J19PI         res=449x896    ua_res=1080*2151
+  id=721   name=POCO M2006C3MI                         ua_model=M2006C3MI          res=360x724    ua_res=720*1449
+  id=722   name=POCO M2007J20CG                        ua_model=M2007J20CG         res=360x592    ua_res=1080*1776
+  id=723   name=POCO M2007J20CI                        ua_model=M2007J20CI         res=392x792    ua_res=1080*2179
+  id=724   name=POCO M2010J19CG                        ua_model=M2010J19CG         res=374x739    ua_res=1080*2132
+  id=725   name=POCO M2012K11AG                        ua_model=M2012K11AG         res=360x592    ua_res=1080*1776
+  id=726   name=POCO M2102J20SG                        ua_model=M2102J20SG         res=360x592    ua_res=1080*1776
+  id=727   name=POCO M2102J20SI                        ua_model=M2102J20SI         res=451x948    ua_res=1080*2271
+  id=728   name=POCO M2103K19PG                        ua_model=M2103K19PG         res=360x592    ua_res=1080*1776
+  id=729   name=POCO M2103K19PI                        ua_model=M2103K19PI         res=392x819    ua_res=1080*2253
+  id=730   name=POCO POCO M2 Pro                       ua_model=POCO M2 Pro        res=399x804    ua_res=1080*2171
+  id=1975  name=POCO F7 Pro                            ua_model=2412DPN8DC         res=440x960    ua_res=1440*3120
+  id=1976  name=POCO F7                                ua_model=2412DPN8DC         res=420x912    ua_res=1320*2856
+  id=1977  name=POCO X7 Pro                            ua_model=2412DPN6DC         res=420x912    ua_res=1260*2748
+  id=1978  name=POCO X7                                ua_model=2412DPN8DC         res=410x874    ua_res=1236*2652
+
+--- realme (116) ---
+  id=733   name=realme RMP2102                         ua_model=RMP2102            res=685x1094   ua_res=1200*1916
+  id=734   name=realme RMP2103                         ua_model=RMP2103            res=800x1285   ua_res=1200*1928
+  id=735   name=realme RMP2105                         ua_model=RMP2105            res=600x968    ua_res=800*1289
+  id=736   name=realme RMX1821                         ua_model=RMX1821            res=320x607    ua_res=720*1367
+  id=737   name=realme RMX1825                         ua_model=RMX1825            res=320x607    ua_res=720*1367
+  id=738   name=realme RMX1827                         ua_model=RMX1827            res=360x689    ua_res=720*1378
+  id=739   name=realme RMX1831                         ua_model=RMX1831            res=360x754    ua_res=1080*2264
+  id=740   name=realme RMX1833                         ua_model=RMX1833            res=360x754    ua_res=1080*2264
+  id=741   name=realme RMX1851                         ua_model=RMX1851            res=360x592    ua_res=1080*1776
+  id=742   name=realme RMX1901                         ua_model=RMX1901            res=360x780    ua_res=1080*2340
+  id=743   name=realme RMX1911                         ua_model=RMX1911            res=320x642    ua_res=720*1445
+  id=744   name=realme RMX1919                         ua_model=RMX1919            res=320x642    ua_res=720*1445
+  id=745   name=realme RMX1921                         ua_model=RMX1921            res=360x710    ua_res=1080*2132
+  id=746   name=realme RMX1925                         ua_model=RMX1925            res=320x642    ua_res=720*1445
+  id=747   name=realme RMX1931                         ua_model=RMX1931            res=423x870    ua_res=1080*2220
+  id=748   name=realme RMX1945                         ua_model=RMX1945            res=360x706    ua_res=720*1412
+  id=749   name=realme RMX1971                         ua_model=RMX1971            res=360x592    ua_res=1080*1776
+  id=750   name=realme RMX1992                         ua_model=RMX1992            res=360x710    ua_res=1080*2132
+  id=751   name=realme RMX2001                         ua_model=RMX2001            res=360x592    ua_res=1080*1776
+  id=752   name=realme RMX2002                         ua_model=RMX2002            res=360x717    ua_res=1080*2153
+  id=753   name=realme RMX2020                         ua_model=RMX2020            res=320x642    ua_res=720*1445
+  id=754   name=realme RMX2027                         ua_model=RMX2027            res=320x642    ua_res=720*1445
+  id=755   name=realme RMX2030                         ua_model=RMX2030            res=320x642    ua_res=720*1445
+  id=756   name=realme RMX2040                         ua_model=RMX2040            res=360x724    ua_res=720*1448
+  id=757   name=realme RMX2050                         ua_model=RMX2050            res=360x728    ua_res=720*1456
+  id=758   name=realme RMX2061                         ua_model=RMX2061            res=360x592    ua_res=1080*1776
+  id=759   name=realme RMX2063                         ua_model=RMX2063            res=399x804    ua_res=1080*2173
+  id=760   name=realme RMX2081                         ua_model=RMX2081            res=500x1046   ua_res=1080*2257
+  id=761   name=realme RMX2085                         ua_model=RMX2085            res=360x764    ua_res=1080*2292
+  id=762   name=realme RMX2101                         ua_model=RMX2101            res=320x635    ua_res=720*1430
+  id=763   name=realme RMX2103                         ua_model=RMX2103            res=320x635    ua_res=720*1430
+  id=764   name=realme RMX2111                         ua_model=RMX2111            res=360x719    ua_res=1080*2158
+  id=765   name=realme RMX2117                         ua_model=RMX2117            res=360x719    ua_res=1080*2158
+  id=766   name=realme RMX2121                         ua_model=RMX2121            res=360x764    ua_res=1080*2293
+  id=767   name=realme RMX2151                         ua_model=RMX2151            res=360x592    ua_res=1080*1776
+  id=768   name=realme RMX2155                         ua_model=RMX2155            res=360x720    ua_res=1080*2161
+  id=769   name=realme RMX2156                         ua_model=RMX2156            res=360x592    ua_res=1080*1776
+  id=770   name=realme RMX2161                         ua_model=RMX2161            res=360x717    ua_res=1080*2153
+  id=771   name=realme RMX2163                         ua_model=RMX2163            res=360x720    ua_res=1080*2161
+  id=772   name=realme RMX2170                         ua_model=RMX2170            res=360x592    ua_res=1080*1776
+  id=773   name=realme RMX2180                         ua_model=RMX2180            res=320x642    ua_res=720*1445
+  id=774   name=realme RMX2189                         ua_model=RMX2189            res=320x642    ua_res=720*1445
+  id=775   name=realme RMX2193                         ua_model=RMX2193            res=320x638    ua_res=720*1437
+  id=776   name=realme RMX2202                         ua_model=RMX2202            res=360x720    ua_res=1080*2161
+  id=777   name=realme RMX3031                         ua_model=RMX3031            res=360x592    ua_res=1080*1776
+  id=778   name=realme RMX3061                         ua_model=RMX3061            res=360x724    ua_res=720*1448
+  id=779   name=realme RMX3063                         ua_model=RMX3063            res=320x638    ua_res=720*1437
+  id=780   name=realme RMX3081                         ua_model=RMX3081            res=360x592    ua_res=1080*1776
+  id=781   name=realme RMX3085                         ua_model=RMX3085            res=360x592    ua_res=1080*1776
+  id=782   name=realme RMX3092                         ua_model=RMX3092            res=360x719    ua_res=1080*2158
+  id=783   name=realme RMX3151                         ua_model=RMX3151            res=360x592    ua_res=1080*1776
+  id=784   name=realme RMX3171                         ua_model=RMX3171            res=320x638    ua_res=720*1437
+  id=785   name=realme RMX3191                         ua_model=RMX3191            res=320x638    ua_res=720*1437
+  id=786   name=realme RMX3193                         ua_model=RMX3193            res=360x724    ua_res=720*1448
+  id=787   name=realme RMX3195                         ua_model=RMX3195            res=320x638    ua_res=720*1437
+  id=788   name=realme RMX3197                         ua_model=RMX3197            res=360x724    ua_res=720*1448
+  id=789   name=realme RMX3201                         ua_model=RMX3201            res=320x638    ua_res=720*1437
+  id=790   name=realme RMX3231                         ua_model=RMX3231            res=484x940    ua_res=720*1399
+  id=791   name=realme RMX3235                         ua_model=RMX3235            res=360x724    ua_res=720*1448
+  id=792   name=realme RMX3241                         ua_model=RMX3241            res=360x592    ua_res=1080*1776
+  id=793   name=realme RMX3242                         ua_model=RMX3242            res=320x631    ua_res=1080*2131
+  id=794   name=realme RMX3261                         ua_model=RMX3261            res=320x638    ua_res=720*1437
+  id=795   name=realme RMX3263                         ua_model=RMX3263            res=320x638    ua_res=720*1437
+  id=796   name=realme RMX3265                         ua_model=RMX3265            res=400x837    ua_res=720*1507
+  id=797   name=realme RMX3268                         ua_model=RMX3268            res=360x724    ua_res=720*1448
+  id=798   name=realme RMX3269                         ua_model=RMX3269            res=320x638    ua_res=720*1437
+  id=799   name=realme RMX3286                         ua_model=RMX3286            res=360x592    ua_res=1080*1776
+  id=800   name=realme RMX3301                         ua_model=RMX3301            res=360x728    ua_res=1080*2184
+  id=801   name=realme RMX3312                         ua_model=RMX3312            res=423x882    ua_res=1080*2251
+  id=802   name=realme RMX3360                         ua_model=RMX3360            res=360x592    ua_res=1080*1776
+  id=803   name=realme RMX3363                         ua_model=RMX3363            res=360x592    ua_res=1080*1776
+  id=804   name=realme RMX3370                         ua_model=RMX3370            res=360x592    ua_res=1080*1776
+  id=805   name=realme RMX3371                         ua_model=RMX3371            res=423x854    ua_res=1080*2180
+  id=806   name=realme RMX3381                         ua_model=RMX3381            res=320x631    ua_res=1080*2131
+  id=807   name=realme RMX3388                         ua_model=RMX3388            res=320x631    ua_res=1080*2131
+  id=808   name=realme RMX3392                         ua_model=RMX3392            res=360x717    ua_res=1080*2153
+  id=809   name=realme RMX3393                         ua_model=RMX3393            res=360x717    ua_res=1080*2153
+  id=810   name=realme RMX3395                         ua_model=RMX3395            res=423x852    ua_res=1080*2173
+  id=811   name=realme RMX3430                         ua_model=RMX3430            res=320x638    ua_res=720*1437
+  id=812   name=realme RMX3461                         ua_model=RMX3461            res=320x637    ua_res=1080*2153
+  id=813   name=realme RMX3471                         ua_model=RMX3471            res=360x723    ua_res=1080*2170
+  id=814   name=realme RMX3472                         ua_model=RMX3472            res=360x751    ua_res=1080*2254
+  id=815   name=realme RMX3491                         ua_model=RMX3491            res=360x592    ua_res=1080*1776
+  id=816   name=realme RMX3501                         ua_model=RMX3501            res=320x634    ua_res=720*1428
+  id=817   name=realme RMX3506                         ua_model=RMX3506            res=320x638    ua_res=720*1437
+  id=818   name=realme RMX3511                         ua_model=RMX3511            res=360x592    ua_res=1080*1776
+  id=819   name=realme RMX3516                         ua_model=RMX3516            res=360x592    ua_res=1080*1776
+  id=820   name=realme RMX3521                         ua_model=RMX3521            res=360x592    ua_res=1080*1776
+  id=821   name=realme RMX3561                         ua_model=RMX3561            res=320x670    ua_res=1080*2262
+  id=822   name=realme RMX3571                         ua_model=RMX3571            res=360x770    ua_res=1080*2312
+  id=823   name=realme RMX3581                         ua_model=RMX3581            res=320x638    ua_res=720*1437
+  id=824   name=realme RMX3612                         ua_model=RMX3612            res=360x592    ua_res=1080*1776
+  id=825   name=realme RMX3623                         ua_model=RMX3623            res=360x724    ua_res=720*1448
+  id=826   name=realme RMX3624                         ua_model=RMX3624            res=320x634    ua_res=720*1428
+  id=827   name=realme RMX3627                         ua_model=RMX3627            res=449x904    ua_res=720*1448
+  id=828   name=realme RMX3630                         ua_model=RMX3630            res=320x635    ua_res=1080*2144
+  id=829   name=realme RMX3660                         ua_model=RMX3660            res=320x634    ua_res=1080*2141
+  id=830   name=realme RMX3661                         ua_model=RMX3661            res=423x881    ua_res=1080*2249
+  id=831   name=realme RMX3686                         ua_model=RMX3686            res=360x728    ua_res=1080*2184
+  id=832   name=realme RMX3687                         ua_model=RMX3687            res=360x728    ua_res=1080*2184
+  id=833   name=realme RMX3690                         ua_model=RMX3690            res=360x724    ua_res=720*1448
+  id=834   name=realme RMX3710                         ua_model=RMX3710            res=360x592    ua_res=1080*1776
+  id=835   name=realme RMX3741                         ua_model=RMX3741            res=320x642    ua_res=1080*2167
+  id=836   name=realme RMX3750                         ua_model=RMX3750            res=360x720    ua_res=1080*2161
+  id=837   name=realme RMX3760                         ua_model=RMX3760            res=320x634    ua_res=720*1428
+  id=838   name=realme RMX3761                         ua_model=RMX3761            res=320x634    ua_res=720*1428
+  id=839   name=realme RMX3762                         ua_model=RMX3762            res=320x634    ua_res=720*1428
+  id=840   name=realme RMX3771                         ua_model=RMX3771            res=360x728    ua_res=1080*2184
+  id=841   name=realme RMX3780                         ua_model=RMX3780            res=320x634    ua_res=1080*2141
+  id=842   name=realme RMX3785                         ua_model=RMX3785            res=320x634    ua_res=1080*2141
+  id=843   name=realme RMX3830                         ua_model=RMX3830            res=320x634    ua_res=720*1428
+  id=1970  name=realme GT 7 Pro                        ua_model=RMX3900            res=440x960    ua_res=1440*3120
+  id=1971  name=realme 14 Pro+                         ua_model=RMX3860            res=420x912    ua_res=1260*2748
+  id=1972  name=realme 14 Pro                          ua_model=RMX3850            res=410x874    ua_res=1236*2652
+  id=1973  name=realme GT 5 Pro                        ua_model=RMX3888            res=440x960    ua_res=1440*3120
+  id=1974  name=realme GT 5                            ua_model=RMX3820            res=420x912    ua_res=1260*2748
+
+--- Motorola (122) ---
+  id=343   name=Motorola edge 20                       ua_model=motorola edge 20   res=360x592    ua_res=1080*1776
+  id=344   name=Motorola edge (2022)                   ua_model=motorola edge (2022 res=432x918    ua_res=1080*2295
+  id=345   name=Motorola edge 20 fusion                ua_model=motorola edge 20 fusion res=432x896    ua_res=1080*2240
+  id=346   name=Motorola edge 20 lite                  ua_model=motorola edge 20 lite res=360x592    ua_res=1080*1776
+  id=347   name=Motorola edge 20 pro                   ua_model=motorola edge 20 pro res=387x780    ua_res=1080*2176
+  id=348   name=Motorola edge 30                       ua_model=motorola edge 30   res=387x775    ua_res=1080*2161
+  id=349   name=Motorola edge 30 neo                   ua_model=motorola edge 30 neo res=411x828    ua_res=1080*2174
+  id=350   name=Motorola edge 30 pro                   ua_model=motorola edge 30 pro res=432x876    ua_res=1080*2190
+  id=351   name=Motorola edge 40                       ua_model=motorola edge 40   res=432x869    ua_res=1080*2174
+  id=352   name=Motorola edge 40 neo                   ua_model=motorola edge 40 neo res=320x632    ua_res=1080*2133
+  id=353   name=Motorola edge 5G UW (2021)             ua_model=motorola edge 5G UW (2021 res=360x592    ua_res=1080*1776
+  id=354   name=Motorola edge plus                     ua_model=motorola edge plus res=360x592    ua_res=1080*1776
+  id=355   name=Motorola edge plus 5G UW (2022)        ua_model=motorola edge plus 5G UW (2022 res=360x592    ua_res=1080*1776
+  id=356   name=Motorola G53                           ua_model=G53                res=484x791    ua_res=720*1178
+  id=357   name=Motorola moto e                        ua_model=moto e             res=411x788    ua_res=720*1380
+  id=358   name=Motorola moto e13                      ua_model=moto e13           res=329x661    ua_res=720*1447
+  id=359   name=Motorola moto e20                      ua_model=moto e20           res=320x643    ua_res=720*1448
+  id=360   name=Motorola moto e22                      ua_model=moto e22           res=320x654    ua_res=720*1472
+  id=361   name=Motorola moto e22i                     ua_model=moto e22i          res=484x989    ua_res=720*1472
+  id=362   name=Motorola moto e30                      ua_model=moto e30           res=376x749    ua_res=720*1433
+  id=363   name=Motorola moto e32                      ua_model=moto e32           res=346x686    ua_res=720*1425
+  id=364   name=Motorola moto e32(s)                   ua_model=moto e32(s         res=457x914    ua_res=720*1440
+  id=365   name=Motorola moto e40                      ua_model=moto e40           res=320x629    ua_res=720*1417
+  id=366   name=Motorola moto e5                       ua_model=moto e5            res=360x672    ua_res=720*1344
+  id=367   name=Motorola moto e5 play                  ua_model=moto e5 play       res=320x592    ua_res=480*888
+  id=368   name=Motorola moto e5 plus                  ua_model=moto e5 plus       res=360x672    ua_res=720*1344
+  id=369   name=Motorola moto e(6i)                    ua_model=moto e(6i          res=376x740    ua_res=720*1416
+  id=370   name=Motorola moto e6 play                  ua_model=moto e6 play       res=320x592    ua_res=720*1332
+  id=371   name=Motorola moto e(6) plus                ua_model=moto e(6           res=320x619    ua_res=720*1394
+  id=372   name=Motorola moto e(6s)                    ua_model=moto e(6s          res=484x962    ua_res=720*1431
+  id=373   name=Motorola moto e6s                      ua_model=moto e6s           res=346x678    ua_res=720*1408
+  id=374   name=Motorola moto e(7)                     ua_model=moto e(7           res=320x643    ua_res=720*1448
+  id=375   name=Motorola moto e(7i) power              ua_model=moto e(7i          res=346x701    ua_res=720*1456
+  id=376   name=Motorola moto e(7) plus                ua_model=moto e(7           res=346x702    ua_res=720*1457
+  id=377   name=Motorola moto e(7) power               ua_model=moto e(7           res=376x765    ua_res=720*1464
+  id=378   name=Motorola moto e (XT2052DL)             ua_model=moto e (XT2052DL   res=320x602    ua_res=720*1356
+  id=379   name=Motorola moto g04                      ua_model=moto g04           res=320x633    ua_res=720*1425
+  id=380   name=Motorola moto g(10)                    ua_model=moto g(10          res=411x841    ua_res=720*1473
+  id=381   name=Motorola moto g(10) power              ua_model=moto g(10          res=376x766    ua_res=720*1465
+  id=382   name=Motorola moto g13                      ua_model=moto g13           res=320x632    ua_res=720*1422
+  id=383   name=Motorola moto g14                      ua_model=moto g14           res=320x630    ua_res=1080*2128
+  id=384   name=Motorola moto g(20)                    ua_model=moto g(20          res=320x640    ua_res=720*1442
+  id=385   name=Motorola moto g200 5G                  ua_model=moto g200 5G       res=432x890    ua_res=1080*2225
+  id=386   name=Motorola moto g22                      ua_model=moto g22           res=411x822    ua_res=720*1440
+  id=387   name=Motorola moto g23                      ua_model=moto g23           res=320x632    ua_res=720*1422
+  id=388   name=Motorola moto g24                      ua_model=moto g24           res=320x634    ua_res=720*1427
+  id=389   name=Motorola moto g24 power                ua_model=moto g24 power     res=411x829    ua_res=720*1451
+  id=390   name=Motorola moto g(30)                    ua_model=moto g(30          res=484x990    ua_res=720*1473
+  id=391   name=Motorola moto g31                      ua_model=moto g31           res=360x592    ua_res=1080*1776
+  id=392   name=Motorola moto g31(w)                   ua_model=moto g31(w         res=411x828    ua_res=1080*2174
+  id=393   name=Motorola moto g32                      ua_model=moto g32           res=320x632    ua_res=1080*2133
+  id=394   name=Motorola moto g34 5G                   ua_model=moto g34 5G        res=320x628    ua_res=720*1415
+  id=395   name=Motorola moto g(40) fusion             ua_model=moto g(40          res=387x793    ua_res=1080*2211
+  id=396   name=Motorola moto g41                      ua_model=moto g41           res=360x592    ua_res=1080*1776
+  id=397   name=Motorola moto g42                      ua_model=moto g42           res=345x688    ua_res=1080*2150
+  id=398   name=Motorola Moto G (5)                    ua_model=Moto G (5          res=360x592    ua_res=1080*1776
+  id=399   name=Motorola moto g(50)                    ua_model=moto g(50          res=360x592    ua_res=1080*1776
+  id=400   name=Motorola moto g(50) 5G                 ua_model=moto g(50          res=346x696    ua_res=720*1446
+  id=401   name=Motorola moto g51 5G                   ua_model=moto g51 5G        res=360x592    ua_res=1080*1776
+  id=402   name=Motorola moto g52                      ua_model=moto g52           res=360x592    ua_res=1080*1776
+  id=403   name=Motorola moto g53 5G                   ua_model=moto g53 5G        res=484x791    ua_res=720*1178
+  id=404   name=Motorola moto g54 5G                   ua_model=moto g54 5G        res=320x628    ua_res=1080*2121
+  id=405   name=Motorola moto g 5G                     ua_model=moto g 5G          res=432x893    ua_res=1080*2234
+  id=406   name=Motorola moto g 5G (2022)              ua_model=moto g 5G (2022    res=411x822    ua_res=720*1439
+  id=407   name=Motorola moto g 5G - 2023              ua_model=moto g 5G - 2023   res=376x748    ua_res=720*1431
+  id=408   name=Motorola moto g 5G plus                ua_model=moto g 5G plus     res=411x892    ua_res=1080*2342
+  id=409   name=Motorola Moto G (5) Plus               ua_model=Moto G (5          res=360x592    ua_res=1080*1776
+  id=410   name=Motorola moto g(6)                     ua_model=moto g(6           res=320x592    ua_res=1080*1998
+  id=411   name=Motorola moto g(60)                    ua_model=moto g(60          res=360x592    ua_res=1080*1776
+  id=412   name=Motorola moto g(60)s                   ua_model=moto g(60          res=360x592    ua_res=1080*1776
+  id=413   name=Motorola moto g62 5G                   ua_model=moto g62 5G        res=320x629    ua_res=1080*2123
+  id=414   name=Motorola moto g(6) plus                ua_model=moto g(6           res=360x592    ua_res=1080*1776
+  id=415   name=Motorola moto g(7)                     ua_model=moto g(7           res=360x592    ua_res=1080*1776
+  id=416   name=Motorola moto g71 5G                   ua_model=moto g71 5G        res=360x592    ua_res=1080*1776
+  id=417   name=Motorola moto g72                      ua_model=moto g72           res=360x592    ua_res=1080*1776
+  id=418   name=Motorola moto g73 5G                   ua_model=moto g73 5G        res=432x865    ua_res=1080*2163
+  id=419   name=Motorola moto g(7) optimo (XT1952DL)   ua_model=moto g(7           res=360x672    ua_res=720*1344
+  id=420   name=Motorola moto g(7) play                ua_model=moto g(7           res=360x672    ua_res=720*1344
+  id=421   name=Motorola moto g(7) plus                ua_model=moto g(7           res=360x592    ua_res=1080*1776
+  id=422   name=Motorola moto g(7) supra               ua_model=moto g(7           res=360x685    ua_res=720*1371
+  id=423   name=Motorola moto g(8)                     ua_model=moto g(8           res=411x804    ua_res=720*1408
+  id=424   name=Motorola moto g82 5G                   ua_model=moto g82 5G        res=351x699    ua_res=1080*2152
+  id=425   name=Motorola moto g84 5G                   ua_model=moto g84 5G        res=351x697    ua_res=1080*2146
+  id=426   name=Motorola moto g(8) play                ua_model=moto g(8           res=376x717    ua_res=720*1373
+  id=427   name=Motorola moto g(8) plus                ua_model=moto g(8           res=360x592    ua_res=1080*1776
+  id=428   name=Motorola moto g(8) power               ua_model=moto g(8           res=345x650    ua_res=1080*2034
+  id=429   name=Motorola moto g(8) power lite          ua_model=moto g(8           res=320x643    ua_res=720*1448
+  id=430   name=Motorola moto g(9)                     ua_model=moto g(9           res=411x865    ua_res=720*1515
+  id=431   name=Motorola moto g(9) play                ua_model=moto g(9           res=376x766    ua_res=720*1465
+  id=432   name=Motorola moto g(9) plus                ua_model=moto g(9           res=360x592    ua_res=1080*1776
+  id=433   name=Motorola moto g(9) power               ua_model=moto g(9           res=411x848    ua_res=720*1484
+  id=434   name=Motorola moto g go                     ua_model=moto g go          res=411x835    ua_res=720*1462
+  id=435   name=Motorola moto g play (2021)            ua_model=moto g play (2021  res=320x644    ua_res=720*1449
+  id=436   name=Motorola moto g play - 2023            ua_model=moto g play - 2023 res=411x822    ua_res=720*1439
+  id=437   name=Motorola moto g power                  ua_model=moto g power       res=345x650    ua_res=1080*2034
+  id=438   name=Motorola moto g power (2021)           ua_model=moto g power (2021 res=320x632    ua_res=720*1422
+  id=439   name=Motorola moto g power (2022)           ua_model=moto g power (2022 res=320x628    ua_res=720*1415
+  id=440   name=Motorola moto g power 5G - 2023        ua_model=moto g power 5G - 2023 res=432x865    ua_res=1080*2163
+  id=441   name=Motorola Moto G Pure                   ua_model=moto g pure        res=346x696    ua_res=720*1446
+  id=442   name=Motorola moto g stylus                 ua_model=moto g stylus      res=360x592    ua_res=1080*1776
+  id=443   name=Motorola moto g stylus (2021)          ua_model=moto g stylus (2021 res=360x592    ua_res=1080*1776
+  id=444   name=Motorola moto g stylus (2022)          ua_model=moto g stylus (2022 res=360x592    ua_res=1080*1776
+  id=445   name=Motorola moto g stylus (2023)          ua_model=moto g stylus (2023 res=411x820    ua_res=720*1436
+  id=446   name=Motorola moto g stylus 5G              ua_model=moto g stylus 5G   res=360x592    ua_res=1080*1776
+  id=447   name=Motorola moto g stylus 5G (2022)       ua_model=moto g stylus 5G (2022 res=360x592    ua_res=1080*1776
+  id=448   name=Motorola moto g stylus 5G - 2023       ua_model=moto g stylus 5G - 2023 res=432x868    ua_res=1080*2170
+  id=449   name=Motorola moto g stylus (XT2115DL)      ua_model=moto g stylus (XT2115DL res=432x897    ua_res=1080*2244
+  id=450   name=Motorola moto z3                       ua_model=moto z3            res=360x672    ua_res=1080*2016
+  id=451   name=Motorola Moto Z3 Play                  ua_model=Moto Z3 Play       res=360x592    ua_res=1080*1776
+  id=452   name=Motorola one                           ua_model=motorola one       res=320x600    ua_res=720*1350
+  id=453   name=Motorola one 5G                        ua_model=motorola one 5G    res=411x868    ua_res=1080*2279
+  id=454   name=Motorola one 5G ace                    ua_model=motorola one 5G ace res=360x592    ua_res=1080*1776
+  id=455   name=Motorola one 5G UW                     ua_model=motorola one 5G UW res=360x592    ua_res=1080*1776
+  id=456   name=Motorola one action                    ua_model=motorola one action res=360x592    ua_res=1080*1776
+  id=457   name=Motorola one fusion                    ua_model=motorola one fusion res=320x644    ua_res=720*1449
+  id=458   name=Motorola one hyper                     ua_model=motorola one hyper res=360x592    ua_res=1080*1776
+  id=459   name=Motorola one macro                     ua_model=motorola one macro res=411x789    ua_res=720*1381
+  id=460   name=Motorola one power                     ua_model=motorola one power res=360x696    ua_res=1080*2088
+  id=461   name=Motorola one vision                    ua_model=motorola one vision res=360x736    ua_res=1080*2209
+  id=462   name=Motorola one zoom                      ua_model=motorola one zoom  res=411x814    ua_res=1080*2137
+  id=463   name=Motorola razr 40                       ua_model=motorola razr 40   res=411x916    ua_res=1080*2406
+  id=464   name=Motorola REVVLRY                       ua_model=REVVLRY            res=423x798    ua_res=1080*2037
+
+--- Honor (0) ---
+
+--- Huawei (0) ---
+
+--- ZTE (0) ---
+
+--- Asus (0) ---
+
+--- nubia (2) ---
+  id=475   name=nubia NX659J                           ua_model=NX659J             res=360x740    ua_res=1080*2220
+  id=476   name=nubia NX729J                           ua_model=NX729J             res=372x786    ua_res=1116*2360
+
+--- Meizu (0) ---
+
+--- Nothing (1) ---
+  id=474   name=Nothing A063                           ua_model=A063               res=360x592    ua_res=1080*1776
+
+--- Samsung (594) ---
+  id=969   name=Samsung Galaxy Note8                   ua_model=SM-N950U           res=412x846    ua_res=1440*2960
+  id=970   name=Samsung Galaxy S20                     ua_model=SM-G980F           res=360x800    ua_res=1080*2400
+  id=971   name=Samsung Galaxy S20 +                   ua_model=SM-G985F           res=384x854    ua_res=1080*2400
+  id=972   name=Samsung Galaxy S20 Ultra               ua_model=SM-G988U           res=412x915    ua_res=1080*2400
+  id=973   name=Samsung Galaxy S21                     ua_model=SM-G991B           res=360x800    ua_res=1080*2400
+  id=974   name=Samsung Galaxy S21 +                   ua_model=SM-G996U           res=384x854    ua_res=1080*2400
+  id=975   name=Samsung Galaxy S21 Ultra               ua_model=SM-G998B           res=412x915    ua_res=1080*2400
+  id=976   name=Samsung Galaxy S22                     ua_model=SM-S901B           res=360x780    ua_res=1080*2340
+  id=977   name=Samsung Galaxy S22 +                   ua_model=SM-S906B           res=384x832    ua_res=1080*2340
+  id=978   name=Samsung Galaxy S22 Ultra               ua_model=SM-S908B           res=384x824    ua_res=1440*3088
+  id=979   name=Samsung Galaxy S9+                     ua_model=SM-G965U           res=360x740    ua_res=1440*2960
+  id=980   name=Samsung SAMSUNG-SM-G935A               ua_model=SAMSUNG-SM-G935A   res=360x640    ua_res=1080*1920
+  id=981   name=Samsung SC-01K                         ua_model=SC-01K             res=411x830    ua_res=1080*2181
+  id=982   name=Samsung SC-02K                         ua_model=SC-02K             res=360x692    ua_res=1080*2076
+  id=983   name=Samsung SC-02L                         ua_model=SC-02L             res=360x692    ua_res=720*1384
+  id=984   name=Samsung SC-03L                         ua_model=SC-03L             res=360x592    ua_res=1080*1776
+  id=985   name=Samsung SC-42A                         ua_model=SC-42A             res=320x652    ua_res=720*1467
+  id=986   name=Samsung SC-51A                         ua_model=SC-51A             res=384x777    ua_res=720*1458
+  id=987   name=Samsung SC-51B                         ua_model=SC-51B             res=360x725    ua_res=1080*2176
+  id=988   name=Samsung SCG06                          ua_model=SCG06              res=411x808    ua_res=1080*2123
+  id=989   name=Samsung SM-A013G                       ua_model=SM-A013G           res=360x692    ua_res=720*1384
+  id=990   name=Samsung SM-A013M                       ua_model=SM-A013M           res=360x692    ua_res=720*1384
+  id=991   name=Samsung SM-A015F                       ua_model=SM-A015F           res=360x682    ua_res=720*1365
+  id=992   name=Samsung SM-A015G                       ua_model=SM-A015G           res=360x682    ua_res=720*1365
+  id=993   name=Samsung SM-A015M                       ua_model=SM-A015M           res=320x601    ua_res=720*1353
+  id=994   name=Samsung SM-A015T1                      ua_model=SM-A015T1          res=360x682    ua_res=720*1365
+  id=995   name=Samsung SM-A022F                       ua_model=SM-A022F           res=320x643    ua_res=720*1447
+  id=996   name=Samsung SM-A022G                       ua_model=SM-A022G           res=384x781    ua_res=720*1465
+  id=997   name=Samsung SM-A022M                       ua_model=SM-A022M           res=320x643    ua_res=720*1447
+  id=998   name=Samsung SM-A025A                       ua_model=SM-A025A           res=411x840    ua_res=720*1471
+  id=999   name=Samsung SM-A025F                       ua_model=SM-A025F           res=320x643    ua_res=720*1447
+  id=1000  name=Samsung SM-A025G                       ua_model=SM-A025G           res=411x840    ua_res=720*1471
+  id=1001  name=Samsung SM-A025M                       ua_model=SM-A025M           res=344x697    ua_res=720*1455
+  id=1002  name=Samsung SM-A025U                       ua_model=SM-A025U           res=320x643    ua_res=720*1447
+  id=1003  name=Samsung SM-A025V                       ua_model=SM-A025V           res=411x840    ua_res=720*1471
+  id=1004  name=Samsung SM-A032F                       ua_model=SM-A032F           res=320x643    ua_res=720*1447
+  id=1005  name=Samsung SM-A032M                       ua_model=SM-A032M           res=320x643    ua_res=720*1447
+  id=1006  name=Samsung SM-A035F                       ua_model=SM-A035F           res=320x643    ua_res=720*1447
+  id=1007  name=Samsung SM-A035G                       ua_model=SM-A035G           res=384x781    ua_res=720*1465
+  id=1008  name=Samsung SM-A035M                       ua_model=SM-A035M           res=320x643    ua_res=720*1447
+  id=1009  name=Samsung SM-A037F                       ua_model=SM-A037F           res=320x643    ua_res=720*1447
+  id=1010  name=Samsung SM-A037G                       ua_model=SM-A037G           res=384x814    ua_res=720*1527
+  id=1011  name=Samsung SM-A037M                       ua_model=SM-A037M           res=320x643    ua_res=720*1447
+  id=1012  name=Samsung SM-A037U                       ua_model=SM-A037U           res=320x643    ua_res=720*1447
+  id=1013  name=Samsung SM-A037U1                      ua_model=SM-A037U1          res=384x781    ua_res=720*1465
+  id=1014  name=Samsung SM-A037W                       ua_model=SM-A037W           res=360x592    ua_res=1080*1776
+  id=1015  name=Samsung SM-A042F                       ua_model=SM-A042F           res=320x643    ua_res=720*1447
+  id=1016  name=Samsung SM-A042M                       ua_model=SM-A042M           res=320x643    ua_res=720*1447
+  id=1017  name=Samsung SM-A045F                       ua_model=SM-A045F           res=320x643    ua_res=720*1447
+  id=1018  name=Samsung SM-A045M                       ua_model=SM-A045M           res=411x797    ua_res=720*1396
+  id=1019  name=Samsung SM-A047F                       ua_model=SM-A047F           res=320x643    ua_res=720*1447
+  id=1020  name=Samsung SM-A047M                       ua_model=SM-A047M           res=320x643    ua_res=720*1447
+  id=1021  name=Samsung SM-A055F                       ua_model=SM-A055F           res=320x636    ua_res=720*1433
+  id=1022  name=Samsung SM-A055M                       ua_model=SM-A055M           res=320x636    ua_res=720*1433
+  id=1023  name=Samsung SM-A057F                       ua_model=SM-A057F           res=320x641    ua_res=1080*2165
+  id=1024  name=Samsung SM-A057M                       ua_model=SM-A057M           res=320x641    ua_res=1080*2165
+  id=1025  name=Samsung SM-A102U                       ua_model=SM-A102U           res=320x617    ua_res=720*1390
+  id=1026  name=Samsung SM-A102U1                      ua_model=SM-A102U1          res=360x703    ua_res=720*1406
+  id=1027  name=Samsung SM-A102W                       ua_model=SM-A102W           res=360x734    ua_res=720*1468
+  id=1028  name=Samsung SM-A105F                       ua_model=SM-A105F           res=320x603    ua_res=720*1358
+  id=1029  name=Samsung SM-A105FN                      ua_model=SM-A105FN          res=411x789    ua_res=720*1382
+  id=1030  name=Samsung SM-A105G                       ua_model=SM-A105G           res=320x603    ua_res=720*1358
+  id=1031  name=Samsung SM-A105M                       ua_model=SM-A105M           res=320x603    ua_res=720*1358
+  id=1032  name=Samsung SM-A107F                       ua_model=SM-A107F           res=320x603    ua_res=720*1357
+  id=1033  name=Samsung SM-A107M                       ua_model=SM-A107M           res=320x603    ua_res=720*1357
+  id=1034  name=Samsung SM-A115A                       ua_model=SM-A115A           res=384x749    ua_res=720*1405
+  id=1035  name=Samsung SM-A115AZ                      ua_model=SM-A115AZ          res=360x699    ua_res=720*1399
+  id=1036  name=Samsung SM-A115F                       ua_model=SM-A115F           res=320x616    ua_res=720*1387
+  id=1037  name=Samsung SM-A115M                       ua_model=SM-A115M           res=320x616    ua_res=720*1387
+  id=1038  name=Samsung SM-A115U                       ua_model=SM-A115U           res=411x806    ua_res=720*1411
+  id=1039  name=Samsung SM-A115U1                      ua_model=SM-A115U1          res=411x806    ua_res=720*1411
+  id=1040  name=Samsung SM-A125F                       ua_model=SM-A125F           res=320x643    ua_res=720*1447
+  id=1041  name=Samsung SM-A125M                       ua_model=SM-A125M           res=320x643    ua_res=720*1447
+  id=1042  name=Samsung SM-A125N                       ua_model=SM-A125N           res=360x592    ua_res=1080*1776
+  id=1043  name=Samsung SM-A125U                       ua_model=SM-A125U           res=320x643    ua_res=720*1447
+  id=1044  name=Samsung SM-A125U1                      ua_model=SM-A125U1          res=360x592    ua_res=1080*1776
+  id=1045  name=Samsung SM-A127F                       ua_model=SM-A127F           res=320x644    ua_res=720*1449
+  id=1046  name=Samsung SM-A127M                       ua_model=SM-A127M           res=320x644    ua_res=720*1449
+  id=1047  name=Samsung SM-A135F                       ua_model=SM-A135F           res=360x592    ua_res=1080*1776
+  id=1048  name=Samsung SM-A135M                       ua_model=SM-A135M           res=338x687    ua_res=1080*2190
+  id=1049  name=Samsung SM-A135N                       ua_model=SM-A135N           res=384x785    ua_res=1080*2208
+  id=1050  name=Samsung SM-A135U                       ua_model=SM-A135U           res=364x742    ua_res=1080*2201
+  id=1051  name=Samsung SM-A136B                       ua_model=SM-A136B           res=384x781    ua_res=720*1465
+  id=1052  name=Samsung SM-A136S                       ua_model=SM-A136S           res=384x781    ua_res=720*1465
+  id=1053  name=Samsung SM-A136U                       ua_model=SM-A136U           res=320x643    ua_res=720*1447
+  id=1054  name=Samsung SM-A136U1                      ua_model=SM-A136U1          res=360x729    ua_res=720*1459
+  id=1055  name=Samsung SM-A137F                       ua_model=SM-A137F           res=320x646    ua_res=1080*2181
+  id=1056  name=Samsung SM-A145F                       ua_model=SM-A145F           res=320x646    ua_res=1080*2182
+  id=1057  name=Samsung SM-A145M                       ua_model=SM-A145M           res=360x592    ua_res=1080*1776
+  id=1058  name=Samsung SM-A145MB                      ua_model=SM-A145MB          res=360x733    ua_res=1080*2200
+  id=1059  name=Samsung SM-A145P                       ua_model=SM-A145P           res=320x646    ua_res=1080*2182
+  id=1060  name=Samsung SM-A145R                       ua_model=SM-A145R           res=320x646    ua_res=1080*2182
+  id=1061  name=Samsung SM-A146B                       ua_model=SM-A146B           res=320x646    ua_res=1080*2182
+  id=1062  name=Samsung SM-A146M                       ua_model=SM-A146M           res=320x646    ua_res=1080*2182
+  id=1063  name=Samsung SM-A146P                       ua_model=SM-A146P           res=338x687    ua_res=1080*2190
+  id=1064  name=Samsung SM-A146U                       ua_model=SM-A146U           res=360x640    ua_res=1080*1920
+  id=1065  name=Samsung SM-A146U1                      ua_model=SM-A146U1          res=384x785    ua_res=1080*2208
+  id=1066  name=Samsung SM-A155F                       ua_model=SM-A155F           res=411x774    ua_res=1080*2034
+  id=1067  name=Samsung SM-A155M                       ua_model=SM-A155M           res=320x621    ua_res=1080*2098
+  id=1068  name=Samsung SM-A156B                       ua_model=SM-A156B           res=320x621    ua_res=1080*2098
+  id=1069  name=Samsung SM-A156E                       ua_model=SM-A156E           res=320x621    ua_res=1080*2098
+  id=1070  name=Samsung SM-A156M                       ua_model=SM-A156M           res=338x663    ua_res=1080*2114
+  id=1071  name=Samsung SM-A156U                       ua_model=SM-A156U           res=384x755    ua_res=1080*2125
+  id=1072  name=Samsung SM-A202F                       ua_model=SM-A202F           res=320x619    ua_res=720*1394
+  id=1073  name=Samsung SM-A205F                       ua_model=SM-A205F           res=320x621    ua_res=720*1399
+  id=1074  name=Samsung SM-A205FN                      ua_model=SM-A205FN          res=384x755    ua_res=720*1417
+  id=1075  name=Samsung SM-A205G                       ua_model=SM-A205G           res=320x621    ua_res=720*1399
+  id=1076  name=Samsung SM-A205GN                      ua_model=SM-A205GN          res=411x813    ua_res=720*1423
+  id=1077  name=Samsung SM-A205U                       ua_model=SM-A205U           res=320x621    ua_res=720*1399
+  id=1078  name=Samsung SM-A205YN                      ua_model=SM-A205YN          res=411x813    ua_res=720*1423
+  id=1079  name=Samsung SM-A207F                       ua_model=SM-A207F           res=320x621    ua_res=720*1398
+  id=1080  name=Samsung SM-A207M                       ua_model=SM-A207M           res=349x445    ua_res=612*780
+  id=1081  name=Samsung SM-A215U                       ua_model=SM-A215U           res=320x630    ua_res=720*1419
+  id=1082  name=Samsung SM-A215W                       ua_model=SM-A215W           res=360x592    ua_res=1080*1776
+  id=1083  name=Samsung SM-A217F                       ua_model=SM-A217F           res=320x632    ua_res=720*1424
+  id=1084  name=Samsung SM-A217M                       ua_model=SM-A217M           res=320x632    ua_res=720*1424
+  id=1085  name=Samsung SM-A217N                       ua_model=SM-A217N           res=411x827    ua_res=720*1448
+  id=1086  name=Samsung SM-A225F                       ua_model=SM-A225F           res=320x637    ua_res=720*1434
+  id=1087  name=Samsung SM-A225M                       ua_model=SM-A225M           res=338x677    ua_res=720*1440
+  id=1088  name=Samsung SM-A226B                       ua_model=SM-A226B           res=360x592    ua_res=1080*1776
+  id=1089  name=Samsung SM-A226BR                      ua_model=SM-A226BR          res=360x592    ua_res=1080*1776
+  id=1090  name=Samsung SM-A226L                       ua_model=SM-A226L           res=411x844    ua_res=1080*2217
+  id=1091  name=Samsung SM-A235F                       ua_model=SM-A235F           res=360x592    ua_res=1080*1776
+  id=1092  name=Samsung SM-A235M                       ua_model=SM-A235M           res=360x592    ua_res=1080*1776
+  id=1093  name=Samsung SM-A235N                       ua_model=SM-A235N           res=384x784    ua_res=1080*2207
+  id=1094  name=Samsung SM-A236E                       ua_model=SM-A236E           res=320x646    ua_res=1080*2181
+  id=1095  name=Samsung SM-A236U                       ua_model=SM-A236U           res=360x592    ua_res=1080*1776
+  id=1096  name=Samsung SM-A236U1                      ua_model=SM-A236U1          res=360x592    ua_res=1080*1776
+  id=1097  name=Samsung SM-A245F                       ua_model=SM-A245F           res=320x622    ua_res=1080*2101
+  id=1098  name=Samsung SM-A245M                       ua_model=SM-A245M           res=320x622    ua_res=1080*2101
+  id=1099  name=Samsung SM-A256E                       ua_model=SM-A256E           res=320x622    ua_res=1080*2101
+  id=1100  name=Samsung SM-A260F                       ua_model=SM-A260F           res=360x592    ua_res=540*888
+  id=1101  name=Samsung SM-A260G                       ua_model=SM-A260G           res=360x592    ua_res=540*888
+  id=1102  name=Samsung SM-A3050                       ua_model=SM-A3050           res=411x813    ua_res=720*1423
+  id=1103  name=Samsung SM-A305F                       ua_model=SM-A305F           res=320x620    ua_res=1080*2095
+  id=1104  name=Samsung SM-A305FN                      ua_model=SM-A305FN          res=411x844    ua_res=1080*2218
+  id=1105  name=Samsung SM-A305G                       ua_model=SM-A305G           res=360x592    ua_res=1080*1776
+  id=1106  name=Samsung SM-A307FN                      ua_model=SM-A307FN          res=320x621    ua_res=720*1399
+  id=1107  name=Samsung SM-A307G                       ua_model=SM-A307G           res=320x621    ua_res=720*1399
+  id=1108  name=Samsung SM-A307GN                      ua_model=SM-A307GN          res=411x813    ua_res=720*1423
+  id=1109  name=Samsung SM-A307GT                      ua_model=SM-A307GT          res=384x755    ua_res=720*1417
+  id=1110  name=Samsung SM-A310F                       ua_model=SM-A310F           res=360x640    ua_res=720*1280
+  id=1111  name=Samsung SM-A315F                       ua_model=SM-A315F           res=360x592    ua_res=1080*1776
+  id=1112  name=Samsung SM-A315G                       ua_model=SM-A315G           res=360x592    ua_res=1080*1776
+  id=1113  name=Samsung SM-A315N                       ua_model=SM-A315N           res=360x725    ua_res=1080*2177
+  id=1114  name=Samsung SM-A325F                       ua_model=SM-A325F           res=360x592    ua_res=1080*1776
+  id=1115  name=Samsung SM-A325M                       ua_model=SM-A325M           res=360x592    ua_res=1080*1776
+  id=1116  name=Samsung SM-A325N                       ua_model=SM-A325N           res=411x835    ua_res=1080*2194
+  id=1117  name=Samsung SM-A326B                       ua_model=SM-A326B           res=360x725    ua_res=720*1451
+  id=1118  name=Samsung SM-A326K                       ua_model=SM-A326K           res=384x810    ua_res=720*1519
+  id=1119  name=Samsung SM-A326U                       ua_model=SM-A326U           res=320x639    ua_res=720*1439
+  id=1120  name=Samsung SM-A326U1                      ua_model=SM-A326U1          res=384x777    ua_res=720*1457
+  id=1121  name=Samsung SM-A336B                       ua_model=SM-A336B           res=360x725    ua_res=1080*2176
+  id=1122  name=Samsung SM-A336E                       ua_model=SM-A336E           res=360x592    ua_res=1080*1776
+  id=1123  name=Samsung SM-A336M                       ua_model=SM-A336M           res=360x592    ua_res=1080*1776
+  id=1124  name=Samsung SM-A346B                       ua_model=SM-A346B           res=360x740    ua_res=1080*2220
+  id=1125  name=Samsung SM-A346E                       ua_model=SM-A346E           res=320x623    ua_res=1080*2103
+  id=1126  name=Samsung SM-A346M                       ua_model=SM-A346M           res=320x623    ua_res=1080*2103
+  id=1127  name=Samsung SM-A356B                       ua_model=SM-A356B           res=320x618    ua_res=1080*2089
+  id=1128  name=Samsung SM-A356E                       ua_model=SM-A356E           res=320x618    ua_res=1080*2089
+  id=1129  name=Samsung SM-A405FN                      ua_model=SM-A405FN          res=338x659    ua_res=1080*2101
+  id=1130  name=Samsung SM-A426N                       ua_model=SM-A426N           res=384x777    ua_res=720*1458
+  id=1131  name=Samsung SM-A426U                       ua_model=SM-A426U           res=320x640    ua_res=720*1440
+  id=1132  name=Samsung SM-A505F                       ua_model=SM-A505F           res=360x592    ua_res=1080*1776
+  id=1133  name=Samsung SM-A505FN                      ua_model=SM-A505FN          res=360x592    ua_res=1080*1776
+  id=1134  name=Samsung SM-A505G                       ua_model=SM-A505G           res=360x592    ua_res=1080*1776
+  id=1135  name=Samsung SM-A505GN                      ua_model=SM-A505GN          res=411x811    ua_res=1080*2131
+  id=1136  name=Samsung SM-A505GT                      ua_model=SM-A505GT          res=411x811    ua_res=1080*2131
+  id=1137  name=Samsung SM-A505N                       ua_model=SM-A505N           res=411x811    ua_res=1080*2131
+  id=1138  name=Samsung SM-A505U                       ua_model=SM-A505U           res=411x811    ua_res=1080*2131
+  id=1139  name=Samsung SM-A505U1                      ua_model=SM-A505U1          res=411x811    ua_res=1080*2131
+  id=1140  name=Samsung SM-A505YN                      ua_model=SM-A505YN          res=384x754    ua_res=1080*2122
+  id=1141  name=Samsung SM-A5070                       ua_model=SM-A5070           res=411x811    ua_res=1080*2131
+  id=1142  name=Samsung SM-A507FN                      ua_model=SM-A507FN          res=360x592    ua_res=1080*1776
+  id=1143  name=Samsung SM-A515F                       ua_model=SM-A515F           res=360x592    ua_res=1080*1776
+  id=1144  name=Samsung SM-A515U                       ua_model=SM-A515U           res=320x637    ua_res=1080*2150
+  id=1145  name=Samsung SM-A515U1                      ua_model=SM-A515U1          res=360x722    ua_res=1080*2168
+  id=1146  name=Samsung SM-A516N                       ua_model=SM-A516N           res=460x971    ua_res=1080*2277
+  id=1147  name=Samsung SM-A516U                       ua_model=SM-A516U           res=360x592    ua_res=1080*1776
+  id=1148  name=Samsung SM-A516V                       ua_model=SM-A516V           res=360x592    ua_res=1080*1776
+  id=1149  name=Samsung SM-A520F                       ua_model=SM-A520F           res=360x640    ua_res=1080*1920
+  id=1150  name=Samsung SM-A525F                       ua_model=SM-A525F           res=360x592    ua_res=1080*1776
+  id=1151  name=Samsung SM-A525M                       ua_model=SM-A525M           res=360x592    ua_res=1080*1776
+  id=1152  name=Samsung SM-A526B                       ua_model=SM-A526B           res=360x592    ua_res=1080*1776
+  id=1153  name=Samsung SM-A526U                       ua_model=SM-A526U           res=360x592    ua_res=1080*1776
+  id=1154  name=Samsung SM-A526U1                      ua_model=SM-A526U1          res=360x592    ua_res=1080*1776
+  id=1155  name=Samsung SM-A528B                       ua_model=SM-A528B           res=360x592    ua_res=1080*1776
+  id=1156  name=Samsung SM-A528N                       ua_model=SM-A528N           res=384x807    ua_res=1080*2270
+  id=1157  name=Samsung SM-A530F                       ua_model=SM-A530F           res=360x592    ua_res=1080*1776
+  id=1158  name=Samsung SM-A530N                       ua_model=SM-A530N           res=360x692    ua_res=1080*2076
+  id=1159  name=Samsung SM-A536B                       ua_model=SM-A536B           res=320x637    ua_res=1080*2150
+  id=1160  name=Samsung SM-A536E                       ua_model=SM-A536E           res=360x592    ua_res=1080*1776
+  id=1161  name=Samsung SM-A536U                       ua_model=SM-A536U           res=360x592    ua_res=1080*1776
+  id=1162  name=Samsung SM-A536U1                      ua_model=SM-A536U1          res=360x592    ua_res=1080*1776
+  id=1163  name=Samsung SM-A536V                       ua_model=SM-A536V           res=360x592    ua_res=1080*1776
+  id=1164  name=Samsung SM-A546E                       ua_model=SM-A546E           res=338x554    ua_res=1080*1767
+  id=1165  name=Samsung SM-A546U1                      ua_model=SM-A546U1          res=384x755    ua_res=1080*2125
+  id=1166  name=Samsung SM-A556E                       ua_model=SM-A556E           res=338x658    ua_res=1080*2098
+  id=1167  name=Samsung SM-A600F                       ua_model=SM-A600F           res=360x692    ua_res=720*1384
+  id=1168  name=Samsung SM-A600FN                      ua_model=SM-A600FN          res=320x609    ua_res=720*1372
+  id=1169  name=Samsung SM-A600G                       ua_model=SM-A600G           res=320x609    ua_res=720*1372
+  id=1170  name=Samsung SM-A600N                       ua_model=SM-A600N           res=360x692    ua_res=720*1384
+  id=1171  name=Samsung SM-A6050                       ua_model=SM-A6050           res=411x797    ua_res=1080*2094
+  id=1172  name=Samsung SM-A605F                       ua_model=SM-A605F           res=320x609    ua_res=1080*2058
+  id=1173  name=Samsung SM-A605FN                      ua_model=SM-A605FN          res=411x797    ua_res=1080*2094
+  id=1174  name=Samsung SM-A605G                       ua_model=SM-A605G           res=320x609    ua_res=1080*2058
+  id=1175  name=Samsung SM-A605GN                      ua_model=SM-A605GN          res=320x609    ua_res=1080*2058
+  id=1176  name=Samsung SM-A605K                       ua_model=SM-A605K           res=411x797    ua_res=1080*2094
+  id=1177  name=Samsung SM-A6060                       ua_model=SM-A6060           res=411x801    ua_res=1080*2103
+  id=1178  name=Samsung SM-A7050                       ua_model=SM-A7050           res=411x837    ua_res=1080*2198
+  id=1179  name=Samsung SM-A705F                       ua_model=SM-A705F           res=411x837    ua_res=1080*2198
+  id=1180  name=Samsung SM-A705FN                      ua_model=SM-A705FN          res=360x592    ua_res=1080*1776
+  id=1181  name=Samsung SM-A705GM                      ua_model=SM-A705GM          res=411x837    ua_res=1080*2198
+  id=1182  name=Samsung SM-A705MN                      ua_model=SM-A705MN          res=360x592    ua_res=1080*1776
+  id=1183  name=Samsung SM-A707F                       ua_model=SM-A707F           res=411x837    ua_res=1080*2198
+  id=1184  name=Samsung SM-A715F                       ua_model=SM-A715F           res=360x592    ua_res=1080*1776
+  id=1185  name=Samsung SM-A715W                       ua_model=SM-A715W           res=360x592    ua_res=1080*1776
+  id=1186  name=Samsung SM-A716S                       ua_model=SM-A716S           res=411x831    ua_res=1080*2183
+  id=1187  name=Samsung SM-A716U                       ua_model=SM-A716U           res=360x592    ua_res=1080*1776
+  id=1188  name=Samsung SM-A716U1                      ua_model=SM-A716U1          res=360x592    ua_res=1080*1776
+  id=1189  name=Samsung SM-A716V                       ua_model=SM-A716V           res=360x592    ua_res=1080*1776
+  id=1190  name=Samsung SM-A720F                       ua_model=SM-A720F           res=411x731    ua_res=1080*1920
+  id=1191  name=Samsung SM-A725F                       ua_model=SM-A725F           res=360x592    ua_res=1080*1776
+  id=1192  name=Samsung SM-A725M                       ua_model=SM-A725M           res=360x592    ua_res=1080*1776
+  id=1193  name=Samsung SM-A730F                       ua_model=SM-A730F           res=360x592    ua_res=1080*1776
+  id=1194  name=Samsung SM-A736B                       ua_model=SM-A736B           res=360x592    ua_res=1080*1776
+  id=1195  name=Samsung SM-A750F                       ua_model=SM-A750F           res=320x609    ua_res=1080*2058
+  id=1196  name=Samsung SM-A750FN                      ua_model=SM-A750FN          res=320x609    ua_res=1080*2058
+  id=1197  name=Samsung SM-A750G                       ua_model=SM-A750G           res=320x609    ua_res=1080*2058
+  id=1198  name=Samsung SM-A750GN                      ua_model=SM-A750GN          res=320x609    ua_res=1080*2058
+  id=1199  name=Samsung SM-A750N                       ua_model=SM-A750N           res=411x797    ua_res=1080*2094
+  id=1200  name=Samsung SM-A805F                       ua_model=SM-A805F           res=360x592    ua_res=1080*1776
+  id=1201  name=Samsung SM-A805N                       ua_model=SM-A805N           res=411x866    ua_res=1080*2274
+  id=1202  name=Samsung SM-A810S                       ua_model=SM-A810S           res=320x568    ua_res=1080*1920
+  id=1203  name=Samsung SM-A908N                       ua_model=SM-A908N           res=360x592    ua_res=1080*1776
+  id=1204  name=Samsung SM-A9200                       ua_model=SM-A9200           res=360x692    ua_res=1080*2076
+  id=1205  name=Samsung SM-A920F                       ua_model=SM-A920F           res=320x609    ua_res=1080*2058
+  id=1206  name=Samsung SM-A920N                       ua_model=SM-A920N           res=411x797    ua_res=1080*2094
+  id=1207  name=Samsung SM-C7000                       ua_model=SM-C7000           res=360x640    ua_res=1080*1920
+  id=1208  name=Samsung SM-C7100                       ua_model=SM-C7100           res=411x731    ua_res=1080*1920
+  id=1209  name=Samsung SM-C710F                       ua_model=SM-C710F           res=411x731    ua_res=1080*1920
+  id=1210  name=Samsung SM-C9000                       ua_model=SM-C9000           res=320x568    ua_res=1080*1920
+  id=1211  name=Samsung SM-C900F                       ua_model=SM-C900F           res=411x731    ua_res=1080*1920
+  id=1212  name=Samsung SM-E025F                       ua_model=SM-E025F           res=411x888    ua_res=720*1555
+  id=1213  name=Samsung SM-E045F                       ua_model=SM-E045F           res=320x643    ua_res=720*1447
+  id=1214  name=Samsung SM-E135F                       ua_model=SM-E135F           res=320x643    ua_res=1080*2172
+  id=1215  name=Samsung SM-E146B                       ua_model=SM-E146B           res=360x733    ua_res=1080*2199
+  id=1216  name=Samsung SM-E156B                       ua_model=SM-E156B           res=360x705    ua_res=1080*2116
+  id=1217  name=Samsung SM-E225F                       ua_model=SM-E225F           res=360x723    ua_res=720*1446
+  id=1218  name=Samsung SM-E236B                       ua_model=SM-E236B           res=360x592    ua_res=1080*1776
+  id=1219  name=Samsung SM-E346B                       ua_model=SM-E346B           res=360x706    ua_res=1080*2119
+  id=1220  name=Samsung SM-E426B                       ua_model=SM-E426B           res=384x785    ua_res=1080*2208
+  id=1221  name=Samsung SM-E546B                       ua_model=SM-E546B           res=360x721    ua_res=1080*2164
+  id=1222  name=Samsung SM-E625F                       ua_model=SM-E625F           res=320x635    ua_res=1080*2146
+  id=1223  name=Samsung SM-F127G                       ua_model=SM-F127G           res=320x643    ua_res=720*1447
+  id=1224  name=Samsung SM-F415F                       ua_model=SM-F415F           res=411x811    ua_res=1080*2131
+  id=1225  name=Samsung SM-F700F                       ua_model=SM-F700F           res=360x800    ua_res=1080*2401
+  id=1226  name=Samsung SM-F711B                       ua_model=SM-F711B           res=360x592    ua_res=1080*1776
+  id=1227  name=Samsung SM-F711N                       ua_model=SM-F711N           res=360x800    ua_res=1080*2402
+  id=1228  name=Samsung SM-F711U                       ua_model=SM-F711U           res=360x592    ua_res=1080*1776
+  id=1229  name=Samsung SM-F711U1                      ua_model=SM-F711U1          res=360x592    ua_res=1080*1776
+  id=1230  name=Samsung SM-F711W                       ua_model=SM-F711W           res=360x833    ua_res=1080*2501
+  id=1231  name=Samsung SM-F721B                       ua_model=SM-F721B           res=360x592    ua_res=1080*1776
+  id=1232  name=Samsung SM-F721U                       ua_model=SM-F721U           res=360x592    ua_res=1080*1776
+  id=1233  name=Samsung SM-F907N                       ua_model=SM-F907N           res=360x592    ua_res=1080*1776
+  id=1234  name=Samsung SM-F916B                       ua_model=SM-F916B           res=320x807    ua_res=960*2422
+  id=1235  name=Samsung SM-F916U                       ua_model=SM-F916U           res=360x592    ua_res=1080*1776
+  id=1236  name=Samsung SM-F916U1                      ua_model=SM-F916U1          res=589x658    ua_res=1768*1976
+  id=1237  name=Samsung SM-F926B                       ua_model=SM-F926B           res=320x792    ua_res=840*2081
+  id=1238  name=Samsung SM-F926U                       ua_model=SM-F926U           res=360x592    ua_res=1080*1776
+  id=1239  name=Samsung SM-F926U1                      ua_model=SM-F926U1          res=360x592    ua_res=1080*1776
+  id=1240  name=Samsung SM-F936B                       ua_model=SM-F936B           res=360x592    ua_res=1080*1776
+  id=1241  name=Samsung SM-F936U                       ua_model=SM-F936U           res=360x592    ua_res=1080*1776
+  id=1242  name=Samsung SM-F936U1                      ua_model=SM-F936U1          res=690x780    ua_res=1812*2050
+  id=1243  name=Samsung SM-F946B                       ua_model=SM-F946B           res=690x780    ua_res=1812*2050
+  id=1244  name=Samsung SM-G525F                       ua_model=SM-G525F           res=338x648    ua_res=720*1378
+  id=1245  name=Samsung SM-G570F                       ua_model=SM-G570F           res=360x640    ua_res=720*1280
+  id=1246  name=Samsung SM-G570M                       ua_model=SM-G570M           res=360x640    ua_res=720*1280
+  id=1247  name=Samsung SM-G611M                       ua_model=SM-G611M           res=411x731    ua_res=1080*1920
+  id=1248  name=Samsung SM-G615F                       ua_model=SM-G615F           res=320x568    ua_res=1080*1920
+  id=1249  name=Samsung SM-G615FU                      ua_model=SM-G615FU          res=411x731    ua_res=1080*1920
+  id=1250  name=Samsung SM-G715U1                      ua_model=SM-G715U1          res=411x801    ua_res=1080*2104
+  id=1251  name=Samsung SM-G770F                       ua_model=SM-G770F           res=360x592    ua_res=1080*1776
+  id=1252  name=Samsung SM-G780F                       ua_model=SM-G780F           res=360x592    ua_res=1080*1776
+  id=1253  name=Samsung SM-G780G                       ua_model=SM-G780G           res=360x592    ua_res=1080*1776
+  id=1254  name=Samsung SM-G781B                       ua_model=SM-G781B           res=360x592    ua_res=1080*1776
+  id=1255  name=Samsung SM-G781N                       ua_model=SM-G781N           res=360x722    ua_res=1080*2168
+  id=1256  name=Samsung SM-G781U                       ua_model=SM-G781U           res=360x592    ua_res=1080*1776
+  id=1257  name=Samsung SM-G781U1                      ua_model=SM-G781U1          res=360x592    ua_res=1080*1776
+  id=1258  name=Samsung SM-G781V                       ua_model=SM-G781V           res=360x592    ua_res=1080*1776
+  id=1259  name=Samsung SM-G781W                       ua_model=SM-G781W           res=360x592    ua_res=1080*1776
+  id=1260  name=Samsung SM-G885F                       ua_model=SM-G885F           res=411x797    ua_res=1080*2094
+  id=1261  name=Samsung SM-G8870                       ua_model=SM-G8870           res=411x792    ua_res=1080*2079
+  id=1262  name=Samsung SM-G887N                       ua_model=SM-G887N           res=411x792    ua_res=1080*2079
+  id=1263  name=Samsung SM-G892A                       ua_model=SM-G892A           res=360x592    ua_res=1080*1776
+  id=1264  name=Samsung SM-G930F                       ua_model=SM-G930F           res=360x640    ua_res=1080*1920
+  id=1265  name=Samsung SM-G930S                       ua_model=SM-G930S           res=360x640    ua_res=1080*1920
+  id=1266  name=Samsung SM-G930T                       ua_model=SM-G930T           res=360x640    ua_res=1080*1920
+  id=1267  name=Samsung SM-G935F                       ua_model=SM-G935F           res=360x640    ua_res=1080*1920
+  id=1268  name=Samsung SM-G9500                       ua_model=SM-G9500           res=360x592    ua_res=1080*1776
+  id=1269  name=Samsung SM-G950F                       ua_model=SM-G950F           res=360x692    ua_res=720*1384
+  id=1270  name=Samsung SM-G950N                       ua_model=SM-G950N           res=360x725    ua_res=1080*2175
+  id=1271  name=Samsung SM-G950U                       ua_model=SM-G950U           res=360x592    ua_res=1080*1776
+  id=1272  name=Samsung SM-G950U1                      ua_model=SM-G950U1          res=360x592    ua_res=1080*1776
+  id=1273  name=Samsung SM-G955F                       ua_model=SM-G955F           res=360x692    ua_res=1080*2076
+  id=1274  name=Samsung SM-G955U                       ua_model=SM-G955U           res=411x830    ua_res=720*1454
+  id=1275  name=Samsung SM-G955U1                      ua_model=SM-G955U1          res=360x592    ua_res=1080*1776
+  id=1276  name=Samsung SM-G955W                       ua_model=SM-G955W           res=411x830    ua_res=1080*2181
+  id=1277  name=Samsung SM-G9600                       ua_model=SM-G9600           res=338x648    ua_res=1080*2067
+  id=1278  name=Samsung SM-G960F                       ua_model=SM-G960F           res=360x707    ua_res=1080*2122
+  id=1279  name=Samsung SM-G960N                       ua_model=SM-G960N           res=360x592    ua_res=1080*1776
+  id=1280  name=Samsung SM-G960U                       ua_model=SM-G960U           res=360x592    ua_res=1080*1776
+  id=1281  name=Samsung SM-G960U1                      ua_model=SM-G960U1          res=360x592    ua_res=1080*1776
+  id=1282  name=Samsung SM-G960W                       ua_model=SM-G960W           res=360x692    ua_res=1080*2076
+  id=1283  name=Samsung SM-G9650                       ua_model=SM-G9650           res=360x592    ua_res=1080*1776
+  id=1284  name=Samsung SM-G965F                       ua_model=SM-G965F           res=320x609    ua_res=720*1372
+  id=1285  name=Samsung SM-G965U                       ua_model=SM-G965U           res=411x797    ua_res=1440*2960
+  id=1286  name=Samsung SM-G965U1                      ua_model=SM-G965U1          res=360x592    ua_res=1080*1776
+  id=1287  name=Samsung SM-G965W                       ua_model=SM-G965W           res=384x774    ua_res=1440*2904
+  id=1288  name=Samsung SM-G970F                       ua_model=SM-G970F           res=360x592    ua_res=1080*1776
+  id=1289  name=Samsung SM-G970U                       ua_model=SM-G970U           res=360x592    ua_res=1080*1776
+  id=1290  name=Samsung SM-G970U1                      ua_model=SM-G970U1          res=360x592    ua_res=1080*1776
+  id=1291  name=Samsung SM-G973F                       ua_model=SM-G973F           res=360x592    ua_res=1080*1776
+  id=1292  name=Samsung SM-G973N                       ua_model=SM-G973N           res=411x777    ua_res=1080*2042
+  id=1293  name=Samsung SM-G973U                       ua_model=SM-G973U           res=360x592    ua_res=1080*1776
+  id=1294  name=Samsung SM-G973U1                      ua_model=SM-G973U1          res=360x592    ua_res=1080*1776
+  id=1295  name=Samsung SM-G9750                       ua_model=SM-G9750           res=360x592    ua_res=1080*1776
+  id=1296  name=Samsung SM-G975F                       ua_model=SM-G975F           res=384x724    ua_res=720*1359
+  id=1297  name=Samsung SM-G975U                       ua_model=SM-G975U           res=360x592    ua_res=1080*1776
+  id=1298  name=Samsung SM-G975U1                      ua_model=SM-G975U1          res=360x592    ua_res=1080*1776
+  id=1299  name=Samsung SM-G975W                       ua_model=SM-G975W           res=360x592    ua_res=1080*1776
+  id=1300  name=Samsung SM-G977B                       ua_model=SM-G977B           res=384x725    ua_res=1080*2041
+  id=1301  name=Samsung SM-G977N                       ua_model=SM-G977N           res=360x592    ua_res=1080*1776
+  id=1302  name=Samsung SM-G980F                       ua_model=SM-G980F           res=360x592    ua_res=1080*2400
+  id=1303  name=Samsung SM-G981B                       ua_model=SM-G981B           res=360x592    ua_res=1080*1776
+  id=1304  name=Samsung SM-G981N                       ua_model=SM-G981N           res=360x592    ua_res=1080*1776
+  id=1305  name=Samsung SM-G981U                       ua_model=SM-G981U           res=360x592    ua_res=1080*1776
+  id=1306  name=Samsung SM-G981U1                      ua_model=SM-G981U1          res=360x592    ua_res=1080*1776
+  id=1307  name=Samsung SM-G985F                       ua_model=SM-G985F           res=320x641    ua_res=1080*2400
+  id=1308  name=Samsung SM-G9860                       ua_model=SM-G9860           res=384x779    ua_res=1440*2923
+  id=1309  name=Samsung SM-G986B                       ua_model=SM-G986B           res=360x592    ua_res=1080*1776
+  id=1310  name=Samsung SM-G986N                       ua_model=SM-G986N           res=384x779    ua_res=1080*2192
+  id=1311  name=Samsung SM-G986U                       ua_model=SM-G986U           res=360x592    ua_res=1080*1776
+  id=1312  name=Samsung SM-G986U1                      ua_model=SM-G986U1          res=360x592    ua_res=1080*1776
+  id=1313  name=Samsung SM-G986W                       ua_model=SM-G986W           res=360x592    ua_res=1080*1776
+  id=1314  name=Samsung SM-G9880                       ua_model=SM-G9880           res=360x722    ua_res=1080*2166
+  id=1315  name=Samsung SM-G988B                       ua_model=SM-G988B           res=360x592    ua_res=1080*1776
+  id=1316  name=Samsung SM-G988N                       ua_model=SM-G988N           res=338x681    ua_res=720*1448
+  id=1317  name=Samsung SM-G988U                       ua_model=SM-G988U           res=360x592    ua_res=1080*2400
+  id=1318  name=Samsung SM-G988U1                      ua_model=SM-G988U1          res=360x592    ua_res=1080*1776
+  id=1319  name=Samsung SM-G990B                       ua_model=SM-G990B           res=360x592    ua_res=1080*1776
+  id=1320  name=Samsung SM-G990B2                      ua_model=SM-G990B2          res=360x699    ua_res=1080*2097
+  id=1321  name=Samsung SM-G990E                       ua_model=SM-G990E           res=360x592    ua_res=1080*1776
+  id=1322  name=Samsung SM-G990U                       ua_model=SM-G990U           res=360x592    ua_res=1080*1776
+  id=1323  name=Samsung SM-G990U1                      ua_model=SM-G990U1          res=360x699    ua_res=1080*2097
+  id=1324  name=Samsung SM-G990U2                      ua_model=SM-G990U2          res=360x699    ua_res=1080*2097
+  id=1325  name=Samsung SM-G991B                       ua_model=SM-G991B           res=360x592    ua_res=1080*2400
+  id=1326  name=Samsung SM-G991N                       ua_model=SM-G991N           res=360x725    ua_res=1080*2176
+  id=1327  name=Samsung SM-G991U                       ua_model=SM-G991U           res=360x592    ua_res=1080*1776
+  id=1328  name=Samsung SM-G991U1                      ua_model=SM-G991U1          res=360x592    ua_res=1080*1776
+  id=1329  name=Samsung SM-G991W                       ua_model=SM-G991W           res=338x679    ua_res=1080*2167
+  id=1330  name=Samsung SM-G996B                       ua_model=SM-G996B           res=360x592    ua_res=1080*1776
+  id=1331  name=Samsung SM-G996U                       ua_model=SM-G996U           res=360x592    ua_res=1080*2400
+  id=1332  name=Samsung SM-G9980                       ua_model=SM-G9980           res=360x592    ua_res=1080*1776
+  id=1333  name=Samsung SM-G998B                       ua_model=SM-G998B           res=360x592    ua_res=1080*2400
+  id=1334  name=Samsung SM-G998N                       ua_model=SM-G998N           res=384x778    ua_res=1080*2190
+  id=1335  name=Samsung SM-G998U                       ua_model=SM-G998U           res=360x592    ua_res=1080*1776
+  id=1336  name=Samsung SM-G998U1                      ua_model=SM-G998U1          res=360x592    ua_res=1080*1776
+  id=1337  name=Samsung SM-G998W                       ua_model=SM-G998W           res=360x592    ua_res=1080*1776
+  id=1338  name=Samsung SM-J260A                       ua_model=SM-J260A           res=320x554    ua_res=540*935
+  id=1339  name=Samsung SM-J260G                       ua_model=SM-J260G           res=360x592    ua_res=540*888
+  id=1340  name=Samsung SM-J260GU                      ua_model=SM-J260GU          res=360x592    ua_res=540*888
+  id=1341  name=Samsung SM-J260M                       ua_model=SM-J260M           res=375x619    ua_res=540*891
+  id=1342  name=Samsung SM-J260MU                      ua_model=SM-J260MU          res=360x592    ua_res=540*888
+  id=1343  name=Samsung SM-J260T1                      ua_model=SM-J260T1          res=360x592    ua_res=540*888
+  id=1344  name=Samsung SM-J3300                       ua_model=SM-J3300           res=360x640    ua_res=720*1280
+  id=1345  name=Samsung SM-J330F                       ua_model=SM-J330F           res=360x640    ua_res=720*1280
+  id=1346  name=Samsung SM-J330G                       ua_model=SM-J330G           res=360x640    ua_res=720*1280
+  id=1347  name=Samsung SM-J337A                       ua_model=SM-J337A           res=360x640    ua_res=720*1280
+  id=1348  name=Samsung SM-J400F                       ua_model=SM-J400F           res=411x731    ua_res=720*1280
+  id=1349  name=Samsung SM-J400M                       ua_model=SM-J400M           res=360x640    ua_res=720*1280
+  id=1350  name=Samsung SM-J410F                       ua_model=SM-J410F           res=360x692    ua_res=720*1384
+  id=1351  name=Samsung SM-J410G                       ua_model=SM-J410G           res=360x692    ua_res=720*1384
+  id=1352  name=Samsung SM-J415FN                      ua_model=SM-J415FN          res=411x797    ua_res=720*1396
+  id=1353  name=Samsung SM-J415G                       ua_model=SM-J415G           res=360x692    ua_res=720*1384
+  id=1354  name=Samsung SM-J510FN                      ua_model=SM-J510FN          res=360x640    ua_res=720*1280
+  id=1355  name=Samsung SM-J530F                       ua_model=SM-J530F           res=411x731    ua_res=720*1280
+  id=1356  name=Samsung SM-J530FM                      ua_model=SM-J530FM          res=360x640    ua_res=720*1280
+  id=1357  name=Samsung SM-J530S                       ua_model=SM-J530S           res=360x640    ua_res=720*1280
+  id=1358  name=Samsung SM-J600F                       ua_model=SM-J600F           res=320x609    ua_res=720*1372
+  id=1359  name=Samsung SM-J600FN                      ua_model=SM-J600FN          res=360x692    ua_res=720*1384
+  id=1360  name=Samsung SM-J600G                       ua_model=SM-J600G           res=320x609    ua_res=720*1372
+  id=1361  name=Samsung SM-J600GF                      ua_model=SM-J600GF          res=360x692    ua_res=720*1384
+  id=1362  name=Samsung SM-J610F                       ua_model=SM-J610F           res=320x609    ua_res=720*1372
+  id=1363  name=Samsung SM-J610FN                      ua_model=SM-J610FN          res=411x797    ua_res=720*1396
+  id=1364  name=Samsung SM-J610G                       ua_model=SM-J610G           res=360x692    ua_res=720*1384
+  id=1365  name=Samsung SM-J701F                       ua_model=SM-J701F           res=411x731    ua_res=720*1280
+  id=1366  name=Samsung SM-J701M                       ua_model=SM-J701M           res=411x731    ua_res=720*1280
+  id=1367  name=Samsung SM-J710F                       ua_model=SM-J710F           res=360x640    ua_res=720*1280
+  id=1368  name=Samsung SM-J710MN                      ua_model=SM-J710MN          res=360x640    ua_res=720*1280
+  id=1369  name=Samsung SM-J720F                       ua_model=SM-J720F           res=360x592    ua_res=1080*1776
+  id=1370  name=Samsung SM-J727T                       ua_model=SM-J727T           res=360x640    ua_res=720*1280
+  id=1371  name=Samsung SM-J727T1                      ua_model=SM-J727T1          res=360x640    ua_res=720*1280
+  id=1372  name=Samsung SM-J730F                       ua_model=SM-J730F           res=411x731    ua_res=1080*1920
+  id=1373  name=Samsung SM-J730FM                      ua_model=SM-J730FM          res=320x568    ua_res=1080*1920
+  id=1374  name=Samsung SM-J730G                       ua_model=SM-J730G           res=411x731    ua_res=1080*1920
+  id=1375  name=Samsung SM-J730GM                      ua_model=SM-J730GM          res=411x731    ua_res=1080*1920
+  id=1376  name=Samsung SM-J737A                       ua_model=SM-J737A           res=411x731    ua_res=720*1280
+  id=1377  name=Samsung SM-J737P                       ua_model=SM-J737P           res=360x640    ua_res=720*1280
+  id=1378  name=Samsung SM-J737S                       ua_model=SM-J737S           res=411x731    ua_res=720*1280
+  id=1379  name=Samsung SM-J737T                       ua_model=SM-J737T           res=411x731    ua_res=720*1280
+  id=1380  name=Samsung SM-J737T1                      ua_model=SM-J737T1          res=411x731    ua_res=720*1280
+  id=1381  name=Samsung SM-J737U                       ua_model=SM-J737U           res=411x731    ua_res=720*1280
+  id=1382  name=Samsung SM-J810F                       ua_model=SM-J810F           res=320x609    ua_res=720*1372
+  id=1383  name=Samsung SM-J810G                       ua_model=SM-J810G           res=360x692    ua_res=720*1384
+  id=1384  name=Samsung SM-J810GF                      ua_model=SM-J810GF          res=320x609    ua_res=720*1372
+  id=1385  name=Samsung SM-J810M                       ua_model=SM-J810M           res=411x797    ua_res=720*1396
+  id=1386  name=Samsung SM-M013F                       ua_model=SM-M013F           res=360x692    ua_res=720*1384
+  id=1387  name=Samsung SM-M015G                       ua_model=SM-M015G           res=320x601    ua_res=720*1353
+  id=1388  name=Samsung SM-M017F                       ua_model=SM-M017F           res=360x684    ua_res=720*1369
+  id=1389  name=Samsung SM-M022F                       ua_model=SM-M022F           res=384x781    ua_res=720*1465
+  id=1390  name=Samsung SM-M022G                       ua_model=SM-M022G           res=338x683    ua_res=720*1453
+  id=1391  name=Samsung SM-M022M                       ua_model=SM-M022M           res=384x781    ua_res=720*1465
+  id=1392  name=Samsung SM-M045F                       ua_model=SM-M045F           res=338x683    ua_res=720*1453
+  id=1393  name=Samsung SM-M105F                       ua_model=SM-M105F           res=360x685    ua_res=720*1370
+  id=1394  name=Samsung SM-M105G                       ua_model=SM-M105G           res=360x685    ua_res=720*1370
+  id=1395  name=Samsung SM-M107F                       ua_model=SM-M107F           res=338x661    ua_res=720*1405
+  id=1396  name=Samsung SM-M115F                       ua_model=SM-M115F           res=320x616    ua_res=720*1387
+  id=1397  name=Samsung SM-M115M                       ua_model=SM-M115M           res=411x806    ua_res=720*1411
+  id=1398  name=Samsung SM-M127F                       ua_model=SM-M127F           res=320x643    ua_res=720*1447
+  id=1399  name=Samsung SM-M127G                       ua_model=SM-M127G           res=320x643    ua_res=720*1447
+  id=1400  name=Samsung SM-M135F                       ua_model=SM-M135F           res=320x645    ua_res=1080*2180
+  id=1401  name=Samsung SM-M135FU                      ua_model=SM-M135FU          res=360x592    ua_res=1080*1776
+  id=1402  name=Samsung SM-M135M                       ua_model=SM-M135M           res=384x784    ua_res=1080*2207
+  id=1403  name=Samsung SM-M136B                       ua_model=SM-M136B           res=320x643    ua_res=720*1447
+  id=1404  name=Samsung SM-M145F                       ua_model=SM-M145F           res=384x779    ua_res=1080*2192
+  id=1405  name=Samsung SM-M146B                       ua_model=SM-M146B           res=320x646    ua_res=1080*2181
+  id=1406  name=Samsung SM-M205F                       ua_model=SM-M205F           res=360x592    ua_res=1080*1776
+  id=1407  name=Samsung SM-M205G                       ua_model=SM-M205G           res=411x811    ua_res=1080*2129
+  id=1408  name=Samsung SM-M205M                       ua_model=SM-M205M           res=411x811    ua_res=1080*2129
+  id=1409  name=Samsung SM-M215F                       ua_model=SM-M215F           res=360x592    ua_res=1080*1776
+  id=1410  name=Samsung SM-M215G                       ua_model=SM-M215G           res=411x811    ua_res=1080*2131
+  id=1411  name=Samsung SM-M225FV                      ua_model=SM-M225FV          res=360x723    ua_res=720*1446
+  id=1412  name=Samsung SM-M236B                       ua_model=SM-M236B           res=360x592    ua_res=1080*1776
+  id=1413  name=Samsung SM-M236L                       ua_model=SM-M236L           res=384x783    ua_res=1080*2203
+  id=1414  name=Samsung SM-M305F                       ua_model=SM-M305F           res=360x704    ua_res=1080*2113
+  id=1415  name=Samsung SM-M305M                       ua_model=SM-M305M           res=360x592    ua_res=1080*1776
+  id=1416  name=Samsung SM-M307F                       ua_model=SM-M307F           res=360x592    ua_res=1080*1776
+  id=1417  name=Samsung SM-M307FN                      ua_model=SM-M307FN          res=411x811    ua_res=1080*2131
+  id=1418  name=Samsung SM-M315F                       ua_model=SM-M315F           res=360x592    ua_res=1080*1776
+  id=1419  name=Samsung SM-M317F                       ua_model=SM-M317F           res=360x592    ua_res=1080*1776
+  id=1420  name=Samsung SM-M325F                       ua_model=SM-M325F           res=320x640    ua_res=1080*2160
+  id=1421  name=Samsung SM-M325FV                      ua_model=SM-M325FV          res=320x640    ua_res=1080*2160
+  id=1422  name=Samsung SM-M326B                       ua_model=SM-M326B           res=338x680    ua_res=720*1445
+  id=1423  name=Samsung SM-M336B                       ua_model=SM-M336B           res=360x732    ua_res=1080*2198
+  id=1424  name=Samsung SM-M336BU                      ua_model=SM-M336BU          res=320x645    ua_res=1080*2180
+  id=1425  name=Samsung SM-M336K                       ua_model=SM-M336K           res=384x784    ua_res=1080*2207
+  id=1426  name=Samsung SM-M346B                       ua_model=SM-M346B           res=320x622    ua_res=1080*2101
+  id=1427  name=Samsung SM-M515F                       ua_model=SM-M515F           res=360x592    ua_res=1080*1776
+  id=1428  name=Samsung SM-M526B                       ua_model=SM-M526B           res=360x592    ua_res=1080*1776
+  id=1429  name=Samsung SM-M526BR                      ua_model=SM-M526BR          res=360x722    ua_res=1080*2166
+  id=1430  name=Samsung SM-M536B                       ua_model=SM-M536B           res=384x773    ua_res=1080*2175
+  id=1431  name=Samsung SM-M625F                       ua_model=SM-M625F           res=320x635    ua_res=1080*2146
+  id=1432  name=Samsung SM-N770F                       ua_model=SM-N770F           res=360x592    ua_res=1080*1776
+  id=1433  name=Samsung SM-N920C                       ua_model=SM-N920C           res=411x731    ua_res=1080*1920
+  id=1434  name=Samsung SM-N935K                       ua_model=SM-N935K           res=360x592    ua_res=1080*1776
+  id=1435  name=Samsung SM-N9500                       ua_model=SM-N9500           res=360x692    ua_res=1080*2076
+  id=1436  name=Samsung SM-N950F                       ua_model=SM-N950F           res=360x692    ua_res=720*1384
+  id=1437  name=Samsung SM-N950N                       ua_model=SM-N950N           res=360x592    ua_res=1080*1776
+  id=1438  name=Samsung SM-N950U                       ua_model=SM-N950U           res=360x692    ua_res=1440*2960
+  id=1439  name=Samsung SM-N950U1                      ua_model=SM-N950U1          res=360x592    ua_res=1080*1776
+  id=1440  name=Samsung SM-N950W                       ua_model=SM-N950W           res=360x592    ua_res=1080*1776
+  id=1441  name=Samsung SM-N9600                       ua_model=SM-N9600           res=360x592    ua_res=1080*1776
+  id=1442  name=Samsung SM-N960F                       ua_model=SM-N960F           res=338x648    ua_res=720*1378
+  id=1443  name=Samsung SM-N960N                       ua_model=SM-N960N           res=411x797    ua_res=1080*2094
+  id=1444  name=Samsung SM-N960U                       ua_model=SM-N960U           res=360x692    ua_res=720*1384
+  id=1445  name=Samsung SM-N960U1                      ua_model=SM-N960U1          res=411x797    ua_res=1080*2094
+  id=1446  name=Samsung SM-N9700                       ua_model=SM-N9700           res=411x786    ua_res=1080*2064
+  id=1447  name=Samsung SM-N970F                       ua_model=SM-N970F           res=360x592    ua_res=1080*1776
+  id=1448  name=Samsung SM-N970U                       ua_model=SM-N970U           res=360x592    ua_res=1080*1776
+  id=1449  name=Samsung SM-N970U1                      ua_model=SM-N970U1          res=360x592    ua_res=1080*1776
+  id=1450  name=Samsung SM-N971N                       ua_model=SM-N971N           res=360x592    ua_res=1080*1776
+  id=1451  name=Samsung SM-N9750                       ua_model=SM-N9750           res=360x592    ua_res=1080*1776
+  id=1452  name=Samsung SM-N975F                       ua_model=SM-N975F           res=360x683    ua_res=720*1367
+  id=1453  name=Samsung SM-N975U                       ua_model=SM-N975U           res=338x640    ua_res=720*1361
+  id=1454  name=Samsung SM-N975U1                      ua_model=SM-N975U1          res=360x592    ua_res=1080*1776
+  id=1455  name=Samsung SM-N975W                       ua_model=SM-N975W           res=360x592    ua_res=1080*1776
+  id=1456  name=Samsung SM-N976B                       ua_model=SM-N976B           res=411x788    ua_res=1080*2069
+  id=1457  name=Samsung SM-N976N                       ua_model=SM-N976N           res=360x592    ua_res=1080*1776
+  id=1458  name=Samsung SM-N976Q                       ua_model=SM-N976Q           res=360x592    ua_res=1080*1776
+  id=1459  name=Samsung SM-N976U                       ua_model=SM-N976U           res=360x592    ua_res=1080*1776
+  id=1460  name=Samsung SM-N976V                       ua_model=SM-N976V           res=411x788    ua_res=1080*2069
+  id=1461  name=Samsung SM-N980F                       ua_model=SM-N980F           res=360x592    ua_res=1080*1776
+  id=1462  name=Samsung SM-N981B                       ua_model=SM-N981B           res=360x592    ua_res=1080*1776
+  id=1463  name=Samsung SM-N981N                       ua_model=SM-N981N           res=384x772    ua_res=1080*2173
+  id=1464  name=Samsung SM-N981U                       ua_model=SM-N981U           res=360x592    ua_res=1080*1776
+  id=1465  name=Samsung SM-N981U1                      ua_model=SM-N981U1          res=360x721    ua_res=1080*2164
+  id=1466  name=Samsung SM-N985F                       ua_model=SM-N985F           res=360x592    ua_res=1080*1776
+  id=1467  name=Samsung SM-N9860                       ua_model=SM-N9860           res=411x808    ua_res=1080*2123
+  id=1468  name=Samsung SM-N986B                       ua_model=SM-N986B           res=360x701    ua_res=720*1403
+  id=1469  name=Samsung SM-N986N                       ua_model=SM-N986N           res=411x841    ua_res=720*1473
+  id=1470  name=Samsung SM-N986U                       ua_model=SM-N986U           res=360x592    ua_res=1080*1776
+  id=1471  name=Samsung SM-N986U1                      ua_model=SM-N986U1          res=360x592    ua_res=1080*1776
+  id=1472  name=Samsung SM-P200                        ua_model=SM-P200            res=600x912    ua_res=1200*1824
+  id=1473  name=Samsung SM-P585                        ua_model=SM-P585            res=800x1280   ua_res=1200*1920
+  id=1474  name=Samsung SM-P610                        ua_model=SM-P610            res=360x592    ua_res=1080*1776
+  id=1475  name=Samsung SM-P613                        ua_model=SM-P613            res=800x1285   ua_res=1200*1928
+  id=1476  name=Samsung SM-P615                        ua_model=SM-P615            res=800x1285   ua_res=1200*1928
+  id=1477  name=Samsung SM-S111DL                      ua_model=SM-S111DL          res=360x682    ua_res=720*1365
+  id=1478  name=Samsung SM-S124DL                      ua_model=SM-S124DL          res=411x840    ua_res=720*1471
+  id=1479  name=Samsung SM-S127DL                      ua_model=SM-S127DL          res=384x781    ua_res=720*1465
+  id=1480  name=Samsung SM-S134DL                      ua_model=SM-S134DL          res=384x781    ua_res=720*1465
+  id=1481  name=Samsung SM-S136DL                      ua_model=SM-S136DL          res=360x592    ua_res=1080*1776
+  id=1482  name=Samsung SM-S146VL                      ua_model=SM-S146VL          res=384x785    ua_res=1080*2208
+  id=1483  name=Samsung SM-S205DL                      ua_model=SM-S205DL          res=320x621    ua_res=720*1399
+  id=1484  name=Samsung SM-S326DL                      ua_model=SM-S326DL          res=384x781    ua_res=720*1465
+  id=1485  name=Samsung SM-S367VL                      ua_model=SM-S367VL          res=360x640    ua_res=720*1280
+  id=1486  name=Samsung SM-S506DL                      ua_model=SM-S506DL          res=411x811    ua_res=1080*2131
+  id=1487  name=Samsung SM-S515DL                      ua_model=SM-S515DL          res=411x832    ua_res=1080*2186
+  id=1488  name=Samsung SM-S536DL                      ua_model=SM-S536DL          res=360x592    ua_res=1080*1776
+  id=1489  name=Samsung SM-S711B                       ua_model=SM-S711B           res=384x755    ua_res=1080*2125
+  id=1490  name=Samsung SM-S757BL                      ua_model=SM-S757BL          res=338x602    ua_res=720*1280
+  id=1491  name=Samsung SM-S767VL                      ua_model=SM-S767VL          res=411x731    ua_res=720*1280
+  id=1492  name=Samsung SM-S901B                       ua_model=SM-S901B           res=320x621    ua_res=1080*2340
+  id=1493  name=Samsung SM-S901E                       ua_model=SM-S901E           res=360x592    ua_res=1080*1776
+  id=1494  name=Samsung SM-S901N                       ua_model=SM-S901N           res=338x660    ua_res=1080*2106
+  id=1495  name=Samsung SM-S901U                       ua_model=SM-S901U           res=360x592    ua_res=1080*1776
+  id=1496  name=Samsung SM-S901U1                      ua_model=SM-S901U1          res=360x592    ua_res=1080*1776
+  id=1497  name=Samsung SM-S901W                       ua_model=SM-S901W           res=360x592    ua_res=1080*1776
+  id=1498  name=Samsung SM-S906B                       ua_model=SM-S906B           res=360x592    ua_res=1080*2340
+  id=1499  name=Samsung SM-S906E                       ua_model=SM-S906E           res=360x592    ua_res=1080*1776
+  id=1500  name=Samsung SM-S906N                       ua_model=SM-S906N           res=384x790    ua_res=1080*2224
+  id=1501  name=Samsung SM-S906U                       ua_model=SM-S906U           res=360x592    ua_res=1080*1776
+  id=1502  name=Samsung SM-S906U1                      ua_model=SM-S906U1          res=360x592    ua_res=1080*1776
+  id=1503  name=Samsung SM-S908B                       ua_model=SM-S908B           res=360x592    ua_res=1440*3088
+  id=1504  name=Samsung SM-S908E                       ua_model=SM-S908E           res=384x748    ua_res=720*1404
+  id=1505  name=Samsung SM-S908N                       ua_model=SM-S908N           res=360x592    ua_res=1080*1776
+  id=1506  name=Samsung SM-S908U                       ua_model=SM-S908U           res=360x592    ua_res=1080*1776
+  id=1507  name=Samsung SM-S908U1                      ua_model=SM-S908U1          res=338x655    ua_res=720*1392
+  id=1508  name=Samsung SM-S908W                       ua_model=SM-S908W           res=360x592    ua_res=1080*1776
+  id=1509  name=Samsung SM-S911B                       ua_model=SM-S911B           res=360x705    ua_res=1080*2115
+  id=1510  name=Samsung SM-S911W                       ua_model=SM-S911W           res=360x705    ua_res=1080*2115
+  id=1511  name=Samsung SM-S916B                       ua_model=SM-S916B           res=360x707    ua_res=1080*2122
+  id=1512  name=Samsung SM-S9180                       ua_model=SM-S9180           res=384x748    ua_res=1080*2106
+  id=1513  name=Samsung SM-S918B                       ua_model=SM-S918B           res=338x655    ua_res=720*1392
+  id=1514  name=Samsung SM-S918U1                      ua_model=SM-S918U1          res=384x748    ua_res=1080*2106
+  id=1515  name=Samsung SM-S918W                       ua_model=SM-S918W           res=360x699    ua_res=1440*2796
+  id=1516  name=Samsung SM-S921B                       ua_model=SM-S921B           res=360x703    ua_res=1080*2109
+  id=1517  name=Samsung SM-S926B                       ua_model=SM-S926B           res=384x756    ua_res=1080*2127
+  id=1518  name=Samsung SM-S928B                       ua_model=SM-S928B           res=338x662    ua_res=1080*2111
+  id=1519  name=Samsung SM-T225                        ua_model=SM-T225            res=457x717    ua_res=800*1256
+  id=1520  name=Samsung SM-T225N                       ua_model=SM-T225N           res=600x958    ua_res=800*1276
+  id=1521  name=Samsung SM-T227U                       ua_model=SM-T227U           res=457x717    ua_res=800*1256
+  id=1522  name=Samsung SM-T290                        ua_model=SM-T290            res=600x913    ua_res=800*1216
+  id=1523  name=Samsung SM-T295                        ua_model=SM-T295            res=600x913    ua_res=800*1216
+  id=1524  name=Samsung SM-T297                        ua_model=SM-T297            res=600x913    ua_res=800*1216
+  id=1525  name=Samsung SM-T307U                       ua_model=SM-T307U           res=564x855    ua_res=1200*1818
+  id=1526  name=Samsung SM-T387AA                      ua_model=SM-T387AA          res=600x913    ua_res=800*1216
+  id=1527  name=Samsung SM-T387W                       ua_model=SM-T387W           res=600x913    ua_res=800*1216
+  id=1528  name=Samsung SM-T395                        ua_model=SM-T395            res=600x961    ua_res=800*1280
+  id=1529  name=Samsung SM-T500                        ua_model=SM-T500            res=360x592    ua_res=1080*1776
+  id=1530  name=Samsung SM-T505                        ua_model=SM-T505            res=360x592    ua_res=1080*1776
+  id=1531  name=Samsung SM-T505N                       ua_model=SM-T505N           res=800x1285   ua_res=1200*1928
+  id=1532  name=Samsung SM-T507                        ua_model=SM-T507            res=800x1318   ua_res=1200*1977
+  id=1533  name=Samsung SM-T510                        ua_model=SM-T510            res=800x1232   ua_res=1200*1848
+  id=1534  name=Samsung SM-T515                        ua_model=SM-T515            res=685x1049   ua_res=1200*1836
+  id=1535  name=Samsung SM-T580                        ua_model=SM-T580            res=800x1280   ua_res=1200*1920
+  id=1536  name=Samsung SM-T585                        ua_model=SM-T585            res=800x1280   ua_res=1200*1920
+  id=1537  name=Samsung SM-T595                        ua_model=SM-T595            res=800x1232   ua_res=1200*1848
+  id=1538  name=Samsung SM-T837A                       ua_model=SM-T837A           res=711x1089   ua_res=1600*2452
+  id=1539  name=Samsung SM-X110                        ua_model=SM-X110            res=600x958    ua_res=800*1276
+  id=1540  name=Samsung SM-X115                        ua_model=SM-X115            res=600x958    ua_res=800*1276
+  id=1541  name=Samsung SM-X200                        ua_model=SM-X200            res=771x1139   ua_res=1200*1773
+  id=1542  name=Samsung SM-X205                        ua_model=SM-X205            res=685x1049   ua_res=1200*1836
+  id=1543  name=Samsung SM-X216B                       ua_model=SM-X216B           res=533x805    ua_res=1200*1812
+  id=1544  name=Samsung SM-X800                        ua_model=SM-X800            res=360x592    ua_res=1080*1776
+  id=1545  name=Samsung X52X                           ua_model=X52X               res=411x841    ua_res=720*1473
+  id=1917  name=Samsung Galaxy S25 Edge                ua_model=SM-S937B           res=460x1008   ua_res=1440*3120
+  id=1918  name=Samsung Galaxy S25 Ultra               ua_model=SM-S938B           res=480x1040   ua_res=1440*3120
+  id=1919  name=Samsung Galaxy S25+                    ua_model=SM-S936B           res=460x1000   ua_res=1440*3088
+  id=1920  name=Samsung Galaxy S25                     ua_model=SM-S931B           res=420x912    ua_res=1260*2748
+  id=1921  name=Samsung Galaxy Z Fold7                 ua_model=SM-F966B           res=460x1008   ua_res=1380*3024
+  id=1922  name=Samsung Galaxy Z Flip7                 ua_model=SM-F766B           res=420x912    ua_res=1260*2748
+  id=1923  name=Samsung Galaxy A57                     ua_model=SM-A576B           res=420x912    ua_res=1260*2748
+  id=1924  name=Samsung Galaxy A37                     ua_model=SM-A376B           res=410x874    ua_res=1236*2652
+  id=1925  name=Samsung Galaxy A17                     ua_model=SM-A176B           res=400x854    ua_res=1200*2562
+  id=1926  name=Samsung Galaxy S24 Ultra               ua_model=SM-S928B           res=480x1040   ua_res=1440*3120
+  id=1927  name=Samsung Galaxy S24+                    ua_model=SM-S926B           res=460x1000   ua_res=1440*3088
+  id=1928  name=Samsung Galaxy S24                     ua_model=SM-S921B           res=420x912    ua_res=1260*2748
+  id=1929  name=Samsung Galaxy Z Fold6                 ua_model=SM-F956B           res=460x1008   ua_res=1380*3024
+  id=1930  name=Samsung Galaxy Z Flip6                 ua_model=SM-F746B           res=420x912    ua_res=1260*2748
+  id=1931  name=Samsung Galaxy A56                     ua_model=SM-A566B           res=420x912    ua_res=1260*2748
+  id=1932  name=Samsung Galaxy A36                     ua_model=SM-A366B           res=410x874    ua_res=1236*2652
+  id=1933  name=Samsung Galaxy A16                     ua_model=SM-A166B           res=400x854    ua_res=1200*2562
+
+--- Google (21) ---
+  id=96    name=Google Pixel 2                         ua_model=K                  res=390x702    ua_res=1080*1920
+  id=97    name=Google Pixel 2 XL                      ua_model=K                  res=428x856    ua_res=1440x2880
+  id=98    name=Google Pixel 3                         ua_model=K                  res=392x737    ua_res=1080*2028
+  id=99    name=Google Pixel 3a                        ua_model=K                  res=392x759    ua_res=1080*2088
+  id=100   name=Google Pixel 4                         ua_model=K                  res=393x830    ua_res=1080*2280
+  id=101   name=Google Pixel 4a                        ua_model=K                  res=540x1170   ua_res=1080x2340
+  id=102   name=Google Pixel 4a (5G)                   ua_model=K                  res=375x718    ua_res=1080*2066
+  id=103   name=Google Pixel 4 XL                      ua_model=K                  res=480x1013   ua_res=1440x3040
+  id=104   name=Google Pixel 5                         ua_model=K                  res=400x870    ua_res=1080x2340
+  id=105   name=Google Pixel 5a                        ua_model=K                  res=376x835    ua_res=1080*2400
+  id=106   name=Google Pixel 6                         ua_model=K                  res=412x915    ua_res=1080*2400
+  id=107   name=Google Pixel 6a                        ua_model=K                  res=376x835    ua_res=1080*2400
+  id=108   name=Google Pixel 6 Pro                     ua_model=K                  res=376x835    ua_res=1440*3120
+  id=109   name=Google Pixel 7                         ua_model=K                  res=412x915    ua_res=1080*2400
+  id=110   name=Google Pixel 7a                        ua_model=K                  res=412x915    ua_res=1080*2400
+  id=111   name=Google Pixel 7 Pro                     ua_model=K                  res=412x892    ua_res=1440*3120
+  id=1984  name=Google Pixel 10 Pro                    ua_model=GC848              res=460x1008   ua_res=1344*2992
+  id=1985  name=Google Pixel 10                        ua_model=GC548              res=440x960    ua_res=1280*2856
+  id=1986  name=Google Pixel 10a                       ua_model=GA448              res=410x874    ua_res=1220*2640
+  id=1987  name=Google Pixel 9 Pro                     ua_model=GC6VR              res=440x960    ua_res=1344*2992
+  id=1988  name=Google Pixel 9                         ua_model=GC448              res=420x912    ua_res=1280*2856
+
+=== id 使用情况 ===
+  min=0 max=1988 count=1992
+  ios ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 100, 101, 102]
+  0..1988 未占用 id 数=0  前 40 个: []

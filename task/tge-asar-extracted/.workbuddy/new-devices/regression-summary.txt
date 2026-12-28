@@ -1,0 +1,81 @@
+================================================================================
+回归测试总结 —— 指纹/OS 一致性与「随机+部分自定义」
+日期：2026-09-15
+范围：本轮所有改动（A1 机型版本约束 / A2+B1 自定义 UA 一致性防御 /
+      B2 落库 os 同源 / B3 版本映射统一 / macOS GPU 代际加权 /
+      共享层抽取 / 硬件下拉对齐真实池）
+================================================================================
+
+一、问题①：随机生成前提下，用户自定义某些参数是否支持？
+--------------------------------------------------------------------------------
+支持。落库路径 buildFingerprint（src/main/server/routes/browser.ts）对每个指纹字段
+用 hasOwnFingerprintValue 独立判断：
+  - 调用方传了该字段  → 原样保留（不传才回退到 OS 一致的随机值）
+  - 没传             → 走 getGpuPoolForOS / 版本收敛 / 机型池过滤（本轮修复保证 OS 自洽）
+因此「自定义 OS + 自定义 UA，其余 GPU/分辨率/字体/设备名随机」是合法且受支持的混合模式。
+自定义字段清单（实测均被保留）：userAgent / glVendor / glRender / gpuVendor / gpuArch /
+resolution / cpu / ram / deviceName / macAddress / fonts / devicePixelRatio。
+
+注意边界：hasOwnFingerprintValue 只看 key 是否存在（含空串/undefined 视为「有值」）。
+故「显式传空串」会被当作自定义值保留为 ''——从 UI 走时未设置的字段不在此列（不传 key）。
+
+二、问题②：针对所有修改的多次回归测试
+--------------------------------------------------------------------------------
+回归轮次与结果：
+
+[Round A] 端到端「部分自定义」回归（真实 POST /api/browser/create，express mock）
+  文件：.workbuddy/scripts/regression-partial-customization.probe.test.ts
+  配置：.workbuddy/scripts/jest.regression.config.js
+  结果：6 passed / 6  （R1 每 OS 抽样 40 次）
+    R1 仅传 OS（GPU 全随机）：Windows/macOS/Linux/Android/iOS 各 40 次，GPU vendor/render
+       全落在该 OS 池内，无跨 OS 泄漏（macOS 不出现 Windows 专用 GPU，反之亦然）✓
+    R2 自定义 UA/GPU/分辨率/cpu/ram 全部原样保留；未传字段仍自动随机填充 ✓
+    R3 macOS+自定义 UA：UA 保留，GPU 仍 macOS 池（Apple/Intel/AMD）✓
+       Android+自定义 UA(SM-S928B)：机型收敛到 Samsung SM-S928B，GPU 在 Android 池 ✓
+    R4 Android+自定义 UA(Xiaomi MI 5; Android 10)+请求 15：机型=MI 5，版本收敛到 10.0.0 ✓
+    R5 iOS+自定义 UA(iPhone OS 18_5)+请求 26：UA 保留，版本由 UA 收敛到 18.0.0 ✓
+    R6 落库 os 与请求 os 全程同源 ✓
+
+[Round B] 平台版本 + UA 一致性探针（真实端点，假设 A/B 证伪）
+  配置：jest.version-probe.config.js  结果：1 passed / 1
+  结论：UI/导入发的内部版本串被 resolvePlatformVersion 正确映射（macOS 26→26.1 等），
+        自带 UA 时机型/版本被拉回自洽（A2/B 防御生效）。
+
+[Round C] 导入逐行逻辑探针（renderer，A1/B1/B3）
+  配置：jest.import-row.config.js  结果：3 passed / 3
+  结论：getRandomMobileDeviceForOS(os,version) 抽样 2500 次命中不支持版本=0；
+        UA→机型反推命中库内同一台；版本映射与 UI 下拉完全一致。
+
+[Round D] GPU / 机型池探针
+  配置：jest.gpu-only.config.js（gpu-pairing + gpu-profile + mobile-version-pool）
+  结果：11 passed / 11
+  结论：各 OS GPU 池大小与既有实现一致；Android 旗舰子集无年代荒谬 GPU；
+        iOS 26/Android 15 兼容池过滤生效。
+
+[Round E] macOS 指纹导入探针
+  配置：jest.import-fp.config.js  结果：1 passed / 1
+
+[Round F] 全量套件（主进程 node）
+  node jest --config jest.config.node.js：389 passed / 390（2 次均一致）
+  唯一失败：release-preflight-guard.test.ts —— 缺失 build/scripts/evsign-client-cli-win_v1.0.1.exe
+  （该 exe 在 working tree 中被删除，与本轮指纹改动无关，属既有问题）。
+
+[Round G] 全量套件（渲染进程 web）
+  web jest --config jest.config.web.js：修复前 139/144（5 失败），修复后 143/144
+  修复：本轮把 cpu/ram 生成池换成真实设备配置池（@shared/hardware-profile）后，
+        原硬编码下拉 [4,8,10,12,16,20,24,32]/[4,8,16,32,64] 不再覆盖池（6/14 核、
+        18/24/36/…GB 等），触发 hardware-dropdown-coverage 契约守卫失败。
+        已修复：getCpuOptionsForOS/getRamOptionsForOS 改为按 OS 从真实池派生，
+        cpuOptions/ramOptions 字面量与 BatchEditEnvParamsModal 的副本对齐到池的并集
+        CPU=[2,4,6,8,10,12,14,16,20,24,32] RAM=[1,2,3,4,6,8,12,16,18,24,32,36,48,64,
+        96,128,192,256,512]。修复后 hardware-dropdown-coverage 转绿。
+  唯一剩余失败：deploymentConfig.test.ts —— 与本轮指纹改动无关（源码未被改动），属既有问题。
+
+三、结论
+--------------------------------------------------------------------------------
+- 本轮所有指纹/OS 一致性改动：零新增失败。
+- 回归过程中发现并修复 1 个真实缺口：UI 硬件下拉未覆盖真实硬件池（已对齐）。
+- 2 个既有、与本轮无关失败（release-preflight-guard / deploymentConfig）建议另行处理，
+  不在本轮范围内。
+- 「随机生成 + 部分自定义」模式经端到端验证支持且自洽，无跨 OS 泄漏、无自定义被吞。
+================================================================================

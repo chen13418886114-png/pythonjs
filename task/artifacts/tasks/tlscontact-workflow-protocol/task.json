@@ -1,0 +1,371 @@
+{
+  "taskId": "tlscontact-workflow-protocol",
+  "phase": "Close",
+  "protectionTier": "T2",
+  "runtime": {
+    "browser": "unknown",
+    "bundleSystem": "unknown",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": false,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "chrome-devtools",
+    "pinnedMcpSource": "cli",
+    "pinnedMcpLockedAt": "2026-12-23T03:51:10.925Z"
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "closeout-completed",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [],
+    "activeEntrypoints": [],
+    "executionStatus": "completed",
+    "nextEntrypointId": "",
+    "nextExecutableAction": "",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-23T07:52:04.313Z",
+    "executionDiscipline": {
+      "workspaceRoot": "D:\\pythonPj\\task",
+      "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+      "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\tlscontact-workflow-protocol",
+      "artifactTruthRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\tlscontact-workflow-protocol",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": false,
+      "statusOnlyReplyForbidden": false,
+      "promiseOnlyReplyForbidden": false,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "chrome-devtools",
+      "summary": "当前可以根据 execution.status 与 pauseCategory 判断是否继续、修路由或等待用户。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    },
+    "stateFreshnessStatus": "fresh",
+    "lastFreshnessCheckAt": "2026-12-23T07:33:20.053Z"
+  },
+  "externalRefs": {
+    "searchStatus": "not-required",
+    "searchProvider": "",
+    "searchMode": "manual",
+    "searchRounds": 0,
+    "triggerSignals": [
+      "protocol"
+    ],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [],
+    "lastQueries": [],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [],
+    "decisions": [],
+    "resultDigest": [],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 0,
+    "lastDecisionSummary": "本任务交付的是现场 HTTP/Next.js Server Action 协议证据目录；未启用与目标无关的媒体保护或签名深挖搜索。",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "not-evaluated",
+      "reasons": [],
+      "searchabilityScore": 0,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "",
+    "notes": [],
+    "lastSearchRound": 0
+  },
+  "taskPacks": {
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "protocol",
+      "challenge-orchestration",
+      "framework-runtime"
+    ],
+    "selectedExtensions": [
+      "protocol.json",
+      "challenge-orchestration.json",
+      "framework-runtime.json"
+    ],
+    "activatedTopics": [
+      "protocol",
+      "challenge-orchestration",
+      "framework-runtime"
+    ],
+    "activatedExtensions": [
+      "protocol.json",
+      "challenge-orchestration.json",
+      "framework-runtime.json",
+      "protocol.json",
+      "challenge-orchestration.json",
+      "framework-runtime.json"
+    ],
+    "explicitTopics": [
+      "protocol"
+    ],
+    "explicitExtensions": [
+      "protocol.json"
+    ]
+  },
+  "targetContext": {
+    "objective": "还原 TLScontact 注册、登录、多申请人、保险、预约、线下支付和确认页的协议接口，并保留参数、枚举与动态行为备注。",
+    "targetActionDescription": "逐步捕获用户手动操作触发的 Next.js Server Action 请求、响应和页面状态转换。",
+    "targetUrlPatterns": [
+      "https://app.visas-nl.tlscontact.com/login",
+      "https://app.visas-nl.tlscontact.com/workflow/**"
+    ],
+    "targetKeywords": [
+      "Next-Action",
+      "text/x-component",
+      "multipart/form-data"
+    ],
+    "targetFunctionNames": [],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "passed",
+    "lastVerifiedAt": "2026-12-23T07:53:29.975Z",
+    "notes": [
+      "formal one-shot validation passed",
+      "warning: report.md narrative 建议用中文；line 24: secondaryTopics: challenge-orchestration, framework-runtime | line 78: validators: live-nextjs-server-action-http-200, protocol-catalogue-field-review, final-application-summary-state, print- | line 84: provisional Opened the visible TLScontact registration page for issuer cnSZX2nl with the browser network inspector and e | english-dominant narrative: englishWords=976, hanChars=1199"
+    ]
+  },
+  "taskContract": {
+    "objective": "交付可供后续流程实现使用的 TLScontact 协议接口目录，覆盖本次实际走通的完整申请链路。",
+    "nonNegotiables": [
+      "以 HTTP/Next.js Server Action 协议为主，不把页面点击自动化当作接口结果。",
+      "参数、枚举、条件字段和多申请人行为必须保留备注。",
+      "会话 cookie、验证码和个人申请数据只记录字段语义，不记录原始敏感值。",
+      "构建相关的 Action ID 必须标注为需要动态发现。"
+    ],
+    "deliverableTier": "protocol-request-catalogue",
+    "completionCriteria": [
+      "登录 OTP 的发送、校验、重发动作及会话字段已写入协议目录。",
+      "申请人创建、动态表单、提交、增加申请人和复用规则已写入协议目录。",
+      "保险、预约、线下支付、处理轮询和最终确认页状态转换已有实测证据。",
+      "PDF 保存行为已确认属于 window.print 浏览器本地打印且不会产生业务提交。"
+    ],
+    "disallowedFallbacks": [
+      "不得用纯 UI 点击步骤替代协议字段与请求结构。",
+      "不得把源代码推断但未实测的分支标记为实测通过。"
+    ],
+    "intermediateStatesNotDelivery": [
+      "只列出 URL 而没有 Next-Action、字段和状态转换不算交付。",
+      "只保存网络包而没有参数与枚举说明不算交付。"
+    ],
+    "status": "complete",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Close",
+    "taskMode": "请求验收",
+    "fallbackMode": "",
+    "primaryTopic": "protocol",
+    "secondaryTopics": [
+      "challenge-orchestration",
+      "framework-runtime"
+    ],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "用户手动触发 -> 捕获 Next-Action 请求/响应 -> 解析字段与枚举 -> 记录状态转换 -> 最终页面核验",
+    "experimentClass": "live-request-observation",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "完整链路中的成功 Server Action 请求与最终页面状态一致。",
+    "lastHighValueEvidence": "线下支付处理请求均返回 HTTP 200，最终页面显示预约已确认和申请已提交；保存 PDF 后无新增业务 POST；协议文档已完成最终校验。",
+    "nextUpgradeGate": "无；当前协议目录交付层级已满足。",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "explicit",
+      "primaryEntrypoint": "explicit",
+      "taskMode": "explicit",
+      "fallbackMode": "unset",
+      "primaryTopic": "explicit",
+      "secondaryTopics": "explicit",
+      "microRoute": "explicit",
+      "experimentClass": "explicit",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 9,
+    "progressionRounds": 9,
+    "progressClueBaseline": 25,
+    "searchProgressBaseline": 0,
+    "solverSignatureBaseline": "627154675cae34f0d394d59131faada414fb5318"
+  },
+  "acceptanceModel": {
+    "claimLevel": "delivered",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "端到端成功：登录、申请人提交、保险、预约和线下支付处理均获得服务端 HTTP 200；run/WORKFLOW_PROTOCOL.md、run/applicant-form-schema.json、run/evidence 与最终 application-summary 页面共同验收，verify-once 通过后收尾。",
+    "validators": [
+      "live-nextjs-server-action-http-200",
+      "protocol-catalogue-field-review",
+      "final-application-summary-state",
+      "print-window-no-business-post",
+      "run/verify-once.mjs"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": true,
+    "acceptanceGapDefined": true,
+    "claimLevelHistory": [
+      {
+        "from": "provisional",
+        "to": "delivered",
+        "reason": "完整申请链路已有成功请求、状态转换和最终页面证据。",
+        "at": "2026-12-23T07:05:00.000Z"
+      }
+    ]
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [
+    "[x] 协议目录包含认证、申请人、保险、预约、支付处理和确认页的接口说明，验收通过。",
+    "至少一条登录、申请人提交、预约和支付处理请求有 HTTP 200 实测证据。",
+    "多申请人字段与动态表单枚举保存在 applicant-form-schema.json。",
+    "打印确认页明确区分浏览器本地行为与 TLScontact 业务接口。"
+  ],
+  "deliveryRequirements": {
+    "localReproductionRequested": false,
+    "apiCallExampleRequired": false,
+    "reportDepth": "standard",
+    "installCommand": "当前 Node.js 环境，无第三方依赖。",
+    "runCommand": "node run/verify-once.mjs --validate-only",
+    "sampleInput": "run/fixtures.json 使用 ISSUER、APPLICATION_ID、AUTH_SESSION 脱敏占位。",
+    "outputSummary": "protocol-preflight: passed；verify-once: passed。"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "protocol": {
+    "version": 1,
+    "present": true,
+    "transport": "Next.js Server Actions over HTTP multipart/form-data with text/x-component responses",
+    "schemaStatus": "catalogued",
+    "channelKinds": [
+      "http"
+    ],
+    "streamModelStatus": "react-server-component-stream-observed",
+    "sampleKinds": [
+      "request",
+      "response",
+      "rsc"
+    ],
+    "artifacts": [
+      "run/WORKFLOW_PROTOCOL.md",
+      "run/applicant-form-schema.json",
+      "run/protocol-notes.md",
+      "run/websocket-frame-notes.md",
+      "run/protocol-inspector-template.js"
+    ]
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\27137\\.codex\\skills\\web-reverse-local",
+    "workspaceRoot": "D:\\pythonPj\\task",
+    "taskLocalRoot": "D:\\pythonPj\\task\\artifacts\\tasks\\tlscontact-workflow-protocol"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-12-23T03:51:10.926Z",
+  "target": {},
+  "challengeOrchestration": {
+    "version": 1,
+    "present": true,
+    "routeStatus": "observed",
+    "challengeType": "captcha-and-risk-token-wrapper",
+    "tokenCarrierStatus": "optional-fields-catalogued",
+    "decisionPoints": [
+      "sendLoginOtp",
+      "otpLogin",
+      "bookAppointment"
+    ],
+    "artifacts": [
+      "run/challenge-route-notes.md",
+      "run/challenge-state-machine.json"
+    ]
+  },
+  "frameworkRuntime": {
+    "version": 1,
+    "present": true,
+    "runtimeKind": "Next.js React Server Components",
+    "loaderFamily": "Next.js/Turbopack chunks",
+    "payloadMode": "Server Actions with multipart FormData and text/x-component responses",
+    "boundaryStatus": "catalogued",
+    "hydrationStatus": "observed",
+    "modulePreloadStatus": "observed",
+    "islandBoundaryStatus": "not-applicable",
+    "payloadArtifacts": [
+      "run/WORKFLOW_PROTOCOL.md",
+      "run/evidence"
+    ],
+    "artifacts": [
+      "run/framework-runtime-notes.md",
+      "run/framework-payload-map.json"
+    ]
+  }
+}

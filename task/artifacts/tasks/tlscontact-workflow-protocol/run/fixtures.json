@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "version": 1,
+    "phase": "Verify",
+    "task": "tlscontact-workflow-protocol"
+  },
+  "input": {
+    "host": "https://app.visas-nl.tlscontact.com",
+    "issuer": "ISSUER",
+    "applicationId": "APPLICATION_ID",
+    "sessionCookie": "AUTH_SESSION"
+  },
+  "expectedArtifacts": [
+    "run/WORKFLOW_PROTOCOL.md",
+    "run/applicant-form-schema.json",
+    "run/evidence/send-login-otp.request.bin",
+    "run/evidence/continue-applicant1.request.bin",
+    "run/evidence/travel-insurance-skip.request.bin",
+    "run/evidence/appointment-book.request.bin",
+    "run/evidence/processing-954.request.bin",
+    "run/evidence/processing-955.request.bin",
+    "run/evidence/processing-956.request.bin"
+  ],
+  "expectedProtocolMarkers": [
+    "sendLoginOtp",
+    "otpLogin",
+    "addNewApplicant",
+    "submitPartnerServices",
+    "bookAppointment",
+    "proceedWithPayment",
+    "window.print()"
+  ],
+  "output": {
+    "catalogue": "run/WORKFLOW_PROTOCOL.md",
+    "dynamicApplicantSchema": "run/applicant-form-schema.json",
+    "printBehavior": "browser-local"
+  }
+}

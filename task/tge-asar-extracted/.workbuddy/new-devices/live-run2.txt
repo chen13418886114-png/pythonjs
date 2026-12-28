@@ -1,0 +1,38 @@
+PASS R1.Windows.gpu Windows GPU 四元组 ∈ OS 池 
+PASS R1.Windows.resolution Windows resolution ∈ 池且多样(distinct>1) | res=['1536x864', '2560x1440', '1920x1080', '2560x1440']
+PASS R1.Windows.window Windows 窗口≤屏幕(不再是1000x1000写死) 
+PASS R1.Windows.dpr Windows devicePixelRatio 合理 | {1}
+PASS R1.macOS.gpu macOS GPU 四元组 ∈ OS 池 
+PASS R1.macOS.resolution macOS resolution ∈ 池且多样(distinct>1) | res=['1920x1080', '2560x1440', '1920x1080', '2560x1440']
+PASS R1.macOS.window macOS 窗口≤屏幕(不再是1000x1000写死) 
+PASS R1.macOS.dpr macOS devicePixelRatio 合理 | {2}
+FAIL R1.Linux.gpu Linux GPU 四元组 ∈ OS 池 | Apple Inc. | Apple GPU
+PASS R1.Linux.resolution Linux resolution ∈ 池且多样(distinct>1) | res=['1920x1080', '1440x900', '2560x1440', '1536x864']
+PASS R1.Linux.window Linux 窗口≤屏幕(不再是1000x1000写死) 
+PASS R1.Linux.dpr Linux devicePixelRatio 合理 | {1}
+PASS R2.Android.ua Android UA 形态正确 
+PASS R2.Android.window Android 移动窗口=分辨率 
+PASS R2.Android.device Android 机型字段存在 
+PASS R2.iOS.ua iOS UA 形态正确 
+PASS R2.iOS.window iOS 移动窗口=分辨率 
+PASS R2.iOS.device iOS 机型字段存在 
+PASS R3.ua 自定义 UA 原样保留 | Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like 
+PASS R3.ram 自定义 ram=48 保留 | 48
+PASS R3.gpu 未传 GPU 仍按 macOS 派生 | Apple
+PASS R3.and-res Android 自定义分辨率保留 | 1600x2560
+PASS R3.and-win 自定义分辨率下移动窗口=分辨率 | 1600x2560
+PASS R4.update-call update 自定义 UA 调用成功 
+PASS R4.ua-kept update 后自定义 UA 保留 | Mozilla/5.0 (Linux; Android 12; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko)
+FAIL R4.version-kept update 不改 platformVersion(既有语义,保持14) | 13.0.0
+PASS R6.gen-android ua/generate android excludeModels 
+PASS R6.gen-count 返回 5 条 | n=5
+PASS R6.gen-android-ua 全部为 Android UA | ['Mozilla/5.0 (Linux; Android 10; CPH1825 Build/10.0.1.983(EX34V375P17); wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/101.0.4951.236 Mobile Safari/537.36 XWEB/1011751 MMWEBSDK/20250201 MMWEBID/1998 MicroMessenger/8.0.67.2174(0x2800434c) WeChat/arm64 Weixin NetType/4G Language/zh_CN ABI/arm64', 'Mozilla/5.0 (Linux; Android 11; TECNO KG6k Build/TE635-BD4k-S-233814V925; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/102.0.5005.111 Mobile Safari/537.36 XWEB/1029772 MMWEBSDK/20231201 MMWEBID/2056 MicroMessenger/8.0.65.7937(0x28004161) WeChat/arm64 Weixin NetType/5G Language/zh_CN ABI/arm64']
+PASS R6.gen-ios ua/generate ios 
+PASS R7.devices-android mobile-devices Android 列表非空 | 2087
+PASS R7.devices-ios mobile-devices iOS 列表非空 | 32
+CLEANUP: [{"envId": 19398681, "name": "PROBE-R1-Windows-0", "ok": true}, {"envId": 19398682, "name": "PROBE-R1-Windows-1", "ok": true}, {"envId": 19398683, "name": "PROBE-R1-Windows-2", "ok": true}, {"envId": 19398684, "name": "PROBE-R1-Windows-3", "ok": true}, {"envId": 19398685, "name": "PROBE-R1-macOS-0", "ok": true}, {"envId": 19398686, "name": "PROBE-R1-macOS-1", "ok": true}, {"envId": 19398687, "name": "PROBE-R1-macOS-2", "ok": true}, {"envId": 19398688, "name": "PROBE-R1-macOS-3", "ok": true}, {"envId": 19398689, "name": "PROBE-R1-Linux-0", "ok": true}, {"envId": 19398690, "name": "PROBE-R1-Linux-1", "ok": true}, {"envId": 19398691, "name": "PROBE-R1-Linux-2", "ok": true}, {"envId": 19398692, "name": "PROBE-R1-Linux-3", "ok": true}, {"envId": 19398693, "name": "PROBE-R2-Android-0", "ok": true}, {"envId": 19398694, "name": "PROBE-R2-Android-1", "ok": true}, {"envId": 19398695, "name": "PROBE-R2-Android-2", "ok": true}, {"envId": 19398696, "name": "PROBE-R2-iOS-0", "ok": true}, {"envId": 19398697, "name": "PROBE-R2-iOS-1", "ok": true}, {"envId": 19398698, "name": "PROBE-R2-iOS-2", "ok": true}, {"envId": 19398699, "name": "PROBE-R3-custom", "ok": true}, {"envId": 19398700, "name": "PROBE-R3-and-custom-res", "ok": true}, {"envId": 19398701, "name": "PROBE-R4-update-ua", "ok": true}]
+
+=== SUMMARY: 30/32 PASS ===
+  FAIL R1.Linux.gpu: Linux GPU 四元组 ∈ OS 池 | Apple Inc. | Apple GPU
+  FAIL R4.version-kept: update 不改 platformVersion(既有语义,保持14) | 13.0.0
+saved -> .workbuddy/new-devices/live-api-regression.json

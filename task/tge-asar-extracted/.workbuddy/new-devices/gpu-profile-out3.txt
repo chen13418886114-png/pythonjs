@@ -1,0 +1,154 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.node.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+  console.log
+    [pool sizes] {
+      windows: 2696,
+      macos: 108,
+      linux: 25,
+      android: 143,
+      android_lower: 143,
+      android_mac_alias: 108,
+      ios: 1
+    }
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:57:17)
+
+  console.log
+    [android google inc] [ 'Google SwiftShader 4.1.0.7', 'Mali-G710 MP7', 'Mali-G715 MC7' ]
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:69:17)
+
+  console.log
+    [Samsung SM-S942B] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Samsung Galaxy S26 Ultra] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Samsung SM-S928B] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Samsung SM-S901B] size=27 narrowed absurd=0 Mali-G715-Immortalis MC11 | Adreno(TM)730 | ANGLE (Samsung Xclipse 920) on Vulkan 1.3.231 | ANGLE (Samsung Xclipse 530) on Vulkan 1.3.231 | Adreno (TM) 710 | Adreno (TM) 720
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Samsung SM-A155F] size=55 narrowed absurd=0 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Google Pixel 10] size=3 narrowed absurd=0 PowerVR D-Series DXT-48-1536 | PowerVR D-Series DXT-48-1536 MC16 | PowerVR C-Series CXTP-48-1536 MC1
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Google Pixel 9] size=14 narrowed absurd=0 Mali-G715-Immortalis MC11 | Mali-G710 | Mali-G710 MC10 | Mali-G715 | Mali-G715-Immortalis MC10 | Mali-G710 MP7
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Xiaomi 17 Pro Max] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Redmi K80] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Redmi Note 13] size=55 narrowed absurd=0 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [vivo X300] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [OPPO Find X9] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [iQOO 13] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [Honor Magic8 Pro] size=31 narrowed absurd=0 ANGLE (Samsung Xclipse 940) on Vulkan 1.3.231 | Adreno (TM) 740 | Adreno (TM) 750 | Adreno (TM) 830 | Adreno (TM) 840 | Adreno (TM) 850
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [BLU G91 Pro] size=72 narrowed absurd=4 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:79:21)
+
+  console.log
+    [coverage] 2087 台机型中命中规则 2087 台 (100.0%)
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:120:17)
+
+  console.log
+    [子集大小分布] 3条:3台  14条:22台  27条:149台  31条:139台  55条:1273台  72条:501台
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:121:17)
+
+  console.log
+    [entry fallback] 72 Mali-G57 MC3 | Adreno(TM)650 | Adreno 640 | Adreno 540 | Adreno(TM)640 | Adreno(TM)630 | Mali-400 MP | Adreno(TM)660 | Adreno(TM)540 | Adreno(TM)620 | Adreno(TM)506 | Adreno(TM)505 | Adreno 618 | Google SwiftShader 4.1.0.7 | Adreno (TM) 506 | Adreno (TM) 610 | Adreno (TM) 613 | Adreno (TM) 619 | Adreno (TM) 620 | Adreno (TM) 642L | Adreno (TM) 644 | Adreno (TM) 650 | Adreno (TM) 660 | Adreno (TM) 615 | Mali-G52 MC2 | Mali-G57 MC2 | Mali-G57 MC4 | Mali-G68 | Mali-G68 MC4 | Mali-G77 MC7 | Mali-G77 MC9 | Mali-G78 | Mali-G610 | Mali-G610 MC3 | Mali-G610 MC4 | Mali-G610 MC6 | Mali-G615 MC6 | Adreno (TM) 504 | Adreno (TM) 505 | Adreno (TM) 508 | Adreno (TM) 509 | Adreno (TM) 510 | Adreno (TM) 512 | Adreno (TM) 530 | Adreno (TM) 540 | Adreno (TM) 612 | Adreno (TM) 616 | Adreno (TM) 618 | Adreno (TM) 630 | Adreno (TM) 640 | Adreno (TM) 642 | Mali-T720 | Mali-T760 | Mali-T820 | Mali-T830 | Mali-T860 | Mali-T880 | Mali-G31 | Mali-G51 | Mali-G52 | Mali-G57 | Mali-G71 | Mali-G71 MC2 | Mali-G72 | Mali-G72 MP3 | Mali-G76 | Mali-G76 MC4 | Mali-G76 MC2 | Mali-G77 | Mali-G78 MP14 | Mali-G78 MP20 | Mali-G610 MC8
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:125:17)
+
+  console.log
+    [默认档机型] 501 台 / 2087，品牌分布: Motorola:109  Infinix:100  Tecno:92  itel:26  BLU:18  LAVA:13  Alcatel:12  UMIDIGI:9  Symphony:8  T-Mobile:8  Hisense:7  LT:7  ASUS:6  Blackview:6  WIKO:6  Benco:5  Lenovo:5  Cricket:4  OUKITEL:4  Walton:4  DIALN:3  KDDI:3  CAT:2  Coolpad:2  Cubot:2  Hyundai:2  Kyocera:2  Micromax:2  ONN:2  RAVOZ:2  SkyDevices:2  Ulefone:2  Vsmart:2  Whoop:2  ZUUM:2  8849:1  Digicel:1  DOOGEE:1  Evertek:1  GIONEE:1  HTC:1  Jio:1  Maxwest:1  Mi:1  Nokia:1  Nothing:1  Orbic:1  Safaricom:1  SG:1  SKY:1  SSmooth:1  Sylvania:1  VGOTEL:1  Vortex:1  Asus:1
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:150:17)
+
+  console.log
+    [默认档中的可疑旗舰] 113 [
+      'ASUS X00PD',    'ASUS X00TD',
+      'ASUS X01AD',    'ASUS X01BDA',
+      'DIALN X62',     'DIALN X65',
+      'DOOGEE X96Pro', 'Infinix X612B',
+      'Infinix X625C', 'Infinix X626B',
+      'Infinix X650',  'Infinix X650C',
+      'Infinix X650D', 'Infinix X6511B',
+      'Infinix X6512', 'Infinix X6515',
+      'Infinix X6516', 'Infinix X6517',
+      'Infinix X6525', 'Infinix X6526',
+      'Infinix X6528', 'Infinix X6528B',
+      'Infinix X652A', 'Infinix X653C',
+      'Infinix X655C', 'Infinix X655D',
+      'Infinix X656',  'Infinix X657',
+      'Infinix X657B', 'Infinix X657C'
+    ]
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-profile.probe.test.ts:158:17)
+
+PASS .workbuddy/scripts/gpu-profile.probe.test.ts
+  gpu-profile：OS 池
+    √ 各平台池大小 (21 ms)
+    √ Android 池 = 143 条，含 glVendor=Google Inc. 的 3 条（修掉预览路径 140 的漏项） (2 ms)
+  gpu-profile：机型配对
+    √ 样本机型的子集大小与内容 (15 ms)
+    √ 旗舰机型子集内不含年代荒谬的 GPU (5 ms)
+    √ 契约：任何 (android 机型) 组合子集都 ≥2 且 ⊂ 全池 (231 ms)
+    √ 未命中规则的品牌走入门档，不含 2024+ 旗舰 GPU (1 ms)
+    √ 机型为空 / 非 Android 时退回 OS 全池 (2 ms)
+    √ 默认档（未命中任何规则）机型分布 —— 用于发现漏配的旗舰线 (211 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        1.289 s
+Ran all test suites matching gpu-profile.

@@ -1,0 +1,395 @@
+FAIL src/renderer/src/pages/envs/__tests__/hardware-dropdown-coverage.test.ts
+  ● UI 硬件下拉必须覆盖真实硬件池（用户须能在 UI 复现系统生成的配置） › CPU 下拉覆盖各平台池的全部核数档
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "Windows / getCpuOptionsForOS：池中有 6、14 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "Windows / cpuOptions(export)：池中有 6、14 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "macOS / getCpuOptionsForOS：池中有 14 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "macOS / cpuOptions(export)：池中有 14 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "Linux / getCpuOptionsForOS：池中有 6、14 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "Linux / cpuOptions(export)：池中有 6、14 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "Android / getCpuOptionsForOS：池中有 6 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "Android / cpuOptions(export)：池中有 6 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "iOS / getCpuOptionsForOS：池中有 2、6 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    +   "iOS / cpuOptions(export)：池中有 2、6 核，下拉不可选（下拉=[4,8,10,12,16,20,24,32]）",
+    + ]
+
+    [0m [90m 58 |[39m       ] [36mas[39m [33mArray[39m[33m<[39m[string[33m,[39m number[]][33m>[39m) {
+     [90m 59 |[39m         [36mconst[39m missing [33m=[39m poolCpus[33m.[39mfilter((c) [33m=>[39m [33m![39moptions[33m.[39mincludes(c))
+    [31m[1m>[22m[39m[90m 60 |[39m         [36mif[39m (missing[33m.[39mlength [33m>[39m [35m0[39m) {
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 61 |[39m           misses[33m.[39mpush(
+     [90m 62 |[39m             [32m`${os} / ${label}：池中有 ${missing.join('、')} 核，下拉不可选（下拉=[${options.join(',')}]）`[39m
+     [90m 63 |[39m           )[0m
+
+      at Object.<anonymous> (src/renderer/src/pages/envs/__tests__/hardware-dropdown-coverage.test.ts:60:24)
+
+  ● UI 硬件下拉必须覆盖真实硬件池（用户须能在 UI 复现系统生成的配置） › 内存下拉覆盖各平台池的全部内存档
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "Windows / getRamOptionsForOS：池中有 24、48、96、128、256 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "Windows / ramOptions(export)：池中有 24、48、96、128、256 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "macOS / getRamOptionsForOS：池中有 18、24、36、48、96、128、192、256、512 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "macOS / ramOptions(export)：池中有 18、24、36、48、96、128、192、256、512 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "Linux / getRamOptionsForOS：池中有 24、48、96、128、192、256 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "Linux / ramOptions(export)：池中有 24、48、96、128、192、256 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "Android / getRamOptionsForOS：池中有 2、3、6、12 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "Android / ramOptions(export)：池中有 2、3、6、12 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "iOS / getRamOptionsForOS：池中有 1、2、3、6、12 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    +   "iOS / ramOptions(export)：池中有 1、2、3、6、12 GB，下拉不可选（下拉=[4,8,16,32,64]）",
+    + ]
+
+    [0m [90m 74 |[39m     [36mfor[39m ([36mconst[39m os [36mof[39m [33mALL_OS[39m) {
+     [90m 75 |[39m       [36mconst[39m poolRams [33m=[39m uniqSorted(getHardwareProfilesForOS(os)[33m.[39mmap((p) [33m=>[39m p[33m.[39mram))
+    [31m[1m>[22m[39m[90m 76 |[39m       [36mfor[39m ([36mconst[39m [label[33m,[39m options] [36mof[39m [
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 77 |[39m         [[32m'getRamOptionsForOS'[39m[33m,[39m getRamOptionsForOS(os)][33m,[39m
+     [90m 78 |[39m         [[32m'ramOptions(export)'[39m[33m,[39m ramOptions]
+     [90m 79 |[39m       ] [36mas[39m [33mArray[39m[33m<[39m[string[33m,[39m number[]][33m>[39m) {[0m
+
+      at Object.<anonymous> (src/renderer/src/pages/envs/__tests__/hardware-dropdown-coverage.test.ts:76:24)
+
+  ● UI 硬件下拉必须覆盖真实硬件池（用户须能在 UI 复现系统生成的配置） › 平台池中每一项真实配对，都能由下拉组合表达出来
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 87
+
+    - Array []
+    + Array [
+    +   "Windows：6 核 / 8 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：6 核 / 16 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：6 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：6 核 / 32 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：8 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：8 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：10 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：10 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：12 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：12 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：14 核 / 16 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：14 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：14 核 / 32 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：14 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：14 核 / 64 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：16 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：16 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：16 核 / 96 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：20 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：20 核 / 96 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：20 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：24 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：24 核 / 96 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：24 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：32 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Windows：32 核 / 256 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：8 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：10 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：12 核 / 18 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：12 核 / 36 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：12 核 / 96 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：14 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：14 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：14 核 / 64 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：16 核 / 36 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：16 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：16 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：20 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：24 核 / 192 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：32 核 / 256 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "macOS：32 核 / 512 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：6 核 / 8 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：6 核 / 16 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：6 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：6 核 / 32 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：8 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：8 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：10 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：10 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：12 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：12 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：14 核 / 16 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：14 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：14 核 / 32 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：14 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：14 核 / 64 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：16 核 / 24 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：16 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：16 核 / 96 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：20 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：20 核 / 96 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：20 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：24 核 / 48 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：24 核 / 96 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：24 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：32 核 / 128 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：32 核 / 192 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Linux：32 核 / 256 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：4 核 / 2 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：4 核 / 3 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：6 核 / 4 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：8 核 / 2 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：8 核 / 3 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：8 核 / 6 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：8 核 / 12 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "Android：10 核 / 12 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：2 核 / 1 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：4 核 / 2 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：4 核 / 3 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：6 核 / 2 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：6 核 / 3 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：6 核 / 4 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：6 核 / 6 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：6 核 / 8 GB 是系统可生成的配置，但下拉无法组合出来",
+    +   "iOS：6 核 / 12 GB 是系统可生成的配置，但下拉无法组合出来",
+    + ]
+
+    [0m [90m 87 |[39m     }
+     [90m 88 |[39m
+    [31m[1m>[22m[39m[90m 89 |[39m     expect(misses)[33m.[39mtoEqual([])
+     [90m    |[39m                        [31m[1m^[22m[39m
+     [90m 90 |[39m   })
+     [90m 91 |[39m
+     [90m 92 |[39m   it([32m'平台池中每一项真实配对，都能由下拉组合表达出来'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.<anonymous> (src/renderer/src/pages/envs/__tests__/hardware-dropdown-coverage.test.ts:89:24)
+
+  ● UI 硬件下拉必须覆盖真实硬件池（用户须能在 UI 复现系统生成的配置） › 批量编辑弹窗的本地硬编码下拉副本同样覆盖各平台池（避免第 3 处漂移）
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "Windows：弹窗 CPU 下拉缺 6、14 核",
+    +   "Windows：弹窗内存下拉缺 24、48、96、128、256 GB",
+    +   "macOS：弹窗 CPU 下拉缺 14 核",
+    +   "macOS：弹窗内存下拉缺 18、24、36、48、96、128、192、256、512 GB",
+    +   "Linux：弹窗 CPU 下拉缺 6、14 核",
+    +   "Linux：弹窗内存下拉缺 24、48、96、128、192、256 GB",
+    +   "Android：弹窗 CPU 下拉缺 6 核",
+    +   "Android：弹窗内存下拉缺 2、3、6、12 GB",
+    +   "iOS：弹窗 CPU 下拉缺 2、6 核",
+    +   "iOS：弹窗内存下拉缺 1、2、3、6、12 GB",
+    + ]
+
+    [0m [90m 105 |[39m       }
+     [90m 106 |[39m     }
+    [31m[1m>[22m[39m[90m 107 |[39m
+     [90m     |[39m [31m[1m^[22m[39m
+     [90m 108 |[39m     expect(misses)[33m.[39mtoEqual([])
+     [90m 109 |[39m   })
+     [90m 110 |[39m[0m
+
+      at Object.<anonymous> (src/renderer/src/pages/envs/__tests__/hardware-dropdown-coverage.test.ts:107:24)
+
+FAIL src/renderer/src/utils/__tests__/deploymentConfig.test.ts
+  ● getDeploymentConfigSnapshot › teamRoute-based detection › clears teamRoute from store when request returns no data
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "teamRoute", null
+
+    Number of calls: 0
+
+    [0m [90m 132 |[39m     it([32m'returns deployLocal=false for cloud teamRoute'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 133 |[39m       setupMocks({
+    [31m[1m>[22m[39m[90m 134 |[39m         teamRoute[33m:[39m { deployMode[33m:[39m [32m'cloud'[39m[33m,[39m enabled[33m:[39m [36mtrue[39m[33m,[39m healthy[33m:[39m [36mtrue[39m }
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 135 |[39m       })
+     [90m 136 |[39m
+     [90m 137 |[39m       [36mconst[39m result [33m=[39m [36mawait[39m getDeploymentConfigSnapshot([36mtrue[39m)[0m
+
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/deploymentConfig.test.ts:134:30)
+
+PASS src/renderer/src/pages/envs/__tests__/os-device-consistency.test.ts
+PASS src/renderer/src/pages/envs/__tests__/hardware-profile.test.ts
+PASS src/renderer/src/pages/envs/__tests__/random-fonts.test.ts
+PASS src/renderer/src/pages/upgrade-plan/__tests__/planTiers.test.ts
+PASS src/renderer/src/pages/envs/__tests__/utils.test.ts
+PASS src/renderer/src/utils/__tests__/requestDeduplicator.test.ts
+  ● Console
+
+    console.log
+      [请求去重] 复用进行中的请求: key1
+
+      at RequestDeduplicator.deduplicate (src/renderer/src/utils/requestDeduplicator.ts:24:21)
+
+    console.log
+      [请求去重] 复用进行中的请求: key1
+
+      at RequestDeduplicator.deduplicate (src/renderer/src/utils/requestDeduplicator.ts:24:21)
+
+PASS src/renderer/src/utils/scale/__tests__/pxToRem.test.ts
+PASS src/renderer/src/utils/__tests__/cookieParser.test.ts
+  ● Console
+
+    console.warn
+      Cookie 解析失败: SyntaxError: Unexpected token 'i', "[invalid" is not valid JSON
+          at JSON.parse (<anonymous>)
+          at handlePasteCookie (D:\ant\tgebrowser-client\src\renderer\src\utils\cookieParser.ts:21:34)
+          at Object.<anonymous> (D:\ant\tgebrowser-client\src\renderer\src\utils\__tests__\cookieParser.test.ts:86:53)
+          at Promise.finally.completed (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at _runTest (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (D:\ant\tgebrowser-client\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (D:\ant\tgebrowser-client\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (D:\ant\tgebrowser-client\node_modules\jest-runner\build\index.js:275:16)
+          at runTest (D:\ant\tgebrowser-client\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 158 |[39m         [36mconst[39m [name[33m,[39m [33m...[39mrest] [33m=[39m item[33m.[39mtrim()[33m.[39msplit([32m'='[39m)
+     [90m 159 |[39m         [36mconst[39m value [33m=[39m rest[33m.[39mjoin([32m'='[39m)
+    [31m[1m>[22m[39m[90m 160 |[39m         [36mreturn[39m {
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 161 |[39m           name[33m,[39m
+     [90m 162 |[39m           value[33m,[39m
+     [90m 163 |[39m           domain[33m,[39m[0m
+
+      at handlePasteCookie (src/renderer/src/utils/cookieParser.ts:160:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/cookieParser.test.ts:86:53)
+
+PASS src/renderer/src/utils/__tests__/stateManager.test.ts
+  ● Console
+
+    console.error
+      Invalid usedCount: -1
+
+    [0m [90m 15 |[39m }
+     [90m 16 |[39m
+    [31m[1m>[22m[39m[90m 17 |[39m [36mexport[39m [36minterface[39m [33mCurrentUser[39m {
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 18 |[39m   id[33m:[39m number
+     [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:17:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:11:50)
+
+    console.error
+      Invalid cloudused: -1
+
+    [0m [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number
+    [31m[1m>[22m[39m[90m 21 |[39m   subscriptionInfo[33m:[39m [33mSubscriptionInfo[39m
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 22 |[39m   teamInfo[33m?[39m[33m:[39m {
+     [90m 23 |[39m     role[33m:[39m [32m'super_admin'[39m [33m|[39m [32m'admin'[39m [33m|[39m [32m'member'[39m
+     [90m 24 |[39m     teamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:21:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:12:50)
+
+    console.error
+      Invalid usedCount: NaN
+
+    [0m [90m 15 |[39m }
+     [90m 16 |[39m
+    [31m[1m>[22m[39m[90m 17 |[39m [36mexport[39m [36minterface[39m [33mCurrentUser[39m {
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 18 |[39m   id[33m:[39m number
+     [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:17:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:15:50)
+
+    console.error
+      Invalid cloudused: NaN
+
+    [0m [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number
+    [31m[1m>[22m[39m[90m 21 |[39m   subscriptionInfo[33m:[39m [33mSubscriptionInfo[39m
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 22 |[39m   teamInfo[33m?[39m[33m:[39m {
+     [90m 23 |[39m     role[33m:[39m [32m'super_admin'[39m [33m|[39m [32m'admin'[39m [33m|[39m [32m'member'[39m
+     [90m 24 |[39m     teamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:21:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:16:50)
+
+    console.error
+      Invalid usedCount: 5
+
+    [0m [90m 15 |[39m }
+     [90m 16 |[39m
+    [31m[1m>[22m[39m[90m 17 |[39m [36mexport[39m [36minterface[39m [33mCurrentUser[39m {
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 18 |[39m   id[33m:[39m number
+     [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:17:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:19:50)
+
+    console.error
+      Invalid cloudused: 5
+
+    [0m [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number
+    [31m[1m>[22m[39m[90m 21 |[39m   subscriptionInfo[33m:[39m [33mSubscriptionInfo[39m
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 22 |[39m   teamInfo[33m?[39m[33m:[39m {
+     [90m 23 |[39m     role[33m:[39m [32m'super_admin'[39m [33m|[39m [32m'admin'[39m [33m|[39m [32m'member'[39m
+     [90m 24 |[39m     teamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:21:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:20:50)
+
+    console.error
+      Invalid usedCount: null
+
+    [0m [90m 15 |[39m }
+     [90m 16 |[39m
+    [31m[1m>[22m[39m[90m 17 |[39m [36mexport[39m [36minterface[39m [33mCurrentUser[39m {
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 18 |[39m   id[33m:[39m number
+     [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:17:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:21:50)
+
+    console.error
+      Invalid usedCount: undefined
+
+    [0m [90m 15 |[39m }
+     [90m 16 |[39m
+    [31m[1m>[22m[39m[90m 17 |[39m [36mexport[39m [36minterface[39m [33mCurrentUser[39m {
+     [90m    |[39m                 [31m[1m^[22m[39m
+     [90m 18 |[39m   id[33m:[39m number
+     [90m 19 |[39m   email[33m:[39m string
+     [90m 20 |[39m   currentTeamId[33m:[39m number[0m
+
+      at validateCounts (src/renderer/src/utils/stateManager.ts:17:17)
+      at Object.<anonymous> (src/renderer/src/utils/__tests__/stateManager.test.ts:22:50)
+
+PASS src/renderer/src/utils/__tests__/searchHistory.test.ts
+PASS src/renderer/src/utils/__tests__/proxyAddress.test.ts
+PASS src/renderer/src/utils/__tests__/planAccess.test.ts
+
+Test Suites: 2 failed, 12 passed, 14 total
+Tests:       5 failed, 139 passed, 144 total
+Snapshots:   0 total
+Time:        4.262 s
+Ran all test suites.

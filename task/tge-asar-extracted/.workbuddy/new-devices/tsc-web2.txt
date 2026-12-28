@@ -1,0 +1,9 @@
+src/renderer/src/pages/envs/utils.ts(3,34): error TS6307: File 'D:/ant/tgebrowser-client/src/shared/font-os.ts' is not listed within the file list of project 'D:/ant/tgebrowser-client/tsconfig.web.json'. Projects must list all files or use an 'include' pattern.
+  The file is in the program because:
+    Imported via '@shared/font-os' from file 'D:/ant/tgebrowser-client/src/renderer/src/pages/envs/utils.ts'
+    Imported via '@shared/font-os' from file 'D:/ant/tgebrowser-client/src/renderer/src/pages/envs/edit/index.tsx'
+src/renderer/src/pages/envs/utils.ts(4,71): error TS6307: File 'D:/ant/tgebrowser-client/src/shared/hardware-profile.ts' is not listed within the file list of project 'D:/ant/tgebrowser-client/tsconfig.web.json'. Projects must list all files or use an 'include' pattern.
+  The file is in the program because:
+    Imported via '@shared/hardware-profile' from file 'D:/ant/tgebrowser-client/src/renderer/src/pages/envs/utils.ts'
+    Imported via '@shared/hardware-profile' from file 'D:/ant/tgebrowser-client/src/renderer/src/pages/envs/utils.ts'
+src/renderer/src/pages/envs/utils.ts(6,33): error TS6307: File 'D:/ant/tgebrowser-client/src/shared/gpu-profile.ts' is not listed within the file list of project 'D:/ant/tgebrowser-client/tsconfig.web.json'. Projects must list all files or use an 'include' pattern.

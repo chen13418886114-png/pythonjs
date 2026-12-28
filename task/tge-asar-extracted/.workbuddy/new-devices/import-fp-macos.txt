@@ -1,0 +1,28 @@
+windowsResolutions (21): ["1024x768","1280x720","1280x800","1280x960","1280x1024","1360x768","1366x768","1440x900","1536x864","1600x900","1600x1200","1680x1050","1920x1080","1920x1200","2048x1152","2304x1440","2560x1440","2560x1600","3440x1440","3840x2160","5120x1440"]
+macosResolutions   (21): ["1280x800","1440x900","1512x982","1680x1050","1728x1117","1800x1169","1920x1200","2056x1329","2304x1440","2560x1440","2560x1600","2560x1664","2880x1800","2880x1864","3024x1964","3456x2234","3840x2160","4096x2304","4480x2520","5120x2880","6016x3384"]
+resolutions 并集   (34): 去重后 = 并集: true
+macOS 选项 === macosResolutions: true
+Windows 选项 === windowsResolutions: true
+Linux 选项 === windowsResolutions: true
+未传 OS 时退回并集: true
+
+===== os=macOS (n=400) =====
+deviceName 样本: Mac-mini-PQ2O | iMac-8TMQ | Mac-mini-RI9J | MacBook-Air-JU9T
+glVendor 分布: [["Apple",334],["Intel Inc.",66]]
+glRender top8: [["Apple, ANGLE Metal Renderer: Apple M1, Version 13.0.1 (Build 22A400",24],["Apple, Apple M1 Max, OpenGL 4.1",23],["Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version",22],["Apple, Apple M2 Pro, OpenGL 4.1",21],["Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version",20],["Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version",19],["Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version",19],["Apple, Apple M2, OpenGL 4.1",18]]
+resolution 分布: [["1512x982",33],["4480x2520",26],["2880x1864",25],["2560x1440",23],["3840x2160",23],["1800x1169",22],["2880x1800",20],["1728x1117",18],["2560x1600",18],["3024x1964",18],["1440x900",18],["6016x3384",18],["3456x2234",18],["2560x1664",17],["1920x1200",17],["5120x2880",17],["4096x2304",17],["1680x1050",15],["1280x800",14],["2304x1440",13],["2056x1329",10]]
+cpu/ram 分布: [["8C/24G",46],["10C/16G",44],["10C/24G",39],["8C/8G",39],["10C/32G",35],["8C/16G",30],["12C/32G",18],["16C/36G",15],["14C/64G",13],["14C/48G",12],["16C/64G",11],["14C/24G",10],["16C/128G",10],["12C/96G",9],["10C/64G",8],["20C/128G",7],["12C/18G",7],["12C/64G",7],["24C/192G",6],["32C/512G",6],["24C/64G",6],["16C/48G",5],["12C/16G",5],["20C/64G",5],["12C/36G",4],["32C/256G",3]]
+fonts[0]: Hiragino Sans W5,DIN Condensed,Apple Braille Outline 8 Dot,Noto Sans Mahajani,Heiti TC,STIXNonUnicode-Italic,Bodoni 72 S
+>> Direct3D 命中: 0/400
+>> Apple Silicon 占比: 83.5%
+>> 跨平台分辨率错配: 0/400
+
+===== os=Windows (n=400) =====
+deviceName 样本: DESKTOP-WACWAJB | WORKSTATION-ZI2RQHJ | DESKTOP-YO0UL9H | LAPTOP-JSWEAE5
+glVendor 分布: [["NVIDIA",155],["Intel",143],["AMD",102]]
+glRender top8: [["NVIDIA GeForce GTX 560 Direct3D11 vs_5_0 ps_5_0, D3D11",5],["Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.1631",3],["AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11",3],["AMD, Radeon(TM) RX 560 Graphics (0x000067EF) Direct3D11 vs_5_0 ps_5_0, D3D11",3],["AMD, Radeon (TM) RX 460 (0x000067EF) Direct3D11 vs_5_0 ps_5_0, D3D11",3],["NVIDIA GeForce GTX 1050 Direct3D9Ex vs_3_0 ps_3_0, nvd3dumx.dll",3],["NVIDIA, NVIDIA GeForce GTX 775M Direct3D11 vs_5_0 ps_5_0, D3D11",3],["Intel, Intel(R) HD Graphics Direct3D9Ex vs_3_0 ps_3_0, igdumdim32.dll",3]]
+resolution 分布: [["2304x1440",26],["1360x768",26],["1440x900",25],["3440x1440",24],["1280x1024",23],["1024x768",22],["2560x1600",21],["2560x1440",20],["1920x1200",20],["2048x1152",20],["1600x900",19],["1680x1050",19],["1920x1080",18],["1536x864",17],["1280x800",17],["1280x960",17],["3840x2160",15],["5120x1440",14],["1280x720",13],["1366x768",13],["1600x1200",11]]
+cpu/ram 分布: [["16C/48G",14],["4C/8G",14],["32C/128G",13],["4C/16G",13],["12C/48G",12],["24C/32G",12],["12C/32G",11],["16C/64G",11],["14C/32G",11],["8C/16G",11],["20C/48G",11],["12C/16G",10],["20C/96G",10],["14C/48G",10],["24C/48G",10],["8C/48G",10],["14C/64G",10],["16C/32G",9],["8C/24G",9],["32C/256G",9],["10C/48G",9],["12C/64G",9],["16C/96G",9],["12C/24G",9],["10C/32G",9],["24C/96G",9],["10C/16G",8],["6C/32G",8],["8C/8G",8],["32C/64G",8],["6C/8G",8],["10C/24G",8],["24C/64G",7],["20C/32G",7],["24C/128G",7],["14C/16G",7],["16C/24G",7],["4C/4G",7],["16C/16G",6],["8C/32G",6],["20C/128G",6],["6C/16G",6],["20C/64G",5],["14C/24G",5],["6C/24G",2]]
+fonts[0]: Noto Sans Tagbanwa,STIXSizeThreeSym-Bold,Lucida Console Regular,Noto Sans Tirhuta,STFangSong,Malgun Gothic Semilight,New
+>> Direct3D 命中: 400/400
+>> 跨平台分辨率错配: 0/400

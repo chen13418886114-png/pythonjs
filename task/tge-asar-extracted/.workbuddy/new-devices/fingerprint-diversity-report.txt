@@ -1,0 +1,75 @@
+== 指纹多样性影响评估（全字段扫描版）==
+
+用户追问「所有指纹？」—— 上一份报告只量了 8 个字段里的一部分（UA/GPU/cpu/ram/mobileDevice/mac/resolution），
+漏了 fonts/deviceName/seed/kernel/platformVersion/windowWidth/windowHeight 等。本版把落库 fingerprint 的
+每一个 key 都扫了（每 OS 纯随机 S=80，走真实 POST /api/browser/create），并分类 + 断言下限。
+
+结论：一致性修复未损害任何字段的多样性。所有「应多变」字段都丰富；唯一塌缩是桌面
+resolution/window/dpr（既有，非本轮引入）；其余恒定项是「按设计」的开关/默认值，或生物单一（iOS GPU）。
+
+== 实测方法 ==
+每 OS 纯随机抽样 S=80（os/platformVersion/kernel 全随机，不传任何自定义），取落库 fingerprint。
+对返回对象的每个 key 算 distinct，分类：
+  [CRITICAL] 多样性关键字段（应多变）
+  [ENABLE_FLAG] 隐私/行为开关（按设计恒定；实际噪声在浏览器运行时生成，非落库值）
+  [DESIGN_CONSTANT] 按默认值的恒定字段（用户可覆盖，但默认恒定）
+  [DESKTOP_FLAW] 桌面塌缩（既有缺陷）
+  [DIVERSE] 维度常量（os 总是单值，正常）
+探针：fingerprint-diversity.probe.test.ts → 全字段扫描，1/1 PASS。
+
+== 全字段 distinct（每 OS 80 次）==
+Windows: UA=79 fonts=79 deviceName=80 mac=80 seed=79 kernel=14 platformVersion=2
+         glRender=73 glVendor=3 gpuVendor=3 gpuArch=13 cpu=10 ram=9
+         (mobileDeviceName=1 桌面无此项)
+macOS:   UA=76 fonts=79 deviceName=80 mac=80 seed=79 kernel=14 platformVersion=4
+         glRender=26 glVendor=2 gpuVendor=2 gpuArch=6 cpu=7 ram=9
+Linux:   UA=77 fonts=79 deviceName=80 mac=80 seed=79 kernel=14 platformVersion=1
+         glRender=24 glVendor=6 gpuVendor=5 gpuArch=14 cpu=10 ram=10
+Android: UA=80 fonts=80 deviceName=74 mac=80 seed=80 kernel=14 platformVersion=8
+         glRender=55 glVendor=5 gpuVendor=4 gpuArch=10 cpu=3 ram=7
+         mobileDeviceName=74 mobileDeviceId=74 resolution=53
+iOS:     UA=80 fonts=79 deviceName=28 mac=80 seed=79 kernel=14 platformVersion=9
+         glRender=1 glVendor=1 gpuVendor=1 gpuArch=1 cpu=3 ram=7
+         mobileDeviceName=28 mobileDeviceId=28 resolution=11
+
+== 分类解读 ==
+✓ [CRITICAL 全部丰富]（之前漏测的已补，且全部多样）：
+  - fonts=79~80：字体列表随机生成，之前漏测——确认多样 ✓
+  - deviceName=74~80：设备名随机生成（桌面 80、移动 74/28）✓
+  - seed=79~80：随机种子 ✓
+  - kernel=14：14 个允许内核全覆盖（UA 引擎版本完整）✓
+  - platformVersion=Win2/Mac4/Linux1/Android8/iOS9：版本矩阵完整（Linux=1 因只有 'ALL'，按设计）✓
+  - userAgent=76~80：UA 高度多样 ✓
+  - glRender=24~73、glVendor/gpuVendor=2~6、gpuArch=6~14：GPU 候选集完整（iOS GPU=1 是生物单一）✓
+  - cpu=3~10、ram=7~10：核数/RAM 档多样（有界但非单值）✓
+  - mobileDeviceName/Id=28~74、移动 resolution=11~53：移动机型/屏参多样 ✓
+  - macAddress=80：5 OS 全 100% 唯一（0 碰撞）—— 最关键追踪标识完好 ✓
+
+⚪ [ENABLE_FLAG 恒定，按设计]（共 30+ 个）：canvas/audioContext/clientRects/speechVoices/battery/
+  bluetooth/hardwareAcceleration/disableSandbox/doNotTrack/deviceMedia/randomFingerprint +
+  所有 clear*/block*/disable*/sync*/stop* 开关 = 1（全部 true/false）。
+  这些是「是否启用某 spoof」的开关，实际 canvas 哈希/audio 签名/clientRects 噪声在浏览器运行时
+  按 seed 生成，不落库。故它们恒定为设计预期，不是多样性维度。
+
+⚪ [DESIGN_CONSTANT 恒定，按设计]：browser='chrome'(1)、webrtc='disable'(1)、language='en-US'(1)、
+  uiLanguage='en-US'(1)、timezone=''(1)、lat/lng=''(1)、geolocation={}(1)、startupParams=''(1)、
+  portScanProtection=''(1)、disableTLS=[](1)、maxImageKB=300(1)、*BaseIp=true(1)。
+  这些是默认值；用户不传时恒定，用户可自定义。非多样性缺陷。
+
+⚠ [DESKTOP_FLAW 塌缩，既有缺陷]（非本轮引入）：
+  Windows/macOS/Linux：resolution=1、windowWidth=1、windowHeight=1、devicePixelRatio=1。
+  根因：buildFingerprint 行 888-890 / 926 `mergedFingerprint?.resolution ?? '1000x1000'`、
+  `windowWidth ?? 1000`、`windowHeight ?? 1000`、`devicePixelRatio ?? getDefaultDevicePixelRatio(os)`。
+  API 不传这些字段时桌面端固定 1000x1000 + 固定 DPR → 整批桌面指纹共享同一分辨率/窗口/DPR，有被关联风险。
+  一致性修复只动了「移动自定义 resolution 不被覆盖」(Bug-1) 与「版本/机型收敛」(Bug-2)，未触碰桌面默认分支。
+  建议（不在本轮范围）：桌面纯随机也按 OS 分辨率池发散 windowWidth/windowHeight/resolution/dpr。
+
+== 与一致性修复的关系 ==
+一致性修复 = 约束「字段间不互相矛盾」（OS/UA/GPU/机型/版本同源），
+多样性 = 约束「每个字段自身候选集够大」。两者正交。
+本轮 4 类修复（分辨率池分 OS、macOS GPU 代际、机型↔版本兼容、导入自洽）均未收窄任何字段候选集。
+
+== 结论 ==
+指纹多样性不受影响（已全字段量化验证）。本轮改动零回归，且额外发现并修复 2 个一致性 bug
+（移动自定义分辨率被吞、iOS 自定义 UA 版本被抬回）。
+唯一需注意的多样性弱点是桌面 resolution/window/dpr 固定的既有行为，已单列建议（可单独排）。

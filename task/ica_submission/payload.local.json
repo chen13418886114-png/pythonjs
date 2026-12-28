@@ -1,0 +1,82 @@
+{
+  "requestOn": null,
+  "submitDt": null,
+  "channel": "O",
+  "ipAddr": "192.0.2.1",
+  "lang": "zh",
+  "submission": {
+    "passType": null,
+    "particulars": {
+      "name": "JJ D",
+      "tdno": "DDSA323213",
+      "tdExpDt": "11/11/2036",
+      "sex": "M",
+      "dob": "20111111",
+      "emailAddr": "CHEN13418886224@163.COM",
+      "natcd": "CHN",
+      "contactNoCtry": "86",
+      "contactNo": "13418886114",
+      "countryBirth": "CN",
+      "residenceCtry": "1783",
+      "residenceState": "4286",
+      "residenceCity": "PEK",
+      "mid": null,
+      "idno": null,
+      "isAbtc": null,
+      "abtcNo": null,
+      "abtcExpiryDate": null
+    },
+    "trip": {
+      "deno": null,
+      "airTransportTyp": "CA",
+      "carrierCd": "CA",
+      "flightNo": "CA222",
+      "carrierName": null,
+      "vehicleTyp": null,
+      "vehicleNo": null,
+      "vesselTyp": null,
+      "vesselName": null,
+      "cruiseName": null,
+      "accoTyp": "H",
+      "hotelCd": "S0341",
+      "hotelNameOth": null,
+      "accoOth": null,
+      "addrHouseNo": null,
+      "addrFloorNo": null,
+      "addrUnitNo": null,
+      "addrBldg": null,
+      "addrStreet": null,
+      "addrPostalCd": null,
+      "localVaccinationStatus": null,
+      "overseasVaccinationStatus": null,
+      "pdtStatus": null,
+      "qrPayload": null,
+      "remarks": null,
+      "trvlPurposeOth": null,
+      "id": "0",
+      "edaOn": "21/11/2026",
+      "eddOn": "11/12/2026",
+      "lastCity": "KBL",
+      "nextCity": "KBL",
+      "transportTyp": "A",
+      "questions": [
+        {
+          "qnId": "1",
+          "qnTyp": "S",
+          "ans": "N"
+        },
+        {
+          "qnId": "8",
+          "qnTyp": "S",
+          "ans": "N"
+        },
+        {
+          "qnId": "9",
+          "qnTyp": "S",
+          "ans": "N"
+        }
+      ],
+      "trvlPurposeCd": "BMCCE"
+    }
+  }
+}

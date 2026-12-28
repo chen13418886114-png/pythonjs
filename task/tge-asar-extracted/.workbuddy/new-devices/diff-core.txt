@@ -1,0 +1,272 @@
+warning: in the working copy of 'src/renderer/src/pages/envs/utils.ts', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/renderer/src/pages/envs/utils.ts b/src/renderer/src/pages/envs/utils.ts
+index a5c94338..d4dd8716 100644
+--- a/src/renderer/src/pages/envs/utils.ts
++++ b/src/renderer/src/pages/envs/utils.ts
+@@ -1,6 +1,17 @@
+ import type { FormInstance } from 'antd'
+ import { trimProxyParts } from '@renderer/utils/proxyAddress'
+-import { fonts, generateRandomUA, MobileDevice, resolutions } from './constants'
++import { filterFontsForOS } from '@shared/font-os'
++import { getHardwareProfileForDevice, getHardwareProfilesForOS } from '@shared/hardware-profile'
++import type { HardwareProfile } from '@shared/hardware-profile'
++import { getGpuForDevice } from '@shared/gpu-profile'
++import {
++  fonts,
++  generateRandomUA,
++  macosResolutions,
++  MobileDevice,
++  resolutions,
++  windowsResolutions
++} from './constants'
+ import { deviceAndroid_iOS_v2, glDeviceCandidates } from './constants-heavy'
+ import { DeviceCandidate, RandomGenerator } from './types'
+ 
+@@ -49,14 +60,18 @@ export const randint = (rand: RandomGenerator, a: number, b: number): number =>
+ 
+ /**
+  * 生成随机字体列表
++ * @param customSeed - 自定义随机种子
++ * @param os - 目标操作系统（提供时按平台过滤，避免 macOS 出现 Windows 专有字体）
+  */
+-export const randomFonts = (customSeed?: number): string => {
++export const randomFonts = (customSeed?: number, os?: string): string => {
++  // 随机生成的字体必须与目标 OS 对应；os 缺失/未知时退化为仅跨平台字体（fail-safe，不退回全池）
++  const pool = filterFontsForOS(fonts, os)
+   const randomFontsList: string[] = []
+   const seed = customSeed ?? Math.floor(Math.random() * 10000)
+   const rand = seedRandom(seed)
+   for (let i = seed % 23; i < 50; i++) {
+-    const rd = randint(rand, 0, fonts.length - 1)
+-    randomFontsList.push(fonts[rd])
++    const rd = randint(rand, 0, pool.length - 1)
++    randomFontsList.push(pool[rd])
+   }
+   return randomFontsList.join(',')
+ }
+@@ -132,77 +147,26 @@ export const getRandomDevice = (): DeviceCandidate => {
+ }
+ 
+ /**
+- * 根据操作系统获取随机GPU设备信息
++ * 根据操作系统获取随机 GPU 设备信息
++ *
++ * 池与过滤条件统一在 `@shared/gpu-profile` 中定义（与 main 侧落库路径共用同一份），
++ * 避免「界面预览」与「落库」两条路径的 GPU 池不一致（历史上这里 Android 池 140 条、
++ * main 侧 143 条）。
++ *
++ * @param os - 目标操作系统
++ * @param deviceName - 机型名；Android 传入时会按机型收窄到该机型真实 SoC 阵营的 GPU
+  */
+-export const getRandomDeviceByOS = (os: string): DeviceCandidate => {
+-  // 根据操作系统过滤显卡数据
+-  let filteredDevices: DeviceCandidate[] = []
+-
+-  switch (os) {
+-    case 'Windows':
+-      // Windows系统主要使用Direct3D11渲染器
+-      filteredDevices = glDeviceCandidates.filter(
+-        (device) => device.glRender.includes('Direct3D11') || device.glRender.includes('Direct3D9')
+-      )
+-      break
+-    case 'macOS':
+-      // macOS系统使用 Apple Silicon (ANGLE Metal/OpenGL) 或 Intel Inc. OpenGL
+-      filteredDevices = glDeviceCandidates.filter(
+-        (device) =>
+-          !device.glRender.includes('Direct3D') &&
+-          (device.glVendor === 'Apple' ||
+-            device.glVendor === 'Intel Inc.' ||
+-            device.glVendor === 'AMD')
+-      )
+-      break
+-    case 'Linux':
+-      // Linux系统使用 Mesa/gallium 格式，不含 Direct3D 也不含移动端和 macOS 专有格式
+-      filteredDevices = glDeviceCandidates.filter(
+-        (device) =>
+-          !device.glRender.includes('Direct3D') &&
+-          device.glVendor !== 'Apple' &&
+-          device.glVendor !== 'Intel Inc.' &&
+-          device.glVendor !== 'ARM' &&
+-          device.glVendor !== 'Qualcomm' &&
+-          device.glVendor !== 'Imagination Technologies' &&
+-          device.glVendor !== 'Samsung Electronics Co., Ltd.' &&
+-          device.glVendor !== 'Google Inc.' &&
+-          device.glVendor !== 'NULL'
+-      )
+-      break
+-    case 'Android':
+-      // Android 设备使用移动 GPU：Mali(ARM)、Adreno(Qualcomm)、PowerVR(Imagination)、Xclipse(Samsung)
+-      filteredDevices = glDeviceCandidates.filter(
+-        (device) =>
+-          device.glVendor === 'ARM' ||
+-          device.glVendor === 'Qualcomm' ||
+-          device.glVendor === 'Imagination Technologies' ||
+-          device.glVendor === 'Samsung Electronics Co., Ltd.'
+-      )
+-      break
+-    case 'iOS':
+-      // iOS 设备使用 Apple GPU (Metal) - 只使用 iOS 专用配置
+-      filteredDevices = glDeviceCandidates.filter(
+-        (device) => device.glVendor === 'Apple Inc.' && device.glRender === 'Apple GPU'
+-      )
+-      break
+-    default:
+-      // 默认返回所有设备
+-      filteredDevices = glDeviceCandidates
+-      break
+-  }
+-
+-  // 如果过滤后没有设备，返回所有设备中的随机一个
+-  if (filteredDevices.length === 0) {
+-    filteredDevices = glDeviceCandidates
+-  }
+-
+-  return filteredDevices[Math.floor(Math.random() * filteredDevices.length)]
++export const getRandomDeviceByOS = (os: string, deviceName?: string): DeviceCandidate => {
++  if (os === 'iOS') return IOS_CREATE_GPU_DEVICE
++  return getGpuForDevice(os, deviceName)
+ }
+ 
+-export const getCreateDeviceByOS = (os: string): DeviceCandidate => {
++/**
++ * 创建环境时的默认 GPU 取值（iOS 固定 Apple GPU，其余按 OS + 机型取）
++ */
++export const getCreateDeviceByOS = (os: string, deviceName?: string): DeviceCandidate => {
+   if (os === 'iOS') return IOS_CREATE_GPU_DEVICE
+-  return getRandomDeviceByOS(os)
++  return getRandomDeviceByOS(os, deviceName)
+ }
+ 
+ /**
+@@ -215,52 +179,35 @@ export const cpuOptions = [4, 8, 10, 12, 16, 20, 24, 32]
+  */
+ export const ramOptions = [4, 8, 16, 32, 64]
+ 
+-export interface HardwareProfile {
+-  cpu: number
+-  ram: number
+-}
++export type { HardwareProfile }
+ 
+ const fullCpuOptions = [4, 8, 10, 12, 16, 20, 24, 32]
+ const fullRamOptions = [4, 8, 16, 32, 64]
+ 
+-const desktopHardwareProfiles: HardwareProfile[] = [
+-  { cpu: 4, ram: 4 },
+-  { cpu: 4, ram: 8 },
+-  { cpu: 8, ram: 8 },
+-  { cpu: 8, ram: 16 },
+-  { cpu: 10, ram: 16 },
+-  { cpu: 12, ram: 16 },
+-  { cpu: 16, ram: 16 },
+-  { cpu: 12, ram: 32 },
+-  { cpu: 16, ram: 32 },
+-  { cpu: 20, ram: 32 },
+-  { cpu: 24, ram: 32 },
+-  { cpu: 24, ram: 64 },
+-  { cpu: 32, ram: 64 }
+-]
+-
+-const mobileHardwareProfiles: HardwareProfile[] = [
+-  { cpu: 4, ram: 4 },
+-  { cpu: 8, ram: 4 },
+-  { cpu: 8, ram: 8 },
+-  { cpu: 10, ram: 8 },
+-  { cpu: 12, ram: 8 },
+-  { cpu: 12, ram: 16 },
+-  { cpu: 16, ram: 16 }
+-]
+-
+-const getHardwareProfilesByOS = (os?: string): HardwareProfile[] => {
+-  return os === 'Android' || os === 'iOS' ? mobileHardwareProfiles : desktopHardwareProfiles
+-}
+-
+-export const getReasonableHardwareProfile = (os?: string, customSeed?: number): HardwareProfile => {
+-  const profiles = getHardwareProfilesByOS(os)
+-  if (customSeed === undefined) {
+-    return profiles[Math.floor(Math.random() * profiles.length)]
+-  }
++/**
++ * 取某 OS（可选机型）下的**真实设备**硬件配置池。
++ * 数据与主进程共用 `@shared/hardware-profile`，避免两侧口径漂移。
++ */
++const getHardwareProfilesByOS = (os?: string, deviceName?: string): HardwareProfile[] =>
++  getHardwareProfilesForOS(os, deviceName)
+ 
+-  const rand = seedRandom(customSeed)
+-  return profiles[Math.floor(rand() * profiles.length)]
++/**
++ * 取一组真实市售配置。
++ *
++ * 注意：返回的 `cpu` 与 `ram` 来自**同一台设备**的配对（如 MacBook Air M2 = 8 核 / 16G）。
++ * 调用方必须一次抽样、两个字段共用，不能再各自调用一次（否则配对关系丢失）。
++ *
++ * @param os - 目标操作系统
++ * @param customSeed - 可选随机种子
++ * @param deviceName - 机型 / 主机名（iOS 为精确机型名，macOS 为带机型前缀的主机名）
++ */
++export const getReasonableHardwareProfile = (
++  os?: string,
++  customSeed?: number,
++  deviceName?: string
++): HardwareProfile => {
++  const rand = customSeed === undefined ? Math.random : seedRandom(customSeed)
++  return getHardwareProfileForDevice(os, deviceName, rand)
+ }
+ 
+ export const getCpuOptionsForOS = (_os?: string): number[] => {
+@@ -366,8 +313,33 @@ export const getRandomMobileDeviceForOS = (os?: string): MobileDevice | undefine
+   return devices[Math.floor(Math.random() * devices.length)]
+ }
+ 
++/**
++ * 桌面 OS → 该平台真实分辨率池。
++ *
++ * macOS 与 Windows/Linux 的面板体系不同（Mac 是 16:10 Retina 原生/缩放档 + 外接，
++ * PC 以 16:9 / 21:9 显示器为主），此前三端共用一张池，会产出
++ * 「macOS 环境配 1366x768」「Windows 环境配 2880x1800」这类跨平台错配。
++ * Linux 桌面用 PC 面板，与 Windows 同池。
++ *
++ * 未知 OS（含不传）：退回并集，保持旧调用方（如混合环境批量编辑）行为不变。
++ */
++const getDesktopResolutionsForOS = (os?: string): string[] => {
++  switch ((os || '').toLowerCase()) {
++    case 'macos':
++    case 'mac os':
++    case 'macintosh':
++      return macosResolutions
++    case 'windows':
++      return windowsResolutions
++    case 'linux':
++      return windowsResolutions
++    default:
++      return resolutions
++  }
++}
++
+ export const getResolutionOptionsForOS = (os?: string): string[] => {
+-  if (!isMobileOS(os)) return resolutions
++  if (!isMobileOS(os)) return getDesktopResolutionsForOS(os)
+   return [
+     ...new Set(
+       getMobileDevicesForOS(os)
+@@ -378,15 +350,14 @@ export const getResolutionOptionsForOS = (os?: string): string[] => {
+ }
+ 
+ export const getRandomResolutionForOS = (os?: string, mobileDevice?: MobileDevice): string => {
++  const pool = getDesktopResolutionsForOS(os)
++
+   if (isMobileOS(os)) {
+     if (mobileDevice?.resolution) return mobileDevice.resolution
+-    return (
+-      getRandomMobileDeviceForOS(os)?.resolution ??
+-      resolutions[Math.floor(Math.random() * resolutions.length)]
+-    )
++    return getRandomMobileDeviceForOS(os)?.resolution ?? pool[Math.floor(Math.random() * pool.length)]
+   }
+ 
+-  return resolutions[Math.floor(Math.random() * resolutions.length)]
++  return pool[Math.floor(Math.random() * pool.length)]
+ }
+ 
+ export const isPresetResolutionForOS = (os?: string, resolution?: string): boolean => {

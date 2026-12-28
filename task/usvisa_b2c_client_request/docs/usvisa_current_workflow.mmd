@@ -1,0 +1,113 @@
+flowchart TD
+  start([程序启动]) --> config["读取配置、订阅、每日查询次数、账户冷却状态"]
+  config --> active{当前是否在允许运行时段?}
+  active -- 否 --> wait_active[等待到 ACTIVE_START_HOUR] --> active
+  active -- 是 --> batch{当前固定任务数组是否为空?}
+  batch -- 是 --> fetch["通过 getONe1 拉取完整任务批次<br/>按任务 ID 去重，保存固定任务数组"]
+  fetch --> has_task{有有效任务?}
+  has_task -- 否 --> poll_wait[等待轮询间隔] --> fetch
+  has_task -- 是 --> slot_select
+  batch -- 否 --> slot_select
+
+  subgraph scheduler[调度器与账户槽位]
+    slot_select["过滤已执行、冷却、暂停、达到每日上限的账户"]
+    slot_select --> fill["按 ONLINE_ACCOUNT_LIMIT 填充槽位<br/>每个账户绑定独立浏览器、端口和代理节点"]
+    fill --> env{账户环境是否可复用?}
+    env -- 否 --> create_env["创建 TgeBrowser 环境<br/>分配独立 Mihomo 本地端口和未占用节点"]
+    env -- 是 --> reuse_env[复用当前账户环境]
+    create_env --> lifecycle
+    reuse_env --> lifecycle
+    lifecycle["首次占用槽位时开始硬性 20 分钟生命周期<br/>CF、登录和查询时间全部计入"]
+  end
+
+  lifecycle --> session{协议会话仍有效?}
+  session -- 否 --> cf["用当前账户对应的指纹浏览器完成 CF 验证"]
+  cf --> blocked{出现封禁页或代理连接失败?}
+  blocked -- 是 --> retire_bad["关闭并删除当前浏览器环境<br/>释放节点，换 IP 和新环境"] --> create_env
+  blocked -- 否 --> login[协议登录]
+  session -- 是 --> context
+  login --> login_ok{登录成功?}
+  login_ok -- 否 --> login_fail["关闭并删除当前环境<br/>当前账户冷却 10 分钟，其他账户继续"]
+  login_fail --> automation{检测到自动化封禁提示?}
+  automation -- 是 --> alert_block[企业微信告警并标明账户]
+  automation -- 否 --> scheduler_continue[调度其他可用账户]
+  alert_block --> scheduler_continue
+  login_ok -- 是 --> context
+
+  context{两天内的账户排期上下文缓存存在?}
+  context -- 否 --> init_context["按初始化接口顺序获取所需上下文<br/>相邻初始化查询间隔 30 秒并写入两天缓存"]
+  context -- 是 --> cached_wait[登录后等待 3 秒]
+  init_context --> date_query
+  cached_wait --> date_query
+  date_query["查询当前账户中心和类型的可预约日期"]
+  date_query --> query_notice["发送企业微信：查询账户、中心、类型和可用日期"]
+  query_notice --> rate_limit{返回 HTTP 429?}
+  rate_limit -- 是 --> cooldown429["关闭并删除当前环境<br/>读取 Retry-After，再增加 10 分钟并记录冷却"]
+  cooldown429 --> alert429[企业微信发送 429 账户告警] --> scheduler_continue
+  rate_limit -- 否 --> dates{查到可用日期?}
+
+  dates -- 否 --> keep_slot
+  dates -- 是 --> filter_group["只筛选固定任务数组中<br/>相同中心 + 相同签证类型的任务"]
+  filter_group --> match["逐个精确匹配任务日期范围和时间范围"]
+  match --> own{当前查询任务命中?}
+  own -- 是 --> own_booking["当前账户优先预约<br/>复用本次日期查询结果和现有登录"]
+  own -- 否 --> others
+  own_booking --> others
+  others{还有其他命中任务?}
+  others -- 是 --> parallel["为每个命中账户启动异步预约<br/>已登录则复用，否则执行登录"]
+  others -- 否 --> unmatched
+  parallel --> unmatched
+  unmatched["未命中的同中心同类型任务不标记完成<br/>保留在固定数组，之后使用自己的账户查询"]
+
+  own_booking --> booking
+  parallel --> booking
+  subgraph booking_flow[预约流程]
+    booking["查询命中日期的具体时间段"]
+    booking --> capacity{时间段容量满足 issue_date 申请人数?}
+    capacity -- 否 --> no_slot[尝试下一个时间段或日期]
+    no_slot --> booking
+    capacity -- 是 --> exact_time{时间是否精确落在任务允许范围?}
+    exact_time -- 否 --> no_slot
+    exact_time -- 是 --> submit[组装当前账户 Token、primaryId 和人数并提交预约]
+    submit --> success{服务器确认预约成功?}
+    success -- 否 --> booking_fail["关闭并删除当前环境<br/>保留任务；按错误类型冷却或等待下一轮"]
+    success -- 是 --> update["只更新成功任务 ID：<br/>bookStatue=1，bookStatueOpear=2"]
+    update --> success_notice[企业微信发送预约成功通知]
+    success_notice --> cleanup_success["关闭并删除当前浏览器和代理环境"]
+    cleanup_success --> remove_task[从当前固定任务数组移除成功任务]
+  end
+
+  booking_fail --> keep_slot
+  remove_task --> keep_slot
+  unmatched --> keep_slot
+  keep_slot["当前账户继续占用原槽位<br/>约 5 分钟后再次查询"]
+  keep_slot --> remaining{20 分钟生命周期还剩多少?}
+  remaining -- 大于 3 分钟 --> date_query
+  remaining -- 小于等于 3 分钟 --> prelogin{队列中有下一个可用账户?}
+  prelogin -- 是 --> prelogin_async["异步预登录下一个账户<br/>当前账户仍保持原槽位"]
+  prelogin -- 否 --> expiry_wait[等待当前生命周期结束]
+  prelogin_async --> expiry_wait
+  expiry_wait --> expired{20 分钟已到期?}
+  expired -- 否 --> date_query
+  expired -- 是 --> retire["关闭并删除当前账户浏览器环境<br/>释放代理节点；账户进入 10 分钟轮换冷却"]
+  retire --> prepared{有预登录完成的账户?}
+  prepared -- 是 --> activate_prepared[立即接管槽位并开始查询]
+  prepared -- 否 --> next_account[选择固定数组中的下一个未执行账户]
+  activate_prepared --> lifecycle
+  next_account --> lifecycle
+
+  scheduler_continue --> slot_select
+  remove_task --> batch_done{固定任务数组已处理完且活动槽位已结束?}
+  batch_done -- 是 --> fetch
+  batch_done -- 否 --> slot_select
+
+  classDef startEnd fill:#1f4e78,color:#fff,stroke:#163a5a,stroke-width:2px;
+  classDef decision fill:#fff2cc,stroke:#bf9000,stroke-width:2px;
+  classDef action fill:#ddebf7,stroke:#5b9bd5,stroke-width:1.5px;
+  classDef booking fill:#e2f0d9,stroke:#70ad47,stroke-width:1.5px;
+  classDef alert fill:#fce4d6,stroke:#c65911,stroke-width:1.5px;
+  class start startEnd;
+  class active,batch,has_task,env,session,blocked,login_ok,context,rate_limit,dates,own,others,capacity,exact_time,success,remaining,prelogin,expired,prepared,batch_done decision;
+  class own_booking,parallel,booking,no_slot,submit,update,success_notice,cleanup_success,remove_task booking;
+  class login_fail,alert_block,cooldown429,alert429,retire_bad,booking_fail alert;
+  class config,wait_active,fetch,poll_wait,slot_select,fill,create_env,reuse_env,lifecycle,cf,login,scheduler_continue,init_context,cached_wait,date_query,query_notice,filter_group,match,unmatched,keep_slot,prelogin_async,expiry_wait,retire,activate_prepared,next_account action;

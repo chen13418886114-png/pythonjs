@@ -1,0 +1,24 @@
+{
+  "meta": {"version": "2026-12-23", "phase": "Rebuild", "source": "observed chrome-devtools flow"},
+  "input": {
+    "issuer": "cnSZX2nl",
+    "registrationPath": "/registration?issuer=cnSZX2nl",
+    "sendFields": ["_1_email", "_1_legalConsent", "_1_captchaToken", "0"],
+    "verifyFields": ["_1_code", "_1_captchaToken", "0"]
+  },
+  "intermediate": {
+    "chunk": "/pre-appointment-static/_next/static/chunks/13w8_pcmkc8ah.js",
+    "sendActionName": "sendRegistrationOtp",
+    "sendActionId": "7f9d72cdd0b6c85719dc4f0ae6a8ad86898dec3b1f",
+    "verifyActionName": "otpRegistration",
+    "verifyActionId": "7fe5a62fc551ecfeabb9a1f7769e50b52a53d0f454",
+    "invalidCodeError": "ACC_E00009"
+  },
+  "output": {
+    "sendStatus": "OK",
+    "sendResult": "emailSent",
+    "successCookieName": "_auth_session",
+    "successCookieMaxAgeSeconds": 3600,
+    "successLandingPattern": "/workflow/applicants-information/{issuer}/{applicationId}"
+  }
+}

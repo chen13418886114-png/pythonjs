@@ -1,0 +1,118 @@
+﻿  console.log
+    
+    ===== device-data.json =====
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:13:17)
+
+  console.log
+    鎬绘潯鏁?= 1992   Android(os=3) = 1960   iOS(os=4) = 32
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:14:17)
+
+  console.log
+    canEmit>=10锛堣繘 androidRandomPool锛? 1900
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:16:17)
+
+  console.log
+    鏈繘姹狅紙鍑哄巶鍗?11+ 鐨勬柊鏈哄瀷琚尯闂翠笂鐣屾崬鍥烇級= 499
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:17:17)
+
+  console.log
+    
+    -- 鍚勭増鏈?compatibleAndroidPool 瀹為檯澶у皬
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:18:17)
+
+  console.log
+       Android 10:  modern=1401   all=1401   鍥為€€=鍚?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:22:21)
+
+  console.log
+       Android 11:  modern=1509   all=1509   鍥為€€=鍚?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:22:21)
+
+  console.log
+       Android 12:  modern=1484   all=1484   鍥為€€=鍚?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:22:21)
+
+  console.log
+       Android 13:  modern=1318   all=1318   鍥為€€=鍚?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:22:21)
+
+  console.log
+       Android 14:  modern= 903   all= 903   鍥為€€=鍚?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:22:21)
+
+  console.log
+       Android 15:  modern= 494   all= 494   鍥為€€=鍚?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:22:21)
+
+  console.log
+       Android 16:  modern=  15   all=  15   鍥為€€=鍚?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:22:21)
+
+  console.log
+    
+    -- 鍝佺墝鏁?= 69
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:29:17)
+
+  console.log
+    Samsung:594, vivo:177, OPPO:147, Redmi:132, Motorola:122, realme:116, Infinix:100, Tecno:92, ONEPLUS:72, Xiaomi:60, LGE:39, POCO:39, itel:26, Google:21, BLU:18, iQOO:18, LAVA:13, Lenovo:13, Alcatel:12, Nokia:9
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:30:17)
+
+  console.log
+    
+    鍏抽敭鍝佺墝瑕嗙洊: Honor=0, Huawei=0, ZTE=0, Nokia=9, Sony=7, Asus=0, OnePlus=5, OPPO=147, vivo=177
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:36:17)
+
+  console.log
+    
+    -- 鍒嗚鲸鐜?
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:38:17)
+
+  console.log
+    unique resolution = 464
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:40:17)
+
+  console.log
+    
+    -- ua_model
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:41:17)
+
+  console.log
+    闈炵┖ ua_model = 1960, unique = 1901, 绌?鏃?= 0
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:44:17)
+
+  console.log
+    閲嶅鏈€澶氱殑 ua_model: K脳17, moto g(7脳5, moto g(8脳5, moto g(9脳4, 2412DPN8DC脳4, moto e(7脳3, 2501FPN8DC脳3, 2501DPN8DC脳3, moto g(10脳2, Moto G (5脳2, moto g(50脳2, moto g(6脳2
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:48:17)
+
+  console.log
+    ua_model 閲嶅鏉＄洰鎬绘暟 = 90
+
+      at Object.<anonymous> (.workbuddy/scripts/pool-sizes.test.ts:55:17)
+
+node.exe : PASS .workbuddy/scripts/pool-sizes.test.ts
+所在位置 行:445 字符: 40
++ ... ser-client; & "C:\Users\Administrator\.workbuddy\binaries\node\versio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS .workbuddy...l-sizes.test.ts 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  device-data.json 瀹為檯鍙敤姹?    鈭?姹犺妯′笌鍝佺墝鍒嗗竷 (199 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.197 s
+Ran all test suites.

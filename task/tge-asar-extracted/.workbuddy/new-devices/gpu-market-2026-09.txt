@@ -1,0 +1,202 @@
+市场上最新移动 GPU ↔ 库内覆盖对照（含已执行补入明细）
+采集/执行时间：2026-09-14
+目标文件：src/shared/gpu-data.json（2956 -> 2972 条；Android 可用池 124 -> 140 条）
+
+================================================================
+零、本次已执行（只追加，未改任何既有条目）
+================================================================
+
+备份：.workbuddy/new-devices/gpu-data.json.bak（2956 条原样）
+新增：16 条，追加在文件末尾（索引 2956..2971）
+校验：前 2956 条与备份逐字段全等；文件 LF、无 BOM；
+      json.dumps(indent=2, ensure_ascii=False)+"\n" 与磁盘字节完全一致（roundtrip identical）
+
+每条 glRender 都有实机/实数据来源逐字确认，无一条是按命名规律外推的。
+下方"来源"节给出每条的出处与命中行号。
+
+================================================================
+一、结论
+================================================================
+
+补入前，"最新"只到 2025-09 那半代：骁龙 8 Elite Gen 5（Adreno 840）、
+天玑 9400 前后的 Immortalis-G720/G925、Exynos 2500 的 Xclipse 950。
+2025-2026 整代 —— 骁龙 8 Gen 5 / 8s Gen 4 / 6 Gen 4、天玑 9500 / 9600、
+Exynos 2600、Pixel 10/11 的 PowerVR —— Android 池里一条都没有。
+
+补入后 Android 池 124 -> 140 条，新增 16 条全部为 2024-2026 世代。
+
+================================================================
+二、新增 16 条明细（库内格式：glVendor / glRender / gpuVendor / gpuArch）
+================================================================
+
+#   glVendor                        glRender                                              gpuVendor     gpuArch      对应 SoC / 机型
+--  ------------------------------  ----------------------------------------------------  ------------  -----------  --------------------------
+ 1  Qualcomm                        Adreno (TM) 810                                       qualcomm      adreno-8xx   骁龙 6 Gen 4 / 7s Gen 3-4
+ 2  Qualcomm                        Adreno (TM) 825                                       qualcomm      adreno-8xx   骁龙 8s Gen 4
+ 3  Qualcomm                        Adreno (TM) 829                                       qualcomm      adreno-8xx   骁龙 8 Gen 5
+ 4  Qualcomm                        ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)       qualcomm      adreno-8xx   同上（Chrome/ANGLE 形态）
+ 5  Qualcomm                        ANGLE (Qualcomm, Adreno (TM) 825, OpenGL ES 3.2)       qualcomm      adreno-8xx
+ 6  Qualcomm                        ANGLE (Qualcomm, Adreno (TM) 829, OpenGL ES 3.2)       qualcomm      adreno-8xx
+ 7  ARM                             Mali-G1-Ultra MC12                                    arm           gen-5        天玑 9500（vivo X300）
+ 8  ARM                             ANGLE (ARM, Mali-G1-Ultra MC12, OpenGL ES 3.2)         arm           gen-5
+ 9  ARM                             Mali-G925-Immortalis MC12                             arm           gen-5        天玑 9400（vivo X200）
+10  ARM                             ANGLE (ARM, Mali-G925-Immortalis MC12, OpenGL ES 3.2)  arm           gen-5
+11  ARM                             ANGLE (ARM, Mali-G720-Immortalis MC12, OpenGL ES 3.2)  arm           valhall      天玑 9300（Immortalis-G720）
+12  ARM                             Mali-G2-Ultra-NX MC16                                 arm           gen-6        天玑 9600（小米 M367FC / 2608BPX34C）
+13  Samsung Electronics Co., Ltd.   Samsung Xclipse 960                                   samsung       rdna-4       Exynos 2600（Galaxy S26）
+14  Imagination Technologies        PowerVR D-Series DXT-48-1536                          imagination   d-series     Tensor G5（Pixel 10）
+15  Imagination Technologies        PowerVR D-Series DXT-48-1536 MC16                     imagination   d-series    同上（实机完整形态）
+16  Imagination Technologies        PowerVR C-Series CXTP-48-1536 MC1                     imagination   c-series     Tensor G6（Pixel 11）
+
+说明（唯一一处"归一化"，请知悉）：
+  #14 是 #15 的裸名形态。实机报告的字面串是带核心数的 "…DXT-48-1536 MC16"（Pixel 10，
+  vulkan.gpuinfo.org 4 份报告全部如此）；GPU 型号名本身（ImgTec D-Series DXT-48-1536）为真实，
+  裸名与库内既有 PowerVR 写法一致（库内既存 "PowerVR Rogue GE8320"、"PowerVR B-Series BXM-8-256"
+  均为裸名）。若要求"字面观测优先"，删掉 #14 即可，不影响其余 15 条。
+
+================================================================
+三、为什么某些"最新"没有补（拒绝编造，也不抢跑）
+================================================================
+
+  骁龙 8 Elite Gen 6（SM8950）→ Adreno 845
+      骁龙峰会定档 2026-09-22~24（茂宜岛），**尚未发布**；无任何实机 renderer 串。
+      Adreno 845 这个型号名本身也仍属爆料层。 -> 不写。
+
+  骁龙 8 Elite Gen 6 Pro（SM8975）→ Adreno 850
+      库内已有 "Adreno (TM) 850"，无需新增（注意：该条目在库里的存在早于官方发布）。
+
+  骁龙 6 Gen 5 → Adreno 812
+      查不到任何实机 WebGL/Vulkan 提交串，无法逐字确认。 -> 不写。
+
+  Exynos 2700 → Xclipse 970（RDNA 5）
+      预计 2027-2028 才上 Galaxy S27，未上市。 -> 不写。
+
+  HUAWEI Maleoon 9xx
+      实机确有（vulkan.gpuinfo 见到 HUAWEI LAP-AL10 -> "Maleoon 955"），
+      但用户明确要求剔除华为。 -> 不写。
+
+  天玑 9500s → Mali-G925-Immortalis MP12
+      与 #9/#10 同族，未单独确认 MP12 后缀的实机串。 -> 未写（同族已覆盖）。
+
+================================================================
+四、gpuArch 取值的依据（这批一条都不是我编的分类）
+================================================================
+
+  adreno-8xx   Adreno 8xx 系列，与库内 830/840/850 同标法；数字本身即代际。
+  gen-5        Arm 官方口径："Mali G1-Ultra 基于 Arm 第五代 GPU 架构"（Arm newsroom 2025-09-10），
+               且 Mali G1-Ultra 明确是 Immortalis-G925 的下一代；库内 Immortalis-G925 已标 gen-5，
+               故 G925-Immortalis MC12 与 G1-Ultra 同为 gen-5，与库内既有标注一致。
+  valhall      Immortalis-G720 系 Valhall；库内既存 "Immortalis-G720 MC12" 即标 valhall。
+  gen-6        Mali G2-Ultra NX 属 Arm 官方 2026-09-08 发布的 "CSS for Mobile 2"，是 G1（CSS for
+               Mobile / Lumex）的下一代。Arm 未公开发布"第 6 代"这种数字口径，此处沿用库内
+               gen-N 编号法。这是全部 16 条里唯一一处"按库内约定编号"而非直接引用官方原话的标签。
+  rdna-4       Samsung 官方 + TechPowerUp / SamMobile：Xclipse 960 基于 AMD RDNA 4（MGFX4）。
+  d-series /   renderer 串本身即 "PowerVR D-Series …" / "PowerVR C-Series …"，自证。
+  c-series     （ImgTec 官方命名 D-Series / C-Series）
+
+  ⚠️ 提醒：gpuArch 会作为 config['gpu_arch'] 落进指纹产物，不是纯注释。但代码侧无枚举校验
+      （类型为 string），测试仅对 macOS 断言非空。
+
+================================================================
+五、库内 gpuVendor / gpuArch 既有惯例（本批已对齐）
+================================================================
+
+  gpuVendor 取值：'arm' / 'qualcomm' 为小写；追加前 Android 池里只有这三种取值：
+      'arm' 55 / 'qualcomm' 56 / '' 13
+  本批新增 'samsung' 与 'imagination' 两个取值 —— 因为库内既有的 Samsung Xclipse（7 条）与
+  Imagination PowerVR（6 条）的 gpuVendor 是**空字符串**。空值会让指纹产出空的 gpu_vendor /
+  gpu_arch，属既有缺陷（见第七节），本批新条目填了真实取值，不沿用空值。
+
+  glVendor 精确串（拼写不能改，池过滤靠子串匹配）：
+      'Qualcomm' / 'ARM' / 'Samsung Electronics Co., Ltd.' / 'Imagination Technologies'
+  对应选中池的过滤条件是在 glVendor 里找 'ARM/Qualcomm/Imagination/Samsung/Adreno/Mali' 子串。
+
+================================================================
+六、ANDLE 包装形态说明
+================================================================
+
+追加前，Android 池 124 条里只有 3 条 ANGLE 包装，全部是
+  "ANGLE (Samsung Xclipse 9xx) on Vulkan 1.3.231"。
+本批新增的 6 条 "ANGLE (<vendor>, <GPU>, OpenGL ES 3.2)" 在库内**没有先例**，
+但这是 Chrome on Android 走 ANGLE 后的真实主流形态，且每条都在 checkproxy.org 的实扫数据里
+逐字命中（见第七节来源）。若希望严格沿用库内既有形态，删掉 #4/#5/#6/#8/#10/#11 即可。
+
+================================================================
+七、来源与命中位置（逐条可复核）
+================================================================
+
+[1][2][3] 裸名 Adreno (TM) 810 / 825 / 829
+    https://checkproxy.org/gpu-list/vendor/qualcomm （第 1 页 第 94 行 = 810；
+      第 2 页 第 65 行 = 825；第 2 页 第 91 行 = 829）
+    旁证：Geekbench OpenCL 报 "QUALCOMM Adreno(TM) 825"
+
+[4][5][6] ANGLE 包装 Adreno
+    https://checkproxy.org/gpu-list/vendor/qualcomm
+      第 1 页 第 36 行 = "ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)"
+      第 2 页 第 55 行 = "ANGLE (Qualcomm, Adreno (TM) 825, OpenGL ES 3.2)"
+      第 2 页 第 81 行 = "ANGLE (Qualcomm, Adreno (TM) 829, OpenGL ES 3.2)"
+
+[7][8] Mali-G1-Ultra MC12
+    裸名：Geekbench（vivo X300 / 天玑 9500，Device Name 列）
+    ANGLE 形态：https://checkproxy.org/gpu-list/vendor/arm-mali 第 45 行
+        "ANGLE (ARM, Mali-G1-Ultra MC12, OpenGL ES 3.2)"
+    代际依据：https://www.arm.com/zh-TW/company/news/2025/09/arm-mali-g1-ultra-gpu-gaming-ai
+        "Mali G1-Ultra 為 Arm 第五代 GPU 架構導入多項核心級改進"
+
+[9][10] Mali-G925-Immortalis MC12
+    裸名：Geekbench（vivo X200 / 天玑 9400）
+    ANGLE 形态：checkproxy arm-mali 第 39 行
+        "ANGLE (ARM, Mali-G925-Immortalis MC12, OpenGL ES 3.2)"
+    （裸名亦见该页第 23 行）
+
+[11] ANGLE (ARM, Mali-G720-Immortalis MC12, OpenGL ES 3.2)
+    checkproxy arm-mali 第 42 行
+
+[12] Mali-G2-Ultra-NX MC16
+    https://vulkan.gpuinfo.org/listdevices.php?platform=android&search=Mali-G2
+      Xiaomi M367FC        -> Mali-G2-Ultra-NX MC16，提交于 2026-09-11
+      Xiaomi 2608BPX34C    -> Mali-G2-Ultra-NX MC16，提交于 2026-09-10
+    产品级依据：Arm "CSS for Mobile 2" 发布（2026-09-08，含 Mali G2-Ultra NX，AI-native，
+      着色器核内置神经加速器）—— 所以这不是"未发布机型"，实机已在提交数据。
+    旁证：百度百科 "Mali-G2-Ultra-NX MC12"（天玑 9600 Pro，12 核；小米玄戒 O3 为 16 核）
+
+[13] Samsung Xclipse 960
+    https://vulkan.gpuinfo.org/listreports.php?devicename=samsung%20SM-S942B&platform=android
+      Galaxy S26（SM-S942B）实机提交 -> "Samsung Xclipse 960"
+    架构依据：TechPowerUp（RDNA 4 iGPU，8 WGP / 16 CU / 1024 SP）、SamMobile（MGFX4 = RDNA4）、
+      百度百科 Exynos 2600（"基于AMD RDNA 4架构，单精度 6 TFLOPS"，2025-12-21 发布）
+
+[14][15] PowerVR D-Series DXT-48-1536（MC16）
+    https://vulkan.gpuinfo.org/listreports.php?devicename=Google%20Pixel%2010&platform=android
+      4 份报告（id 41603/43823/46886/50840）全部为
+      "PowerVR D-Series DXT-48-1536 MC16"（驱动 908880，ImgTec）
+
+[16] PowerVR C-Series CXTP-48-1536 MC1
+    https://vulkan.gpuinfo.org/listdevices.php?platform=android
+      Google Pixel 11 -> "PowerVR C-Series CXTP-48-1536 MC1"，提交于 2026-09-09
+
+其他参考：
+  - https://opengles.gpuinfo.org/            同库的 OpenGL ES 侧
+  - https://vulkan.gpuinfo.org/listgpus.php?platform=android  按 GPU 聚合
+  - MediaTek 官网 天玑 9500 规格页（GPU Type: Arm Mali-G1 Ultra MC12）
+  - notebookcheck Adreno 829（骁龙 8 Gen 5）/ Adreno 850（SM8975）
+  - 百度百科 Exynos 2600（2025-12-21 发布，2nm GAA，Xclipse 960）
+  - giznewsdaily / hcntimes / techtimes：Arm CSS for Mobile 2（2026-09-08）发布报道
+
+================================================================
+八、本次**未动**的既有缺陷（需要时再收，会改到既有指纹）
+================================================================
+
+  1. 13 条 gpuVendor 与 gpuArch **同时为空** —— 全部 Samsung Xclipse（7 条，含 3 条 ANGLE
+     包装）+ 全部 Imagination PowerVR（6 条）。它们都在 Android 池内，等于约 9% 的 Android
+     指纹会产出空的 gpu_vendor / gpu_arch。可补的真值：
+       PowerVR Rogue GE8100/GE8300/GE8320/GE8322/GM9446 -> imagination / rogue
+       PowerVR B-Series BXM-8-256                      -> imagination / b-series
+       Samsung Xclipse 530/920/940/950 + ANGLE 变体     -> samsung / （920=RDNA2，940/950=RDNA3）
+       （Xclipse 530 的 RDNA 代际尚未核实，不写）
+  2. glVendor='Google Inc.' 的 2 条（Mali-G710 MP7 / Mali-G715 MC7）被 Android 池白名单排除 ——
+     而它们正是 Tensor G2/G3/G4 该用的 GPU。
+  3. 天玑 9400 的实机串是 Immortalis-G925 MC12；库里只有裸 Immortalis-G925（本批已补
+     Mali-G925-Immortalis MC12，是另一个真实串，两者都真实）。
+
+  以上 1/2 都属"改既有条目"，会让既有环境的指纹产物变化，故未执行。

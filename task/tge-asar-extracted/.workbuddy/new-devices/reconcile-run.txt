@@ -1,0 +1,64 @@
+﻿鏃㈡湁瀹夊崜鏉＄洰 = 1960   鏂板鍊欓€?= 123
+鏃㈡湁 name 鏁?= 1960   鏃㈡湁 ua_model 鏁?= 1901
+
+=== A. 鍚嶅瓧宸插瓨鍦紙閲嶅褰曞叆锛屽缓璁烦杩囷級===
+  Redmi K80                        ua_model=24117RK2CC       (xiaomi.json)
+  Redmi K80 Pro                    ua_model=24122RKC7C       (xiaomi.json)
+  Redmi K90                        ua_model=2510DRK44C       (xiaomi.json)
+  Redmi Note 14 Pro                ua_model=24090RA29G       (xiaomi.json)
+  Redmi Note 15 Pro                ua_model=25060RABDG       (xiaomi.json)
+  OPPO Find X8 Pro                 ua_model=CPH2659          (oppo.json)
+  OPPO Find X8                     ua_model=CPH2651          (oppo.json)
+  灏忚 = 7
+
+=== B. ua_model 宸插瓨鍦ㄤ簬搴撲腑锛堝悓涓€瀹炰綋鐨勫彟涓€鏉¤褰曪級===
+  Redmi Note 13 Pro                ua_model=2312DRA50C       宸插瓨鍦ㄦ潯鐩? ['Redmi 2312DRA50C']
+  POCO F5                          ua_model=23049PCD8G       宸插瓨鍦ㄦ潯鐩? ['POCO 23049PCD8G']
+  POCO X6 Pro                      ua_model=2311DRK48G       宸插瓨鍦ㄦ潯鐩? ['POCO 2311DRK48G']
+  vivo X100 Pro                    ua_model=V2324A           宸插瓨鍦ㄦ潯鐩? ['iQOO 12']
+  OPPO Find X7                     ua_model=PHZ110           宸插瓨鍦ㄦ潯鐩? ['OPPO Find X8 Pro']
+  OPPO Find X8                     ua_model=CPH2651          宸插瓨鍦ㄦ潯鐩? ['OnePlus 13T']
+  OnePlus 11                       ua_model=CPH2451          宸插瓨鍦ㄦ潯鐩? ['ONEPLUS CPH2451']
+  realme GT5                       ua_model=RMX3820          宸插瓨鍦ㄦ潯鐩? ['realme GT 5']
+  realme GT5 Pro                   ua_model=RMX3888          宸插瓨鍦ㄦ潯鐩? ['realme GT 5 Pro']
+  Samsung Galaxy S23               ua_model=SM-S911B         宸插瓨鍦ㄦ潯鐩? ['Samsung SM-S911B']
+  Samsung Galaxy S23+              ua_model=SM-S916B         宸插瓨鍦ㄦ潯鐩? ['Samsung SM-S916B']
+  Samsung Galaxy S23 Ultra         ua_model=SM-S918B         宸插瓨鍦ㄦ潯鐩? ['Samsung SM-S918B']
+  Samsung Galaxy Z Fold5           ua_model=SM-F946B         宸插瓨鍦ㄦ潯鐩? ['Samsung SM-F946B']
+  灏忚 = 13
+
+=== C. 鏂板闆嗗悎鍐呴儴 ua_model 閲嶅 ===
+
+=== D. ua_model 褰㈡€佸紓甯革紙鍚?/ 鎴栧娈点€侀暱搴﹀紓甯革級===
+  vivo X100 Ultra                  ua_model='V2366GA/V2366HA'
+  vivo X300 Ultra                  ua_model='V2547A/V2547DA'
+  Google Pixel 8                   ua_model='Pixel 8'
+  Google Pixel 8 Pro               ua_model='Pixel 8 Pro'
+  Google Pixel 8a                  ua_model='Pixel 8a'
+  Google Pixel 9a                  ua_model='Pixel 9a'
+
+=== E. viewport 鎺ㄧ畻锛坮ound(鐗╃悊/DPR)锛変笌鏃㈡湁搴撳彛寰勫姣?===
+  鏃㈡湁搴撳彲瑙ｆ瀽 1960 鏉★紝鍏朵腑 鐗╃悊/瑙嗗彛 钀藉湪 [1.3,4.1] 涓旇繎浼?1/4 鏁存暟鍊?= 1264
+  鏂板鏃犳硶瑙ｆ瀽鍒嗚鲸鐜囨暟 = 0
+
+=== F. 鏂板锛堝幓鎺夊悕瀛楀啿绐佸悗锛夋寜鍝佺墝 ===
+  Xiaomi       14
+  Redmi        13
+  vivo         13
+  OPPO         10
+  Samsung      10
+  Honor        9
+  POCO         7
+  iQOO         7
+  OnePlus      7
+  Huawei       6
+  realme       5
+  Asus         5
+  Google       4
+  ZTE-RedMagic 2
+  Meizu        2
+  ZTE-nubia    1
+  ZTE          1
+  鍚堣 = 116
+
+鍊欓€夊凡鍐?proposed.json锛?16 鏉★紝id 1989..2104锛?

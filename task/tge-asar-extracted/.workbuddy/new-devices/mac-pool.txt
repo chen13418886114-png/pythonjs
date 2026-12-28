@@ -1,0 +1,111 @@
+macOS pool size 108
+Counter({'Intel Inc.': 89, 'Apple': 19})
+--- ALL entries ---
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 5000 OpenGL Engine, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 645, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 615, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 645, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., SKL Graphics, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel Iris Pro OpenGL Engine, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 650, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 640, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 615, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Graphics 6100, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel Iris OpenGL Engine, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., SKL Graphics, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Pro Graphics 6200, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 645, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine (1x6x8 (fused) LP, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) UHD Graphics 617, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 4000 OpenGL Engine, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 5000 OpenGL Engine, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., KBL Graphics, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) UHD Graphics 617, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel Iris Pro OpenGL Engine, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., KBL Graphics, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Pro Graphics 6200, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Pro Graphics 6200, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., KBL Graphics, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine (1x6x8 (fused) LP, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 650, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 4000 OpenGL Engine, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) UHD Graphics 617, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) UHD Graphics 617, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 640, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine (1x6x8 (fused) LP, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Graphics 6100, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 615, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 4000 OpenGL Engine, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel Iris OpenGL Engine, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 640, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 650, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine (1x6x8 (fused) LP, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., SKL Graphics, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 4000 OpenGL Engine, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 640, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel Iris OpenGL Engine, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., KBL Graphics, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 5000 OpenGL Engine, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 650, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., SKL Graphics, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel Iris OpenGL Engine, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Graphics 6100, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel Iris Pro OpenGL Engine, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Graphics 6100, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 645, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Pro Graphics 6200, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 5000 OpenGL Engine, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 615, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel Iris Pro OpenGL Engine, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 645, OpenGL 4.1' | intel | gen-9
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M2 Ultra, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., KBL Graphics, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 615, OpenGL 4.1' | intel | gen-12
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version' | apple | common-3
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version' | apple | common-3
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) UHD Graphics 617, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 5000 OpenGL Engine, OpenGL 4.1' | intel | gen-12
+'Apple' | 'Apple, Apple M3 Pro, OpenGL 4.1' | apple | common-3
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version' | apple | common-3
+'Apple' | 'Apple, Apple M1, OpenGL 4.1' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Graphics 550, OpenGL 4.1' | intel | gen-9
+'Apple' | 'Apple, Apple M1 Pro, OpenGL 4.1' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) UHD Graphics 630, OpenGL 4.1' | intel | gen-9
+'Apple' | 'Apple, Apple M2 Pro, OpenGL 4.1' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 645, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 650, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Graphics 6100, OpenGL 4.1' | intel | gen-7
+'Intel Inc.' | 'Intel Inc., Intel Iris OpenGL Engine, OpenGL 4.1' | intel | gen-8
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 630, OpenGL 4.1' | intel | gen-9
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M1 Ultra, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Graphics 540, OpenGL 4.1' | intel | gen-9
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M1, Version 13.0.1 (Build 22A400' | apple | common-3
+'Intel Inc.' | 'Intel Inc., SKL Graphics, OpenGL 4.1' | intel | gen-12
+'Apple' | 'Apple, Apple M3 Max, OpenGL 4.1' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel HD Graphics 4000 OpenGL Engine, OpenGL 4.1' | intel | gen-8
+'Apple' | 'Apple, Apple M1 Max, OpenGL 4.1' | apple | common-3
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 5300, OpenGL 4.1' | intel | gen-9
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M3 Max, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine (1x6x8 (fused) LP, OpenGL 4.1' | intel | gen-8
+'Intel Inc.' | 'Intel Inc., Intel Iris Pro OpenGL Engine, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Pro Graphics 6200, OpenGL 4.1' | intel | gen-12
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 515, OpenGL 4.1' | intel | gen-9
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 6000, OpenGL 4.1' | intel | gen-8
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics 640, OpenGL 4.1' | intel | gen-6
+'Intel Inc.' | 'Intel Inc., Intel(R) HD Graphics 530, OpenGL 4.1' | intel | gen-9
+'Apple' | 'Apple, Apple M2, OpenGL 4.1' | apple | common-3
+'Apple' | 'Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version' | apple | common-3
+'Intel Inc.' | 'Intel Inc., Intel(R) Iris(TM) Plus Graphics OpenGL Engine, OpenGL 4.1' | intel | gen-9

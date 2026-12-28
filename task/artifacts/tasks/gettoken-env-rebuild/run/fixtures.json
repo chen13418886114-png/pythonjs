@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "version": "1.0",
+    "phase": "Patch",
+    "target": "https://visa.vfsglobal.com/chn/zh/deu/login"
+  },
+  "input": {
+    "user": "local@example.test",
+    "countryCode": "deu"
+  },
+  "expected": {
+    "page": "/chn/zh/deu/login",
+    "language": "zh-CN",
+    "platform": "Win32",
+    "webdriver": false,
+    "tupleLength": 4,
+    "networkEnabled": false
+  }
+}

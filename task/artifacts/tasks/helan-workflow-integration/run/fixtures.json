@@ -1,0 +1,30 @@
+{
+  "target": "C:/Users/27137/Desktop/helanFromInline.py",
+  "originalSha256": "406AC7F508A07C060D0BE632C875AC1FB1DB5996845E4D46AEFF368EDE4A61C0",
+  "modifiedSha256": "43BD5F76DF9C11A2DE0E35E7B3B0B223ECF46A90DC8F69828100C96089A68C0D",
+  "roles": {
+    "modified": "helanFromInline.modified.py",
+    "diff": "DIFF_FILE.patch",
+    "verification": "VERIFICATION.txt",
+    "rollback": "ROLLBACK.sh",
+    "baseline": "helanFromInline.py.baseline",
+    "pure": "pure-helan-workflow.py"
+  },
+  "expectedSelfTest": {
+    "ok": true,
+    "state_branch": "missing bookEmail -> REGISTER_ACCOUNT_AND_WRITE_BACK_EMAIL",
+    "pdf_name_and_upload": "Lin_An_2027-01-11.pdf -> fixture upload URL",
+    "live_tlscontact_calls": 0,
+    "mailbox_account_protocol": "POST /account/account/getOne county=荷兰 account=<optional>",
+    "otp_mail_protocol": "IMAP TLScontact - One Time Password -> six-digit code",
+    "registration_and_login_otp": "send -> IMAP poll -> verify -> _auth_session",
+    "execution_group_batch": "multi-record batch routed, booked tasks removed, refetch deduplicated"
+  },
+  "successFields": {
+    "bookStatue": "3",
+    "bookStatueOpear": "3",
+    "download": "UPLOAD_URL",
+    "officeTime": "APPOINTMENT_DATE",
+    "visaTextStatus": "预约成功"
+  }
+}

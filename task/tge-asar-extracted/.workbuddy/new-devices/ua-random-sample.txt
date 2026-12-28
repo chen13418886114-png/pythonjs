@@ -1,0 +1,127 @@
+随机 UA 接口实测样本 — GET /api/ua/random
+============================================================
+采集时间: 2026-09-14 22:19
+方式: express + uaRouter 起本地服务，真实 HTTP 请求（无 mock）
+路由: src/main/server/routes/ua.ts:900  → 挂载 /api/ua  (routes/index.ts:21)
+响应: success() 包装，设备信息在 body.data
+探针: .workbuddy/scripts/ua-random-probe.test.ts
+
+接口参数
+------------------------------------------------------------
+GET /api/ua/random?platform=android|ios|mixed
+                 &type=wechat|chrome|safari|uc|qq|app    (默认 wechat)
+                 &androidVersion=&iosVersion=&chromeVersion=
+                 &mobileDeviceId=&excludeModels=
+
+返回的 DeviceIdentity 字段
+------------------------------------------------------------
+mobileDeviceId  设备 ID（device-data.json 主键，仅平台内唯一）
+model           UA 中出现的机型标识（= ua_model）
+resolution      指纹逻辑分辨率（驱动窗口 screen_w/screen_h）
+uaResolution    设备物理分辨率
+platform / deviceName / osVersion / ua / browser|wechatVersion
+excludeModels / excludeMatched（生效的排除清单与命中数）
+
+============================================================
+A. 单条明细（7 次真实请求，全部 HTTP 200）
+============================================================
+
+1) platform=android&type=chrome
+   mobileDeviceId = 579   OPPO CPH2001   Android 11
+   resolution = 360x592   ua_resolution = 1080*1776
+   UA: Mozilla/5.0 (Linux; Android 11; CPH2001 Build/11.1.0.272(EX50V536P23))
+       AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.5005.30 Mobile Safari/537.36
+
+2) platform=android&type=chrome
+   mobileDeviceId = 590   OPPO CPH2083   Android 14
+   resolution = 320x606   ua_resolution = 720*1365
+   UA: Mozilla/5.0 (Linux; Android 14; CPH2083 Build/14.1.0.636(EX97V157P35))
+       AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.6367.11 Mobile Safari/537.36
+
+3) platform=android&type=chrome
+   mobileDeviceId = 648   OPPO CPH2385   Android 10
+   resolution = 320x629   ua_resolution = 720*1417
+   UA: Mozilla/5.0 (Linux; Android 10; CPH2385 Build/10.0.1.218(EX25V275P83))
+       AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.5195.178 Mobile Safari/537.36
+
+4) platform=android&type=wechat
+   mobileDeviceId = 1487  Samsung SM-S515DL   Android 10
+   resolution = 411x832   ua_resolution = 1080*2186
+   UA: Mozilla/5.0 (Linux; Android 10; SM-S515DL Build/S51BXXSA20A94; wv)
+       AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/101.0.4951.258
+       Mobile Safari/537.36 XWEB/1017437 MMWEBSDK/20231001 MMWEBID/5954
+       MicroMessenger/8.0.65.6224(0x28004161) WeChat/arm64 Weixin
+       NetType/WIFI Language/zh_CN ABI/arm64
+
+5) platform=android&type=app   （纯 WebView，无微信标记）
+   mobileDeviceId = 597   OPPO CPH2121   Android 10
+   resolution = 360x719   ua_resolution = 1080*2158
+   UA: Mozilla/5.0 (Linux; Android 10; CPH2121 Build/10.0.1.514(EX97V539P55); wv)
+       AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/101.0.4951.99
+       Mobile Safari/537.36
+
+6) platform=android&type=uc
+   mobileDeviceId = 1471  Samsung SM-N986U1   Android 13
+   resolution = 360x592   ua_resolution = 1080*1776
+   UA: Mozilla/5.0 (Linux; U; Android 13; zh-CN; SM-N986U1 Build/N98BXXSE13K63)
+       AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 UCBS/15731
+       UCBrowser/17523.74.93 UCTurbo/1889.75.22 Mobile Safari/537.36
+
+7) platform=ios&type=safari
+   mobileDeviceId = 4   iPhone 16   iOS 18
+   resolution = 393x852   ua_resolution = 1179*2556
+   UA: Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15
+       (KHTML, like Gecko) Version/18.3 Mobile/22C152 Safari/604.1
+
+============================================================
+B. 300 次抽样统计（platform=android&type=chrome）
+============================================================
+唯一机型数            284
+新补机型(id>=1989)    18 次 / 6.0%（不同机型 18 台）
+  样例: vivo X90 Pro / Xiaomi 11 Pro / Google Pixel 8 Pro / OPPO Reno12 /
+        RedMagic 9 Pro / Xiaomi 13 / Redmi K50 至尊版 / Xiaomi 12 /
+        POCO F8 Pro / vivo X90 Pro+ / Redmi K40 Pro / nubia Z60 Ultra
+
+Android 版本分布
+   11  71    ██████████████████████████████
+   10  57    ████████████████████████
+   13  51    █████████████████████
+   14  49    ████████████████████
+   12  47    ███████████████████
+   15  22    █████████
+   16   3    █
+
+品牌分布 (Top 20)
+   Samsung 88   Redmi 27   vivo 24   OPPO 21   realme 17   Infinix 17
+   Motorola 16  Xiaomi 13  Tecno 11  ONEPLUS 11  LGE 10    POCO 5
+   iQOO 4       Google 3   Symphony 3  Lenovo 2  RAVOZ 2   BLU 2
+   ASUS 2       Benco 2
+
+分辨率抽样 (Top 8)
+   360x592 55   320x634 6   360x728 6   360x718 6
+   360x692 6    360x672 5   360x720 5   360x740 4
+
+抽到的最新 id 10 台
+   id=2120 RedMagic 9 Pro      Android 14  319x709 / 1116*2480
+   id=2118 nubia Z60 Ultra     Android 15  319x709 / 1116*2480
+   id=2111 Google Pixel 8 Pro  Android 14  384x855 / 1344*2992
+   id=2101 Samsung Galaxy S23+ Android 14  360x780 / 1080*2340
+   id=2070 OPPO Reno12         Android 14  393x877 / 1080*2412
+   id=2058 OPPO Find X3 Pro    Android 11  480x1072 / 1440*3216
+   id=2041 vivo X90 Pro+       Android 14  480x1067 / 1440*3200
+   id=2040 vivo X90 Pro        Android 14  420x933 / 1260*2800
+   id=2039 vivo X90            Android 13  420x933 / 1260*2800
+   id=2033 POCO F8 Pro         Android 16  420x913 / 1156*2510
+
+============================================================
+C. 观察
+============================================================
+1. 抽样是**纯均匀**、无权重：新机占比 6.0%，几乎等于新机条数占比
+   127/2087 = 6.1%。补齐 127 台不会明显改变"抽到新款"的概率。
+2. Android 版本分布重心偏低：10+11 合计 128/300 = **42.7%**，
+   而 Android 16 只有 3 次（1%）。2026 年真实市场 Android 13+ 才是主力。
+   这是既有设定（version-range 表按机型给出区间后均匀取值），不是本次改动引入。
+3. 分辨率里 360x592 一家独大（18%），来自 CPH2001 / SM-N986U1 这类老机型。
+4. 抽到的新机型 Android 版本都合理：Pixel 8 Pro=14、nubia Z60 Ultra=15、
+   POCO F8 Pro=16、vivo X90=13、Find X3 Pro=11 —— 与出厂版本一致，
+   说明 ua-data.ts 的版本区间修正在这条链路上生效。

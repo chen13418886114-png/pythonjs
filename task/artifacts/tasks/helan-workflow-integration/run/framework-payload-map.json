@@ -1,0 +1,16 @@
+{
+  "runtimeKind": "nextjs-app-router",
+  "loaderFamily": "next-client-chunks",
+  "payloadMode": "react-server-components-server-actions",
+  "boundaryStatus": "mapped",
+  "payloadArtifacts": [
+    "createServerReference action identifiers",
+    "Next-Router-State-Tree request header",
+    "numbered text/x-component RSC response frames"
+  ],
+  "hydrationRoots": [
+    "registration route",
+    "login route",
+    "workflow routes"
+  ]
+}

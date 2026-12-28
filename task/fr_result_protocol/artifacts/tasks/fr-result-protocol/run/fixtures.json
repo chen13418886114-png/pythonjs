@@ -1,0 +1,13 @@
+{
+  "record": {
+    "id": "fixture-1",
+    "applicationSurname1": "fixture@example.com",
+    "applicationName1": "PASSWORD",
+    "bookDatetimeStart": "2026-12-05 15:30:00",
+    "bookDatetimeEnd": "2026-12-06 16:00:00",
+    "createBy": "lin001"
+  },
+  "expectedDates": ["2026-12-05", "2026-12-06"],
+  "expectedTimes": ["15:30", "15:45", "16:00"]
+}
+

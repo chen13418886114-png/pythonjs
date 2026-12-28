@@ -1,0 +1,25 @@
+<!-- source-of-truth: 本文件就是线索唯一真源。直接用 Edit 在「## 线索」下追加 bullet；task-note 也追加到这里。不要等「之后一起写」。 -->
+
+# 线索
+
+## 记录规则
+
+- 发现一条可复用线索就**立即**追加一行，成本极低；未落盘的线索 = 任务中断后必须重新分析。
+- 格式（置信度、切入点可选）：`- [置信度] 内容 {EP-00N}`
+  例：`- [route-ready] cb 由 load.min.js 的 t() 生成，自定义 base64 表 {EP-002}`
+- 置信度取值：provisional / route-ready / acceptance-ready / delivered。
+- 只记高价值、可验证线索；低置信度噪音不要写。最终 report.md 由本文件渲染，不记录 = 交付物为空。
+
+## 线索
+- [provisional] 初始页面 https://ita.mioot.com/forms/ITACHN/ 加载成功；页面包含 Login、邮箱输入框和 Verify。未进行任何表单交互。初始网络请求包括 GET /forms/ITACHN/ [200] 与 POST /forms/ITACHN/api/languageStr/ [200]。 {EP-001}
+- [provisional] 最小请求边界观测完成：POST /forms/ITACHN/api/languageStr/，Content-Type text/plain，请求体 {language_id:1}，响应 JSON 含 lStrings 与 status=1；该请求只负责页面语言文案，并非登录或 OTP 业务接口。 {EP-001}
+- [provisional] 邮箱 Verify 流程证据：POST api/emailVerify/ body={email_id} -> {status:1}；随后 POST api/vLogin/ 空请求体 -> {session_id,session_token,status:1}；再 GET api/captcha/?session_id=<动态值> -> image/jpeg。当前页面进入 Captcha 输入与 Get One Time Password 阶段。 {EP-001}
+- [provisional] OTP Validate 后成功进入 /forms/ITACHN/submission/。导航请求为 POST application/x-www-form-urlencoded，字段包含 receiptId、session_id、session_token，以及两个 remember 同意项；页面随后 POST api/slotCheck/，JSON 字段为 session_id、session_token、isPriority=0，响应 status=1 并返回 vacList：Hangzhou 25/11/2026、Nanjing 23/11/2026、Shanghai 23/11/2026。当前停在 No of Applications 选择页。 {EP-001}
+- [provisional] 填表页选项清单已读取：申请人数 1/2/3/4/5；Region=China；City=Hangzhou(1)/Nanjing(2)/Shanghai(3)；Relationship 主申请人=Main Applicant；Visa Category=Tourism(1)/Business(2)/Visit family and friends(3)；Previous Visa=No Previous Visa(0)/Japan(1)/UK(2)/USA(3)/Canada(4)/Schengen(5)；Legal Representative=Yes(1)/No(2)；Tax applicable=Yes(1)/No(2)；Nationality=Chinese(1)/Others(2)。VAS：SMS value2 CNY15、Photo value3 CNY30、Form filling value6 CNY50、Courier value7 CNY50、Translation value8 CNY65、Premium Lounge value9 CNY240。字段还包括 First Name、Last Name、Email、DOB、Mobile、Previous Visa Issue Date、Tax、Passport Number、Departure Date、Passport Expiry Date，以及 previous visa/licence/RC/tax/GC/passport 文件上传。 {EP-001}
+- [provisional] 最终提交链路：先 POST api/uploadDocument/，JSON={session_id,session_token,fileType,fileName,fileData(data URI base64)}，响应 {fileName,fileType,status:1}。本样本映射 fileType 1=passport、2=taxation、3=previous visa、6=residence。随后 POST api/formSubmission/，JSON 顶层含 session_id/session_token/no_of_applicant/region_id/city_id/priority/applicant_details；每个 applicant 含 sponsor、姓名、DOB、税务、category_id、previous_visa、历史签证日期、法人状态、金额、nationality_id、加密 passport_number、手机号、出发日期、各上传返回文件名、护照到期日、order_details。响应 {status:1}，页面显示 Thank you for submitting，Reference No=1300016。提交后还出现 Not Eligible alert，已确认关闭；以 formSubmission status=1 和成功页为提交结果证据。后续登录账号为登记邮箱，密码由邮件发送，计划用 zmail 获取。 {EP-001}
+- [provisional] 邮件精准解析规则：OTP 邮件 From=ft_italy_shanghai@vfsglobal.com，Subject 精确为 One Time Password - Italy in China，正文锚点 Please use this OTP <6位数字> to validate your email，正则 (?i)Please\s+use\s+this\s+OTP\s+(\d{6})\s+to\s+validate\s+your\s+email。登录资料邮件 From 同域地址，Subject 格式 Login profile successfully created-<reference_no>，必须校验 reference_no 与提交参考号一致；正文必须同时匹配 Username: <登记邮箱> 与 Password: <非空无空白密码>，密码正则 (?im)^Password:\s*(\S+)\s*$。两类邮件均按收件时间晚于对应 sendOTP/formSubmission 操作筛选，并校验 To 等于登记邮箱，避免命中旧邮件。 {EP-001}
+- [provisional] 登录入口为 /forms/ITACHN/customer/，字段 Email、Password、Captcha、Login。初始加载调用 POST customer/generate_token.php [200]，随后 GET customer/captcha/?session_id=<动态值> [200] 获取验证码图片。登记邮箱已由页面预填，尚未提交登录。 {EP-001}
+- [provisional] 客户登录成功链路：POST customer/generate_token.php body={token:<16字符动态值>}；GET customer/captcha/?session_id=<动态值> 返回 JPEG；POST customer/customerValidationAjax.php Content-Type application/json，字段 email、password、captcha、p1、p2、p3、session_id。password 与 p3 相等，均为 Base64 风格密文；p1 为16字符hex，p2 为32字符hex，需继续定位前端生成算法。成功后 POST customer/mydetail/ application/x-www-form-urlencoded，字段 GlobalRequestId、Globalsessionid、Globalsessiontoken、CustomerName、session_id，进入详情页。详情页显示 Request ID、申请人数、Payment Link、Submitted On、Current Status、VAC 与申请人资料，并调用 POST customer/generatecaptcha/ body=request_id/session_id/session_token 返回后续操作验证码图片。 {EP-001}
+- [acceptance-ready] 纯 HTTP 客户端已实现并通过在线冒烟测试：emailVerify status=1，vLogin 返回动态 session_id/session_token，captcha 接口返回 4416 字节 JPEG，ddddocr 得到候选文本；CryptoJS 登录加密、OTP 与登录密码邮件解析通过 3 个单元测试。（验证：python -m pytest -q test_pure_ita_client.py; online requests smoke test；影响：最终代码运行不依赖浏览器，Chrome DevTools 仅用于前期取证。） {EP-001}
+- [acceptance-ready] Chrome 网络证据确认 sendOTP 请求为 text/plain JSON，字段 email_id/session_id/session_token/captcha_id/language_id，错误验证码返回 HTTP 200 JSON status=3；纯 HTTP 客户端已按该 Content-Type 对齐，在线重测 emailVerify=1、会话字段存在、captcha 返回 4502 字节。（验证：DevTools reqid 40 and Python requests smoke test；影响：请求编码边界已与浏览器一致。） {EP-001}
+- [delivered] 纯 HTTP 端到端测试成功：新账号 chen13418886444@163.com 完成 sendOTP、邮件 OTP 解析、validateOTP status=1；四个 PDF 上传 fileType 1/2/3/6 全部 status=1；护照 EE5648757 使用 AES-CBC key/IV=8080808080808080 后 formSubmission status=1，参考号 1300383；登录密码邮件精确命中并通过 customerValidationAjax 登录，返回 CustomerName=CHEN WENLIN。（验证：live_probe.py + live_submit.py + customer_login_with_retry server responses；影响：创建账户、提交申请、获取密码和登录已全程脱离浏览器完成。） {EP-001}

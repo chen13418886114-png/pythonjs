@@ -1,0 +1,406 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.node.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+  console.log
+    
+    ===== 批次 A: 随机机型 500 次（POST /api/browser/create，无指定机型）=====
+    唯一机型 427 台
+    
+    GPU 世代分布:
+       2020-2021        213  (42.6%)
+       legacy(<=2019)   160  (32.0%)
+       2022-2023        107  (21.4%)
+       2024+             19  (3.8%)
+       software(非真机)      1  (0.2%)
+    
+    机型世代 × GPU 世代 交叉表:
+                      software(非真机) legacy(<=2019)      2020-2021      2022-2023          2024+
+    2024+ 机型                      0              0              0              1              1   (n=2)
+    2024 前机型                      1            160            213            106             18   (n=498)
+    
+    ★ 2024+ 机型抽到非 2024+ GPU: 1 / 2 = 50.0%
+    ★ 全部 500 次抽到 legacy(<=2019) GPU 的比例: 32.0%
+    ★ 抽到软件渲染器 SwiftShader: 1 次 (0.2%)
+    ★ gpuVendor 或 gpuArch 落库为空: 7 次 (1.4%)
+    
+    错配实例（2024+ 机型 + 老 GPU，前 20）:
+       id=1965 OnePlus 13T              Mali-G715 MC7   [Android 13.0.0]
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-pairing-probe.test.ts:327:17)
+
+  console.log
+    
+    ===== 批次 B: 锁定机型各 30 次 =====
+    样本机型 14 台（按 id 从新到旧）
+    
+    ── id=2123  Meizu 21  （21 种 GPU / 30 次，非 2024+ 占 17/30）
+          3× Mali-G925-Immortalis MC12  → 2024+
+          3× Adreno (TM) 720  → 2022-2023
+          3× ANGLE (Qualcomm, Adreno (TM) 825, OpenGL ES 3.2)  → 2024+
+          2× Mali-G715 MC7  → 2022-2023
+          2× Mali-G71 MC2  → legacy(<=2019)
+          2× Mali-G1-Ultra MC12  → 2024+
+          1× Adreno (TM) 829  → 2024+
+          1× Adreno (TM) 740  → 2022-2023
+          1× Adreno (TM) 732  → 2022-2023
+          1× Mali-G71  → legacy(<=2019)
+          1× ANGLE (ARM, Mali-G720-Immortalis MC12, OpenGL ES 3.2)  → 2024+
+          1× Mali-G715 MC4  → 2022-2023
+          1× Mali-G78  → 2020-2021
+          1× Mali-G710 MP7  → 2022-2023
+          1× Mali-G77  → 2020-2021
+          1× Adreno (TM) 810  → 2024+
+          1× Mali-G715-Immortalis MC10  → 2022-2023
+          1× Adreno(TM)730  → 2022-2023
+          1× ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 825  → 2024+
+          1× Mali-G77 MC7  → 2020-2021
+    
+    ── id=2121  RedMagic 10 Pro  （23 种 GPU / 30 次，非 2024+ 占 17/30）
+          2× ANGLE (ARM, Mali-G720-Immortalis MC12, OpenGL ES 3.2)  → 2024+
+          2× Adreno (TM) 732  → 2022-2023
+          2× Mali-G710 MP8  → 2022-2023
+          2× Mali-G710 MC10  → 2022-2023
+          2× ANGLE (ARM, Mali-G1-Ultra MC12, OpenGL ES 3.2)  → 2024+
+          2× Adreno (TM) 850  → 2024+
+          2× Adreno (TM) 825  → 2024+
+          1× Mali-G77 MC9  → 2020-2021
+          1× Mali-G715 MC4  → 2022-2023
+          1× Mali-G77 MC7  → 2020-2021
+          1× ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 829  → 2024+
+          1× Mali-G78 MP14  → 2020-2021
+          1× Adreno (TM) 710  → 2022-2023
+          1× Mali-G925-Immortalis MC12  → 2024+
+          1× Adreno (TM) 750  → 2022-2023
+          1× Mali-G71  → legacy(<=2019)
+          1× Adreno (TM) 725  → 2022-2023
+          1× Mali-G720 MP7  → 2024+
+          1× Mali-G720 MC2  → 2024+
+          1× Adreno (TM) 740  → 2022-2023
+          1× Adreno (TM) 720  → 2022-2023
+          1× Mali-G77  → 2020-2021
+    
+    ── id=2120  RedMagic 9 Pro  （20 种 GPU / 30 次，非 2024+ 占 20/30）
+          5× Mali-G715 MC7  → 2022-2023
+          3× ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)  → 2024+
+          2× Adreno (TM) 710  → 2022-2023
+          2× Mali-G71 MC2  → legacy(<=2019)
+          2× Adreno (TM) 810  → 2024+
+          2× Adreno (TM) 750  → 2022-2023
+          1× Mali-G715-Immortalis MC11  → 2022-2023
+          1× Mali-G925-Immortalis MC12  → 2024+
+          1× Immortalis-G925  → 2024+
+          1× Mali-G77 MC9  → 2020-2021
+          1× Mali-G77  → 2020-2021
+          1× Mali-G78 MP14  → 2020-2021
+          1× Mali-G2-Ultra-NX MC16  → 2024+
+          1× Adreno (TM) 732  → 2022-2023
+          1× Mali-G71  → legacy(<=2019)
+          1× Adreno (TM) 740  → 2022-2023
+          1× Mali-G77 MC7  → 2020-2021
+          1× Mali-G710  → 2022-2023
+          1× Mali-G1-Ultra MC12  → 2024+
+          1× Mali-G720 MP4  → 2024+
+    
+    ── id=2119  nubia Z70 Ultra  （22 种 GPU / 30 次，非 2024+ 占 19/30）
+          3× Mali-G715 MC7  → 2022-2023
+          2× Adreno (TM) 810  → 2024+
+          2× Mali-G720 MP2  → 2024+
+          2× Mali-G71 MC2  → legacy(<=2019)
+          2× Mali-G77 MC9  → 2020-2021
+          2× Mali-G710 MP8  → 2022-2023
+          2× ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)  → 2024+
+          1× Mali-G715-Immortalis MC7  → 2022-2023
+          1× Mali-G78 MP20  → 2020-2021
+          1× Adreno (TM) 730  → 2022-2023
+          1× Adreno (TM) 829  → 2024+
+          1× Adreno (TM) 750  → 2022-2023
+          1× Mali-G710 MP7  → 2022-2023
+          1× ANGLE (Qualcomm, Adreno (TM) 829, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 825  → 2024+
+          1× Mali-G715 MC4  → 2022-2023
+          1× ANGLE (ARM, Mali-G1-Ultra MC12, OpenGL ES 3.2)  → 2024+
+          1× Mali-G710  → 2022-2023
+          1× Mali-G715-Immortalis MC11  → 2022-2023
+          1× Adreno (TM) 725  → 2022-2023
+          1× Mali-G1-Ultra MC12  → 2024+
+          1× Adreno (TM) 732  → 2022-2023
+    
+    ── id=2118  nubia Z60 Ultra  （24 种 GPU / 30 次，非 2024+ 占 16/30）
+          2× Mali-G720 MP7  → 2024+
+          2× Mali-G710 MP5  → 2022-2023
+          2× Mali-G715 MC7  → 2022-2023
+          2× Mali-G925-Immortalis MC12  → 2024+
+          2× Mali-G710 MP7  → 2022-2023
+          2× Adreno (TM) 825  → 2024+
+          1× Adreno (TM) 810  → 2024+
+          1× Mali-G710 MP8  → 2022-2023
+          1× Immortalis-G720 MC12  → 2024+
+          1× ANGLE (Qualcomm, Adreno (TM) 825, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 840  → 2024+
+          1× Mali-G77  → 2020-2021
+          1× Adreno (TM) 720  → 2022-2023
+          1× Adreno (TM) 750  → 2022-2023
+          1× ANGLE (ARM, Mali-G1-Ultra MC12, OpenGL ES 3.2)  → 2024+
+          1× Immortalis-G925  → 2024+
+          1× Mali-G77 MC7  → 2020-2021
+          1× Mali-G78 MP14  → 2020-2021
+          1× Mali-G715 MC4  → 2022-2023
+          1× Adreno (TM) 710  → 2022-2023
+          1× Mali-G77 MC9  → 2020-2021
+          1× Mali-G720 MP2  → 2024+
+          1× Mali-G720 MC2  → 2024+
+          1× Mali-G78  → 2020-2021
+    
+    ── id=2113  Google Pixel 9a  （17 种 GPU / 30 次，非 2024+ 占 30/30）
+          6× Mali-G710  → 2022-2023
+          4× Mali-G715 MC7  → 2022-2023
+          3× Mali-G77  → 2020-2021
+          3× Mali-G710 MP7  → 2022-2023
+          2× Mali-G77 MC9  → 2020-2021
+          1× Immortalis-G715  → 2022-2023
+          1× Mali-G715-Immortalis MC11  → 2022-2023
+          1× Mali-G715  → 2022-2023
+          1× Mali-G710 MP5  → 2022-2023
+          1× Mali-G78 MP20  → 2020-2021
+          1× Mali-G78 MP14  → 2020-2021
+          1× Mali-G71 MC2  → legacy(<=2019)
+          1× Mali-G715 MC4  → 2022-2023
+          1× Mali-G71  → legacy(<=2019)
+          1× Mali-G715-Immortalis MC10  → 2022-2023
+          1× Mali-G710 MC10  → 2022-2023
+          1× Mali-G710 MP8  → 2022-2023
+    
+    ── id=2112  Google Pixel 8a  （17 种 GPU / 30 次，非 2024+ 占 30/30）
+          5× Mali-G715-Immortalis MC7  → 2022-2023
+          3× Mali-G715 MC7  → 2022-2023
+          3× Mali-G710 MP7  → 2022-2023
+          2× Mali-G715-Immortalis MC10  → 2022-2023
+          2× Mali-G710 MC10  → 2022-2023
+          2× Mali-G71  → legacy(<=2019)
+          2× Mali-G710 MP8  → 2022-2023
+          2× Mali-G77 MC9  → 2020-2021
+          1× Mali-G78 MP14  → 2020-2021
+          1× Mali-G715 MC4  → 2022-2023
+          1× Mali-G78  → 2020-2021
+          1× Mali-G78 MP20  → 2020-2021
+          1× Mali-G77  → 2020-2021
+          1× Immortalis-G715  → 2022-2023
+          1× Mali-G710 MP5  → 2022-2023
+          1× Mali-G710  → 2022-2023
+          1× Mali-G715  → 2022-2023
+    
+    ── id=2111  Google Pixel 8 Pro  （18 种 GPU / 30 次，非 2024+ 占 30/30）
+          5× Mali-G71  → legacy(<=2019)
+          4× Mali-G77 MC7  → 2020-2021
+          3× Mali-G715-Immortalis MC11  → 2022-2023
+          2× Mali-G715 MC4  → 2022-2023
+          2× Mali-G710 MP8  → 2022-2023
+          2× Mali-G78  → 2020-2021
+          1× Mali-G78 MP20  → 2020-2021
+          1× Mali-G710 MP5  → 2022-2023
+          1× Mali-G710 MP7  → 2022-2023
+          1× Mali-G710 MC10  → 2022-2023
+          1× Mali-G715-Immortalis MC7  → 2022-2023
+          1× Mali-G78 MP14  → 2020-2021
+          1× Immortalis-G715  → 2022-2023
+          1× Mali-G710  → 2022-2023
+          1× Mali-G71 MC2  → legacy(<=2019)
+          1× Mali-G715-Immortalis MC10  → 2022-2023
+          1× Mali-G715 MC7  → 2022-2023
+          1× Mali-G77  → 2020-2021
+    
+    ── id=2110  Google Pixel 8  （15 种 GPU / 30 次，非 2024+ 占 30/30）
+          5× Immortalis-G715  → 2022-2023
+          3× Mali-G77 MC9  → 2020-2021
+          3× Mali-G78  → 2020-2021
+          3× Mali-G77 MC7  → 2020-2021
+          2× Mali-G715 MC7  → 2022-2023
+          2× Mali-G710 MP7  → 2022-2023
+          2× Mali-G77  → 2020-2021
+          2× Mali-G710 MP8  → 2022-2023
+          2× Mali-G78 MP14  → 2020-2021
+          1× Mali-G71  → legacy(<=2019)
+          1× Mali-G710 MP5  → 2022-2023
+          1× Mali-G715-Immortalis MC11  → 2022-2023
+          1× Mali-G715-Immortalis MC10  → 2022-2023
+          1× Mali-G715 MC4  → 2022-2023
+          1× Mali-G715  → 2022-2023
+    
+    ── id=2105  Samsung Galaxy S26 Ultra  （27 种 GPU / 30 次，非 2024+ 占 30/30）
+          2× Adreno (TM) 505  → legacy(<=2019)
+          2× Adreno (TM) 613  → 2020-2021
+          2× Mali-G52 MC2  → legacy(<=2019)
+          1× Adreno 640  → 2020-2021
+          1× Adreno (TM) 640  → 2020-2021
+          1× Adreno (TM) 512  → legacy(<=2019)
+          1× Adreno (TM) 650  → 2022-2023
+          1× Mali-T880  → legacy(<=2019)
+          1× Mali-G76  → legacy(<=2019)
+          1× Adreno (TM) 642L  → 2020-2021
+          1× Adreno (TM) 610  → 2020-2021
+          1× Adreno (TM) 618  → 2020-2021
+          1× Mali-G76 MC4  → legacy(<=2019)
+          1× Mali-G57  → 2020-2021
+          1× Mali-G72 MP3  → legacy(<=2019)
+          1× Mali-G610 MC6  → 2022-2023
+          1× Mali-T830  → legacy(<=2019)
+          1× Adreno (TM) 504  → legacy(<=2019)
+          1× Adreno(TM)620  → 2020-2021
+          1× Mali-G57 MC4  → 2020-2021
+          1× Mali-T760  → legacy(<=2019)
+          1× Mali-400 MP  → legacy(<=2019)
+          1× Adreno (TM) 612  → 2020-2021
+          1× Mali-G68 MC4  → 2020-2021
+          1× Mali-G31  → legacy(<=2019)
+          1× Adreno (TM) 506  → legacy(<=2019)
+          1× Adreno (TM) 509  → legacy(<=2019)
+    
+    ── id=2104  Samsung Galaxy S26+  （24 种 GPU / 30 次，非 2024+ 占 30/30）
+          3× Mali-G610  → 2022-2023
+          2× Mali-G31  → legacy(<=2019)
+          2× Adreno(TM)640  → 2020-2021
+          2× Adreno (TM) 615  → 2020-2021
+          2× Adreno(TM)660  → 2022-2023
+          1× Mali-G57 MC2  → 2020-2021
+          1× Adreno (TM) 642  → 2020-2021
+          1× Adreno (TM) 642L  → 2020-2021
+          1× Adreno(TM)506  → legacy(<=2019)
+          1× Mali-G68 MC4  → 2020-2021
+          1× Adreno(TM)620  → 2020-2021
+          1× Mali-G76 MC4  → legacy(<=2019)
+          1× Adreno (TM) 610  → 2020-2021
+          1× Adreno (TM) 619  → 2020-2021
+          1× Mali-G72 MP3  → legacy(<=2019)
+          1× Mali-G76  → legacy(<=2019)
+          1× Mali-G610 MC8  → 2022-2023
+          1× Adreno(TM)505  → legacy(<=2019)
+          1× Mali-G52  → legacy(<=2019)
+          1× Adreno (TM) 660  → 2022-2023
+          1× Adreno(TM)630  → 2020-2021
+          1× Mali-G52 MC2  → legacy(<=2019)
+          1× Mali-G68  → 2020-2021
+          1× Mali-T830  → legacy(<=2019)
+    
+    ── id=2103  Samsung Galaxy S26  （24 种 GPU / 30 次，非 2024+ 占 30/30）
+          3× Adreno(TM)540  → legacy(<=2019)
+          2× Mali-T880  → legacy(<=2019)
+          2× Mali-T720  → legacy(<=2019)
+          2× Adreno(TM)650  → 2022-2023
+          2× Adreno (TM) 650  → 2022-2023
+          1× Adreno(TM)640  → 2020-2021
+          1× Adreno 540  → legacy(<=2019)
+          1× Mali-G31  → legacy(<=2019)
+          1× Adreno (TM) 504  → legacy(<=2019)
+          1× Adreno (TM) 642  → 2020-2021
+          1× Adreno (TM) 642L  → 2020-2021
+          1× Adreno (TM) 620  → 2020-2021
+          1× Adreno(TM)630  → 2020-2021
+          1× Mali-G610 MC4  → 2022-2023
+          1× Adreno (TM) 619  → 2020-2021
+          1× Mali-G68  → 2020-2021
+          1× Adreno (TM) 509  → legacy(<=2019)
+          1× Mali-G57  → 2020-2021
+          1× Mali-G52 MC2  → legacy(<=2019)
+          1× Mali-G76 MC2  → legacy(<=2019)
+          1× Mali-G615 MC6  → 2022-2023
+          1× Adreno (TM) 660  → 2022-2023
+          1× Adreno(TM)660  → 2022-2023
+          1× Mali-400 MP  → legacy(<=2019)
+    
+    ── id=2087  Honor Magic8 Pro  （25 种 GPU / 30 次，非 2024+ 占 19/30）
+          2× Mali-G720 MP4  → 2024+
+          2× Adreno (TM) 730  → 2022-2023
+          2× Mali-G715 MC7  → 2022-2023
+          2× Mali-G715  → 2022-2023
+          2× Adreno(TM)730  → 2022-2023
+          1× Mali-G710 MP5  → 2022-2023
+          1× ANGLE (ARM, Mali-G925-Immortalis MC12, OpenGL ES 3.2)  → 2024+
+          1× Mali-G78 MP20  → 2020-2021
+          1× ANGLE (ARM, Mali-G720-Immortalis MC12, OpenGL ES 3.2)  → 2024+
+          1× Mali-G710  → 2022-2023
+          1× ANGLE (Qualcomm, Adreno (TM) 829, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 710  → 2022-2023
+          1× Mali-G78 MP14  → 2020-2021
+          1× Adreno (TM) 810  → 2024+
+          1× Adreno (TM) 725  → 2022-2023
+          1× ANGLE (Qualcomm, Adreno (TM) 810, OpenGL ES 3.2)  → 2024+
+          1× Mali-G715-Immortalis MC11  → 2022-2023
+          1× Mali-G715 MC4  → 2022-2023
+          1× Mali-G715-Immortalis MC10  → 2022-2023
+          1× Mali-G77 MC9  → 2020-2021
+          1× Immortalis-G720 MC12  → 2024+
+          1× Adreno (TM) 829  → 2024+
+          1× Adreno (TM) 830  → 2024+
+          1× Adreno (TM) 850  → 2024+
+          1× Adreno (TM) 732  → 2022-2023
+    
+    ── id=2086  Honor Magic8  （23 种 GPU / 30 次，非 2024+ 占 15/30）
+          3× Mali-G710 MP7  → 2022-2023
+          3× Adreno (TM) 825  → 2024+
+          2× Adreno (TM) 732  → 2022-2023
+          2× Immortalis-G925  → 2024+
+          2× Mali-G710 MC10  → 2022-2023
+          1× Mali-G720 MC2  → 2024+
+          1× ANGLE (ARM, Mali-G925-Immortalis MC12, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 735  → 2022-2023
+          1× ANGLE (Qualcomm, Adreno (TM) 825, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 810  → 2024+
+          1× Adreno (TM) 829  → 2024+
+          1× Adreno (TM) 740  → 2022-2023
+          1× Immortalis-G720 MC12  → 2024+
+          1× Mali-G71 MC2  → legacy(<=2019)
+          1× Mali-G710 MP5  → 2022-2023
+          1× Mali-G77 MC9  → 2020-2021
+          1× Mali-G77 MC7  → 2020-2021
+          1× Mali-G77  → 2020-2021
+          1× Mali-G720 MP2  → 2024+
+          1× Mali-G720 MP7  → 2024+
+          1× ANGLE (ARM, Mali-G1-Ultra MC12, OpenGL ES 3.2)  → 2024+
+          1× Adreno (TM) 840  → 2024+
+          1× Mali-G71  → legacy(<=2019)
+    
+    ★ 锁定机型总计 420 次，GPU 落在 2024+ 世代: 87 (20.7%)
+    
+    ★ 错配分解（2024+ 机型应配 2024+ GPU）:
+       software(非真机)        0  (0.0%)
+       legacy(<=2019)      62  (14.8%)
+       2020-2021           93  (22.1%)
+       2022-2023          178  (42.4%)
+    
+    全批次 GPU 世代分布:
+       2022-2023        178
+       2020-2021        93
+       2024+            87
+       legacy(<=2019)   62
+    
+    全批次 GPU Top 12:
+        24× Mali-G715 MC7
+        16× Mali-G710 MP7
+        14× Mali-G77 MC9
+        13× Mali-G71
+        12× Mali-G77
+        12× Mali-G77 MC7
+        12× Mali-G710 MP8
+        11× Mali-G710
+        10× Mali-G715 MC4
+         9× Mali-G71 MC2
+         9× Adreno (TM) 825
+         9× Mali-G78 MP14
+
+      at Object.<anonymous> (.workbuddy/scripts/gpu-pairing-probe.test.ts:381:17)
+
+PASS .workbuddy/scripts/gpu-pairing-probe.test.ts
+  GPU × 机型 配对探针
+    √ 批次 A：随机机型 500 次 —— GPU 世代 vs 机型世代 (1423 ms)
+    √ 批次 B：锁定 2024+ 机型各 30 次 —— GPU 是否随机型变化 (1081 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        3.907 s, estimated 4 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.

@@ -1,0 +1,14 @@
+{
+  "booked": {
+    "nl_query_1961": "2026-12-26T20:50:17.281682+08:00"
+  },
+  "reservations": {},
+  "cooldowns": {
+    "fhhlqinwai@rambler.ru": {
+      "until": 1798359023.8692713,
+      "category": "unknown",
+      "detail": "appointmentWeeks not found in booking page",
+      "at": 1798358723.8692713
+    }
+  }
+}

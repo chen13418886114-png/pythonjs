@@ -1,0 +1,404 @@
+﻿  console.log
+    
+    ===== A. 鍥哄畾 mobileDeviceId=29 / Android 14 / N=4000 =====
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:221:17)
+
+  console.log
+    钀藉簱鏍锋湰鏁?= 4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:222:17)
+
+  console.log
+    鏍锋湰 key 娓呭崟 = audioContext, battery, blockClipboardRead, blockLargeImages, bluetooth, browser, canvas, clearCacheOnStart, clearCachePreserveExtensionsOnStart, clearCookiesOnStart, clearHistoryOnStart, clientRects, cpu, deviceMedia, deviceName, devicePixelRatio, disableGoogleTranslate, disableImages, disableMediaAutoplay, disableNotifications, disableSandbox, disableSavePasswordPrompt, disableTLS, doNotTrack, fonts, geolocation, geolocationBaseIp, glRender, glVendor, gpuArch, gpuVendor, hardwareAcceleration, kernel, language, languageBaseIp, lat, lng, macAddress, maxImageKB, mobileDeviceId, mobileDeviceName, muteAllMedia, os, platformVersion, portScanProtection, ram, randomFingerprint, resolution, seed, speechVoices, startupParams, stopOnCountryChange, stopOnIPChange, stopOnNetworkIssue, syncCookies, timezone, timezoneBaseIp, uiLanguage, uiLanguageBaseIp, userAgent, webrtc, windowHeight, windowWidth
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:223:17)
+
+  console.log
+    
+    [鏍锋湰 1]
+    {
+     "os": "Android",
+     "browser": "chrome",
+     "platformVersion": "14.0.0",
+     "kernel": "146",
+     "seed": 8791,
+     "userAgent": "Mozilla/5.0 (Linux; Android 14; TANK2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.105 Mobile Safari/537.36",
+     "webrtc": "disable",
+     "glVendor": "ARM",
+     "glRender": "Mali-G720 MP7",
+     "gpuVendor": "arm",
+     "gpuArch": "valhall",
+     "hardwareAcceleration": true,
+     "disableSandbox": true,
+     "doNotTrack": true,
+     "bluetooth": true,
+     "battery": true,
+     "startupParams": "",
+     "timezone": "",
+     "timezoneBaseIp": true,
+     "language": "en-US",
+     "languageBaseIp": true,
+     "lat": "",
+     "lng": "",
+     "geolocation": {},
+     "geolocationBaseIp": true,
+     "uiLanguage": "en-US",
+     "uiLanguageBaseIp": true,
+     "mobileDeviceName": "8849 TANK2",
+     "mobileDeviceId": 29,
+     "resolution": "360x783",
+     "windowWidth": 1000,
+     "windowHeight": 1000,
+     "fonts": "Century Schoolbook,Noto Sans Glagolitic,Noto Mono,STIXSizeThreeSym-Bold,STIXNonUnicode-BoldItalic,Cooper Black,STIXSizeThreeSym,STIXGeneral-Regular,Arial Unicode MS,STIXSizeTwoSym,EUROSTILE,Noto Sans Mono CJK KR,Noto Sans Marchen,EUROSTILE,STIXSizeThreeSym,STIXGeneral-Bold,STIXSizeFiveSym,STIXIntegralsUp-Bold,Noto Serif Balinese,Century Schoolbook,Garamond,STIXGeneral-Bold,cursive,Noto Nastaliq Urdu,Noto Sans Adlam,Noto Sans Lydian,Noto Sans Adlam",
+     "canvas": true,
+     "audioContext": true,
+     "speechVoices": true,
+     "clientRects": true,
+     "cpu": 10,
+     "ram": 12,
+     "deviceMedia": true,
+     "deviceName": "8849 TANK2",
+     "macAddress": "52:f1:d2:2c:c4:07",
+     "portScanProtection": "",
+     "disableTLS": [],
+     "randomFingerprint": false,
+     "disableImages": false,
+     "
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:224:17)
+
+  console.log
+    
+    [鏍锋湰 2]
+    {
+     "os": "Android",
+     "browser": "chrome",
+     "platformVersion": "14.0.0",
+     "kernel": "146",
+     "seed": 8618,
+     "userAgent": "Mozilla/5.0 (Linux; Android 14; TANK2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.60 Mobile Safari/537.36",
+     "webrtc": "disable",
+     "glVendor": "ARM",
+     "glRender": "Mali-G76",
+     "gpuVendor": "arm",
+     "gpuArch": "bifrost",
+     "hardwareAcceleration": true,
+     "disableSandbox": true,
+     "doNotTrack": true,
+     "bluetooth": true,
+     "battery": true,
+     "startupParams": "",
+     "timezone": "",
+     "timezoneBaseIp": true,
+     "language": "en-US",
+     "languageBaseIp": true,
+     "lat": "",
+     "lng": "",
+     "geolocation": {},
+     "geolocationBaseIp": true,
+     "uiLanguage": "en-US",
+     "uiLanguageBaseIp": true,
+     "mobileDeviceName": "8849 TANK2",
+     "mobileDeviceId": 29,
+     "resolution": "360x783",
+     "windowWidth": 1000,
+     "windowHeight": 1000,
+     "fonts": "Noto Sans Chakma,Noto Sans Tirhuta,STIXIntegralsUp-Bold,Noto Sans Syloti Nagri,Corsiva Hebrew,Noto Sans Phoenician,Proxy 3,STIXNonUnicode-Italic,Noto Sans Kayah Li,Noto Serif,Noto Sans Phoenician,Proxy 1,no-real-font-123,STIXSizeFiveSym-Regular,Noto Sans Tai Tham,STIXSizeOneSym-Regular,STIXSizeThreeSym-Bold,STIXGeneral-Regular,Noto Sans NKo,STIXSizeTwoSym,Noto Sans Phoenician,Noto Sans Mongolian,Noto Sans Adlam,Noto Sans Mongolian,STIXSizeOneSym,Noto Sans Glagolitic,Noto Mono",
+     "canvas": true,
+     "audioContext": true,
+     "speechVoices": true,
+     "clientRects": true,
+     "cpu": 8,
+     "ram": 16,
+     "deviceMedia": true,
+     "deviceName": "8849 TANK2",
+     "macAddress": "c6:da:51:70:4e:98",
+     "portScanProtection": "",
+     "disableTLS": [],
+     "randomFingerprint": false,
+     "dis
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:225:17)
+
+  console.log
+    
+    -- A1 韬唤鍘婚噸锛?3 瀛楁鍏ㄩ噺姣斿锛?
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:226:17)
+
+  console.log
+    distinct 韬唤 = 4000 / 4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:227:17)
+
+  console.log
+    
+    -- A2 閫愬瓧娈靛熀鏁帮紙鐪熸暟鎹級
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:228:17)
+
+  console.log
+      os                   distinct=     1  :: Android脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      platformVersion      distinct=     1  :: 14.0.0脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      kernel               distinct=     1  :: 146脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      deviceName           distinct=     1  :: 8849 TANK2脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      mobileDeviceName     distinct=     1  :: 8849 TANK2脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      resolution           distinct=     1  :: 360x783脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      userAgent            distinct=   151
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      glVendor             distinct=     5  :: ARM脳1738, Qualcomm脳1705, Samsung Electronics Co., Ltd.脳240, Imagination Technologies脳220, Google Inc.脳97
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      glRender             distinct=   125
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      gpuVendor            distinct=     3  :: arm脳1813, qualcomm脳1705, 脳482
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      gpuArch              distinct=    12
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      cpu                  distinct=     2  :: 8脳2973, 10脳1027
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      ram                  distinct=     3  :: 12脳2047, 16脳977, 8脳976
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      fonts                distinct=  3283
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      devicePixelRatio     distinct=     1  :: 2.6脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      seed                 distinct=  3283
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      audio                distinct=     1  :: undefined脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      canvas               distinct=     1  :: true脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      voice                distinct=     1  :: undefined脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      gl_seed              distinct=     1  :: undefined脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      media_devices_seed   distinct=     1  :: undefined脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      client_rect          distinct=     1  :: undefined脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+      network_type         distinct=     1  :: undefined脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:232:21)
+
+  console.log
+    
+    -- A3 鍣０瀛楁鏄惁鐪熺殑鍚屾簮锛堟娊鏍?20 鏉℃槑缁嗭級
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:234:17)
+
+  console.log
+      seed= 8791 audio=undefined canvas=true voice=undefined gl_seed=undefined client_rect=undefined media_devices_seed=undefined
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:236:21)
+
+  console.log
+      seed= 8618 audio=undefined canvas=true voice=undefined gl_seed=undefined client_rect=undefined media_devices_seed=undefined
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:236:21)
+
+  console.log
+      seed= 6181 audio=undefined canvas=true voice=undefined gl_seed=undefined client_rect=undefined media_devices_seed=undefined
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:236:21)
+
+  console.log
+      seed= 4782 audio=undefined canvas=true voice=undefined gl_seed=undefined client_rect=undefined media_devices_seed=undefined
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:236:21)
+
+  console.log
+      seed= 8154 audio=undefined canvas=true voice=undefined gl_seed=undefined client_rect=undefined media_devices_seed=undefined
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:236:21)
+
+  console.log
+      seed= 4431 audio=undefined canvas=true voice=undefined gl_seed=undefined client_rect=undefined media_devices_seed=undefined
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:236:21)
+
+  console.log
+    
+    -- A4 璁惧鑷唇锛圲A / resolution / deviceName / 鏈哄瀷锛?
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:239:17)
+
+  console.log
+      UA 涓嶅惈鏈哄瀷 TANK2 鐨勬潯鏁?= 0
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:241:17)
+
+  console.log
+      UA 鍚?Build/ 娈电殑鏉℃暟 = 0
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:242:17)
+
+  console.log
+      resolution 鍙栧€?= 360x783脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:243:17)
+
+  console.log
+      deviceName 鍙栧€?= 8849 TANK2脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:244:17)
+
+  console.log
+      mobileDeviceName 鍙栧€?= 8849 TANK2脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:245:17)
+
+  console.log
+      width/height 鍙栧€?= undefinedxundefined脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:246:17)
+
+  console.log
+    
+    -- A5 GPU 鑷唇锛坓lRender鈬刧puVendor锛?
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:247:17)
+
+  console.log
+      glVendor  = ARM脳1738, Qualcomm脳1705, Samsung Electronics Co., Ltd.脳240, Imagination Technologies脳220, Google Inc.脳97
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:248:17)
+
+  console.log
+      glRender  = Mali-G715 MC7脳73, Mali-G710 MP7脳62, PowerVR Rogue GE8100脳50, Immortalis-G720 MC12脳47, Mali-G720 MP4脳45, Adreno 540脳42, Adreno (TM) 540脳41, Adreno (TM) 710脳41, Adreno(TM)505脳41, Mali-G610 MC4脳40, Adreno (TM) 530脳39, Mali-T860脳39, PowerVR B-Series BXM-8-256脳39, ANGLE (Samsung Xclipse 530) on Vulkan 1.3.231脳38, Mali-G68脳38, Mali-G77 MC9脳38, Mali-T830脳38, Adreno (TM) 630脳38, Adreno (TM) 642L脳38, Adren
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:249:17)
+
+  console.log
+      gpuVendor = arm脳1813, qualcomm脳1705, 脳482
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:250:17)
+
+  console.log
+      gpuArch   = valhall脳1057, adreno-6xx脳635, bifrost脳505, 脳482, adreno-5xx脳448, adreno-7xx脳277, midgard脳181, adreno-3xx脳161, adreno-8xx脳100, adreno-4xx脳84, gen-5脳37, utgard脳33
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:251:17)
+
+  console.log
+      gpuVendor 涓虹┖涓茬殑鏉℃暟 = 482 (12.05%)
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:252:17)
+
+  console.log
+    
+    -- A6 纭欢涓庡瓧浣?
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:254:17)
+
+  console.log
+      cpu  = 8脳2973, 10脳1027
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:255:17)
+
+  console.log
+      ram  = 12脳2047, 16脳977, 8脳976
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:256:17)
+
+  console.log
+      fonts 鏉℃暟 = -1脳4000
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:257:17)
+
+  console.log
+      瀛椾綋鍒楄〃鍐呴儴鏈夐噸澶嶇殑鏉℃暟 = 3997
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:262:17)
+
+  console.log
+      鍚崰浣嶅瓧浣撶殑鏉℃暟 = 3571
+
+      at Object.<anonymous> (.workbuddy/scripts/real-create-data-probe.test.ts:268:17)
+
+node.exe : PASS .workbuddy/scripts/real-create-data-probe.test.ts (11.903 s)
+所在位置 行:445 字符: 40
++ ... ser-client; & "C:\Users\Administrator\.workbuddy\binaries\node\versio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS .workbuddy...t.ts (11.903 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  鐪熷疄鍒涘缓鏁版嵁
+    鈭?鎵规 A锛氬浐瀹氭満鍨?29锛圓ndroid 14锛夛紝闅旂鎸囩汗杞?(10524 ms)
+    鈼?skipped 鎵规 B锛氫笉鎸囧畾鏈哄瀷锛堥殢鏈鸿澶囷級锛岃娴?璁惧杞?脳 鎸囩汗杞?    鈼?skipped 鎵规 C锛氬悓涓€鏈哄瀷杩炵画鍒涘缓锛岀洿鎺ユ祴鎾炶溅锛堝悓 IP 澶嶇敤鍦烘櫙锛?
+Test Suites: 1 passed, 1 total
+Tests:       2 skipped, 1 passed, 3 total
+Snapshots:   0 total
+Time:        12.307 s
+Ran all test suites with tests matching "鎵规 A".
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest wi
+th `--detectOpenHandles` to troubleshoot this issue.

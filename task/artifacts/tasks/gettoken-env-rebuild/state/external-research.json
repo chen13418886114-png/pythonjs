@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-03T08:26:44.086Z",
+  "status": "completed",
+  "provider": "web-search",
+  "mode": "auto",
+  "searchRounds": 2,
+  "triggerSignals": [
+    "signature"
+  ],
+  "sourceTypesPreferred": [
+    "official-docs",
+    "github",
+    "issue",
+    "public-analysis"
+  ],
+  "sourceTypesUsed": [
+    "official-docs"
+  ],
+  "confidence": 0.95,
+  "lastDecisionSummary": "Official documentation supports modeling browser dependencies separately from live challenge credentials.",
+  "lastAppliedAt": "",
+  "policy": {
+    "policyPath": "",
+    "policyVersion": "",
+    "lastEvaluatedAt": "",
+    "mode": "auto",
+    "decision": "not-evaluated",
+    "reasons": [],
+    "searchabilityScore": 0,
+    "metrics": {}
+  },
+  "queries": [
+    "Cloudflare Turnstile server-side validation tokens single use expire",
+    "Cloudflare cf_clearance challenge passage cookie"
+  ],
+  "queryStats": [],
+  "featureBundle": {
+    "hosts": [],
+    "urlPathHints": [],
+    "keywords": [],
+    "functionNames": [],
+    "routeTracks": [],
+    "topicHints": []
+  },
+  "results": [
+    {
+      "title": "Turnstile server-side validation",
+      "url": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "type": "official-docs"
+    },
+    {
+      "title": "Cloudflare challenge passage",
+      "url": "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/challenge-passage/",
+      "type": "official-docs"
+    }
+  ],
+  "resultDigest": [
+    "Turnstile tokens use server-side Siteverify validation and challenge lifecycle semantics.",
+    "cf_clearance is challenge-passage session state rather than a deterministic browser-side algorithm output."
+  ],
+  "adoptedFindings": [],
+  "rejectedFindings": [],
+  "openQuestions": [],
+  "candidateEntrypoints": [],
+  "probeDrafts": [],
+  "reconciliation": {
+    "generatedAt": "",
+    "summary": {
+      "merge": 0,
+      "review": 0,
+      "reject": 0
+    },
+    "suggestions": []
+  },
+  "notes": []
+}

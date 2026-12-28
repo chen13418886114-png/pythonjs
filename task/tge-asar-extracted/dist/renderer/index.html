@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>TgeBrowser</title>
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self' 'unsafe-eval' 'sha256-cEE9J0rwhNhj7tU5rx8qUcWtXjcZsBc9zSRwTeYhZ7w=' blob: https://res.wx.qq.com https://g.alicdn.com https://at.alicdn.com https://o.alicdn.com https://cf.aliyun.com https://ynuf.aliapp.org https://*.alibaba.com https://*.aliyuncs.com;
+        style-src 'self' 'unsafe-inline' https://g.alicdn.com https://at.alicdn.com;
+        font-src 'self' https://at.alicdn.com data:;
+        img-src 'self' data: https: http:;
+        connect-src 'self' ws://localhost:* https://beta.tgebrowser.com https://captcha.cn-shanghai.aliyuncs.com https://cf.aliyun.com https://*.aliyuncs.com http: https:;
+        frame-src https://open.weixin.qq.com https://g.alicdn.com;
+        worker-src 'self' blob:;
+      "
+    />
+    <!-- 阿里云验证码 SDK -->
+    <script src="https://g.alicdn.com/AWSC/AWSC/awsc.js"></script>
+    <script src="https://g.alicdn.com/AWSC/et/1.84.0/et_f.js"></script>
+    <script
+      type="text/javascript"
+      charset="utf-8"
+      src="https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js"
+    ></script>
+    <script type="module" crossorigin src="./assets/index-DIDChr1b.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/react-dnd-vendor-BCI56p8z.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DgIXfqbd.css">
+  </head>
+
+  <body>
+    <div id="root">
+      <!-- 静态 Loading，在 React 加载前显示，React 挂载后会被替换 -->
+      <style>
+        /* 隐藏滚动条 */
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+          overflow: hidden;
+        }
+        /* 重置 #root 的 margin，确保静态 loading 位置正确 */
+        #root {
+          margin-bottom: 0 !important;
+        }
+        /* 主容器 - 与 LOADING_STYLES.container 一致 */
+        .static-loading {
+          height: 100vh;
+          width: 100%;
+          background-repeat: no-repeat;
+          background-position: center center;
+          background-size: cover;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          overflow: hidden;
+          position: relative;
+        }
+        /* 内容区域 - 与 LOADING_STYLES.contentArea 一致 */
+        .static-loading-content {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          height: 100%;
+          gap: 1.5rem; /* 24px */
+        }
+        /* 图标容器 - 与 LOADING_STYLES.iconContainer 一致 */
+        .static-loading-icon {
+          width: 7.5rem; /* 120px */
+          height: 7.5rem; /* 120px */
+          flex-shrink: 0;
+          border-radius: 1.25rem; /* 20px */
+          margin-bottom: 1.5rem; /* 24px */
+          box-shadow:
+            0 6.975rem 1.95rem 0 rgba(0, 0, 0, 0),
+            0 4.4625rem 1.8rem 0 rgba(0, 0, 0, 0.01),
+            0 2.5125rem 1.5rem 0 rgba(0, 0, 0, 0.05),
+            0 1.125rem 1.125rem 0 rgba(0, 0, 0, 0.09),
+            0 0.2625rem 0.6rem 0 rgba(0, 0, 0, 0.1),
+            0 0 0 0 rgba(0, 0, 0, 0.1);
+        }
+        /* 图标图片 - 与 LOADING_STYLES.iconImage 一致 */
+        .static-loading-icon img {
+          width: 100%;
+          height: 100%;
+          -o-object-fit: contain;
+             object-fit: contain;
+          display: block;
+        }
+        /* 加载动画 - 与 main.css 中的 .loader 一致 */
+        .static-loader {
+          position: relative;
+          width: 4rem; /* 64px */
+          height: 4rem; /* 64px */
+          border-radius: 50%;
+          perspective: 50rem; /* 800px */
+        }
+        .static-loader .inner {
+          position: absolute;
+          box-sizing: border-box;
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+        }
+        .static-loader .inner.one {
+          top: 0%;
+          left: 0%;
+          border-bottom: 3px solid #5050fa;
+          animation: static-rotate-one 1s linear infinite;
+        }
+        .static-loader .inner.two {
+          top: 0%;
+          right: 0%;
+          border-right: 3px solid #5050fa;
+          animation: static-rotate-two 1s linear infinite;
+        }
+        .static-loader .inner.three {
+          right: 0%;
+          bottom: 0%;
+          border-top: 3px solid #5050fa;
+          animation: static-rotate-three 1s linear infinite;
+        }
+        @keyframes static-rotate-one {
+          0% {
+            transform: rotateX(35deg) rotateY(-45deg) rotateZ(0deg);
+          }
+          100% {
+            transform: rotateX(35deg) rotateY(-45deg) rotateZ(360deg);
+          }
+        }
+        @keyframes static-rotate-two {
+          0% {
+            transform: rotateX(50deg) rotateY(10deg) rotateZ(0deg);
+          }
+          100% {
+            transform: rotateX(50deg) rotateY(10deg) rotateZ(360deg);
+          }
+        }
+        @keyframes static-rotate-three {
+          0% {
+            transform: rotateX(35deg) rotateY(55deg) rotateZ(0deg);
+          }
+          100% {
+            transform: rotateX(35deg) rotateY(55deg) rotateZ(360deg);
+          }
+        }
+        /* 加载文本 - 与 LOADING_STYLES.loadingText 一致 */
+        .static-loading-text {
+          color: #575757;
+          font-family: 'PingFang SC', sans-serif;
+          font-size: 0.75rem; /* 12px */
+          font-style: normal;
+          font-weight: 400;
+          line-height: 130%;
+        }
+      </style>
+      <div class="static-loading">
+        <div class="static-loading-content">
+          <!-- 使用真实的 favicon 图片 -->
+          <div class="static-loading-icon">
+            <img src="data:image/png;base64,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" alt="logo" />
+          </div>
+          <!-- 加载动画 -->
+          <div>
+            <div class="static-loader">
+              <div class="inner one"></div>
+              <div class="inner two"></div>
+              <div class="inner three"></div>
+            </div>
+          </div>
+          <div class="static-loading-text">Loading...</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

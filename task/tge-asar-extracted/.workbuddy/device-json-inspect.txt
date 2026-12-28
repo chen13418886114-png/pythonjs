@@ -1,0 +1,10 @@
+﻿file bytes: 377308
+type: list len: 1992
+keys: ['id', 'name', 'os', 'platform', 'resolution', 'ua_model', 'ua_resolution']
+sample[0]: {"name": "iPhone 17 Pro Max", "resolution": "450x976", "ua_model": null, "ua_resolution": "1350*2928", "platform": "iPhone", "os": 4, "id": 0}
+sample[1]: {"name": "iPhone 17 Pro", "resolution": "412x894", "ua_model": null, "ua_resolution": "1236*2682", "platform": "iPhone", "os": 4, "id": 100}
+os counts: {4: 32, 3: 1960}
+id range: 0 - 1988
+non-int id: 0
+--- os=3 sample: [{"name": "8849 TANK2", "resolution": "360x783", "ua_model": "TANK2", "ua_resolution": "1080*2350", "platform": "Linux armv8l", "os": 3, "id": 29}, {"name": "Alcatel 4065F", "resolution": "360x704", "ua_model": "4065F", "ua_resolution": "720*1408", "platform": "Linux armv8l", "os": 3, "id": 30}]
+--- os=4 sample: [{"name": "iPhone 17 Pro Max", "resolution": "450x976", "ua_model": null, "ua_resolution": "1350*2928", "platform": "iPhone", "os": 4, "id": 0}, {"name": "iPhone 17 Pro", "resolution": "412x894", "ua_model": null, "ua_resolution": "1236*2682", "platform": "iPhone", "os": 4, "id": 100}]

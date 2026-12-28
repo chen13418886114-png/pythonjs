@@ -1,0 +1,14 @@
+{
+  "task_id": "server_1886",
+  "email": "zofqriahmn@rambler.ru",
+  "center": "SHENZHEN",
+  "visa_type": "Tourism",
+  "category": "PRIME_TIME",
+  "appointment_date": "2026-12-14",
+  "appointment_time": "09:10-09:20",
+  "proxy": "http://218.93.131.189:24826",
+  "order_no": "SZX-P8BBBGSMRS",
+  "amount": "111",
+  "qr_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1886\\payment_qr_20261205_071305.png",
+  "payment_state_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1886\\payment_state_20261205_071305.json"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "electron",
+  "displayName": "Electron Desktop App Skill",
+  "version": "0.1.0",
+  "description": "Electron framework skill for building cross-platform desktop applications with IPC, security, packaging, auto-updates, and backend integration patterns.",
+  "descriptionZh": "Electron 框架技能，涵盖跨平台桌面应用开发的 IPC 通信、安全配置、打包分发、自动更新和后端集成模式。",
+  "author": { "name": "claude-dev-suite" },
+  "homepage": "https://github.com/claude-dev-suite/claude-dev-suite/tree/main/skills/desktop/electron",
+  "repository": "https://github.com/claude-dev-suite/claude-dev-suite",
+  "keywords": ["qoder-plugin", "skill", "electron", "desktop"],
+  "category": "developer-tools",
+  "tags": ["skill"],
+  "skills": "./skills/"
+}

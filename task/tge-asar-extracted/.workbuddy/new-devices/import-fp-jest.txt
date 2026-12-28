@@ -1,0 +1,12 @@
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in D:/ant/tgebrowser-client/tsconfig.web.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+PASS .workbuddy/scripts/import-fp-macos.probe.test.ts
+  import path fingerprint consistency
+    √ desktop per-row derivation by excel OS column (238 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.952 s
+Ran all test suites.

@@ -1,0 +1,244 @@
+================================================================================
+导入 / 界面「指纹生成」链路 — 第二轮整体审查
+日期：2026-09-14
+范围：envs_template.xlsx 批量导入 + create / BatchCreate / edit 界面创建
+方法：静态调用链比对（renderer vs main 双实现）+ 探针实测（真实数据）
+探针：.workbuddy/scripts/mobile-version-pool.probe.test.ts
+输出：.workbuddy/new-devices/mobile-version-pool.txt
+================================================================================
+
+【结论摘要 — 按严重度】
+
+严重  A1  机型 ↔ 系统版本无兼容约束；实测 Android 15 环境 70.8% 机型不支持该版本
+严重  A2  同名 UA 生成函数 renderer/main 双侧语义不同，且 renderer 版短路了 server 兜底
+中    B1  导入时若该行填了移动端 UA，机型仍随机 → UA 机型 ≠ 机型/GPU/CPU/RAM/分辨率
+中    B2  「操作系统」列留空时，os_fp(用表单值) 与落库 os(恒 Windows) 不同源
+中    B3  Linux 的 platformVersion 恒为 15.0.0，与 UI 下拉的 6.2.0 不符
+低    C1  Windows GPU 池代际偏老（2009-2014 为主）           [上轮已列，未修]
+低    C2  Android GPU 池 14 条脏数据 + SwiftShader + 1 条 glVendor='NULL'  [上轮已列，未修]
+低    C3  macOS 平台版本三套表不一致                        [上轮已列，未修]
+低    C4  ua_model 只是 name 去品牌前缀，非真实机型代码
+--
+
+================================================================================
+A1  机型 ↔ 系统版本无兼容约束（最严重）
+================================================================================
+
+【两条路径的差异】
+
+main 侧（真实创建接口 POST /api/browser/create）——有兼容池：
+  src/main/server/constant.ts:337   MIN_ANDROID_MAJOR_VERSION = 10
+  src/main/server/constant.ts:340   androidRandomPool = filter(canEmitAndroidVersionAtLeast(name,10))
+  src/main/server/constant.ts:347   compatibleAndroidPool(major) → isAndroidVersionSupported(name,major)
+  src/main/server/constant.ts:364   compatibleIosPool(major)     → IOS_VERSION_MAP[name] 按大版本匹配
+  src/main/server/constant.ts:380   getRandomDevice(osType, platformVersion)  ← 版本 → 机型
+  src/main/server/routes/browser.ts:1093  mobileDevice = getRandomDevice(os, platformVersion)
+
+renderer 侧（界面 + 批量导入）——无任何版本约束：
+  src/renderer/src/pages/envs/utils.ts:304  getMobileDevicesForOS(os)
+        → deviceAndroid_iOS_v2.filter(device => device.os === osCode)     ← 只按 os
+  src/renderer/src/pages/envs/utils.ts:310  getRandomMobileDeviceForOS(os)  ← 均匀随机
+
+  被 4 个页面共 25 处调用（全走无过滤池）：
+    create/index.tsx          1059 1140 1198 1285 2587
+    create/BatchCreateBrowser 1060 1144 1192 1803 2344
+    create/BatchImportBrowser  1625 1673 1717 2214 2767
+    edit/index.tsx            1321 1369 1405 1510 2756
+
+【实测数据】池规模：Android 2087 台 / iOS 32 台 / Android modern（canEmit>=10）2027 台
+
+  Android：renderer 全池中「不支持该 platformVersion」的比例
+  ┌───────┬─────────────┬───────────────────────────────┐
+  │ major │ main 兼容池 │ renderer 池错配台数 / 占比     │
+  ├───────┼─────────────┼───────────────────────────────┤
+  │   9   │     880     │ 1147 / 2087 = 55.0%           │
+  │  10   │    1330     │  757 / 2087 = 36.3%           │
+  │  11   │    1511     │  576 / 2087 = 27.6%           │
+  │  12   │    1539     │  548 / 2087 = 26.3%           │
+  │  13   │    1446     │  641 / 2087 = 30.7%           │
+  │  14   │    1057     │ 1030 / 2087 = 49.4%           │
+  │  15   │     609     │ 1478 / 2087 = 70.8%  ← 最常用 │
+  │  16   │      35     │ 2052 / 2087 = 98.3%           │
+  └───────┴─────────────┴───────────────────────────────┘
+
+  iOS：
+  ┌───────┬─────────────┬───────────────────────────────┐
+  │ major │ main 兼容池 │ renderer 池错配台数 / 占比     │
+  ├───────┼─────────────┼───────────────────────────────┤
+  │  15   │      15     │  17 / 32 = 53.1%              │
+  │  16   │      16     │  16 / 32 = 50.0%              │
+  │  17   │      14     │  18 / 32 = 56.3%              │
+  │  18   │      19     │  13 / 32 = 40.6%              │
+  │  26   │      12     │  20 / 32 = 62.5%  ← 最常用    │
+  └───────┴─────────────┴───────────────────────────────┘
+
+  iOS 26 的真实支持机型（仅 12 台）：
+    iPhone 17 Pro Max / 17 Pro / 17 Plus / 17 / 16 Pro Max / 16 Pro / 16 Plus
+    / 16 / 16e / 15 Pro Max / 15 Pro / 15
+
+  会被错配到 iOS 26 的 20 台（含）：
+    iPhone 14 Pro Max / 14 Pro / 14 / SE 2 / 13 Pro / 13 / 13 mini / 12 Pro Max
+    / 12 Pro / 12 / 12 mini / 11 Pro / XS / X / 8 Plus / 8 / 7 Plus / 7 / 6 Plus / 6
+
+【落库后果 — Android 直接写进 UA】
+
+  src/renderer/src/pages/envs/constants.ts:1725-1747  generateAndroidUA
+      const androidVersion = platformVersion.split('.')[0]        ← 原样用
+      deviceModel = mobileDevice.ua_model || mobileDevice.name    ← 原样用
+      return `Mozilla/5.0 (Linux; Android ${androidVersion}; ${deviceModel}) ...`
+
+  → platformVersion='15.0.0' + 抽到 'Xiaomi MI 5'
+    UA = "Mozilla/5.0 (Linux; Android 15; Xiaomi MI 5) ..."
+    真实世界不存在该组合（MI 5 出厂 Android 6，最高 Android 8 级）
+
+  典型在池老机型（点查询实测支持区间，判定本身偏宽松）：
+    Xiaomi MI 5        支持 9-15
+    Xiaomi MI 6        支持 9-15
+    Redmi Note 4       支持 9-15
+    Redmi Note 7       支持 9-11
+    Samsung Galaxy S9+ 支持 9-15
+
+  iOS 侧 UA 不含机型（constants.ts:1766 只写 "CPU iPhone OS 26_0 like Mac OS X"），
+  但 fingerprint.mobileDeviceName="iPhone 6"、resolution="375x667" 仍是不兼容机型。
+
+【判定：这是「导入/界面」与「服务端」双实现漂移的第 2 次同类问题
+ （第 1 次是 GPU 池 143 vs 140，已修）】
+
+================================================================================
+A2  同名 UA 生成函数双侧语义不同 + renderer 版短路 server 兜底
+================================================================================
+
+main 侧 constant.ts —— UA 生成内置「版本服从机型」收敛：
+  :516  const device = mobileDevice || getRandomDevice('Android', platformVersion)
+  :521  const androidVersion = resolveAndroidVersionForDevice(device.name, requestedMajor)
+  :537  const device = mobileDevice || getRandomDevice('iOS', platformVersion)
+  :540  const iosVersionFormatted = `${resolveIosVersionForDevice(device.name, requestedMajor)}_0`
+  :401  resolveAndroidVersionForDevice  — 机型不支持该版本时，把版本收敛到机型支持的区间
+  :409  resolveIosVersionForDevice      — 同上（iOS）
+
+renderer 侧 constants.ts —— 无任何收敛，版本原样进 UA：
+  :1730  const androidVersion = platformVersion.split('.')[0]
+  :1758  const iosVersion = platformVersion.split('.')[0]
+
+短路点（关键）：
+  src/main/server/routes/browser.ts:1100
+      const UA = fingerprint?.userAgent || generateRandomUA(kernel, os, platformVersion, mobileDevice)
+                                  ^^^^^^^^^^^^^^^^^^^^ 非空 ⇒ 右侧整个不执行
+
+  UI 与导入都会在 payload 里带 userAgent（create/index.tsx:1374 userAgent: data.userAgent），
+  ⇒ server 侧的 compatibleAndroidPool / compatibleIosPool / resolve*VersionForDevice 三者
+    在「界面创建 / 批量创建 / 批量导入 / 编辑」四条路径上**全部不生效**。
+
+  兼容池只在「调用方未指定机型」时才起作用（browser.ts:1083-1094），
+  而 UI 一定会指定机型 ⇒ 兼容池实际上被完全绕过。
+
+================================================================================
+B1  导入时传了移动端 UA，机型仍随机
+================================================================================
+
+src/renderer/src/pages/envs/create/BatchImportBrowser.tsx
+  :2206  const userAgentStr = item['User-Agent']?.toString().trim() ?? ''
+  :2209  const isMobile = os_fp === 'Android' || os_fp === 'iOS'
+  :2213  if (isMobile) {
+  :2214    selectedMobileDevice = getRandomMobileDeviceForOS(os_fp)   ← 未判断 UA 是否为空
+  :2215  }
+  :2306  fingerprintData.deviceName = selectedMobileDevice.name       ← 用随机机型
+  :2318  fingerprintData.resolution  = getRandomResolutionForOS(os_fp, selectedMobileDevice)
+  :2322-2328  cpu / ram 按 selectedMobileDevice 配对
+  :2331-2335  GPU 四字段按 selectedMobileDevice.name 配对
+  2293-2303  仅在 UA 为空时才生成 UA；UA 非空则原样落库，且不从 UA 反推机型
+
+⇒ 用户从别处复制一行 Android UA（内含 SM-S928B 之类机型标识）时，
+  该行的 UA 机型 与 mobileDeviceName / GPU / CPU / RAM / resolution 的机型**互不相同**。
+
+================================================================================
+B2  「操作系统」列留空时 os_fp 与落库 os 不同源
+================================================================================
+
+  :2203  const os_fp = excelOs || fingerprintData.os || 'Windows'   ← 会用表单(os 选择器)的值
+  :2462  os: item['操作系统'] || 'Windows'                          ← 不会用表单值
+
+  校验仅在列有值时执行（:780 if (osStr) { ... } ），空值放行；:774 只强校验「环境名称」。
+
+⇒ 若用户把导入弹窗的 os 从 Windows 改成 macOS，而某几行「操作系统」列留空：
+     resolution / fonts / cpu / ram / GPU / UA / platformVersion 全按 macOS 生成，
+     fingerprint.os 却写成 "Windows"。
+
+================================================================================
+B3  Linux 的 platformVersion 恒为 '15.0.0'
+================================================================================
+
+  :2218-2252  versionMaps 只有 Windows / macOS / iOS / Android 四个键，**没有 Linux**
+  :2290       platformVersion = getPlatformVersion(os_fp, undefined) → undefined
+  :2463       platformVersion: platformVersion || '15.0.0'           ← 兜底成 Windows 11 的值
+
+  UI 侧 Linux 的唯一版本是 '6.2.0'（src/renderer/src/pages/envs/osVersionLabel.js:40-42
+  → 显示为 "Linux ALL"）⇒ 详情页改版本时下拉选不中，显示为 "Linux 15.0.0"。
+
+  另：allowedVersionsMap:423  Linux: ['ALL'] ⇒ 「系统版本」必须逐字填 'ALL' 才通过校验
+      （填 24.04 / 6.2.0 都会抛错）。
+
+================================================================================
+C 类 — 数据质量遗留（上轮已列，本次复核确认仍在）
+================================================================================
+  C1  Windows GPU 池代际偏老：实测以 GT 220 / GT 430 / GT 610 / GT 730 / Quadro K1200
+      / HD 4600 为主（2009-2014），与 2026 年的环境年代不符。需重标 2696 条 Windows 条目。
+  C2  Android GPU 池：14 条 gpuVendor/gpuArch 双空（PowerVR Rogue 6 + Xclipse 7 + SwiftShader 1）；
+      SwiftShader 4.1.0.7 仍在池中；另 1 条 glVendor='NULL'。实测落库空值 2.4%。
+  C3  macOS 平台版本三套表：导入/server 用 26.0.0 / 15.0.0 / 14.1.1，
+      UI 用 26.1 / 15.7.6 / 14.7.2。显示侧有主版本兜底故看着正常，影响只在详情页下拉选不中。
+  C4  ua_model 填充 2087/2119（全部 Android，iOS 32 台无），但内容只是 name 去掉品牌前缀
+      （'Alcatel 4065F' → '4065F'），不是真实机型代码；'Xiaomi MI 6' 这类产品名会原样进 UA。
+
+================================================================================
+排除项 — 曾怀疑但经核实不成立
+================================================================================
+  1. seed 与 GPU/fonts 不同源 → 不会造成「落库值 ≠ 生效值」。
+     gen_random_config.ts:629-647：glVendor 非空时优先用落库值，seed 只在 glVendor 为空时兜底；
+     fonts 同理（routes/browser.ts:802-804 hasOwnFingerprintValue 优先用落库值）。
+     结论：导入用的 getCreateDeviceByOS 与 seed 派生路径不会互相覆盖。
+  2. timezone 全局同一值 → 非问题。初始 mode='ip'、timezoneBaseIp=true（:1258-1259），
+     落库 timezone='' 由打开时按 IP 决定，不按 OS 也不按行。
+  3. 「win 电脑导入 mac」本身不是根因 → macOS 行 Direct3D 命中 0/400（上轮实测），
+     逐行按「操作系统」列重抽的逻辑是对的；错的是取值池（上轮已修）。
+  4. 导入覆盖 WebGL/WebGPU 的「真实/禁用」模式 → 对批量导入是必须行为，
+     模板 13 列不含任何指纹细节列（已复核 envs_template.xlsx 表头）。
+
+================================================================================
+修复建议（最小改动，与上轮 gpu-profile.ts 同构）
+================================================================================
+  A1 + A2 是同一条链，建议一起修：
+
+  1. 抽共享模块（新）src/shared/mobile-version.ts
+     - 从 src/main/server/ua-data.ts 迁出：IOS_VERSION_MAP、isAndroidVersionSupported、
+       canEmitAndroidVersionAtLeast（或其数据源 DEVICE_IOS_RANGES / getAndroidVersionRange）
+     - 提供 compatibleMobilePool(os, platformVersion) 与 getMobileDeviceForOS(os, platformVersion)
+     - main 侧 constant.ts 改为 re-export / 调用共享实现，避免第三份副本
+
+  2. renderer utils.ts
+     - getMobileDevicesForOS(os, platformVersion?) / getRandomMobileDeviceForOS(os, platformVersion?)
+     - 传 platformVersion 时按兼容池过滤；未传时保持旧行为（不破坏既有调用方）
+     - 25 处调用点补传各自行的 platformVersion（导入：item「系统版本」；界面：form 的 os 版本）
+
+  3. renderer constants.ts generateAndroidUA / generateiOSUA
+     - 补「版本服从机型」收敛，与 main 侧 resolve*VersionForDevice 对齐
+       （或直接改为调用共享模块里的收敛函数）
+
+  4. （可选，防御）routes/browser.ts:1100
+     - 收到 UA 时校验「UA 里的 Android/iOS 版本 vs fingerprint.platformVersion vs 机型」，
+       不一致时按机型收敛 platformVersion，避免脏数据落库
+
+  5. B3 单独小修：versionMaps 补 Linux: { '6.2.0': 'ALL' }，并把 :2463 的兜底
+     '15.0.0' 改为按 os 取（Linux→6.2.0），避免跨 OS 写错版本。
+
+  6. B2 单独小修：把 :2462 改为 os_fp，或在校验中对空 os 直接报错（模板已注明必填）。
+
+  7. B1 单独小修：移动端且 UA 非空时，从 UA 反推机型（或跳过机型随机、只用 UA 推导），
+     保证 UA 机型 ↔ mobileDeviceName/GPU/CPU/RAM/resolution 同源。
+
+验证方式：
+  - 复用 .workbuddy/scripts/mobile-version-pool.probe.test.ts，改断言为
+    「抽样 N 次，命中不支持 platformVersion 的机型数 == 0」
+  - 上轮的真接口探针（POST /api/browser/create）扩一项：传 mobileDeviceId + platformVersion，
+    校验落库 UA 里的版本与机型匹配
+================================================================================

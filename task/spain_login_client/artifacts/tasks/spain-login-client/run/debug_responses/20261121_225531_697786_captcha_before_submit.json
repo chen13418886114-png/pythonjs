@@ -1,0 +1,16 @@
+{
+  "status_code": 200,
+  "url": "https://spain.blscn.cn/CHN/newcaptcha/logincaptcha?data=OJkkngI%2FfzD5BY%2BKcOs3xJ9Fs94QilZFOoC7Kh%2FwRdgGx0iGOH%2FwhBBA6YOqUaONWtIlyGous7yn7EHOJypVOk%2BTvtaLj3l9EbcGphtR6PFhc4uj238%2Ft4inmzap98DEhMUd0mn24ud14Ih5D93DlDHMiVTSpjVAFiiAPoDxN2I%3D",
+  "response_cookies": {},
+  "session_cookies": {
+    "visitorId": "854509759921ffc8c261d1b529ef4c86",
+    ".AspNetCore.Antiforgery.BDmv0qjjHrI": "CfDJ8LV9E8RdXRVDgvB5ag7oChIy7Xly9cQIV0b3PYGUz77nwPk8K3R5xqGUne9IVMIoUj0xFvZJQHKdHDyGKZHNRuUJxl8DVG6gH-uN054Gkju71epspppHrZjqXGcICuidzGIfR_IdOcru1mSogW4BbOY"
+  },
+  "redirects": [
+    {
+      "status_code": 302,
+      "url": "https://spain.blscn.cn/CHN/account/LoginSubmit"
+    }
+  ],
+  "looks_like_captcha": true
+}

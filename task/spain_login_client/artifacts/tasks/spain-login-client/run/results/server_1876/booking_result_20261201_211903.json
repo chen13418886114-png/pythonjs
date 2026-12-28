@@ -1,0 +1,14 @@
+{
+  "task_id": "server_1876",
+  "email": "ymkyyfgzbz@rambler.ru",
+  "center": "GUANGZHOU",
+  "visa_type": "Tourism",
+  "category": "PRIME_TIME",
+  "appointment_date": "2026-12-11",
+  "appointment_time": "13:00-13:10",
+  "proxy": "http://218.93.131.204:30932",
+  "order_no": "CAN-Q3TPVGLQ98",
+  "amount": "111",
+  "qr_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1876\\payment_qr_20261201_211903.png",
+  "payment_state_path": "D:\\pythonPj\\task\\spain_login_client\\artifacts\\tasks\\spain-login-client\\run\\results\\server_1876\\payment_state_20261201_211903.json"
+}

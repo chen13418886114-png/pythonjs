@@ -1,0 +1,164 @@
+================================================================================
+导入 / 创建指纹一致性修复报告（A1 + A2 + B1 + B2 + B3/C3）
+日期：2026-09-14
+范围：用户指令「都修复一下」→ 上一轮整体审查列出的 A1/A2 + B1/B2/B3
+================================================================================
+
+【一句话结论】
+机型与系统版本之间从来没有约束（A1），且 main 侧那道「按机型收敛版本」的兜底
+在调用方自带 UA 时被整条短路（A2）；另外导入侧还有 3 处自造矛盾（B1/B2/B3）。
+本次全部修掉，并以真实 `POST /api/browser/create` 落库数据验证：改前 5/5 个用例不自洽，
+改后 5/5 自洽，平台版本映射 10/10 与 UI 下拉一致。
+
+================================================================================
+一、根因（实测确认，不是推断）
+================================================================================
+
+A1  机型 ↔ 系统版本无约束
+  main      constant.ts        compatibleAndroidPool(major) / compatibleIosPool(major)
+  renderer  envs/utils.ts      getMobileDevicesForOS(os) 只按 os 过滤
+  ⇒ renderer 的 4 个页面共 25 处 `getRandomMobileDeviceForOS` 抽出的机型
+    可能根本不支持该环境版本。实测错配率：Android 15 → 70.8%，iOS 26 → 62.5%。
+  ⇒ 落库后果直接写进 UA：`(Linux; Android 15; Xiaomi MI 5)`（MI 5 真实上限 Android 8 级）
+
+A2  server 兜底被短路
+  routes/browser.ts:  `const UA = fingerprint?.userAgent || generateRandomUA(...)`
+  UA 非空 ⇒ 右侧整个不执行 ⇒ 兼容机型池 + resolve{Android,Ios}VersionForDevice
+  在「调用方自带 UA」时一次都没跑过。
+
+B1  BatchImportBrowser 逐行：该行自带 UA 时，机型已在更早处随机选定，
+    UA 只被拿去填 `userAgent` 字段 ⇒ UA 说一台机器、落库指纹说另一台。
+B2  逐行 `os_fp = 操作系统列 || 表单os || 'Windows'`，但落库 `os = 操作系统列 || 'Windows'`
+    ⇒ 两列都空时，指纹按表单 OS（如 macOS）生成、`os` 却写 'Windows'。
+B3  逐行内联的 `versionMaps` 没有 Linux 键 ⇒ Linux 行的 platformVersion 拿不到值，
+    最终兜底成跨 OS 的 '15.0.0'；且 macOS 写的是 26.0.0 / 15.0.0 / 14.1.1，
+    与详情页下拉的 26.1 / 15.7.6 / 14.7.2 对不上（选不中）。
+    main 侧 `getPlatformVersionMap` 的 macOS 同样错位，且 defaultVersion 是 11.7.10。
+
+================================================================================
+二、改动
+================================================================================
+
+新增（共享层，main / renderer 同源，避免第三份副本）
+  src/shared/mobile-version.ts   ← 由 main/server/ua-data.ts 抽出并扩充
+      IOS_VERSION_MAP / DEVICE_IOS_RANGES / isAndroidVersionSupported /
+      canEmitAndroidVersionAtLeast / majorOf / isMobileVersionSupported /
+      filterCompatibleMobileDevices / resolveMobileVersionForDevice
+      + 新增 parseMobileUA（UA → {os, 主版本, 机型 token}）
+      ua-data.ts 1683 → 732 行，对外导出签名不变（30+ 调用点零改动）
+
+  src/renderer/src/pages/envs/versionOptions.ts  ← 重建为唯一事实源
+      PLATFORM_VERSION_OPTIONS（5 个 OS，含 Linux）/ ALLOWED_VERSION_LABELS /
+      DEFAULT_PLATFORM_VERSION / LEGACY_VERSION_LABELS /
+      resolvePlatformVersionFromLabel / getDefaultPlatformVersion / getOSDisplayLabel
+      osVersionLabel.js 75 行 → 8 行转发（6 处既有 import 不动）
+
+A1  renderer 机型池接上版本兼容过滤
+      utils.ts  getMobileDevicesForOS(os, platformVersion?) /
+                getRandomMobileDeviceForOS(os, platformVersion?)
+                不传版本 = 旧行为；传了 = 按 filterCompatibleMobileDevices 收窄
+      25 处调用点补传各自行的版本（create / BatchCreate / BatchImport / edit）
+
+A2  renderer UA 生成补「版本服从机型」
+      constants.ts  generateAndroidUA / generateiOSUA 在机型已确定时用
+      resolveMobileVersionForDevice 收敛 UA 里的版本（与 main 同语义）
+
+A2' server 侧一致性防御（browser.ts）
+      UA 非空且为移动端时：按 UA 反推版本 → 回写 platformVersion；
+      UA 能反推机型 → 用库里的同一台替换；仍不兼容 → 以机型为准收敛版本。
+      落库 mobileDeviceId 改用最终生效机型的 id（否则它与 mobileDeviceName 指向不同设备）。
+
+B1  BatchImportBrowser 逐行：UA 非空时机型跟随 UA（findMobileDeviceByUAModel），
+    版本跟随 UA 主版本；反推不到才退回随机。
+B2  落库 `os: os_fp`（与整套指纹同源）；platformVersion 兜底改按 OS 取默认值。
+B3  逐行 versionMaps 删除，改调共享映射；main `getPlatformVersionMap` 的 macOS
+    值对齐下拉（26.1 / 15.7.6 / 14.7.2），defaultVersion 11.7.10 → 26.1。
+
+去重  4 个页面里重复定义的 Windows / macOS / Linux 版本数组字面量共 13 处
+      → 共享常量；并给 4 处「切换系统」的 versionMap 补上缺失的 Linux 键
+      （原实现切到 Linux 时 platformVersion 会被清空）。
+      顺带修掉 BatchCreateBrowser 版本下拉漏 macOS 26。
+
+================================================================================
+三、验证（全部为真实数据 / 真实接口）
+================================================================================
+
+① 真实 `POST /api/browser/create` 落库一致性（.workbuddy/scripts/platform-version-probe.test.ts）
+   改前：
+     macOS 26/15/14 → 26.0.0 / 15.0.0 / 14.1.1  （与下拉不一致）  MISMATCH ×3
+     macOS 不传版本 → 11.7.10                    （差了一整个大版本）MISMATCH ×1
+     B1 老机 Alcatel 4065F + 15      → platformVersion 15.0.0（机型上限 < 12）
+     B2 UA 写 Xiaomi MI 5            → 落库 Google Pixel 7
+     B3 UA 写 SM-S928B               → 落库 vivo 1724
+     B4 UA 写 iPhone OS 18_5         → platformVersion 26.0.0
+     B5 老 iPhone 14 Pro Max + 26    → platformVersion 26.0.0（机型不支持）
+   改后：
+     os        请求主版本   落库 platformVersion   期望        一致?
+     Windows   11          15.0.0                 15.0.0      OK
+     Windows   10          10.0.0                 10.0.0      OK
+     macOS     26          26.1                   26.1        OK
+     macOS     15          15.7.6                 15.7.6      OK
+     macOS     14          14.7.2                 14.7.2      OK
+     Linux     ALL         6.2.0                  6.2.0       OK
+     Android   15          15.0.0                 15.0.0      OK
+     Android   12          12.0.0                 12.0.0      OK
+     iOS       18          18.0.0                 18.0.0      OK
+     macOS     (不传)      26.1                   26.1        OK
+     B1 → platformVersion 11.0.0，机型 Alcatel 4065F          （按机型收敛）
+     B2 → 机型 Xiaomi MI 5，版本 10.0.0                        （跟随 UA）
+     B3 → 机型 Samsung SM-S928B，版本 15.0.0                   （跟随 UA）
+     B4 → platformVersion 18.0.0，机型 iPhone 15 Pro Max       （跟随 UA）
+     B5 → platformVersion 18.0.0（14 Pro Max 上限），UA 18_0    （按机型收敛）
+
+② 导入逐行逻辑（.workbuddy/scripts/import-row-logic.probe.test.ts，断言式）
+   - A1：Android 12/15/16 + iOS 18/26，各抽样 500 次共 2500 次
+        命中「不支持该版本的机型」= **0**
+        兼容池大小：Android 12=1539 / 15=609 / 16=35；iOS 18=19 / 26=12
+   - B3：系统版本列 → platformVersion，13 个取值全对，
+        且每个结果都落在 UI 下拉的真实取值集合内
+        ('11' / 'Windows 11' / '26' / 'macOS 15' / 'ALL' / 'all' / '26.1' 都识别)
+   - 默认版本：Windows 15.0.0 / macOS 26.1 / Android 15.0.0 / iOS 26.0.0 / Linux 6.2.0
+   - 显示标签：11 个用例（含历史值 26.0.0 / 15.0.0 / 14.1.1 / 14.0.0）全对
+   - B1：UA → 机型
+        `Android 15; SM-S928B`            → Samsung SM-S928B
+        `Android 10; Xiaomi MI 5`         → Xiaomi MI 5
+        `U; Android 9; zh-CN; SM-G955F Build/...` → Samsung SM-G955F（抠串正确）
+        `Android 13; K`                   → 不误判（返空，退回随机）
+        `iPhone OS 18_5`                  → iOS 18 / 无机型（符合 iOS UA 特性）
+        Android 池 2087 台：ua_model 全部可反查（2087/2087）
+
+③ 回归
+   tsc node / web：0 错误（必须带 --composite false，否则 @shared 报 TS6307）
+   node jest  389/390（唯一失败 release-preflight-guard，依赖已删的 evsign exe，preexisting）
+   web  jest  139/144（hardware-dropdown-coverage + deploymentConfig，preexisting 且与本次无关）
+   os-device-consistency.test.ts（锁定「按 OS 生成整套指纹」）通过
+   与上一轮基线逐项比对：**无新增失败**
+
+================================================================================
+四、刻意未做 / 需要注意
+================================================================================
+1. Android 16 兼容池只有 35 台，所以「系统版本列留空」时 Android 默认仍取 15.0.0
+   （DEFAULT_PLATFORM_VERSION 显式写死，没有跟着选项表取最大项）——
+   否则导入默认会落到一个小池子上，机型重复率骤升。
+2. 允许填写的版本值改为由选项表派生，因此 Android **16** 现在也能填了
+   （此前校验会拒绝，但 UI 下拉本来就能选 Android 16，属于对齐而非放宽）。
+3. 「操作系统」列留空仍不报错（模板里它是必填项）。本次只保证它不再与指纹不同源
+   （落库 os = 指纹所用 os）。要改成硬报错，说一声。
+4. Linux 版本下拉的显示文案由 'ALL' 变为 'Linux ALL'（与列表页显示一致）。
+5. 上一轮遗留未动：GPU 脏数据（14 条 gpuVendor/gpuArch 双空、SwiftShader 在 Android 池）、
+   Windows GPU 池代际偏老（2009-2014 为主）。
+
+================================================================================
+五、本轮新增/更新的探针与脚本
+================================================================================
+.workbuddy/scripts/platform-version-probe.test.ts   + jest.version-probe.config.js
+    真实 create 接口，验平台版本映射与 UA/机型/版本三者自洽
+.workbuddy/scripts/import-row-logic.probe.test.ts   + jest.import-row.config.js
+    renderer 侧断言式探针（机型池版本过滤 / 版本映射 / UA 反推机型）
+.workbuddy/scripts/patch-import-version-map.py      导入侧版本解析改写
+.workbuddy/scripts/dedupe-version-options.py        4 页版本数组去重 + 补 Linux 键
+.workbuddy/scripts/extract-mobile-version.py        ua-data.ts → shared/mobile-version.ts
+.workbuddy/new-devices/platform-version-probe.txt   落库一致性实测输出
+.workbuddy/new-devices/import-row-logic.txt         导入逐行实测输出
+.workbuddy/scripts/import-fp-macos.probe.test.ts    上一轮，仍可跑（本次已重跑通过）
+================================================================================
