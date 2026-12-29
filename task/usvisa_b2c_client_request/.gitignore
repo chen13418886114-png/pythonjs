@@ -1,9 +1,0 @@
-session_cookies.json
-cf_session.json
-authenticated_session.json
-protocol_session.json
-task_sessions/
-task_environments/
-chrome-profile/
-.env
-__pycache__/

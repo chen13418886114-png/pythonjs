@@ -1,5 +1,0 @@
-requests>=2.32,<3
-websocket-client>=1.8,<2
-curl-cffi>=0.14,<0.15
-beautifulsoup4>=4.12,<5
-patchright>=1.49,<2

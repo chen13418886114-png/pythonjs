@@ -65,6 +65,7 @@ task/.skill-install-stage/
 task/_skill_stage_*/
 task/pupflare/
 task/pupflare-unixfox-src/
+task/usvisa_b2c_client_request/
 
 # ===== IDE / Python / Node / caches =====
 .idea/
