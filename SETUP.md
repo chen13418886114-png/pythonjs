@@ -1,8 +1,8 @@
 # 在新电脑上运行 pythonPj（迁移与配置指南）
 
-本仓库保存的是 `D:\pythonPj` 的源码，出于安全和体积考虑，**没有包含** `.env`、账号表（`.xlsx`/`.csv`）、浏览器 Cookies/Login Data、代理订阅、Chrome/Firefox 运行时、备份目录和打包文件。
+本仓库当前包含 `D:\pythonPj` 的源码 **以及完整本机运行环境**：`.env` 凭据、账号表（`.xlsx`/`.csv`）、浏览器 Cookies / 会话 JSON、Clash 订阅与 runtime 配置、PDF 材料等均已随代码入库。按用户要求不再为安全考虑排除这些文件。
 
-因此拉下代码后**不能直接运行**，需要按本文补齐运行环境和改动少量硬编码绝对路径。
+因此另一台电脑 **clone 下来后基本可以直接跑**，只需要补齐本机外部程序与少量硬编码绝对路径。
 
 ---
 
@@ -33,72 +33,55 @@ US 主项目的核心依赖：`requests`、`websocket-client`、`curl-cffi`、`b
 
 ---
 
-## 2. 补回 `.env`（最关键）
+## 2. 已入库的运行配置（无需再手动补）
 
-仓库里只入库了一份模板：`task\usvisa_b2c_client\.env.example`。
+以下文件已随仓库推送，clone 后直接存在：
 
-```powershell
-Copy-Item D:\pythonPj\task\usvisa_b2c_client\.env.example `
-          D:\pythonPj\task\usvisa_b2c_client\.env
-```
+| 内容 | 路径示例 |
+|---|---|
+| 主配置 | `task\usvisa_b2c_client\.env`（48 个键：账号、TgeBrowser、Clash、代理来源、业务服务器、告警） |
+| 荷兰项目配置 | `task\artifacts\tasks\helan-workflow-integration\query-dates\.env` |
+| 配置模板 | `task\usvisa_b2c_client\.env.example` |
+| 账号 / token 表 | `detail\helanGet\account_config.xlsx`、`detail\helanGet\token.xlsx`、`detail\frget\account_config_nl.xlsx`、`detail\checkFrEmail\邮箱列表.xlsx`、`task\main\token.xlsx`、`italy\main\token.xlsx` 等 |
+| 会话状态 | `task\usvisa_b2c_client\cf_session.json`、`protocol_session.json`、`authenticated_session.json`、`*_whitelist.json`、各 `task_environments\*\cf_session.json` |
+| Clash 订阅 / runtime | `task\suying-runtime.yaml`、`task\usvisa_b2c_client\task_environments\*\clash_runtime\config.yaml` |
+| 浏览器 profile / Cookies | `task\usvisa_b2c_client\manual_login_profile\`、`task\.chrome-devtools-profile\`、`detail\us\us_active_profile\` 等 |
+| 预约 PDF / 材料 | `spain\down\*.pdf` 等 |
 
-然后按实际值填写。原机 `.env` 共 48 个键，分为以下几类：
+**配置回退关系**：
+- 荷兰 TLScontact：`task\artifacts\tasks\helan-workflow-integration\run\helan_scheduler_config.py` 先读本目录 `.env`，未配置项回退 `task\usvisa_b2c_client\.env`
+- 法国 TLScontact：`task\tlscontact_fr_client\artifacts\tasks\tlscontact-fr-interfaces\run\tls_scheduler_config.py` 同上
 
-| 类别 | 键名 | 说明 |
-|---|---|---|
-| 站点账号 | `USVISA_USERNAME`、`USVISA_PASSWORD`、`USVISA_ANSWERS_JSON`、`NOCAPTCHA_USER_TOKEN` | US Visa 登录凭据和安全问题答案 |
-| TgeBrowser | `TGEBROWSER_API_URL`、`TGEBROWSER_TOKEN`、`TGEBROWSER_AUTO_START`、`TGEBROWSER_LAUNCH_PATH`、`USVISA_TGEBROWSER_API_TIMEOUT` | 本地指纹浏览器 API，默认 `http://127.0.0.1:50326` |
-| Clash / Mihomo | `CLASH_CONTROLLER`、`CLASH_SECRET`、`CLASH_PROXY_GROUP`、`CLASH_MIXED_PROXY`、`CLASH_SUBSCRIPTIONS_JSON`、`CLASH_PROVIDER_FAILURE_THRESHOLD`、`CLASH_PROVIDER_COOLDOWN_SECONDS` | 默认控制器 `http://127.0.0.1:9097`，混合端口 `7897`；`CLASH_SUBSCRIPTIONS_JSON` 中订阅 YAML 路径要改为新电脑路径 |
-| 代理来源 | `USVISA_PROXY_PROVIDERS`、`USVISA_NETWORK_MODE`、`TGEBROWSER_PROXY_INDEXES`、`USVISA_PROXY_API_URL`、`USVISA_SHANCHEN_PROXY_API_URL`、`USVISA_IPZAN_PROXY_API_URL`、`USVISA_IPWO_*` | 按实际使用的代理商配置 |
-| 业务服务器 | `USVISA_TASK_API_URL` | 原值 `http://47.113.118.10/us/us/getONe1`；多数 `back/`、`detail/` 脚本也直接硬编码 `http://47.113.118.10` |
-| 运行参数 | `USVISA_CF_MODE`、`USVISA_BUSINESS_TRANSPORT`、`USVISA_BUSINESS_TIMEOUT`、`USVISA_LOGIN_MODE`、`USVISA_LOG_REQUEST_HEADERS`、`USVISA_CF_ADMISSION_TIMEOUT`、`USVISA_TASK_TIMEOUT`、`USVISA_POLL_INTERVAL`、`USVISA_CONSOLE_LOG_MODE` 等 | 模板中已有默认值，一般无需改动 |
-| 告警 | `USVISA_WECHAT_QUERY_WEBHOOK`、`USVISA_WECHAT_ALERT_WEBHOOK`、`USVISA_WECHAT_ERROR_WEBHOOK`、`USVISA_WECHAT_WEBHOOK_TIMEOUT` | 企业微信/机器人 webhook，可留空 |
-
-**荷兰 TLScontact 项目**：`task\artifacts\tasks\helan-workflow-integration\run\helan_scheduler_config.py` 会先读本目录的 `.env`，未配置项再回退读 `task\usvisa_b2c_client\.env`。所以只要把上面这份 `.env` 填好即可共享凭据；需要单独覆盖时再在 `run\.env` 中写同名键。
-
-**法国 TLScontact 项目**：`task\tlscontact_fr_client\artifacts\tasks\tlscontact-fr-interfaces\run\tls_scheduler_config.py` 同样先读本目录 `.env` 再回退 `task\usvisa_b2c_client\.env`。
+如果换了账号、代理或节点，直接在对应 `.env` 里改即可；Cloudflare 会话与 `cf_clearance` 更换代理后需要重新获取。
 
 ---
 
-## 3. 补回未入库的数据文件
+## 3. 仍需在新电脑安装的外部程序
 
-以下类型被 `.gitignore` 排除，需要从原机单独拷贝或重新生成：
-
-- `*.xlsx` / `*.csv`：账号池、邮箱池、`token.xlsx`、`account_config*.xlsx`
-- `*.db` / `*.sqlite` / `*.jsonl`：浏览器 Cookies、Login Data、会话状态、任务缓存
-- `.env` 及 `.env.*`：所有运行凭据
-- `*.pdf`：预约确认 PDF、申请人材料
-- `*profile*/` / `**/Default/` / `**/Network/` / `**/Sessions/`：Chrome / Firefox / Camoufox 浏览器 profile
-- `*.zip` / `*.rar` / `*.gz`：Firefox 运行时、Camoufox 浏览器包、代理订阅备份
-- `备份/`：旧版本备份目录，未入库
-
----
-
-## 4. 安装本机外部程序
+仓库排除的是大体积可执行文件和压缩包（`.exe`/`.msi`/`.zip`/`.rar`/`.dll`/Firefox 运行时等），这些要单独装：
 
 1. **Clash Verge Rev / Mihomo**
    - 控制器：`http://127.0.0.1:9097`，混合代理端口：`7897`
    - 默认配置文件路径：`%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\clash-verge.yaml`
    - 订阅索引：`%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles.yaml`
-   - 导入你的代理订阅，并在 `.env` 的 `CLASH_SUBSCRIPTIONS_JSON` 中指向新电脑上的订阅 YAML 路径
+   - `.env` 中的 `CLASH_SUBSCRIPTIONS_JSON` 若指向 `%APPDATA%`，新电脑路径一致即可直接生效；若用自定义路径需改
 2. **TgeBrowser**
-   - 启动本地 API（`http://127.0.0.1:50326`）并获取 API token 填入 `TGEBROWSER_TOKEN`
+   - 启动本地 API（`http://127.0.0.1:50326`）并配置 API token（已在 `.env` 的 `TGEBROWSER_TOKEN` 中）
    - 快捷方式默认路径：`C:\ProgramData\Microsoft\Windows\Start Menu\Programs\TgeBrowser.lnk`
 3. **浏览器**
    - Chrome（辅助参数采集、CDP 调试）
-   - Firefox / Camoufox 运行时（部分脚本需要，原机下载包未入库，需重新下载或改路径）
-4. **邮箱 / IMAP**
-   - 账号池和邮箱密码从原机迁移，用于 OTP 收码
+   - Firefox / Camoufox 运行时（`.exe` / 压缩包未入库，需重新下载或改路径）
+4. **邮箱 / IMAP**：账号池已入库，但需保证网络可访问
 
 ---
 
-## 5. 需要修改的硬编码绝对路径
+## 4. 需要修改的硬编码绝对路径
 
 搜索 `D:\pythonPj`、`C:\Users\27137`、`C:\ProgramData` 可定位全部位置。主要清单如下：
 
 | 文件 | 行 | 原值 | 处理建议 |
 |---|---:|---|---|
-| `task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.modified.py` | 234 | `D:\pythonPj\detail\email`（`HELAN_EASY_GOOD_MAIL_DIR` 默认值） | 改为新目录，或设置环境变量 `HELAN_EASY_GOOD_MAIL_DIR` |
+| `task\artifacts\tasks\helan-workflow-integration\run\helanFromInline.modified.py` | 234 | `D:\pythonPj\detail\email`（`HELAN_EASY_GOOD_MAIL_DIR` 默认值） | 保持 clone 到 `D:\pythonPj` 则无需改，或设置环境变量 `HELAN_EASY_GOOD_MAIL_DIR` |
 | `task\artifacts\tasks\helan-workflow-integration\run\pure-helan-workflow.py` | 234 | 同上 | 同上 |
 | `italy\main\getTokenClassMyR.py` | 349 | `D:\pythonPj\italy\main\firefox-151.0a1.en-US.win64\firefox\firefox.exe` | 改为新电脑 Firefox 路径，或下载对应运行时 |
 | `task\artifacts\tasks\helan-workflow-integration\run\build-verification.py` | 13 | `C:\Users\27137\Desktop\helanFromInline.py` | 改为新电脑上的原版脚本路径（仅验证脚本使用） |
@@ -121,9 +104,11 @@ Copy-Item D:\pythonPj\task\usvisa_b2c_client\.env.example `
 - `127.0.0.1:50326`：TgeBrowser 本地 API
 - `127.0.0.1:9338`：辅助 Chrome CDP 调试端口（`HELAN_CDP_PORT`）
 
+**最省事的做法**：新电脑也把仓库 clone 到 `D:\pythonPj`、用户名保持 `27137`，则上述路径几乎全部无需修改。
+
 ---
 
-## 6. 启动与自检
+## 5. 启动与自检
 
 US Visa 主项目（参考 `task\usvisa_b2c_client\README.md`）：
 
@@ -143,7 +128,6 @@ python D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFrom
 常见启动参数：
 
 ```powershell
-# 直连协议模式 + 指定辅助浏览器 CDP 端口与代理
 $env:HELAN_DIRECT_PROTOCOL = "1"
 $env:HELAN_CDP_PORT = "9338"
 $env:HELAN_PROXY = "http://127.0.0.1:7897"
@@ -152,8 +136,11 @@ python D:\pythonPj\task\artifacts\tasks\helan-workflow-integration\run\helanFrom
 
 ---
 
-## 7. 安全提醒
+## 6. 排除项与注意事项
 
-- `italy\shanghaiitaly\` 下 4 个脚本（`FeihuAPI.py`、`getOpt.py`、`getTokenClassMyMUM.py`、`mainAllProcessFalstMyMUM.py`）硬编码了第三方 API 的 `API_KEY` / `API_SECRET`。仓库当前为私有；若改为公开，请先替换为环境变量并轮换密钥。
-- 敏感数据（`.env`、账号表、Cookie、浏览器 profile）不要提交进 Git；`.gitignore` 已排除，新增同类文件请继续遵守。
-- 更换代理/节点后，Cloudflare 会话与 `cf_clearance` 需要重新获取。
+- `.gitignore` 排除：大体积二进制（`.exe`/`.msi`/`.dll`/`.zip`/`.rar`/`.wasm`/`.crx`）、浏览器缓存目录（`Cache/`、`Code Cache/`、`GPUCache/`、`Safe Browsing/`、`CertificateRevocation/`、`Crashpad/` 等）、`.codex_transactions/` 历史补丁快照、嵌套 git 仓库、IDE/Python/Node 缓存、`备份/` 目录。
+- `italy\shanghaiitaly\` 下脚本硬编码了第三方 API 的 `API_KEY` / `API_SECRET`，目前仓库为私有；分享给他人前请注意。
+- 若 `git push` 报连接超时，走本机代理：
+  ```powershell
+  git -C D:\pythonPj -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push
+  ```
