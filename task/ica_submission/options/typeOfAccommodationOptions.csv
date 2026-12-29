@@ -1,0 +1,5 @@
+﻿label,value,icon,labelKey
+酒店,H,fa-building,HOTEL
+住宅,P,fa-house,RESIDENTIAL
+过境,TRANSIT,fa-person-walking-luggage,TRANSIT
+一日游,DAY_TRIP,fa-sun-bright,DAY_TRIP

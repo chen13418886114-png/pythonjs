@@ -1,63 +1,45 @@
-# ===== Secrets / credentials / personal data (DO NOT COMMIT) =====
-.env
-.env.*
-*.env
-*.pem
-*.key
-*.p12
-*.pfx
-*.xlsx
-*.xls
-*.csv
-*.db
-*.sqlite
-*.sqlite3
-*.sql
-account_config*
-token.*
-*token*.xlsx
-*cookie*
-*Cookies*
-*Login Data*
-*Web Data*
-*Local State*
-*passkey_enclave_state*
-*Trust Tokens*
-*.pdf
+# ===== Full local environment backup (user explicitly opted in) =====
+# Everything needed to run on another machine is committed, including .env,
+# account tables, cookies/db state, yaml configs, and pdfs.
 
-# ===== Browser profiles / runtime state =====
-*profile*/
-*_profile*/
-**/Default/
-**/Network/
-**/Sessions/
-**/Safe Browsing Network/
-.browser-helper-profile/
-task-environments/
-.codex_transactions/
-verified-diff-*/
-verified-rollback-*/
-patch-*/
-rollback-test*/
-verify-scratch/
-*.json.state
-
-# ===== Backups / duplicate bulky trees (not source code) =====
-备份/
-# ===== Bundled browser binaries / runtime assets / logs =====
-firefox-151.0a1.en-US.win64/
+# ===== Only exclude bulky runtime binaries, caches, and nested git repos =====
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.exe
+*.msi
+*.dll
+*.whl
+*.mp4
+*.avi
+*.mov
 *.ja
 *.ttf
 *.gz
-*.log
+*.woff2
+*.metadb
 *.mmdb
 *.dat
 *.bin
-*.woff2
-*.metadb
+*.pma
+*.tflite
+*.wasm
+*.crx
+Cache/
+Code Cache/
+GPUCache/
+component_crx_cache/
+WasmTtsEngine/
+Safe Browsing/
+CertificateRevocation/
+DawnWebGPUCache/
+Crashpad/
+ActorSafetyLists/
+firefox-151.0a1.en-US.win64/
 GrShaderCache/
 BrowserMetrics/
-*.pma
+*.log
 
 # ===== Nested git repos / staging dirs (avoid embedded gitlinks & errors) =====
 cc/
@@ -67,7 +49,7 @@ task/pupflare/
 task/pupflare-unixfox-src/
 task/usvisa_b2c_client_request/
 
-# ===== IDE / Python / Node / caches =====
+# ===== IDE / Python / Node caches =====
 .idea/
 .vscode/
 .claude/
@@ -81,16 +63,12 @@ venv/
 node_modules/
 .pytest_cache/
 .mypy_cache/
+.codex_transactions/
+verified-diff-*/
+verified-rollback-*/
+patch-*/
+rollback-test*/
+verify-scratch/
 
-# ===== Archives / large binaries =====
-*.zip
-*.7z
-*.rar
-*.tar.gz
-*.exe
-*.msi
-*.dll
-*.whl
-*.mp4
-*.avi
-*.mov
+# ===== Huge duplicate backup tree (25 GB, mostly zips/rars/profiles) =====
+备份/

@@ -25,18 +25,28 @@ transport. `USVISA_BUSINESS_TIMEOUT` (default 60s) controls the HTTP timeout.
 
 ### Multiple Clash subscriptions
 
-`CLASH_SUBSCRIPTIONS_JSON` is an ordered subscription pool. Each entry supplies
-the subscription YAML file and its selector group. The scheduler consumes all
-nodes from the first entry before continuing with the second entry. Every live
-account keeps a dedicated Mihomo process, local port, provider, node, and exit
-IP until its account environment expires.
+The scheduler discovers remote subscriptions automatically from Clash Verge's
+`profiles.yaml` (`%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles.yaml`),
+resolving each active `type: remote` entry to its current YAML file and selector
+group. Refreshing a subscription or changing its random filename needs no `.env`
+change. Duplicate profiles with identical YAML contents are skipped.
+
+```env
+# Optional: exclude by subscription name or proxy group (comma/semicolon or JSON array)
+CLASH_SUBSCRIPTIONS_EXCLUDE=良心云
+```
+
+To use a non-default Clash Verge index, set `CLASH_VERGE_PROFILES_YAML`.
+`CLASH_SUBSCRIPTIONS_JSON` remains available as an explicit override (it also
+honors `CLASH_SUBSCRIPTIONS_EXCLUDE`); leaving both empty enables discovery.
 
 ```env
 CLASH_SUBSCRIPTIONS_JSON=[{"name":"速鹰","config":"C:/path/Suying.yaml","group":"速鹰666"},{"name":"西游云","config":"C:/path/Xiyou.yaml","group":"西游云"}]
 ```
 
-Removing this setting restores the legacy single-subscription configuration
-through `CLASH_BASE_CONFIG` and `CLASH_PROXY_GROUP`.
+Subscription nodes are interleaved in discovered order. Every live account keeps
+a dedicated Mihomo process, local port, provider, node, and exit IP until its
+account environment expires.
 
 Continuous mode polls every 30 seconds. Every task execution obtains a fresh
 proxy and creates a new TgeBrowser fingerprint environment. Cloudflare bootstrap,

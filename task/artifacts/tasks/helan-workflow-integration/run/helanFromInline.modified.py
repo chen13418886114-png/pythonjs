@@ -82,6 +82,10 @@ DIRECT_PROTOCOL = (
 if DIRECT_PROTOCOL:
     ENVIRONMENT_MODE = "direct"
 HELAN_PROXY = os.getenv("HELAN_PROXY", "").strip()
+# 独立 Mihomo 代理池开关：直连协议模式下也可为每账户租用独立订阅节点，默认关闭保持直连
+ACCOUNT_PROXY_POOL_ENABLED = os.getenv("HELAN_ACCOUNT_PROXY_POOL", "0").strip().lower() in (
+    "1", "true", "yes", "on"
+)
 HELAN_CDP_PORT = int(os.getenv("HELAN_CDP_PORT", "0") or 0)
 # 调试开关：只查询可约时段，不提交真实预约（HELAN_QUERY_SLOTS_ONLY=1）。
 QUERY_SLOTS_ONLY = os.getenv("HELAN_QUERY_SLOTS_ONLY", "").strip().lower() in ("1", "true", "yes", "on")
@@ -1252,16 +1256,98 @@ def direct_browser_state(debug_port: int = 0, proxy: str = "") -> CloudflareStat
     )
 
 
+def _account_proxy_environment(owner_key: str) -> AccountEnvironment:
+    """直连模式下为单账户租用独立 Mihomo 出口节点（不启动 TgeBrowser）。"""
+    ClashVpnManager, _isolated_runtime_is_live, _TgeBrowserClient = _environment_components()
+    digest = hashlib.sha256(owner_key.strip().casefold().encode("utf-8")).hexdigest()[:16]
+    root = TASK_ENVIRONMENT_DIR / "account-proxies" / digest
+    paths = _environment_paths(owner_key, 1)
+    runtime_file = root / "clash_runtime.json"
+    existing = ClashVpnManager.load_runtime(runtime_file)
+    if (
+        existing is not None
+        and time.time() - existing.created_at < ACCOUNT_SESSION_TTL_SECONDS
+        and _isolated_runtime_is_live(existing)
+        and (root / "owner.json").read_text(encoding="utf-8").strip() == owner_key
+    ):
+        return AccountEnvironment(
+            email=owner_key, debug_port=HELAN_CDP_PORT, profile_dir=root,
+            proxy=existing.proxy_url, cf_state=None, generation=1,
+            environment_dir=root, clash_runtime_file=runtime_file,
+            managed_by_tgebrowser=False, created_at=time.time(),
+        )
+    root.mkdir(parents=True, exist_ok=True)
+    subscription, preferred_node = select_clash_pool_node(runtime_file)
+    manager = ClashVpnManager(
+        CLASH_CONTROLLER,
+        CLASH_SECRET,
+        subscription.group,
+        CLASH_MIXED_PROXY,
+        timeout=REQUEST_TIMEOUT_SECONDS,
+    )
+    runtime = manager.ensure_isolated(
+        runtime_file,
+        root / "vpn_state.json",
+        f"helan-main:{owner_key}",
+        ACCOUNT_SESSION_TTL_SECONDS,
+        mihomo_executable=CLASH_MIHOMO_EXECUTABLE,
+        base_config=subscription.config,
+        provider_name=subscription.name,
+        preferred_node=preferred_node,
+    )
+    (root / "owner.json").write_text(owner_key, encoding="utf-8")
+    log_step(owner_key, "CLASH", f"订阅={subscription.name}, 代理组={subscription.group}, 节点={runtime.assignment.node}")
+    return AccountEnvironment(
+        email=owner_key, debug_port=HELAN_CDP_PORT, profile_dir=root,
+        proxy=runtime.proxy_url, cf_state=None, generation=1,
+        environment_dir=root, clash_runtime_file=runtime_file,
+        managed_by_tgebrowser=False, created_at=time.time(),
+    )
+
+
+def _destroy_account_proxy(environment: AccountEnvironment) -> None:
+    """释放独立 Mihomo 客户端并清理租约目录。"""
+    if environment.clash_runtime_file is None:
+        return
+    ClashVpnManager, _isolated_runtime_is_live, _TgeBrowserClient = _environment_components()
+    runtime = ClashVpnManager.load_runtime(environment.clash_runtime_file)
+    if runtime is not None:
+        try:
+            ClashVpnManager.destroy_isolated(runtime, environment.clash_runtime_file)
+        except Exception as exc:
+            log_step(environment.email, "CLASH", f"独立代理销毁失败：{exc}")
+    root = environment.environment_dir or environment.clash_runtime_file.parent
+    shutil.rmtree(root, ignore_errors=True)
+
+
 def refresh_cloudflare_state(owner_key: str, force: bool = False) -> tuple[AccountEnvironment, CloudflareState]:
     """取得账户可用的 CF 状态；8 分钟内复用，过期用该账户自己的浏览器刷新。"""
     if DIRECT_PROTOCOL:
-        # 站点直连可用时无需 TgeBrowser/Mihomo；仅从辅助浏览器镜像身份头与 Cookie。
-        cf_state = direct_browser_state(HELAN_CDP_PORT, HELAN_PROXY)
-        environment = AccountEnvironment(
-            email=owner_key, debug_port=HELAN_CDP_PORT, profile_dir=None,
-            proxy=HELAN_PROXY, cf_state=cf_state, generation=1,
-            managed_by_tgebrowser=False, created_at=time.time(),
-        )
+        # 站点直连可用时无需 TgeBrowser/Mihomo；可选为每账户租用独立 Mihomo 出口节点。
+        proxy = HELAN_PROXY
+        environment = None
+        if ACCOUNT_PROXY_POOL_ENABLED and not proxy:
+            cached_env = _ACCOUNT_ENVIRONMENTS.get(owner_key.casefold())
+            if cached_env is not None and cached_env.clash_runtime_file is not None:
+                runtime = _environment_components()[0].load_runtime(cached_env.clash_runtime_file)
+                cached_env.proxy = runtime.proxy_url if runtime is not None else ""
+            try:
+                environment = _account_proxy_environment(owner_key)
+                proxy = environment.proxy
+            except Exception as exc:
+                log_step(owner_key, "CLASH", f"独立代理池分配失败，回退直连：{type(exc).__name__}: {exc}")
+                if cached_env is not None:
+                    _destroy_account_proxy(cached_env)
+                _ACCOUNT_ENVIRONMENTS.pop(owner_key.casefold(), None)
+        cf_state = direct_browser_state(HELAN_CDP_PORT, proxy)
+        if environment is None:
+            environment = AccountEnvironment(
+                email=owner_key, debug_port=HELAN_CDP_PORT, profile_dir=None,
+                proxy=proxy, cf_state=cf_state, generation=1,
+                managed_by_tgebrowser=False, created_at=time.time(),
+            )
+        else:
+            environment.cf_state = cf_state
         _ACCOUNT_ENVIRONMENTS[owner_key.casefold()] = environment
         runtime = _ACCOUNT_RUNTIMES.get(owner_key.casefold())
         if runtime is not None:
@@ -4134,7 +4220,7 @@ async def run_scheduler() -> None:
                 )
                 await asyncio.sleep(CONFIG.poll_interval_seconds)
                 continue
-            if not DIRECT_PROTOCOL:
+            if not DIRECT_PROTOCOL or ACCOUNT_PROXY_POOL_ENABLED:
                 try:
                     refresh_clash_subscriptions()
                 except Exception as exc:
@@ -4165,6 +4251,59 @@ def self_test() -> dict[str, Any]:
     tmp_state = Path(__file__).resolve().parent / ".helan-runtime-state.selftest.json"
     globals()["HELAN_RUNTIME_STATE_FILE"] = tmp_state
     globals()["PROCESS_LOCK_ENABLED"] = False
+    try:
+        # 独立代理池：无网络调用，验证每账户租用的 Mihomo 代理会话与释放逻辑
+            saved_pool_enabled = globals()["ACCOUNT_PROXY_POOL_ENABLED"]
+            saved_select_node = globals()["select_clash_pool_node"]
+            saved_refresh_subs = globals()["refresh_clash_subscriptions"]
+            saved_pool_root = globals()["TASK_ENVIRONMENT_DIR"]
+            pool_tmp = Path(tempfile.gettempdir()) / f".helan-proxy-pool-test-{os.getpid()}"
+            fake_sub = ClashSubscription("fixture", "fixture.yaml", "Proxies")
+
+            def fake_ensure_isolated(self, runtime_file, state_file, task_key, ttl, **kwargs):
+                from clash_vpn import IsolatedClashRuntime, VpnAssignment
+                return IsolatedClashRuntime(
+                    assignment=VpnAssignment(region="日本", node="fixture-node"),
+                    proxy_url="http://127.0.0.1:7899",
+                    controller="http://127.0.0.1:7898",
+                    secret="fixture", pid=os.getpid(), created_at=time.time(),
+                )
+
+            class _FakePoolManager:
+                ensure_isolated = fake_ensure_isolated
+
+                @staticmethod
+                def load_runtime(path):
+                    return None
+
+                @staticmethod
+                def destroy_isolated(runtime, path):
+                    return None
+
+            globals()["ACCOUNT_PROXY_POOL_ENABLED"] = True
+            globals()["TASK_ENVIRONMENT_DIR"] = pool_tmp
+            globals()["select_clash_pool_node"] = lambda runtime_file: (fake_sub, "fixture-node")
+            globals()["refresh_clash_subscriptions"] = lambda: (fake_sub,)
+            saved_env_components = globals()["_environment_components"]
+            globals()["_environment_components"] = lambda: (
+                _FakePoolManager, lambda runtime: True, object,
+            )
+            try:
+                pool_env, pool_cf = refresh_cloudflare_state("pool@example.com")
+                assert pool_env.proxy == "http://127.0.0.1:7899"
+                assert pool_cf.proxy == "http://127.0.0.1:7899"
+                assert pool_env.clash_runtime_file is not None
+                assert pool_env.clash_runtime_file.is_file()
+                _destroy_account_proxy(pool_env)
+                assert not pool_env.environment_dir.exists()
+                _ACCOUNT_ENVIRONMENTS.pop("pool@example.com", None)
+            finally:
+                globals()["_environment_components"] = saved_env_components
+                globals()["ACCOUNT_PROXY_POOL_ENABLED"] = saved_pool_enabled
+                globals()["select_clash_pool_node"] = saved_select_node
+                globals()["refresh_clash_subscriptions"] = saved_refresh_subs
+                globals()["TASK_ENVIRONMENT_DIR"] = saved_pool_root
+                shutil.rmtree(pool_tmp, ignore_errors=True)
     try:
         return _self_test_body()
     finally:

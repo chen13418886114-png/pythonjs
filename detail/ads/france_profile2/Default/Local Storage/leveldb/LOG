@@ -1,0 +1,6 @@
+2026/06/05-23:07:40.415 3d40 Reusing MANIFEST D:\pythonPj\detail\ads\france_profile2\Default\Local Storage\leveldb/MANIFEST-000001
+2026/06/05-23:07:40.422 3d40 Recovering log #3
+2026/06/05-23:07:40.425 3d40 Reusing old log D:\pythonPj\detail\ads\france_profile2\Default\Local Storage\leveldb/000003.log 
+2026/06/05-23:11:42.966 96d0 Level-0 table #5: started
+2026/06/05-23:11:42.970 96d0 Level-0 table #5: 15768 bytes OK
+2026/06/05-23:11:42.972 96d0 Delete type=0 #3

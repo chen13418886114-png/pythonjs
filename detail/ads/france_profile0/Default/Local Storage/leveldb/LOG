@@ -1,0 +1,6 @@
+2026/10/16-21:33:44.073 81f8 Reusing MANIFEST D:\pythonPj\detail\ads\france_profile0\Default\Local Storage\leveldb/MANIFEST-000001
+2026/10/16-21:33:44.080 81f8 Recovering log #140
+2026/10/16-21:33:44.082 81f8 Reusing old log D:\pythonPj\detail\ads\france_profile0\Default\Local Storage\leveldb/000140.log 
+2026/10/16-21:34:44.103 8634 Level-0 table #145: started
+2026/10/16-21:34:44.108 8634 Level-0 table #145: 17398 bytes OK
+2026/10/16-21:34:44.110 8634 Delete type=0 #140

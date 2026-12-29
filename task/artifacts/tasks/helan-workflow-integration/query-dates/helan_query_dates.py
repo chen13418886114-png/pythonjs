@@ -446,6 +446,40 @@ def log(step: str, message: str) -> None:
     print(f"[{datetime.now(BEIJING):%H:%M:%S}] {step}: {message}", file=sys.stderr, flush=True)
 
 
+# 每账号独立 Mihomo 代理客户端池：同时在线 N 个账号 => N 个独立代理进程 + N 个不同出口节点
+ACCOUNT_PROXY_ENABLED = os.getenv("HELAN_QUERY_ACCOUNT_PROXY", "1").strip().lower() in (
+    "1", "true", "yes", "on"
+)
+import account_proxy  # noqa: E402
+ACCOUNT_PROXY_POOL = account_proxy.AccountProxyPool(MAIN, log, enabled=ACCOUNT_PROXY_ENABLED)
+# 登录因代理/网络失败时：拉黑当前节点并换一个节点重试一次
+PROXY_RETRY_ON_LOGIN_FAIL = os.getenv("HELAN_QUERY_PROXY_RETRY", "1").strip().lower() in (
+    "1", "true", "yes", "on"
+)
+
+
+def _proxy_related_login_failure(text: Any) -> bool:
+    """只针对代理/网络类登录失败换节点；调度、额度、配置类错误不重试。"""
+    lower = str(text or "").lower()
+    if any(word in lower for word in (
+        "slot_full", "登录额度已用尽", "缺少 send/verify", "application_id", "账户槽位已满",
+    )):
+        return False
+    return any(word in lower for word in (
+        "curl:", "timed out", "timeout", "connection", "network", "proxy", "ssl", "dns",
+        "getaddrinfo", "failed to perform", "otp was not received", "otp_login_failed",
+        "连接", "超时",
+    ))
+
+
+def _rotate_account_proxy(email: str, reason: str) -> bool:
+    """拉黑当前坏节点、销毁代理，并清掉内存会话缓存以便重建协议会话。"""
+    email = str(email or "").strip()
+    with _RUNTIME_LOCK:
+        _ACCOUNT_RUNTIMES.pop(email.casefold(), None)
+        return ACCOUNT_PROXY_POOL.mark_bad_node(email, reason)
+
+
 # ---------------------------------------------------------------------------
 # 企业微信通知：每次查询把「最早日期 + 对应中心」推到群
 # ---------------------------------------------------------------------------
@@ -1118,7 +1152,8 @@ def _account_runtime_locked(
         log("LOGIN", f"复用登录态 {email}（未重新登录）")
         return cached["protocol"], str(cached["application_id"]), True
 
-    protocol = MAIN.TLScontactProtocol()
+    proxy_url = ACCOUNT_PROXY_POOL.ensure(email) if ACCOUNT_PROXY_ENABLED else MAIN.HELAN_PROXY
+    protocol = MAIN.TLScontactProtocol(proxy=proxy_url)
     has_session, application_id = load_session(protocol, email)
     if has_session:
         log("LOGIN", f"复用磁盘会话 {email}（未重新登录）")
@@ -1231,31 +1266,54 @@ def query_task_dates(
         "query_status": "pending", "available_dates": [],
     }
     try:
-        protocol, application_id, reused = account_runtime(task, server, coordinator)
+        try:
+            protocol, application_id, reused = account_runtime(task, server, coordinator)
+        except Exception as exc:
+            blocked = "登录额度已用尽" in str(exc) or "SLOT_FULL" in str(exc)
+            if (not blocked and ACCOUNT_PROXY_ENABLED and PROXY_RETRY_ON_LOGIN_FAIL
+                    and _proxy_related_login_failure(exc)
+                    and _rotate_account_proxy(task["email"], str(exc))):
+                log("PROXY", f"{task['email']} 登录失败，拉黑坏节点后换节点重试一次")
+                protocol, application_id, reused = account_runtime(task, server, coordinator)
+            else:
+                raise
     except Exception as exc:
         blocked = "登录额度已用尽" in str(exc) or "SLOT_FULL" in str(exc)
         result["query_status"] = "deferred" if blocked else "login_failed"
         result["error"] = str(exc).replace("SLOT_FULL: ", "")[:300]
         return result
     result["login_reused"] = reused
-    try:
-        slots = protocol.query_available_slots(task["issuer"], application_id)
-    except Exception as exc:
-        # 查询这次 GET 就是会话探测：失效立即结束当前任务，不重登、不等 20 分钟 TTL
-        verdict = probe_session(protocol, task["issuer"], application_id)
-        if verdict == "expired":
-            invalidate_session(task["email"])
-            result["query_status"] = "session_expired"
-            result["error"] = f"会话失效（探测={verdict}）：{str(exc)[:180]}"
+    for attempt in range(2):
+        try:
+            slots = protocol.query_available_slots(task["issuer"], application_id)
+            break
+        except Exception as exc:
+            # 查询这次 GET 就是会话探测：失效立即结束当前任务，不重登、不等 20 分钟 TTL
+            verdict = probe_session(protocol, task["issuer"], application_id)
+            if (attempt == 0 and verdict == "unknown" and ACCOUNT_PROXY_ENABLED
+                    and PROXY_RETRY_ON_LOGIN_FAIL and _proxy_related_login_failure(exc)
+                    and _rotate_account_proxy(task["email"], str(exc))):
+                log("PROXY", f"{task['email']} 查询网络失败，拉黑坏节点后换节点重试一次")
+                try:
+                    protocol, application_id, _ = account_runtime(task, server, coordinator)
+                except Exception as retry_exc:
+                    result["query_status"] = "login_failed"
+                    result["error"] = str(retry_exc)[:300]
+                    return result
+                continue
+            if verdict == "expired":
+                invalidate_session(task["email"])
+                result["query_status"] = "session_expired"
+                result["error"] = f"会话失效（探测={verdict}）：{str(exc)[:180]}"
+                return result
+            if verdict == "no_appointment_weeks":
+                result["query_status"] = "no_appointment_weeks"
+                result["error"] = "页面正常但不下发 appointmentWeeks（业务状态，非会话失效）"
+                return result
+            # unknown：DNS/连接抖动等探测不了的情况，保留会话，下一轮循环直接重试
+            result["query_status"] = "query_failed"
+            result["error"] = f"查询未完成（探测={verdict}，会话保留）：{str(exc)[:240]}"
             return result
-        if verdict == "no_appointment_weeks":
-            result["query_status"] = "no_appointment_weeks"
-            result["error"] = "页面正常但不下发 appointmentWeeks（业务状态，非会话失效）"
-            return result
-        # unknown：DNS/连接抖动等探测不了的情况，保留会话，下一轮循环直接重试
-        result["query_status"] = "query_failed"
-        result["error"] = f"查询未完成（探测={verdict}，会话保留）：{str(exc)[:240]}"
-        return result
     matched = MAIN.filter_slots_by_booking_window(slots, tuple(task["booking_window"]))
     dates = summarize_dates(matched)
     api_dates = summarize_dates(slots)
@@ -1573,6 +1631,12 @@ def run_cycle() -> dict[str, Any]:
     groups = group_tasks(tasks)
     online_slots = refresh_account_slots(tasks)
     dispatch = refresh_dispatch(tasks)
+    active_emails = sorted({
+        email
+        for group in online_slots["groups"].values()
+        for email in group["active"]
+    })
+    ACCOUNT_PROXY_POOL.sync(active_emails)
     log("BATCH", f"{fetch['source']}; records={len(records)}; groups={len(groups)}")
     for slot_key, slot_group in online_slots["groups"].items():
         log("SLOTS", f"{slot_key} 有效={len(slot_group['active'])}/{slot_group['limit']} "
@@ -1714,6 +1778,7 @@ def run_cycle() -> dict[str, Any]:
         save_state(state)
     report["logins_used"] = _LOGIN_BUDGET["used"]
     report["matched_tasks_used"] = MATCH_BUDGET["used"]
+    report["account_proxies"] = ACCOUNT_PROXY_POOL.status()
     path = write_report(report)
     report["report_path"] = str(path)
     touch_process_lock()
@@ -2670,6 +2735,7 @@ def main() -> None:
         print(json.dumps(wechat_send(message), ensure_ascii=False, indent=2))
         return
     if args.command == "self-test":
+        ACCOUNT_PROXY_POOL.enabled = False  # 离线自检不启动真实 Mihomo 进程
         print(json.dumps(self_test(), ensure_ascii=False, indent=2))
         return
     if args.command == "groups":

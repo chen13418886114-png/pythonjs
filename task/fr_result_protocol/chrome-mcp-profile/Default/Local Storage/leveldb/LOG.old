@@ -1,0 +1,5 @@
+2026/12/05-08:27:36.410 9c18 Creating DB D:\pythonPj\task\fr_result_protocol\chrome-mcp-profile\Default\Local Storage\leveldb since it was missing.
+2026/12/05-08:27:36.434 9c18 Reusing MANIFEST D:\pythonPj\task\fr_result_protocol\chrome-mcp-profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/12/05-10:09:01.071 9c18 Level-0 table #5: started
+2026/12/05-10:09:01.090 9c18 Level-0 table #5: 7013 bytes OK
+2026/12/05-10:09:01.093 9c18 Delete type=0 #3

@@ -1,0 +1,5 @@
+﻿label,value,labelKey
+游轮,CR,CRUISE
+商业船只,V,COMMERCIAL_VESSEL
+渡轮,F,FERRY
+私人游艇,PC,PRIVATE_CRAFT

@@ -1,0 +1,5 @@
+2026/12/02-17:04:23.892 c53c Creating DB D:\pythonPj\task\vfs\search\artifacts\tasks\vfs-create-appointment-code\run\chrome-profile\Default\Local Storage\leveldb since it was missing.
+2026/12/02-17:04:23.928 c53c Reusing MANIFEST D:\pythonPj\task\vfs\search\artifacts\tasks\vfs-create-appointment-code\run\chrome-profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/12/02-17:31:49.867 ca9c Level-0 table #5: started
+2026/12/02-17:31:49.874 ca9c Level-0 table #5: 30888 bytes OK
+2026/12/02-17:31:49.875 ca9c Delete type=0 #3

@@ -45,6 +45,7 @@ from api_client import (
     configured_consular_post,
 )
 from clash_vpn import ClashVpnManager, isolated_runtime_is_live
+from clash_subscriptions import discover_clash_subscriptions
 from client import (
     B2CUpstreamError,
     AtlasLoginClient,
@@ -351,7 +352,30 @@ CLASH_BASE_CONFIG = os.getenv(
     "CLASH_BASE_CONFIG",
     str(Path(os.getenv("APPDATA", "")) / "io.github.clash-verge-rev.clash-verge-rev" / "clash-verge.yaml"),
 ).strip()
+CLASH_VERGE_PROFILES_YAML = os.getenv("CLASH_VERGE_PROFILES_YAML", "").strip()
 CLASH_SUBSCRIPTIONS_JSON = os.getenv("CLASH_SUBSCRIPTIONS_JSON", "").strip()
+CLASH_SUBSCRIPTIONS_EXCLUDE = os.getenv("CLASH_SUBSCRIPTIONS_EXCLUDE", "").strip()
+
+def _parse_clash_exclusions(raw: str) -> tuple[str, ...]:
+    """Accept comma/Chinese comma/semicolon separated names or a JSON array."""
+    raw = raw.strip()
+    if not raw:
+        return ()
+    if raw.startswith("["):
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise ValueError("CLASH_SUBSCRIPTIONS_EXCLUDE is not valid JSON") from exc
+        if not isinstance(payload, list):
+            raise ValueError("CLASH_SUBSCRIPTIONS_EXCLUDE must be a JSON array")
+        return tuple(str(item).strip() for item in payload if str(item).strip())
+    return tuple(
+        part.strip()
+        for part in re.split(r"[,，;；\n]", raw)
+        if part.strip()
+    )
+
+CLASH_SUBSCRIPTIONS_EXCLUDED = _parse_clash_exclusions(CLASH_SUBSCRIPTIONS_EXCLUDE)
 
 # 通知地址以及需要跨进程重启保存的查询次数、账户冷却状态。
 WECHAT_QUERY_WEBHOOK = os.getenv("USVISA_WECHAT_QUERY_WEBHOOK", "").strip()
@@ -547,15 +571,31 @@ def _resolve_clash_subscription_config(
 
 
 def load_clash_subscriptions() -> tuple[ClashSubscription, ...]:
-    """Load an ordered provider pool, retaining single-provider compatibility."""
-    if not CLASH_SUBSCRIPTIONS_JSON:
-        return (ClashSubscription("default", CLASH_BASE_CONFIG, CLASH_PROXY_GROUP),)
-    try:
-        payload = json.loads(CLASH_SUBSCRIPTIONS_JSON)
-    except json.JSONDecodeError as exc:
-        raise ValueError("CLASH_SUBSCRIPTIONS_JSON is not valid JSON") from exc
-    if not isinstance(payload, list) or not payload:
-        raise ValueError("CLASH_SUBSCRIPTIONS_JSON must be a non-empty JSON array")
+    """Load an ordered provider pool from Clash Verge or explicit JSON.
+
+    By default remote subscriptions are discovered from Clash Verge's
+    profiles.yaml, so refreshing a subscription or changing its random filename
+    needs no .env edit. CLASH_SUBSCRIPTIONS_JSON remains an explicit override,
+    and CLASH_SUBSCRIPTIONS_EXCLUDE removes subscriptions by name or group.
+    """
+    if CLASH_SUBSCRIPTIONS_JSON:
+        try:
+            payload = json.loads(CLASH_SUBSCRIPTIONS_JSON)
+        except json.JSONDecodeError as exc:
+            raise ValueError("CLASH_SUBSCRIPTIONS_JSON is not valid JSON") from exc
+        if not isinstance(payload, list) or not payload:
+            raise ValueError("CLASH_SUBSCRIPTIONS_JSON must be a non-empty JSON array")
+    else:
+        payload = discover_clash_subscriptions(
+            base_config=CLASH_BASE_CONFIG,
+            profiles_yaml=CLASH_VERGE_PROFILES_YAML,
+        )
+        if not payload:
+            raise ValueError(
+                "No Clash Verge remote subscriptions found; check "
+                "CLASH_VERGE_PROFILES_YAML or set CLASH_SUBSCRIPTIONS_JSON"
+            )
+    excluded = {name.casefold() for name in CLASH_SUBSCRIPTIONS_EXCLUDED}
     subscriptions: list[ClashSubscription] = []
     for index, item in enumerate(payload, 1):
         if not isinstance(item, dict):
@@ -567,6 +607,16 @@ def load_clash_subscriptions() -> tuple[ClashSubscription, ...]:
             raise ValueError(
                 f"CLASH_SUBSCRIPTIONS_JSON item {index} requires config and group"
             )
+        if (
+            subscription_name.casefold() in excluded
+            or subscription_group.casefold() in excluded
+        ):
+            print(json.dumps({
+                "status": "clash_subscription_excluded",
+                "subscription": subscription_name,
+                "group": subscription_group,
+            }, ensure_ascii=False), flush=True)
+            continue
         subscription = ClashSubscription(
             name=subscription_name,
             config=_resolve_clash_subscription_config(
@@ -577,6 +627,10 @@ def load_clash_subscriptions() -> tuple[ClashSubscription, ...]:
             group=subscription_group,
         )
         subscriptions.append(subscription)
+    if not subscriptions:
+        raise ValueError(
+            "All Clash subscriptions were excluded; check CLASH_SUBSCRIPTIONS_EXCLUDE"
+        )
     return tuple(subscriptions)
 
 

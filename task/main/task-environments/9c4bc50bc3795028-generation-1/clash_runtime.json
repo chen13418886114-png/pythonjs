@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "台湾",
+    "node": "台湾3家宽，网络需要支持UDP，节点全红，请重启路由器或者用手机流量",
+    "exit_ip": "36.230.13.193",
+    "exit_city": "Banqiao",
+    "exit_country": "TW"
+  },
+  "proxy_url": "http://127.0.0.1:58482",
+  "controller": "http://127.0.0.1:58483",
+  "secret": "ba44d94ae8764d41aacc0787ecfa764e",
+  "pid": 7612,
+  "created_at": 1798440681.0198634,
+  "upstream_proxy_url": "",
+  "proxy_group": "GLOBAL",
+  "provider_name": "飞鸟云",
+  "config_path": "C:\\Users\\Administrator\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RCFauKrgFGqZ.yaml"
+}

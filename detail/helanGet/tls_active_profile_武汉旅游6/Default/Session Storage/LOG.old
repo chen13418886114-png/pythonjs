@@ -1,0 +1,14 @@
+2026/09/02-14:06:55.756 6c44 Reusing MANIFEST D:\pythonPj\detail\helanGet\tls_active_profile_武汉旅游6\Default\Session Storage/MANIFEST-000001
+2026/09/02-14:06:55.757 6c44 Recovering log #13
+2026/09/02-14:06:55.760 6c44 Reusing old log D:\pythonPj\detail\helanGet\tls_active_profile_武汉旅游6\Default\Session Storage/000013.log 
+2026/09/02-14:12:51.017 5f8 Level-0 table #17: started
+2026/09/02-14:12:51.025 5f8 Level-0 table #17: 25383 bytes OK
+2026/09/02-14:12:51.027 5f8 Delete type=0 #13
+2026/09/02-14:12:51.028 5f8 Compacting 4@0 + 0@1 files
+2026/09/02-14:12:51.034 5f8 Generated table #18@0: 197 keys, 4849 bytes
+2026/09/02-14:12:51.035 5f8 Compacted 4@0 + 0@1 files => 4849 bytes
+2026/09/02-14:12:51.035 5f8 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/09/02-14:12:51.036 5f8 Delete type=2 #7
+2026/09/02-14:12:51.036 5f8 Delete type=2 #11
+2026/09/02-14:12:51.036 5f8 Delete type=2 #14
+2026/09/02-14:12:51.036 5f8 Delete type=2 #17

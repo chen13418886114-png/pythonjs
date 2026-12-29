@@ -1,0 +1,3 @@
+﻿label,value,labelKey
+商业航班,CA,COMMERCIAL_FLIGHT
+私人航空/货运航空/其他航空,PA,PRIVATE_CARGO_AIRLINE_OTHERS

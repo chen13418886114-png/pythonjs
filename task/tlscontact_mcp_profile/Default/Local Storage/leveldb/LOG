@@ -1,0 +1,6 @@
+2026/12/05-20:35:15.125 cf18 Reusing MANIFEST D:\pythonPj\task\tlscontact_mcp_profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/12/05-20:35:15.129 cf18 Recovering log #3
+2026/12/05-20:35:15.133 cf18 Reusing old log D:\pythonPj\task\tlscontact_mcp_profile\Default\Local Storage\leveldb/000003.log 
+2026/12/05-20:49:15.928 d9e0 Level-0 table #5: started
+2026/12/05-20:49:15.939 d9e0 Level-0 table #5: 13453 bytes OK
+2026/12/05-20:49:15.941 d9e0 Delete type=0 #3

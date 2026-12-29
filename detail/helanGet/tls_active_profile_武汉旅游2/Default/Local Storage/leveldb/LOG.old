@@ -1,0 +1,15 @@
+2026/09/02-13:27:54.331 7378 Reusing MANIFEST D:\pythonPj\detail\helanGet\tls_active_profile_武汉旅游2\Default\Local Storage\leveldb/MANIFEST-000001
+2026/09/02-13:27:54.335 7378 Recovering log #16
+2026/09/02-13:27:54.337 7378 Reusing old log D:\pythonPj\detail\helanGet\tls_active_profile_武汉旅游2\Default\Local Storage\leveldb/000016.log 
+2026/09/02-13:31:56.708 7f70 Level-0 table #20: started
+2026/09/02-13:31:56.715 7f70 Level-0 table #20: 11386 bytes OK
+2026/09/02-13:31:56.718 7f70 Delete type=0 #16
+2026/09/02-13:31:56.719 7f70 Compacting 4@0 + 1@1 files
+2026/09/02-13:31:56.725 7f70 Generated table #21@0: 275 keys, 4392 bytes
+2026/09/02-13:31:56.725 7f70 Compacted 4@0 + 1@1 files => 4392 bytes
+2026/09/02-13:31:56.726 7f70 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/09/02-13:31:56.727 7f70 Delete type=2 #8
+2026/09/02-13:31:56.727 7f70 Delete type=2 #11
+2026/09/02-13:31:56.727 7f70 Delete type=2 #14
+2026/09/02-13:31:56.727 7f70 Delete type=2 #17
+2026/09/02-13:31:56.727 7f70 Delete type=2 #20

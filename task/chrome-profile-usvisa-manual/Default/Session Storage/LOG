@@ -1,0 +1,30 @@
+2026/12/08-10:02:54.131 28c8 Reusing MANIFEST D:\pythonPj\task\chrome-profile-usvisa-manual\Default\Session Storage/MANIFEST-000001
+2026/12/08-10:02:54.133 28c8 Recovering log #4
+2026/12/08-10:02:54.136 28c8 Reusing old log D:\pythonPj\task\chrome-profile-usvisa-manual\Default\Session Storage/000004.log 
+2026/12/08-10:22:37.158 28c8 Level-0 table #8: started
+2026/12/08-10:22:37.163 28c8 Level-0 table #8: 15218 bytes OK
+2026/12/08-10:22:37.164 28c8 Delete type=0 #4
+2026/12/08-10:40:34.036 8410 Level-0 table #10: started
+2026/12/08-10:40:34.042 8410 Level-0 table #10: 17186 bytes OK
+2026/12/08-10:40:34.042 8410 Delete type=0 #7
+2026/12/08-12:17:29.923 8410 Level-0 table #12: started
+2026/12/08-12:17:29.926 8410 Level-0 table #12: 16296 bytes OK
+2026/12/08-12:17:29.927 8410 Delete type=0 #9
+2026/12/08-12:34:27.217 28c8 Level-0 table #14: started
+2026/12/08-12:34:27.228 28c8 Level-0 table #14: 14480 bytes OK
+2026/12/08-12:34:27.230 28c8 Delete type=0 #11
+2026/12/08-12:58:13.165 8410 Level-0 table #16: started
+2026/12/08-12:58:13.170 8410 Level-0 table #16: 16683 bytes OK
+2026/12/08-12:58:13.171 8410 Delete type=0 #13
+2026/12/08-12:58:13.172 8410 Compacting 4@0 + 1@1 files
+2026/12/08-12:58:13.175 8410 Generated table #17@0: 213 keys, 4917 bytes
+2026/12/08-12:58:13.175 8410 Compacted 4@0 + 1@1 files => 4917 bytes
+2026/12/08-12:58:13.175 8410 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/08-12:58:13.175 8410 Delete type=2 #8
+2026/12/08-12:58:13.175 8410 Delete type=2 #10
+2026/12/08-12:58:13.176 8410 Delete type=2 #12
+2026/12/08-12:58:13.176 8410 Delete type=2 #14
+2026/12/08-12:58:13.176 8410 Delete type=2 #16
+2026/12/08-13:13:58.404 8410 Level-0 table #19: started
+2026/12/08-13:13:58.417 8410 Level-0 table #19: 13973 bytes OK
+2026/12/08-13:13:58.419 8410 Delete type=0 #15

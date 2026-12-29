@@ -1,0 +1,12 @@
+2026/11/22-08:52:21.268 218c Reusing MANIFEST D:\pythonPj\task\chrome-profile-tlscontact-mcp\Default\Local Storage\leveldb/MANIFEST-000001
+2026/11/22-08:52:21.272 218c Recovering log #3
+2026/11/22-08:52:21.275 218c Reusing old log D:\pythonPj\task\chrome-profile-tlscontact-mcp\Default\Local Storage\leveldb/000003.log 
+2026/11/22-09:38:05.988 bf4 Level-0 table #5: started
+2026/11/22-09:38:05.998 bf4 Level-0 table #5: 12884 bytes OK
+2026/11/22-09:38:06.000 bf4 Delete type=0 #3
+2026/11/22-09:55:49.122 bf4 Level-0 table #7: started
+2026/11/22-09:55:49.130 bf4 Level-0 table #7: 10863 bytes OK
+2026/11/22-09:55:49.131 bf4 Delete type=0 #4
+2026/11/22-10:23:49.126 bf4 Level-0 table #9: started
+2026/11/22-10:23:49.139 bf4 Level-0 table #9: 12852 bytes OK
+2026/11/22-10:23:49.142 bf4 Delete type=0 #6

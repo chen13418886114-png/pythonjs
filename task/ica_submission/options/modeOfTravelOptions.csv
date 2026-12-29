@@ -1,0 +1,4 @@
+﻿label,value,icon,labelKey
+空,A,fa-plane,AIR
+陆,L,fa-car,LAND
+海,S,fa-ship,SEA

@@ -1,0 +1,11 @@
+2026/12/02-17:04:23.947 ca9c Creating DB D:\pythonPj\task\vfs\search\artifacts\tasks\vfs-create-appointment-code\run\chrome-profile\Default\Session Storage since it was missing.
+2026/12/02-17:04:23.990 ca9c Reusing MANIFEST D:\pythonPj\task\vfs\search\artifacts\tasks\vfs-create-appointment-code\run\chrome-profile\Default\Session Storage/MANIFEST-000001
+2026/12/02-17:12:13.720 ca9c Level-0 table #5: started
+2026/12/02-17:12:13.724 ca9c Level-0 table #5: 38440 bytes OK
+2026/12/02-17:12:13.725 ca9c Delete type=0 #3
+2026/12/02-17:13:17.911 ca9c Level-0 table #7: started
+2026/12/02-17:13:17.922 ca9c Level-0 table #7: 15625 bytes OK
+2026/12/02-17:13:17.924 ca9c Delete type=0 #4
+2026/12/02-17:32:37.317 ca9c Level-0 table #9: started
+2026/12/02-17:32:37.322 ca9c Level-0 table #9: 47822 bytes OK
+2026/12/02-17:32:37.323 ca9c Delete type=0 #6
