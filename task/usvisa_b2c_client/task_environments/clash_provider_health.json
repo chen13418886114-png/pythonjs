@@ -1,0 +1,52 @@
+{
+  "providers": {
+    "渡客云☁️": {
+      "consecutive_failures": 1,
+      "cooldown_until": 0,
+      "updated_at": 1798443368.1706934
+    },
+    "飞鸟云": {
+      "consecutive_failures": 1,
+      "cooldown_until": 0,
+      "updated_at": 1798446515.7693062
+    }
+  },
+  "exit_ips": {
+    "157.151.15.127": {
+      "consecutive_failures": 1,
+      "cooldown_until": 0,
+      "updated_at": 1798160511.155085,
+      "provider": "西游云",
+      "node": "巴西"
+    },
+    "23.150.108.46": {
+      "consecutive_failures": 1,
+      "cooldown_until": 0,
+      "updated_at": 1798160533.7042873,
+      "provider": "渡客云☁️",
+      "node": "🇺🇸美国原生IP-14"
+    },
+    "160.34.213.105": {
+      "consecutive_failures": 1,
+      "cooldown_until": 0,
+      "updated_at": 1798160626.824707,
+      "provider": "西游云",
+      "node": "墨西哥"
+    },
+    "172.237.78.128": {
+      "consecutive_failures": 1,
+      "cooldown_until": 0,
+      "updated_at": 1798160630.8910518,
+      "provider": "飞鸟云",
+      "node": "日本12"
+    },
+    "114.37.192.229": {
+      "consecutive_failures": 1,
+      "cooldown_until": 0,
+      "updated_at": 1798160647.5194397,
+      "provider": "花云",
+      "node": "🇨🇳 台湾标准 IEPL 专线 3"
+    }
+  },
+  "nodes": {}
+}

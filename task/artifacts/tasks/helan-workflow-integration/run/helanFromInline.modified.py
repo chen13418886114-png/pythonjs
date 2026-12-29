@@ -1261,14 +1261,15 @@ def _account_proxy_environment(owner_key: str) -> AccountEnvironment:
     ClashVpnManager, _isolated_runtime_is_live, _TgeBrowserClient = _environment_components()
     digest = hashlib.sha256(owner_key.strip().casefold().encode("utf-8")).hexdigest()[:16]
     root = TASK_ENVIRONMENT_DIR / "account-proxies" / digest
-    paths = _environment_paths(owner_key, 1)
     runtime_file = root / "clash_runtime.json"
+    owner_file = root / "owner.json"
     existing = ClashVpnManager.load_runtime(runtime_file)
     if (
         existing is not None
         and time.time() - existing.created_at < ACCOUNT_SESSION_TTL_SECONDS
         and _isolated_runtime_is_live(existing)
-        and (root / "owner.json").read_text(encoding="utf-8").strip() == owner_key
+        and owner_file.is_file()
+        and owner_file.read_text(encoding="utf-8").strip() == owner_key
     ):
         return AccountEnvironment(
             email=owner_key, debug_port=HELAN_CDP_PORT, profile_dir=root,
@@ -1295,7 +1296,7 @@ def _account_proxy_environment(owner_key: str) -> AccountEnvironment:
         provider_name=subscription.name,
         preferred_node=preferred_node,
     )
-    (root / "owner.json").write_text(owner_key, encoding="utf-8")
+    owner_file.write_text(owner_key, encoding="utf-8")
     log_step(owner_key, "CLASH", f"订阅={subscription.name}, 代理组={subscription.group}, 节点={runtime.assignment.node}")
     return AccountEnvironment(
         email=owner_key, debug_port=HELAN_CDP_PORT, profile_dir=root,
@@ -4253,58 +4254,70 @@ def self_test() -> dict[str, Any]:
     globals()["PROCESS_LOCK_ENABLED"] = False
     try:
         # 独立代理池：无网络调用，验证每账户租用的 Mihomo 代理会话与释放逻辑
-            saved_pool_enabled = globals()["ACCOUNT_PROXY_POOL_ENABLED"]
-            saved_select_node = globals()["select_clash_pool_node"]
-            saved_refresh_subs = globals()["refresh_clash_subscriptions"]
-            saved_pool_root = globals()["TASK_ENVIRONMENT_DIR"]
-            pool_tmp = Path(tempfile.gettempdir()) / f".helan-proxy-pool-test-{os.getpid()}"
-            fake_sub = ClashSubscription("fixture", "fixture.yaml", "Proxies")
+        saved_pool_enabled = globals()["ACCOUNT_PROXY_POOL_ENABLED"]
+        saved_select_node = globals()["select_clash_pool_node"]
+        saved_refresh_subs = globals()["refresh_clash_subscriptions"]
+        saved_pool_root = globals()["TASK_ENVIRONMENT_DIR"]
+        pool_tmp = Path(tempfile.gettempdir()) / f".helan-proxy-pool-test-{os.getpid()}"
+        fake_sub = ClashSubscription("fixture", "fixture.yaml", "Proxies")
 
-            def fake_ensure_isolated(self, runtime_file, state_file, task_key, ttl, **kwargs):
-                from clash_vpn import IsolatedClashRuntime, VpnAssignment
-                return IsolatedClashRuntime(
-                    assignment=VpnAssignment(region="日本", node="fixture-node"),
-                    proxy_url="http://127.0.0.1:7899",
-                    controller="http://127.0.0.1:7898",
-                    secret="fixture", pid=os.getpid(), created_at=time.time(),
-                )
-
-            class _FakePoolManager:
-                ensure_isolated = fake_ensure_isolated
-
-                @staticmethod
-                def load_runtime(path):
-                    return None
-
-                @staticmethod
-                def destroy_isolated(runtime, path):
-                    return None
-
-            globals()["ACCOUNT_PROXY_POOL_ENABLED"] = True
-            globals()["TASK_ENVIRONMENT_DIR"] = pool_tmp
-            globals()["select_clash_pool_node"] = lambda runtime_file: (fake_sub, "fixture-node")
-            globals()["refresh_clash_subscriptions"] = lambda: (fake_sub,)
-            saved_env_components = globals()["_environment_components"]
-            globals()["_environment_components"] = lambda: (
-                _FakePoolManager, lambda runtime: True, object,
+        def fake_ensure_isolated(self, runtime_file, state_file, task_key, ttl, **kwargs):
+            import dataclasses
+            from clash_vpn import IsolatedClashRuntime, VpnAssignment
+            runtime = IsolatedClashRuntime(
+                assignment=VpnAssignment(region="日本", node="fixture-node"),
+                proxy_url="http://127.0.0.1:7899",
+                controller="http://127.0.0.1:7898",
+                secret="fixture", pid=os.getpid(), created_at=time.time(),
             )
-            try:
-                pool_env, pool_cf = refresh_cloudflare_state("pool@example.com")
-                assert pool_env.proxy == "http://127.0.0.1:7899"
-                assert pool_cf.proxy == "http://127.0.0.1:7899"
-                assert pool_env.clash_runtime_file is not None
-                assert pool_env.clash_runtime_file.is_file()
-                _destroy_account_proxy(pool_env)
-                assert not pool_env.environment_dir.exists()
-                _ACCOUNT_ENVIRONMENTS.pop("pool@example.com", None)
-            finally:
-                globals()["_environment_components"] = saved_env_components
-                globals()["ACCOUNT_PROXY_POOL_ENABLED"] = saved_pool_enabled
-                globals()["select_clash_pool_node"] = saved_select_node
-                globals()["refresh_clash_subscriptions"] = saved_refresh_subs
-                globals()["TASK_ENVIRONMENT_DIR"] = saved_pool_root
-                shutil.rmtree(pool_tmp, ignore_errors=True)
-    try:
+            Path(runtime_file).write_text(
+                json.dumps(dataclasses.asdict(runtime), ensure_ascii=False), encoding="utf-8",
+            )
+            return runtime
+
+        class _FakePoolManager:
+            def __init__(self, *args, **kwargs):
+                pass
+
+            ensure_isolated = fake_ensure_isolated
+
+            @staticmethod
+            def load_runtime(path):
+                return None
+
+            @staticmethod
+            def destroy_isolated(runtime, path):
+                return None
+
+        globals()["ACCOUNT_PROXY_POOL_ENABLED"] = True
+        globals()["TASK_ENVIRONMENT_DIR"] = pool_tmp
+        globals()["select_clash_pool_node"] = lambda runtime_file: (fake_sub, "fixture-node")
+        globals()["refresh_clash_subscriptions"] = lambda: (fake_sub,)
+        saved_env_components = globals()["_environment_components"]
+        saved_env_source = sys.path[:]
+        if str(CONFIG.environment_source) not in sys.path:
+            sys.path.insert(0, str(CONFIG.environment_source))
+        globals()["_environment_components"] = lambda: (
+            _FakePoolManager, lambda runtime: True, object,
+        )
+        try:
+            pool_env, pool_cf = refresh_cloudflare_state("pool@example.com")
+            assert pool_env.proxy == "http://127.0.0.1:7899"
+            assert pool_cf.proxy == "http://127.0.0.1:7899"
+            assert pool_env.clash_runtime_file is not None
+            assert pool_env.clash_runtime_file.is_file()
+            _destroy_account_proxy(pool_env)
+            assert not pool_env.environment_dir.exists()
+            _ACCOUNT_ENVIRONMENTS.pop("pool@example.com", None)
+        finally:
+            globals()["_environment_components"] = saved_env_components
+            sys.path[:] = saved_env_source
+            globals()["ACCOUNT_PROXY_POOL_ENABLED"] = saved_pool_enabled
+            globals()["select_clash_pool_node"] = saved_select_node
+            globals()["refresh_clash_subscriptions"] = saved_refresh_subs
+            globals()["TASK_ENVIRONMENT_DIR"] = saved_pool_root
+            shutil.rmtree(pool_tmp, ignore_errors=True)
+
         return _self_test_body()
     finally:
         LOG_ENABLED = previous

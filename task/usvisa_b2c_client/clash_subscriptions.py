@@ -44,8 +44,9 @@ def _candidate_profile_indexes(base_config: str = "") -> list[Path]:
     override = os.getenv("CLASH_VERGE_PROFILES_YAML", "").strip()
     if override:
         candidates.append(Path(override).expanduser())
-    appdata = os.getenv("APPDATA", "").strip()
+    appdata = os.environ.get("APPDATA", "").strip()
     if appdata:
+        appdata = str(Path(appdata).resolve())
         candidates.append(
             Path(appdata) / CLASH_VERGE_APPDATA_DIR / CLASH_VERGE_PROFILES_INDEX
         )

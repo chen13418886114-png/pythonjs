@@ -1,0 +1,1421 @@
+port: 7890
+socks-port: 7891
+redir-port: 7892
+mixed-port: 62417
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:62418
+unified-delay: true
+sniffer:
+  sniff:
+    TLS:
+      ports:
+      - 443
+      override-destination: true
+    HTTP:
+      ports:
+      - 443
+      override-destination: true
+  enable: true
+  parse-pure-ip: false
+  force-dns-mapping: true
+  override-destination: true
+ipv6: false
+clash-for-android:
+  append-system-dns: false
+profile:
+  tracing: true
+experimental:
+  sniff-tls-sni: true
+dns:
+  enable: true
+  ipv6: false
+  listen: 127.0.0.1:7874
+  use-hosts: true
+  use-system-hosts: false
+  nameserver:
+  - tls://119.29.29.29
+  - tls://223.5.5.5
+  - https://dns.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  proxy-server-nameserver:
+  - udp://127.0.0.1:7874
+  fake-ip-range: 198.18.0.0/15
+  fake-ip-filter:
+  - '*.lan'
+  - '*.localdomain'
+  - '*.example'
+  - '*.invalid'
+  - '*.localhost'
+  - '*.test'
+  - '*.local'
+  - '*.home.arpa'
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - time.*.apple.com
+  - time1.*.com
+  - time2.*.com
+  - time3.*.com
+  - time4.*.com
+  - time5.*.com
+  - time6.*.com
+  - time7.*.com
+  - ntp.*.com
+  - ntp1.*.com
+  - ntp2.*.com
+  - ntp3.*.com
+  - ntp4.*.com
+  - ntp5.*.com
+  - ntp6.*.com
+  - ntp7.*.com
+  - '*.time.edu.cn'
+  - '*.ntp.org.cn'
+  - +.pool.ntp.org
+  - time1.cloud.tencent.com
+  - stun.*.*
+  - stun.*.*.*
+  - swscan.apple.com
+  - mesu.apple.com
+  - music.163.com
+  - '*.music.163.com'
+  - '*.126.net'
+  - musicapi.taihe.com
+  - music.taihe.com
+  - songsearch.kugou.com
+  - trackercdn.kugou.com
+  - '*.kuwo.cn'
+  - api-jooxtt.sanook.com
+  - api.joox.com
+  - y.qq.com
+  - '*.y.qq.com'
+  - streamoc.music.tc.qq.com
+  - mobileoc.music.tc.qq.com
+  - isure.stream.qqmusic.qq.com
+  - dl.stream.qqmusic.qq.com
+  - aqqmusic.tc.qq.com
+  - amobile.music.tc.qq.com
+  - localhost.ptlogin2.qq.com
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  - '*.xiami.com'
+  - '*.music.migu.cn'
+  - music.migu.cn
+  - +.wotgame.cn
+  - +.wggames.cn
+  - +.wowsgame.cn
+  - +.wargaming.net
+  - '*.*.*.srv.nintendo.net'
+  - '*.*.stun.playstation.net'
+  - xbox.*.*.microsoft.com
+  - '*.*.xboxlive.com'
+  - '*.ipv6.microsoft.com'
+  - teredo.*.*.*
+  - teredo.*.*
+  - speedtest.cros.wr.pvp.net
+  - +.jjvip8.com
+  - www.douyu.com
+  - activityapi.huya.com
+  - activityapi.huya.com.w.cdngslb.com
+  - www.bilibili.com
+  - api.bilibili.com
+  - a.w.bilicdn1.com
+  - +.apt-agent.com
+  enhanced-mode: fake-ip
+proxies:
+- name: 'Traffic: 0 GB | 150 GB'
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 10016
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 'Expire: 2027-01-13'
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 10016
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港实验性 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 10016
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本实验性 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 10026
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡实验性 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 10036
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国实验性 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 10056
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港高级 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12002
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港高级 IEPL 专线 2
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12005
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港高级 IEPL 专线 3
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12007
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本高级 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 12012
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本高级 IEPL 专线 2
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 12015
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本高级 IEPL 专线 3
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 12017
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡高级 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12032
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡高级 IEPL 专线 2
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12035
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡高级 IEPL 专线 3
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12037
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇳 台湾高级 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12042
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇳 台湾高级 IEPL 专线 2
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12045
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇳 台湾高级 IEPL 专线 3
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 12047
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国高级 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 12022
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国高级 IEPL 专线 2
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 12025
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国高级 IEPL 专线 3
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 12027
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11003
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 2
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11008
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 3
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11007
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 4
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11005
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 5
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11002
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 6
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11004
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 7
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11001
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇰 香港标准 IEPL 专线 8
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11006
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11013
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 2
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11018
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 3
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11017
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 4
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11015
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 5
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11012
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 6
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11014
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 7
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11011
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇯🇵 日本标准 IEPL 专线 8
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11016
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11033
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 2
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11038
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 3
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11037
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 4
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11035
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 5
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11032
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 6
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11034
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 7
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11031
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇸🇬 新加坡标准 IEPL 专线 8
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11036
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇳 台湾标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11041
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇳 台湾标准 IEPL 专线 2
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11043
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇳 台湾标准 IEPL 专线 3
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11042
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11023
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 2
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11028
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 3
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11027
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 4
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11025
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 5
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11022
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 6
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11024
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 7
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11021
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇸 美国标准 IEPL 专线 8
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11026
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇲🇩 摩尔多瓦标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11050
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇺🇦 乌克兰标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11051
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇮🇹 意大利标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11052
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇭🇺 匈牙利标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11053
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇪🇸 西班牙标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11054
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇹🇷 土耳其标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11055
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇩🇪 德国标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11056
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇩🇪 德国标准 IEPL 专线 2
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11057
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇬🇧 英国标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11058
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇬🇧 英国标准 IEPL 专线 2
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11059
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇳🇱 荷兰标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11060
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇳🇱 荷兰标准 IEPL 专线 2
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11061
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇫🇷 法国标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11062
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇫🇷 法国标准 IEPL 专线 2
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11063
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇦 加拿大标准 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11064
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇦 加拿大标准 IEPL 专线 2
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11065
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇦🇷 阿根廷标准 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11066
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇧🇷 巴西标准 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11067
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇨🇱 智利标准 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11068
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇦🇺 澳大利亚标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11069
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇳🇿 新西兰标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11070
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇰🇷 韩国标准 IEPL 专线 1
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11071
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇰🇷 韩国标准 IEPL 专线 2
+  server: b96c5sh0-fde6.aws-agent.biz
+  port: 11072
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇮🇩 印尼标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11073
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇹🇭 泰国标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11074
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇻🇳 越南标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11075
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇮🇳 印度标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11080
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇵🇰 巴基斯坦标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11081
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇮🇱 以色列标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11082
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇦🇪 阿联酋标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11083
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇵🇭 菲律宾标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11084
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇲🇾 马来西亚标准 IEPL 专线 1
+  server: fde93gz6-1y61.aws-agent.biz
+  port: 11085
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇪🇬 埃及标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11086
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+- name: 🇳🇬 尼日利亚标准 IEPL 专线 1
+  server: 91612bj3-b76c.aws-agent.biz
+  port: 11087
+  type: ss
+  cipher: aes-128-gcm
+  password: Sj10bnYDe7w6V29E
+  plugin: obfs
+  plugin-opts:
+    mode: http
+    host: 29d57d8547.m.ctrip.com
+  udp: false
+proxy-groups:
+- name: Proxies
+  type: select
+  proxies:
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+  - 'Traffic: 0 GB | 150 GB'
+  - 'Expire: 2027-01-13'
+  - 🇭🇰 香港实验性 IEPL 专线 1
+  - 🇯🇵 日本实验性 IEPL 专线 1
+  - 🇸🇬 新加坡实验性 IEPL 专线 1
+  - 🇺🇸 美国实验性 IEPL 专线 1
+  - 🇭🇰 香港高级 IEPL 专线 1
+  - 🇭🇰 香港高级 IEPL 专线 2
+  - 🇭🇰 香港高级 IEPL 专线 3
+  - 🇯🇵 日本高级 IEPL 专线 1
+  - 🇯🇵 日本高级 IEPL 专线 2
+  - 🇯🇵 日本高级 IEPL 专线 3
+  - 🇸🇬 新加坡高级 IEPL 专线 1
+  - 🇸🇬 新加坡高级 IEPL 专线 2
+  - 🇸🇬 新加坡高级 IEPL 专线 3
+  - 🇨🇳 台湾高级 IEPL 专线 1
+  - 🇨🇳 台湾高级 IEPL 专线 2
+  - 🇨🇳 台湾高级 IEPL 专线 3
+  - 🇺🇸 美国高级 IEPL 专线 1
+  - 🇺🇸 美国高级 IEPL 专线 2
+  - 🇺🇸 美国高级 IEPL 专线 3
+  - 🇭🇰 香港标准 IEPL 专线 1
+  - 🇭🇰 香港标准 IEPL 专线 2
+  - 🇭🇰 香港标准 IEPL 专线 3
+  - 🇭🇰 香港标准 IEPL 专线 4
+  - 🇭🇰 香港标准 IEPL 专线 5
+  - 🇭🇰 香港标准 IEPL 专线 6
+  - 🇭🇰 香港标准 IEPL 专线 7
+  - 🇭🇰 香港标准 IEPL 专线 8
+  - 🇯🇵 日本标准 IEPL 专线 1
+  - 🇯🇵 日本标准 IEPL 专线 2
+  - 🇯🇵 日本标准 IEPL 专线 3
+  - 🇯🇵 日本标准 IEPL 专线 4
+  - 🇯🇵 日本标准 IEPL 专线 5
+  - 🇯🇵 日本标准 IEPL 专线 6
+  - 🇯🇵 日本标准 IEPL 专线 7
+  - 🇯🇵 日本标准 IEPL 专线 8
+  - 🇸🇬 新加坡标准 IEPL 专线 1
+  - 🇸🇬 新加坡标准 IEPL 专线 2
+  - 🇸🇬 新加坡标准 IEPL 专线 3
+  - 🇸🇬 新加坡标准 IEPL 专线 4
+  - 🇸🇬 新加坡标准 IEPL 专线 5
+  - 🇸🇬 新加坡标准 IEPL 专线 6
+  - 🇸🇬 新加坡标准 IEPL 专线 7
+  - 🇸🇬 新加坡标准 IEPL 专线 8
+  - 🇨🇳 台湾标准 IEPL 专线 1
+  - 🇨🇳 台湾标准 IEPL 专线 2
+  - 🇨🇳 台湾标准 IEPL 专线 3
+  - 🇺🇸 美国标准 IEPL 专线 1
+  - 🇺🇸 美国标准 IEPL 专线 2
+  - 🇺🇸 美国标准 IEPL 专线 3
+  - 🇺🇸 美国标准 IEPL 专线 4
+  - 🇺🇸 美国标准 IEPL 专线 5
+  - 🇺🇸 美国标准 IEPL 专线 6
+  - 🇺🇸 美国标准 IEPL 专线 7
+  - 🇺🇸 美国标准 IEPL 专线 8
+  - 🇲🇩 摩尔多瓦标准 IEPL 专线 1
+  - 🇺🇦 乌克兰标准 IEPL 专线 1
+  - 🇮🇹 意大利标准 IEPL 专线 1
+  - 🇭🇺 匈牙利标准 IEPL 专线 1
+  - 🇪🇸 西班牙标准 IEPL 专线 1
+  - 🇹🇷 土耳其标准 IEPL 专线 1
+  - 🇩🇪 德国标准 IEPL 专线 1
+  - 🇩🇪 德国标准 IEPL 专线 2
+  - 🇬🇧 英国标准 IEPL 专线 1
+  - 🇬🇧 英国标准 IEPL 专线 2
+  - 🇳🇱 荷兰标准 IEPL 专线 1
+  - 🇳🇱 荷兰标准 IEPL 专线 2
+  - 🇫🇷 法国标准 IEPL 专线 1
+  - 🇫🇷 法国标准 IEPL 专线 2
+  - 🇨🇦 加拿大标准 IEPL 专线 1
+  - 🇨🇦 加拿大标准 IEPL 专线 2
+  - 🇦🇷 阿根廷标准 IEPL 专线 1
+  - 🇧🇷 巴西标准 IEPL 专线 1
+  - 🇨🇱 智利标准 IEPL 专线 1
+  - 🇦🇺 澳大利亚标准 IEPL 专线 1
+  - 🇳🇿 新西兰标准 IEPL 专线 1
+  - 🇰🇷 韩国标准 IEPL 专线 1
+  - 🇰🇷 韩国标准 IEPL 专线 2
+  - 🇮🇩 印尼标准 IEPL 专线 1
+  - 🇹🇭 泰国标准 IEPL 专线 1
+  - 🇻🇳 越南标准 IEPL 专线 1
+  - 🇮🇳 印度标准 IEPL 专线 1
+  - 🇵🇰 巴基斯坦标准 IEPL 专线 1
+  - 🇮🇱 以色列标准 IEPL 专线 1
+  - 🇦🇪 阿联酋标准 IEPL 专线 1
+  - 🇵🇭 菲律宾标准 IEPL 专线 1
+  - 🇲🇾 马来西亚标准 IEPL 专线 1
+  - 🇪🇬 埃及标准 IEPL 专线 1
+  - 🇳🇬 尼日利亚标准 IEPL 专线 1
+- name: YouTube
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Disney
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Hbomax
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Netflix
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Bahamut
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - TW
+- name: Bilibili
+  type: select
+  proxies:
+  - DIRECT
+  - HK
+  - TW
+- name: Spotify
+  type: select
+  proxies:
+  - Proxies
+  - DIRECT
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Steam
+  type: select
+  proxies:
+  - Proxies
+  - DIRECT
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Telegram
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Google
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Microsoft
+  type: select
+  proxies:
+  - Proxies
+  - DIRECT
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: OpenAI
+  type: select
+  proxies:
+  - Proxies
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: PayPal
+  type: select
+  proxies:
+  - Proxies
+  - DIRECT
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Apple
+  type: select
+  proxies:
+  - Proxies
+  - DIRECT
+  - HK
+  - JP
+  - SG
+  - TW
+  - US
+- name: Final
+  type: select
+  proxies:
+  - Proxies
+  - DIRECT
+- name: HK
+  type: select
+  proxies:
+  - 🇭🇰 香港实验性 IEPL 专线 1
+  - 🇭🇰 香港高级 IEPL 专线 1
+  - 🇭🇰 香港高级 IEPL 专线 2
+  - 🇭🇰 香港高级 IEPL 专线 3
+  - 🇭🇰 香港标准 IEPL 专线 1
+  - 🇭🇰 香港标准 IEPL 专线 2
+  - 🇭🇰 香港标准 IEPL 专线 3
+  - 🇭🇰 香港标准 IEPL 专线 4
+  - 🇭🇰 香港标准 IEPL 专线 5
+  - 🇭🇰 香港标准 IEPL 专线 6
+  - 🇭🇰 香港标准 IEPL 专线 7
+  - 🇭🇰 香港标准 IEPL 专线 8
+- name: JP
+  type: select
+  proxies:
+  - 🇯🇵 日本实验性 IEPL 专线 1
+  - 🇯🇵 日本高级 IEPL 专线 1
+  - 🇯🇵 日本高级 IEPL 专线 2
+  - 🇯🇵 日本高级 IEPL 专线 3
+  - 🇯🇵 日本标准 IEPL 专线 1
+  - 🇯🇵 日本标准 IEPL 专线 2
+  - 🇯🇵 日本标准 IEPL 专线 3
+  - 🇯🇵 日本标准 IEPL 专线 4
+  - 🇯🇵 日本标准 IEPL 专线 5
+  - 🇯🇵 日本标准 IEPL 专线 6
+  - 🇯🇵 日本标准 IEPL 专线 7
+  - 🇯🇵 日本标准 IEPL 专线 8
+- name: SG
+  type: select
+  proxies:
+  - 🇸🇬 新加坡实验性 IEPL 专线 1
+  - 🇸🇬 新加坡高级 IEPL 专线 1
+  - 🇸🇬 新加坡高级 IEPL 专线 2
+  - 🇸🇬 新加坡高级 IEPL 专线 3
+  - 🇸🇬 新加坡标准 IEPL 专线 1
+  - 🇸🇬 新加坡标准 IEPL 专线 2
+  - 🇸🇬 新加坡标准 IEPL 专线 3
+  - 🇸🇬 新加坡标准 IEPL 专线 4
+  - 🇸🇬 新加坡标准 IEPL 专线 5
+  - 🇸🇬 新加坡标准 IEPL 专线 6
+  - 🇸🇬 新加坡标准 IEPL 专线 7
+  - 🇸🇬 新加坡标准 IEPL 专线 8
+- name: TW
+  type: select
+  proxies:
+  - 🇨🇳 台湾高级 IEPL 专线 1
+  - 🇨🇳 台湾高级 IEPL 专线 2
+  - 🇨🇳 台湾高级 IEPL 专线 3
+  - 🇨🇳 台湾标准 IEPL 专线 1
+  - 🇨🇳 台湾标准 IEPL 专线 2
+  - 🇨🇳 台湾标准 IEPL 专线 3
+- name: US
+  type: select
+  proxies:
+  - 🇺🇸 美国实验性 IEPL 专线 1
+  - 🇺🇸 美国高级 IEPL 专线 1
+  - 🇺🇸 美国高级 IEPL 专线 2
+  - 🇺🇸 美国高级 IEPL 专线 3
+  - 🇺🇸 美国标准 IEPL 专线 1
+  - 🇺🇸 美国标准 IEPL 专线 2
+  - 🇺🇸 美国标准 IEPL 专线 3
+  - 🇺🇸 美国标准 IEPL 专线 4
+  - 🇺🇸 美国标准 IEPL 专线 5
+  - 🇺🇸 美国标准 IEPL 专线 6
+  - 🇺🇸 美国标准 IEPL 专线 7
+  - 🇺🇸 美国标准 IEPL 专线 8
+hosts:
+  91612bj3-b76c.aws-agent.biz: 76996bj6-09x5.apt-agent.com
+  b96c5sh0-fde6.aws-agent.biz: 18233sh6-02d1.apt-agent.com
+  fde93gz6-1y61.aws-agent.biz: 89571gz6-06k1.apt-agent.com
+rules:
+- MATCH,Proxies
+secret: 9fb3448563fa4668bc8c6aab67df081d

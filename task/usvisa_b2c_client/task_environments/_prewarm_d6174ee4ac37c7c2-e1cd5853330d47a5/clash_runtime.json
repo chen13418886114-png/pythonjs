@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "新加坡",
+    "node": "新加坡|IEPL",
+    "exit_ip": "152.175.67.105",
+    "exit_city": "Singapore",
+    "exit_country": "SG"
+  },
+  "proxy_url": "http://127.0.0.1:60242",
+  "controller": "http://127.0.0.1:60243",
+  "secret": "dd9496da4a32493a85a1561907c36857",
+  "pid": 35008,
+  "created_at": 1797837357.3461473,
+  "upstream_proxy_url": "",
+  "proxy_group": "西游云",
+  "provider_name": "西游云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RAw0IUldUoN5.yaml"
+}

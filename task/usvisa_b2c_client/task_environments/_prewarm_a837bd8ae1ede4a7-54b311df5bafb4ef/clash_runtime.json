@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "香港",
+    "node": "🇭🇰 香港标准 IEPL 专线 2",
+    "exit_ip": "103.156.243.82",
+    "exit_city": "Hong Kong",
+    "exit_country": "HK"
+  },
+  "proxy_url": "http://127.0.0.1:61687",
+  "controller": "http://127.0.0.1:61688",
+  "secret": "bc771c0cd67a4c5c822ccca0db2ca4dc",
+  "pid": 24676,
+  "created_at": 1798422391.7246487,
+  "upstream_proxy_url": "",
+  "proxy_group": "Proxies",
+  "provider_name": "花云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RCsJbLhzAlM2.yaml"
+}

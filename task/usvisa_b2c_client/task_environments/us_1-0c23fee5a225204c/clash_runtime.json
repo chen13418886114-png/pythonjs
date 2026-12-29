@@ -1,0 +1,15 @@
+{
+  "assignment": {
+    "region": "新加坡",
+    "node": "V4-3352|新加坡|x1.5 ",
+    "exit_ip": "186.22.17.213",
+    "exit_city": "Buenos Aires",
+    "exit_country": "AR"
+  },
+  "proxy_url": "http://127.0.0.1:53979",
+  "controller": "http://127.0.0.1:53980",
+  "secret": "ff5d74d367be4acdb176913f1e6f79d6",
+  "pid": 26072,
+  "created_at": 1796880898.2192297,
+  "upstream_proxy_url": "http://userId-224-custom-37146-region-any-session-m2nwnlvy-sessTime-20:syhCyjZeDROPbrsh@us.udealproxy.com:6666"
+}

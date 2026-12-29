@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "美国",
+    "node": "🇺🇸 美国高级 IEPL 专线 1",
+    "exit_ip": "23.132.124.131",
+    "exit_city": "",
+    "exit_country": ""
+  },
+  "proxy_url": "http://127.0.0.1:65520",
+  "controller": "http://127.0.0.1:65521",
+  "secret": "55220bbf64114170ac13591b55f32db2",
+  "pid": 18380,
+  "created_at": 1797858830.233874,
+  "upstream_proxy_url": "",
+  "proxy_group": "Proxies",
+  "provider_name": "花云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RCsJbLhzAlM2.yaml"
+}

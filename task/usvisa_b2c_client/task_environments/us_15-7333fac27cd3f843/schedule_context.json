@@ -1,0 +1,30 @@
+{
+  "cached_at": 1798439877.0675843,
+  "mode_detection_version": 2,
+  "center": "上海",
+  "is_reschedule": true,
+  "primary_id": "932354e5-1187-f111-9b48-001dd8030316",
+  "application_ids": [
+    "932354e5-1187-f111-9b48-001dd8030316"
+  ],
+  "member_query_route": "query-family-members-consular-reschedule",
+  "submit_route": "reschedule-consular-appointments-for-family",
+  "post": {
+    "ID": "096bf614-b0db-ec11-a7b4-001dd80234f6",
+    "Name": "SHANGHAI (上海)"
+  },
+  "posts": [
+    {
+      "ID": "096bf614-b0db-ec11-a7b4-001dd80234f6",
+      "Name": "SHANGHAI (上海)"
+    }
+  ],
+  "members": [
+    {
+      "full_name": "HUANG WANG",
+      "application_id": "932354e5-1187-f111-9b48-001dd8030316",
+      "visa_class": "B1/B2"
+    }
+  ],
+  "applications_url": "https://www.usvisascheduling.com/zh-CN/"
+}

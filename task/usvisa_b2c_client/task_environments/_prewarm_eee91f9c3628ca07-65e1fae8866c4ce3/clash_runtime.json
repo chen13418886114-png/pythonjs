@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "美国",
+    "node": "🇺🇸美国纽约州-03",
+    "exit_ip": "104.168.6.139",
+    "exit_city": "Buffalo",
+    "exit_country": "US"
+  },
+  "proxy_url": "http://127.0.0.1:58282",
+  "controller": "http://127.0.0.1:58283",
+  "secret": "17697bc311264ffc9ef001e12916fb7c",
+  "pid": 13852,
+  "created_at": 1798103556.9244313,
+  "upstream_proxy_url": "",
+  "proxy_group": "渡客云☁️",
+  "provider_name": "渡客云☁️",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\Rxr0CjvHFAj1.yaml"
+}

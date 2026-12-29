@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-12-28T16:59:34+08:00",
+  "accounts": {
+    "ec6b37ef4de2d10a9dfa69dcac7b2e55069299a75191c5248d8fd686083dfc42": {
+      "deadline": 1798451690.5319307,
+      "reason": "account_lifecycle_recycle_pause",
+      "task_id": "us_32",
+      "exit_ip": null,
+      "retry_after_seconds": null,
+      "created_at": 1798444490.5319307
+    },
+    "4f570a506f69db922599ee2652309fafce95973be16d6192055db70e39f5d0f1": {
+      "deadline": 1798451811.0026293,
+      "reason": "login_request_failed",
+      "task_id": "us_18",
+      "exit_ip": "103.142.140.158",
+      "retry_after_seconds": null,
+      "created_at": 1798444611.0026293
+    }
+  }
+}

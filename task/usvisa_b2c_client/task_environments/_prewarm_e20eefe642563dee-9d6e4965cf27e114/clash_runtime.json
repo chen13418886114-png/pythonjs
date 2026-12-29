@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "日本",
+    "node": "日本2｜高速",
+    "exit_ip": "104.105.159.144",
+    "exit_city": "Tokyo",
+    "exit_country": "JP"
+  },
+  "proxy_url": "http://127.0.0.1:51609",
+  "controller": "http://127.0.0.1:51610",
+  "secret": "7150540b7750460499b3417b01766f8f",
+  "pid": 24784,
+  "created_at": 1797552957.1747875,
+  "upstream_proxy_url": "",
+  "proxy_group": "西游云",
+  "provider_name": "西游云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RAw0IUldUoN5.yaml"
+}

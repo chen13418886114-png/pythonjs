@@ -110,8 +110,8 @@ class ClashSubscriptionsDiscoveryTests(unittest.TestCase):
                 "- uid: AAA111\n  type: remote\n  name: 西游云\n  file: AAA111.yaml\n",
                 encoding="utf-8",
             )
-            with patch.dict("os.environ", {"APPDATA": str(root), "CLASH_VERGE_PROFILES_YAML": ""}, clear=False):
-                found = discover_clash_subscriptions(base_config="", profiles_yaml="")
+        with patch.dict("os.environ", {"APPDATA": str(root), "CLASH_VERGE_PROFILES_YAML": ""}, clear=True):
+            found = discover_clash_subscriptions(base_config="C:\\nonexistent\\clash-verge.yaml")
 
         self.assertEqual([item["name"] for item in found], ["西游云"])
 
@@ -126,11 +126,17 @@ class ClashSubscriptionExclusionTests(unittest.TestCase):
         module_env["CLASH_SUBSCRIPTIONS_JSON"] = ""
         module_env["CLASH_SUBSCRIPTIONS_EXCLUDE"] = env.get("CLASH_SUBSCRIPTIONS_EXCLUDE", "")
         module_env["CLASH_VERGE_PROFILES_YAML"] = ""
+        module_env["CLASH_BASE_CONFIG"] = "C:\\nonexistent\\clash-verge.yaml"
+        module_env["APPDATA"] = str(Path(__file__).parent / "__no_clash_verge__")
         with patch.dict("os.environ", module_env, clear=False), patch.object(
+            task_runner, "_resolve_clash_subscription_config",
+            side_effect=lambda _name, _group, configured_path: configured_path,
+        ), patch.object(
             task_runner, "discover_clash_subscriptions", return_value=discovered
         ):
             importlib.reload(task_runner)
             result = task_runner.CLASH_SUBSCRIPTIONS, task_runner.CLASH_SUBSCRIPTIONS_EXCLUDED
+        importlib.reload(task_runner)
         return result
 
     def test_auto_discovery_with_exclude_and_manual_override(self) -> None:

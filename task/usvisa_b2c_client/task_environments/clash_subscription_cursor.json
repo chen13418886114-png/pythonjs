@@ -1,0 +1,18 @@
+{
+  "layout_version": 2,
+  "cursor": 175,
+  "pool_round": 19,
+  "candidate_count": 394,
+  "round_complete": false,
+  "subscriptions": [
+    "西游云",
+    "飞鸟云",
+    "渡客云☁️",
+    "花云",
+    "速鹰"
+  ],
+  "pool_signature": "92739175ae64378accdc8ba2b5aa6ccdd50b907f17af6698fd928ff396ba2c62",
+  "provider": "速鹰",
+  "node": "V3-3738|日本GPT|x1.5",
+  "updated_at": 1798448392.847373
+}

@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "加拿大",
+    "node": "🇨🇦加拿大直连-06",
+    "exit_ip": "66.63.188.98",
+    "exit_city": "Toronto",
+    "exit_country": "CA"
+  },
+  "proxy_url": "http://127.0.0.1:57961",
+  "controller": "http://127.0.0.1:57962",
+  "secret": "9866b81acf0741d9a8edad9d7fa3dc36",
+  "pid": 36852,
+  "created_at": 1797558219.3160174,
+  "upstream_proxy_url": "",
+  "proxy_group": "渡客云☁️",
+  "provider_name": "渡客云☁️",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\Rxr0CjvHFAj1.yaml"
+}

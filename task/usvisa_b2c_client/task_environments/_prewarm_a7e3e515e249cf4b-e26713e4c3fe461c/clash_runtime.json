@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "罗马尼亚",
+    "node": "罗马尼亚",
+    "exit_ip": "45.134.48.107",
+    "exit_city": "Timişoara",
+    "exit_country": "RO"
+  },
+  "proxy_url": "http://127.0.0.1:51863",
+  "controller": "http://127.0.0.1:51864",
+  "secret": "1c65682c43f041b5a7206fbc844b26eb",
+  "pid": 27368,
+  "created_at": 1797824852.7423213,
+  "upstream_proxy_url": "",
+  "proxy_group": "西游云",
+  "provider_name": "西游云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RAw0IUldUoN5.yaml"
+}

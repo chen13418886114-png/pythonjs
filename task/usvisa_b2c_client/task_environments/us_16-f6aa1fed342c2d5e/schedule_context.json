@@ -1,0 +1,30 @@
+{
+  "cached_at": 1796991113.944765,
+  "mode_detection_version": 2,
+  "center": "北京",
+  "is_reschedule": false,
+  "primary_id": "73287c5f-1df5-f111-bd93-001dd80e00af",
+  "application_ids": [
+    "73287c5f-1df5-f111-bd93-001dd80e00af"
+  ],
+  "member_query_route": "query-family-members-consular",
+  "submit_route": "schedule-consular-appointments-for-family",
+  "post": {
+    "ID": "6b6af614-b0db-ec11-a7b4-001dd80234f6",
+    "Name": "BEIJING (北京)"
+  },
+  "posts": [
+    {
+      "ID": "6b6af614-b0db-ec11-a7b4-001dd80234f6",
+      "Name": "BEIJING (北京)"
+    }
+  ],
+  "members": [
+    {
+      "full_name": "JIANJUN LIANG",
+      "application_id": "73287c5f-1df5-f111-bd93-001dd80e00af",
+      "visa_class": "B1/B2"
+    }
+  ],
+  "applications_url": "https://www.usvisascheduling.com/zh-CN/schedule/"
+}

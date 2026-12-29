@@ -1,0 +1,29 @@
+{
+  "cached_at": 1796962285.7483666,
+  "center": "北京",
+  "is_reschedule": false,
+  "primary_id": "00ceeda3-acf3-f111-bda1-001dd80dd286",
+  "application_ids": [
+    "00ceeda3-acf3-f111-bda1-001dd80dd286"
+  ],
+  "member_query_route": "query-family-members-consular",
+  "submit_route": "schedule-consular-appointments-for-family",
+  "post": {
+    "ID": "6b6af614-b0db-ec11-a7b4-001dd80234f6",
+    "Name": "BEIJING (北京)"
+  },
+  "posts": [
+    {
+      "ID": "6b6af614-b0db-ec11-a7b4-001dd80234f6",
+      "Name": "BEIJING (北京)"
+    }
+  ],
+  "members": [
+    {
+      "full_name": "SHIMENG HONG",
+      "application_id": "00ceeda3-acf3-f111-bda1-001dd80dd286",
+      "visa_class": "B1/B2"
+    }
+  ],
+  "applications_url": "https://www.usvisascheduling.com/zh-CN/schedule/"
+}

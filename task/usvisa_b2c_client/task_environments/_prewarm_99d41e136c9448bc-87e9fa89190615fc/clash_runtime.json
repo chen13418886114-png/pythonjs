@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "印度",
+    "node": "印度",
+    "exit_ip": "80.225.224.11",
+    "exit_city": "Mumbai",
+    "exit_country": "IN"
+  },
+  "proxy_url": "http://127.0.0.1:57129",
+  "controller": "http://127.0.0.1:57130",
+  "secret": "863b0efe365b464a96961b003effe2ec",
+  "pid": 29356,
+  "created_at": 1798030925.6307569,
+  "upstream_proxy_url": "",
+  "proxy_group": "西游云",
+  "provider_name": "西游云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RAw0IUldUoN5.yaml"
+}

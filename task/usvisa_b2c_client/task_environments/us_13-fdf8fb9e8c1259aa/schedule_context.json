@@ -1,0 +1,30 @@
+{
+  "cached_at": 1797312310.7296522,
+  "mode_detection_version": 2,
+  "center": "北京",
+  "is_reschedule": false,
+  "primary_id": "3642feb8-eff2-f111-bda1-001dd8066520",
+  "application_ids": [
+    "3642feb8-eff2-f111-bda1-001dd8066520"
+  ],
+  "member_query_route": "query-family-members-consular",
+  "submit_route": "schedule-consular-appointments-for-family",
+  "post": {
+    "ID": "6b6af614-b0db-ec11-a7b4-001dd80234f6",
+    "Name": "BEIJING (北京)"
+  },
+  "posts": [
+    {
+      "ID": "6b6af614-b0db-ec11-a7b4-001dd80234f6",
+      "Name": "BEIJING (北京)"
+    }
+  ],
+  "members": [
+    {
+      "full_name": "KAILIN XU",
+      "application_id": "3642feb8-eff2-f111-bda1-001dd8066520",
+      "visa_class": "B1/B2"
+    }
+  ],
+  "applications_url": "https://www.usvisascheduling.com/zh-CN/schedule/"
+}

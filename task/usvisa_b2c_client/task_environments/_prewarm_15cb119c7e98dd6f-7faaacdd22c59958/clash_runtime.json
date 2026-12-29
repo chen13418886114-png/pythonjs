@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "台湾",
+    "node": "台湾01家宽",
+    "exit_ip": "1.162.165.56",
+    "exit_city": "Taipei",
+    "exit_country": "TW"
+  },
+  "proxy_url": "http://127.0.0.1:55711",
+  "controller": "http://127.0.0.1:55712",
+  "secret": "ac079bd8cd384ac4945c8bc2333d60c0",
+  "pid": 41896,
+  "created_at": 1797558130.3801918,
+  "upstream_proxy_url": "",
+  "proxy_group": "飞鸟云",
+  "provider_name": "飞鸟云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RUz0fxVcVBgQ.yaml"
+}

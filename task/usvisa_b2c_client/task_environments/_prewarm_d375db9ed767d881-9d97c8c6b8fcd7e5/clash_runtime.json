@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "香港",
+    "node": "V4-3666|香港|x1.5",
+    "exit_ip": "116.48.66.154",
+    "exit_city": "Aberdeen",
+    "exit_country": "HK"
+  },
+  "proxy_url": "http://127.0.0.1:65299",
+  "controller": "http://127.0.0.1:65300",
+  "secret": "48f43d124ec541ddb9c1e7a13f6471c0",
+  "pid": 41748,
+  "created_at": 1797814865.8580644,
+  "upstream_proxy_url": "",
+  "proxy_group": "速鹰666",
+  "provider_name": "速鹰",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\Rvwu5Zsbx0it.yaml"
+}

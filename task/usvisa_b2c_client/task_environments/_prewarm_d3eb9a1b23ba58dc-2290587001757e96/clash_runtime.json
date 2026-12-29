@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "香港",
+    "node": "🇭🇰香港优化-06",
+    "exit_ip": "70.39.180.208",
+    "exit_city": "Hong Kong",
+    "exit_country": "HK"
+  },
+  "proxy_url": "http://127.0.0.1:59815",
+  "controller": "http://127.0.0.1:59816",
+  "secret": "1dea542404d0476aace0367216d74869",
+  "pid": 27244,
+  "created_at": 1798169649.779497,
+  "upstream_proxy_url": "",
+  "proxy_group": "渡客云☁️",
+  "provider_name": "渡客云☁️",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\Rxr0CjvHFAj1.yaml"
+}

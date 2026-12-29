@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "日本",
+    "node": "V3-3738|日本GPT|x1.5",
+    "exit_ip": "216.38.169.131",
+    "exit_city": "Tokyo",
+    "exit_country": "JP"
+  },
+  "proxy_url": "http://127.0.0.1:51832",
+  "controller": "http://127.0.0.1:51833",
+  "secret": "3f58c80365c04bfd96d5652d884e32ce",
+  "pid": 26032,
+  "created_at": 1797581279.4848154,
+  "upstream_proxy_url": "",
+  "proxy_group": "速鹰666",
+  "provider_name": "速鹰",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\Rvwu5Zsbx0it.yaml"
+}

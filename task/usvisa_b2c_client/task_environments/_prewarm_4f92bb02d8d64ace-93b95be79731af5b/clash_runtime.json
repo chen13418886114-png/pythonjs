@@ -1,0 +1,18 @@
+{
+  "assignment": {
+    "region": "英国",
+    "node": "英国",
+    "exit_ip": "145.241.226.159",
+    "exit_city": "London",
+    "exit_country": "GB"
+  },
+  "proxy_url": "http://127.0.0.1:62276",
+  "controller": "http://127.0.0.1:62277",
+  "secret": "4653295c08bc46668e37c8fecbe94df7",
+  "pid": 40588,
+  "created_at": 1797843427.8441553,
+  "upstream_proxy_url": "",
+  "proxy_group": "西游云",
+  "provider_name": "西游云",
+  "config_path": "C:\\Users\\27137\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\RAw0IUldUoN5.yaml"
+}
